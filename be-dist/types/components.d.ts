@@ -95,9 +95,11 @@ export namespace Components {
         "aff": string;
         "agent_code": string;
         "ages": string;
+        "area": string;
         "checkin": string;
         "checkout": string;
         "child": string;
+        "city": string;
         "coupon": string;
         "cur": string;
         "hideGoogleSignIn": boolean;
@@ -356,12 +358,17 @@ export namespace Components {
         "baseUrl": string;
         "be": boolean;
         "bookingNbr": string;
+        "dueAmount": number;
         "email": string;
         "footerShown": boolean;
         "headerMessageShown": boolean;
         "headerShown": boolean;
         "language": string;
         "locationShown": boolean;
+        /**
+          * `payment` collects the overdue amount and ignores `status`.
+         */
+        "mode": 'payment' | 'default';
         "perma_link": string;
         "propertyId": number;
         "status": 0 | 1;
@@ -415,7 +422,15 @@ export namespace Components {
         "total": number;
     }
     interface IrPaymentView {
+        /**
+          * Payment method code selected initially when it is part of the available methods.
+         */
+        "defaultPaymentMethodCode": string;
         "errors": Record<string, ZodIssue>;
+        /**
+          * Restricts the choice to active payment gateways and reports the selection through `paymentMethodChange` instead of the checkout store.
+         */
+        "onlinePaymentMethodsOnly": boolean;
         "prepaymentAmount": number;
     }
     interface IrPhoneInput {
@@ -779,6 +794,10 @@ export interface IrNavCustomEvent<T> extends CustomEvent<T> {
 export interface IrPaginationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrPaginationElement;
+}
+export interface IrPaymentViewCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrPaymentViewElement;
 }
 export interface IrPhoneInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -1573,7 +1592,18 @@ declare global {
         prototype: HTMLIrPaginationElement;
         new (): HTMLIrPaginationElement;
     };
+    interface HTMLIrPaymentViewElementEventMap {
+        "paymentMethodChange": string;
+    }
     interface HTMLIrPaymentViewElement extends Components.IrPaymentView, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrPaymentViewElementEventMap>(type: K, listener: (this: HTMLIrPaymentViewElement, ev: IrPaymentViewCustomEvent<HTMLIrPaymentViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrPaymentViewElementEventMap>(type: K, listener: (this: HTMLIrPaymentViewElement, ev: IrPaymentViewCustomEvent<HTMLIrPaymentViewElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLIrPaymentViewElement: {
         prototype: HTMLIrPaymentViewElement;
@@ -2073,9 +2103,11 @@ declare namespace LocalJSX {
         "aff"?: string;
         "agent_code"?: string;
         "ages"?: string;
+        "area"?: string;
         "checkin"?: string;
         "checkout"?: string;
         "child"?: string;
+        "city"?: string;
         "coupon"?: string;
         "cur"?: string;
         "hideGoogleSignIn"?: boolean;
@@ -2386,12 +2418,17 @@ declare namespace LocalJSX {
         "baseUrl"?: string;
         "be"?: boolean;
         "bookingNbr"?: string;
+        "dueAmount"?: number;
         "email"?: string;
         "footerShown"?: boolean;
         "headerMessageShown"?: boolean;
         "headerShown"?: boolean;
         "language"?: string;
         "locationShown"?: boolean;
+        /**
+          * `payment` collects the overdue amount and ignores `status`.
+         */
+        "mode"?: 'payment' | 'default';
         "perma_link"?: string;
         "propertyId"?: number;
         "status"?: 0 | 1;
@@ -2467,7 +2504,16 @@ declare namespace LocalJSX {
         "total"?: number;
     }
     interface IrPaymentView {
+        /**
+          * Payment method code selected initially when it is part of the available methods.
+         */
+        "defaultPaymentMethodCode"?: string;
         "errors"?: Record<string, ZodIssue>;
+        "onPaymentMethodChange"?: (event: IrPaymentViewCustomEvent<string>) => void;
+        /**
+          * Restricts the choice to active payment gateways and reports the selection through `paymentMethodChange` instead of the checkout store.
+         */
+        "onlinePaymentMethodsOnly"?: boolean;
         "prepaymentAmount"?: number;
     }
     interface IrPhoneInput {

@@ -2,6 +2,7 @@ import { ICurrency } from './common';
 export interface IExposedProperty {
     adult_child_constraints: AdultChildConstraints;
     affiliates: Affiliate[];
+    is_upon_request: boolean;
     agents: Agent[];
     allowed_booking_sources: AllowedBookingSource[];
     allowed_cards: AllowedCard[];
@@ -12,6 +13,7 @@ export interface IExposedProperty {
     baby_cot_offering: BabyCotOffering;
     calendar_legends: CalendarLegend[];
     city: City;
+    is_multi_property: boolean;
     country: Country;
     currency: ICurrency;
     description: Description;
@@ -267,6 +269,9 @@ export interface RoomType {
     size: number;
     smoking_option: ISmokingOption;
     pre_payment_amount: number;
+    address: string;
+    area: string;
+    city: City;
 }
 export interface AllowedSmokingOptions {
     code: string;

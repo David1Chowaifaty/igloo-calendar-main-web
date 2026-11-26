@@ -18,15 +18,15 @@ export declare const ExposedBookingAvailability: z.ZodObject<{
     is_in_affiliate_mode: z.ZodDefault<z.ZodBoolean>;
     affiliate_id: z.ZodOptional<z.ZodDefault<z.ZodNumber>>;
 }, "strip", z.ZodTypeAny, {
-    adult_nbr?: number;
-    child_nbr?: number;
     infant_nbr?: number;
     language?: string;
+    propertyid?: number;
+    adult_nbr?: number;
+    child_nbr?: number;
     from_date?: moment.Moment;
     to_date?: moment.Moment;
     room_type_ids?: number[];
     rate_plan_ids?: number[];
-    propertyid?: number;
     currency_ref?: string;
     is_in_loyalty_mode?: boolean;
     promo_key?: string;
@@ -35,15 +35,15 @@ export declare const ExposedBookingAvailability: z.ZodObject<{
     is_in_affiliate_mode?: boolean;
     affiliate_id?: number;
 }, {
-    adult_nbr?: number;
-    child_nbr?: number;
     infant_nbr?: number;
     language?: string;
+    propertyid?: number;
+    adult_nbr?: number;
+    child_nbr?: number;
     from_date?: moment.Moment;
     to_date?: moment.Moment;
     room_type_ids?: number[];
     rate_plan_ids?: number[];
-    propertyid?: number;
     currency_ref?: string;
     is_in_loyalty_mode?: boolean;
     promo_key?: string;

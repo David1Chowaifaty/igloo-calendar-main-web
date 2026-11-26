@@ -42,13 +42,13 @@ export declare const ZAllowedOptions: z.ZodObject<{
         id: z.ZodOptional<z.ZodNumber>;
     }, "strip", z.ZodTypeAny, {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     }, {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     }>;
     id: z.ZodNumber;
@@ -93,8 +93,8 @@ export declare const ZAllowedOptions: z.ZodObject<{
     };
     currency?: {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     };
     amount?: number;
@@ -115,8 +115,8 @@ export declare const ZAllowedOptions: z.ZodObject<{
     };
     currency?: {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     };
     amount?: number;
@@ -142,13 +142,13 @@ export declare const PickupFormData: z.ZodObject<{
         id: z.ZodOptional<z.ZodNumber>;
     }, "strip", z.ZodTypeAny, {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     }, {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     }>;
     arrival_time: z.ZodString;
@@ -162,13 +162,13 @@ export declare const PickupFormData: z.ZodObject<{
             id: z.ZodOptional<z.ZodNumber>;
         }, "strip", z.ZodTypeAny, {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         }, {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         }>;
         id: z.ZodNumber;
@@ -213,8 +213,8 @@ export declare const PickupFormData: z.ZodObject<{
         };
         currency?: {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         };
         amount?: number;
@@ -235,8 +235,8 @@ export declare const PickupFormData: z.ZodObject<{
         };
         currency?: {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         };
         amount?: number;
@@ -255,8 +255,8 @@ export declare const PickupFormData: z.ZodObject<{
     location?: number;
     currency?: {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     };
     flight_details?: string;
@@ -272,8 +272,8 @@ export declare const PickupFormData: z.ZodObject<{
         };
         currency?: {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         };
         amount?: number;
@@ -292,8 +292,8 @@ export declare const PickupFormData: z.ZodObject<{
     location?: number;
     currency?: {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     };
     flight_details?: string;
@@ -309,8 +309,8 @@ export declare const PickupFormData: z.ZodObject<{
         };
         currency?: {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         };
         amount?: number;
@@ -334,13 +334,13 @@ export declare const ZBookingPickupInfo: z.ZodObject<{
         id: z.ZodOptional<z.ZodNumber>;
     }, "strip", z.ZodTypeAny, {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     }, {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     }>;
     date: z.ZodString;
@@ -357,13 +357,13 @@ export declare const ZBookingPickupInfo: z.ZodObject<{
             id: z.ZodOptional<z.ZodNumber>;
         }, "strip", z.ZodTypeAny, {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         }, {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         }>;
         id: z.ZodNumber;
@@ -408,8 +408,8 @@ export declare const ZBookingPickupInfo: z.ZodObject<{
         };
         currency?: {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         };
         amount?: number;
@@ -430,8 +430,8 @@ export declare const ZBookingPickupInfo: z.ZodObject<{
         };
         currency?: {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         };
         amount?: number;
@@ -447,14 +447,15 @@ export declare const ZBookingPickupInfo: z.ZodObject<{
     }>;
     total: z.ZodNumber;
 }, "strip", z.ZodTypeAny, {
-    details?: string;
     date?: string;
+    total?: number;
+    details?: string;
     hour?: number;
     minute?: number;
     currency?: {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     };
     selected_option?: {
@@ -465,8 +466,8 @@ export declare const ZBookingPickupInfo: z.ZodObject<{
         };
         currency?: {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         };
         amount?: number;
@@ -481,16 +482,16 @@ export declare const ZBookingPickupInfo: z.ZodObject<{
         };
     };
     nbr_of_units?: number;
-    total?: number;
 }, {
-    details?: string;
     date?: string;
+    total?: number;
+    details?: string;
     hour?: number;
     minute?: number;
     currency?: {
         symbol?: string;
-        code?: string;
         name?: string;
+        code?: string;
         id?: number;
     };
     selected_option?: {
@@ -501,8 +502,8 @@ export declare const ZBookingPickupInfo: z.ZodObject<{
         };
         currency?: {
             symbol?: string;
-            code?: string;
             name?: string;
+            code?: string;
             id?: number;
         };
         amount?: number;
@@ -517,7 +518,6 @@ export declare const ZBookingPickupInfo: z.ZodObject<{
         };
     };
     nbr_of_units?: number;
-    total?: number;
 }>;
 export declare const ZDueParams: z.ZodObject<{
     code: z.ZodString;

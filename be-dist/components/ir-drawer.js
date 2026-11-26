@@ -1,5 +1,5 @@
 import { proxyCustomElement, HTMLElement, createEvent, h } from '@stencil/core/internal/client';
-import { v as v4 } from './v4.js';
+import { v4 } from 'uuid';
 
 let activeModals = [];
 class Modal {

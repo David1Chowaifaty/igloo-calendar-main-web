@@ -43,6 +43,7 @@ export declare class PropertyService {
     }): Promise<any>;
     getExposedBookingAvailability(props: TExposedBookingAvailability): Promise<DataStructure>;
     getExposedBooking(params: {
+        is_calculate_totals?: boolean;
         booking_nbr: string;
         language: string;
         currency: string;

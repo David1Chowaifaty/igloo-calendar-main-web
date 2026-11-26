@@ -10,6 +10,7 @@ export type TLocaleLocalizedWordsEntries = {
     Lcz_AcceptedCreditCards: string;
     Lcz_No: string;
     Lcz_AnyInfant: string;
+    Lcz_YourBookingHasBeenRequested: string;
     Lcz_Activities: string;
     Lcz_Address: string;
     Lcz_Infants: string;
@@ -39,6 +40,8 @@ export type TLocaleLocalizedWordsEntries = {
     Lcz_ArrivalTime: string;
     Lcz_At: string;
     Lcz_Balance: string;
+    Lcz_Collected: string;
+    Lcz_GrandTotal: string;
     Lcz_Before: string;
     Lcz_BookedBy: string;
     Lcz_BookedOn: string;
@@ -81,6 +84,7 @@ export type TLocaleLocalizedWordsEntries = {
     Lcz_Done: string;
     Lcz_DontHaveAnAccount: string;
     Lcz_DueAmountNow: string;
+    Lcz_FullAmount: string;
     Lcz_Duration: string;
     Lcz_Email: string;
     Lcz_EmailAddress: string;
@@ -117,6 +121,9 @@ export type TLocaleLocalizedWordsEntries = {
     Lcz_InvalidAgentCode: string;
     Lcz_LastName: string;
     Lcz_Location: string;
+    Lcz_City?: string;
+    Lcz_Area?: string;
+    Lcz_All?: string;
     Lcz_LoyaltyApplied: string;
     Lcz_Maximum: string;
     Lcz_MealPlan: string;

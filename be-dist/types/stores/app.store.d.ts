@@ -34,6 +34,8 @@ export interface IAppStore {
         property_id: number;
         injected: boolean;
         roomtype_id: number | null;
+        city?: string | null;
+        area?: string | null;
         affiliate: Affiliate;
         tag: string | null;
         source: TSource | null;

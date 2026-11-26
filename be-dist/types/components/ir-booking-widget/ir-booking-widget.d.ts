@@ -1,5 +1,6 @@
 import { PropertiesByLevel2Response } from "../../services/api/property.service";
 import { IExposedProperty } from "../../models/property";
+import { LocationSelection } from "../../utils/multi-property";
 export type CombinedLevel2Properties = {
     cities: string[];
     properties: Map<string, PropertiesByLevel2Response[]>;
@@ -36,6 +37,7 @@ export declare class IrBookingWidget {
     linkedProperties: IExposedProperty[];
     selectedProperty: IExposedProperty;
     isFetchingProperty: boolean;
+    location: LocationSelection;
     private baseUrl;
     private token;
     private commonService;
@@ -49,10 +51,12 @@ export declare class IrBookingWidget {
     componentWillLoad(): void;
     componentDidLoad(): void;
     handleCityChange(newValue: string): void;
+    handleMultiPropertyChange(newValue: IExposedProperty, oldValue: IExposedProperty): void;
     handlePropertyChange(newValue: any, oldValue: any): Promise<void>;
     private hasDisabledDateInRange;
     private get isMultiProperties();
     private get isLevel2Mode();
+    private get locationIndex();
     private get isSingleProperty();
     private initApp;
     private resetPageFontSize;
@@ -65,6 +69,7 @@ export declare class IrBookingWidget {
     private getDateModifiers;
     private validateChildrenAges;
     private renderMultiWidget;
+    private renderLocationSelects;
     disconnectedCallback(): void;
     render(): any;
 }

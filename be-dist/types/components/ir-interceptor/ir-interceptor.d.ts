@@ -15,6 +15,6 @@ export declare class IrInterceptor {
     handleRequest(config: AxiosRequestConfig): AxiosRequestConfig<any>;
     handleResponse(response: AxiosResponse): AxiosResponse<any, any>;
     handleError(error: string): Promise<never>;
-    retryLastRequest(): Promise<AxiosResponse<any, any>>;
+    retryLastRequest(): Promise<void> | Promise<AxiosResponse<any, any>>;
     render(): any;
 }

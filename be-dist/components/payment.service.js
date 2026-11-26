@@ -1,7 +1,8 @@
 import { b as app_store } from './app.store.js';
-import { F as generateCheckoutUrl, d as dateFns, l as localizedWords, b as booking_store } from './utils.js';
+import { M as generateCheckoutUrl, j as isBefore, l as localizedWords, b as booking_store } from './utils.js';
 import { a as axios } from './axios.js';
 import { h as hooks } from './moment.js';
+import { i as isSameDay, p as parseISO } from './parseISO.js';
 
 class PaymentService {
     async getExposedCancellationDueAmount(params) {
@@ -11,6 +12,34 @@ class PaymentService {
         }
         const res = data['My_Result'];
         return res;
+    }
+    /**
+     * Returns the overdue bracket the booking is currently in, evaluated in the hotel's time.
+     *
+     * The current bracket is the overdue entry with the latest `due_on` that is at or before now.
+     * Its `amount` is the total owed in that bracket, so earlier brackets are not added to it.
+     *
+     * @param {IExposedCancellationDueAmount[]} dueAmounts - Result of `getExposedCancellationDueAmount`.
+     * @returns {IExposedCancellationDueAmount | null} The current overdue bracket, or `null` when none has started yet.
+     */
+    getCurrentOverdueBracket(dueAmounts) {
+        var _a, _b, _c, _d;
+        const offsetInMinutes = ((_d = (_b = (_a = app_store.property.city) === null || _a === void 0 ? void 0 : _a.gmt_offset) !== null && _b !== void 0 ? _b : (_c = app_store.property.country) === null || _c === void 0 ? void 0 : _c.gmt_offset) !== null && _d !== void 0 ? _d : 0) * 60;
+        const now = hooks().utcOffset(offsetInMinutes);
+        let currentBracket = null;
+        let currentBracketStart = null;
+        for (const dueAmount of dueAmounts !== null && dueAmounts !== void 0 ? dueAmounts : []) {
+            if (dueAmount.type !== 'overdue') {
+                continue;
+            }
+            // due_on carries no timezone: it is a wall-clock time at the hotel
+            const start = hooks.utc(dueAmount.due_on, 'MM/DD/YYYY hh:mm:ss A').utcOffset(offsetInMinutes, true);
+            if (start.isSameOrBefore(now) && (!currentBracketStart || start.isAfter(currentBracketStart))) {
+                currentBracket = dueAmount;
+                currentBracketStart = start;
+            }
+        }
+        return currentBracket;
     }
     async GeneratePaymentCaller({ token, params, onRedirect, onScriptRun, }) {
         const { data } = await axios.post('/Generate_Payment_Caller', Object.assign(Object.assign({}, params), { callback_url: generateCheckoutUrl(app_store.property.perma_link) }), { headers: { Authorization: token } });
@@ -52,9 +81,9 @@ class PaymentService {
     processApplicablePolicies(policies, book_date) {
         var _a, _b, _c, _d;
         const guaranteeAmount = ((_b = (_a = policies.find(po => po.type === 'guarantee')) === null || _a === void 0 ? void 0 : _a.brackets[0]) === null || _b === void 0 ? void 0 : _b.gross_amount) || 0;
-        let cancellation = policies.find(po => { var _a; return po.type === 'cancelation' && ((_a = po === null || po === void 0 ? void 0 : po.brackets) === null || _a === void 0 ? void 0 : _a.some(b => dateFns.isBefore(new Date(b.due_on), book_date) || dateFns.isSameDay(new Date(b.due_on), book_date))); });
+        let cancellation = policies.find(po => { var _a; return po.type === 'cancelation' && ((_a = po === null || po === void 0 ? void 0 : po.brackets) === null || _a === void 0 ? void 0 : _a.some(b => isBefore(new Date(b.due_on), book_date) || isSameDay(new Date(b.due_on), book_date))); });
         if (cancellation) {
-            const cancellationAmount = (_d = (_c = cancellation.brackets.find(b => dateFns.isBefore(new Date(b.due_on), book_date) || dateFns.isSameDay(new Date(b.due_on), book_date))) === null || _c === void 0 ? void 0 : _c.gross_amount) !== null && _d !== void 0 ? _d : null;
+            const cancellationAmount = (_d = (_c = cancellation.brackets.find(b => isBefore(new Date(b.due_on), book_date) || isSameDay(new Date(b.due_on), book_date))) === null || _c === void 0 ? void 0 : _c.gross_amount) !== null && _d !== void 0 ? _d : null;
             return { amount: cancellationAmount > guaranteeAmount ? cancellationAmount : guaranteeAmount };
         }
         return { amount: guaranteeAmount };
@@ -179,8 +208,8 @@ class PaymentService {
     findClosestDate(data) {
         let closestDateObj = null;
         for (const item of data) {
-            const currentDueDate = dateFns.parseISO(item.due_on);
-            if (!closestDateObj || dateFns.isBefore(currentDueDate, dateFns.parseISO(closestDateObj.due_on))) {
+            const currentDueDate = parseISO(item.due_on);
+            if (!closestDateObj || isBefore(currentDueDate, parseISO(closestDateObj.due_on))) {
                 closestDateObj = item;
             }
         }

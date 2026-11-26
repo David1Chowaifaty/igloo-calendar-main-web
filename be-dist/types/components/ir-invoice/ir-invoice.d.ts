@@ -10,17 +10,22 @@ export declare class IrInvoice {
     perma_link: string;
     aName: string;
     headerShown: boolean;
+    dueAmount: number;
     footerShown: boolean;
     headerMessageShown: boolean;
     locationShown: boolean;
     be: boolean;
     ticket: string;
     version: string;
+    /** `payment` collects the overdue amount and ignores `status`. */
+    mode: 'payment' | 'default';
     booking: Booking;
     isAuthenticated: boolean;
     isLoading: boolean;
     cancellation_message: string;
     guarantee_message: string;
+    payFullBalance: boolean;
+    selectedPaymentMethodCode: string;
     private token;
     private propertyService;
     private commonService;
@@ -31,6 +36,7 @@ export declare class IrInvoice {
     private amount;
     private bookingCancellation;
     private privacyPolicyRef;
+    private paymentDialog;
     componentWillLoad(): Promise<void>;
     handleBookingNumberChange(newValue: any, oldValue: any): Promise<void>;
     handleTicketChange(newValue: any, oldValue: any): Promise<void>;
@@ -42,7 +48,19 @@ export declare class IrInvoice {
     renderBookingDetailHeader(): string;
     getPropertyEmail(): string;
     renderPaymentText(paymentOption: AllowedPaymentMethod): any;
+    private renderFinancialSummary;
     private processPayment;
+    private get isOnCreditBooking();
+    private get onlinePaymentMethods();
+    private get canPayBalance();
+    /** The guest's saved payment method when it charges online, otherwise the first online payment method. */
+    private get paymentMethodToCharge();
+    /** Payment Mode with an amount owed now lets the guest pay it or the full balance. */
+    private get offersAmountChoice();
+    private get chosenAmount();
+    private handlePay;
+    private pay;
+    private get isBookingRequestingConfirmation();
     render(): any;
     private formatOccupancy;
 }

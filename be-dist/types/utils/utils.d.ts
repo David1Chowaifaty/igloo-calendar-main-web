@@ -70,8 +70,8 @@ export declare const normalize: (s?: string) => string;
  */
 export declare const getCurrencyByCode: (code: string) => {
     symbol?: string;
-    code?: string;
     name?: string;
+    code?: string;
     id?: number;
 };
 export {};

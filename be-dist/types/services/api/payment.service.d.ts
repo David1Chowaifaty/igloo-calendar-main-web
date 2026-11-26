@@ -23,11 +23,33 @@ export type TBookingInfo = {
     rp_name: string;
     rt_name: string;
 };
+export interface IExposedCancellationDueAmount {
+    amount: number;
+    currency: {
+        code: string;
+        id: number;
+        symbol: string;
+    };
+    due_on: string;
+    pay_type_code: string;
+    reason: string;
+    type: 'overdue' | string;
+}
 export declare class PaymentService {
     getExposedCancellationDueAmount(params: {
         booking_nbr: string;
         currency_id: number;
-    }): Promise<any>;
+    }): Promise<IExposedCancellationDueAmount[]>;
+    /**
+     * Returns the overdue bracket the booking is currently in, evaluated in the hotel's time.
+     *
+     * The current bracket is the overdue entry with the latest `due_on` that is at or before now.
+     * Its `amount` is the total owed in that bracket, so earlier brackets are not added to it.
+     *
+     * @param {IExposedCancellationDueAmount[]} dueAmounts - Result of `getExposedCancellationDueAmount`.
+     * @returns {IExposedCancellationDueAmount | null} The current overdue bracket, or `null` when none has started yet.
+     */
+    getCurrentOverdueBracket(dueAmounts: IExposedCancellationDueAmount[]): IExposedCancellationDueAmount | null;
     GeneratePaymentCaller({ token, params, onRedirect, onScriptRun, }: {
         token: string;
         params: {

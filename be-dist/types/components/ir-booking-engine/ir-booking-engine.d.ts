@@ -8,6 +8,8 @@ export declare class IrBookingEngine {
     injected: boolean;
     rt_id: number;
     rp_id: number;
+    city: string;
+    area: string;
     perma_link: string;
     p: string;
     checkin: string;

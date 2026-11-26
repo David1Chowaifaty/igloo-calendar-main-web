@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h, g as getElement } from './index-243eecac.js';
-import { v as v4 } from './v4-964634d6.js';
+import { v4 } from 'uuid';
 
 let activeModals = [];
 class Modal {

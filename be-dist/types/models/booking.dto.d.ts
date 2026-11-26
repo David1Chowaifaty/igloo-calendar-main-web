@@ -61,6 +61,9 @@ export interface IAllowedActions {
     description: string;
 }
 export interface IFinancials {
+    booking_total: number;
+    collected: number;
+    refunds: number;
     due_amount: number;
     due_dates: IDueDate[];
     payments: IPayment[] | null;

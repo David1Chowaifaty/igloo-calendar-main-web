@@ -1,6 +1,7 @@
 import { EventEmitter } from '../../../../stencil-public-runtime';
 import { TExposedBookingAvailability } from './availability';
 import { AddAdultsAndChildrenEvent } from '../ir-adult-child-counter/ir-adult-child-counter';
+import { LocationSelection } from "../../../../utils/multi-property";
 export declare class IrAvailabilityHeader {
     fromDate: string;
     toDate: string;
@@ -9,6 +10,7 @@ export declare class IrAvailabilityHeader {
     ages: string;
     target: HTMLElement;
     isLoading: boolean;
+    location: LocationSelection;
     exposedBookingAvailabilityParams: TExposedBookingAvailability;
     resetBooking: EventEmitter<null>;
     scrollToRoomType: EventEmitter<null>;
@@ -28,6 +30,7 @@ export declare class IrAvailabilityHeader {
     handleAdultChildChange(e: CustomEvent<AddAdultsAndChildrenEvent>): void;
     private setDefaultAdultCount;
     private setDefaultChildCount;
+    private changeLocation;
     private recheckAvailability;
     private processAges;
     private checkAvailability;
@@ -35,5 +38,7 @@ export declare class IrAvailabilityHeader {
     private changeExposedAvailabilityParams;
     private shouldRenderErrorToast;
     disconnectedCallback(): void;
+    private renderLocationSelects;
+    private renderLocationSelect;
     render(): any;
 }
