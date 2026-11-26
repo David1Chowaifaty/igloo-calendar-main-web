@@ -3,6 +3,7 @@ import axios from "axios";
 // import { IToast } from '../ir-toast/toast';
 import interceptor_requests from "../../stores/ir-interceptor.store";
 import localizedWords from "../../stores/localization.store";
+import { injectHTMLAndRunScript } from "../../utils/utils";
 export class IrInterceptor {
     constructor() {
         this.isShown = false;
@@ -62,12 +63,25 @@ export class IrInterceptor {
         this.alertRef.closeModal();
         this.errorMessage = null;
         if (this.lastFailedRequest) {
+            const endpoint = this.extractEndpoint(this.lastFailedRequest.url);
+            if (endpoint === '/Generate_Payment_Caller') {
+                return axios(this.lastFailedRequest).then((response) => {
+                    var _a;
+                    const res = (_a = response.data) === null || _a === void 0 ? void 0 : _a.My_Result;
+                    if (res.type === 1) {
+                        window.location.href = res.caller;
+                    }
+                    else {
+                        injectHTMLAndRunScript(res.caller, 'conversion_tag');
+                    }
+                });
+            }
             return axios(this.lastFailedRequest);
         }
     }
     render() {
         var _a, _b;
-        return (h(Host, { key: '983edbfde00d5779998cfed6807dc632cbb203ff' }, h("ir-alert-dialog", { key: '8198271dbb2129cb342d6e6644ca2a179bf69f22', ref: el => (this.alertRef = el) }, h("div", { key: 'c6df2f1aa0a8a80d82d70e27a5cf766b3da6dd4d', slot: "modal-title", class: 'flex items-center gap-4 pb-2' }, h("ir-icons", { key: 'b897612a34f9f7de5275c42db00068279cbe754a', name: "danger", class: 'text-red-500', svgClassName: "size-6" }), h("h1", { key: '363fae8b9b0a4191b17e4f5dacf7aa65f9ff16d5', class: 'text-lg font-semibold' }, (_b = (_a = localizedWords === null || localizedWords === void 0 ? void 0 : localizedWords.entries) === null || _a === void 0 ? void 0 : _a.Lcz_SomethingWentWrong) !== null && _b !== void 0 ? _b : 'Something went wrong', "!")), h("p", { key: 'c89673d1239f375852d7a0a297a4d8b910a6a455', slot: "modal-body" }, this.errorMessage), h("div", { key: '94e164b599ed752bcfa9868a34d20a34a0d68eac', slot: "modal-footer" }, h("ir-button", { key: '91938a9ec2c637991a402c6f19dd74dcff61c374', label: "Cancel", variants: "outline", onButtonClick: () => this.alertRef.closeModal() }), h("ir-button", { key: 'ff5fa47cb60beb786a05ea03311bb12888302860', label: "Try again", onButtonClick: () => this.retryLastRequest() })))));
+        return (h(Host, { key: 'e6d8db0602dc11cfd8ece15dae879bf18b0f239f' }, h("ir-alert-dialog", { key: '5a9c238bedcd2546942325b577b866d9ffeafbf5', ref: el => (this.alertRef = el) }, h("div", { key: 'bda59e6e92472a6ff677ef1d4d47f7da6d45ebbf', slot: "modal-title", class: 'flex items-center gap-4 pb-2' }, h("ir-icons", { key: '8aa4f3b9672160f8546f8768ef6a7dde57653edd', name: "danger", class: 'text-red-500', svgClassName: "size-6" }), h("h1", { key: 'e512d2380dfdbfab1d364577ff7e1748c3722758', class: 'text-lg font-semibold' }, (_b = (_a = localizedWords === null || localizedWords === void 0 ? void 0 : localizedWords.entries) === null || _a === void 0 ? void 0 : _a.Lcz_SomethingWentWrong) !== null && _b !== void 0 ? _b : 'Something went wrong', "!")), h("p", { key: 'aac4e144b4845cb44cae76e2b9bf10409a0aba52', slot: "modal-body" }, this.errorMessage), h("div", { key: '60f9184affd3bd4c96a71a1d5dc4b3802cace694', slot: "modal-footer" }, h("ir-button", { key: '65ef4748f9273a5abcdf8d31411c6065f467c805', label: "Cancel", variants: "outline", onButtonClick: () => this.alertRef.closeModal() }), h("ir-button", { key: '83b19b006fa5219f5cb66538844c182e33c6c852', label: "Try again", onButtonClick: () => this.retryLastRequest() })))));
     }
     static get is() { return "ir-interceptor"; }
     static get encapsulation() { return "shadow"; }

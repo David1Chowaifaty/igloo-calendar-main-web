@@ -8,10 +8,13 @@ import { checkAffiliate, checkGhs, getUserPreference, matchLocale, setDefaultLoc
 import Stack from "../../models/stack";
 import { checkout_store } from "../../stores/checkout.store";
 import Token from "../../models/Token";
+import { getPropertyRoomTypeIdsForSelection } from "../../utils/multi-property";
 export class IrBookingEngine {
     constructor() {
         this.rt_id = null;
         this.rp_id = null;
+        this.city = null;
+        this.area = null;
         //extra props
         this.perma_link = null;
         this.p = null;
@@ -97,6 +100,8 @@ export class IrBookingEngine {
             property_id: this.propertyId,
             injected: this.injected,
             roomtype_id: this.rt_id,
+            city: this.city,
+            area: this.area,
             affiliate: null,
             tag: this.stag,
             source: this.source,
@@ -229,7 +234,7 @@ export class IrBookingEngine {
             propertyid: app_store.app_data.property_id,
             from_date: booking_store.bookingAvailabilityParams.from_date,
             to_date: booking_store.bookingAvailabilityParams.to_date,
-            room_type_ids: [],
+            room_type_ids: getPropertyRoomTypeIdsForSelection(app_store.property, app_store.app_data),
             adult_nbr: booking_store.bookingAvailabilityParams.adult_nbr,
             child_nbr: booking_store.bookingAvailabilityParams.child_nbr,
             language: app_store.userPreferences.language_id,
@@ -364,6 +369,46 @@ export class IrBookingEngine {
                 "getter": false,
                 "setter": false,
                 "attribute": "rp_id",
+                "reflect": false,
+                "defaultValue": "null"
+            },
+            "city": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": ""
+                },
+                "getter": false,
+                "setter": false,
+                "attribute": "city",
+                "reflect": false,
+                "defaultValue": "null"
+            },
+            "area": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": ""
+                },
+                "getter": false,
+                "setter": false,
+                "attribute": "area",
                 "reflect": false,
                 "defaultValue": "null"
             },

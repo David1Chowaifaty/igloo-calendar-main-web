@@ -8,12 +8,14 @@ import IMask from "imask";
 export class IrPaymentView {
     constructor() {
         this.prepaymentAmount = 0;
+        /** Restricts the choice to active payment gateways and reports the selection through `paymentMethodChange` instead of the checkout store. */
+        this.onlinePaymentMethodsOnly = false;
         this.cardType = '';
         this.imageLoadError = false;
     }
     componentWillLoad() {
         this.setPaymentMethod();
-        if (!checkout_store.payment) {
+        if (!this.onlinePaymentMethodsOnly && !checkout_store.payment) {
             checkout_store.payment = {
                 code: this.selectedPaymentMethod,
             };
@@ -25,7 +27,13 @@ export class IrPaymentView {
         }
     }
     setPaymentMethod() {
+        var _a, _b, _c, _d;
         const { paymentMethods } = this.setPaymentDetails();
+        if (this.onlinePaymentMethodsOnly) {
+            this.selectedPaymentMethod = (_d = (_b = (_a = paymentMethods.find(pm => pm.code === this.defaultPaymentMethodCode)) === null || _a === void 0 ? void 0 : _a.code) !== null && _b !== void 0 ? _b : (_c = paymentMethods[0]) === null || _c === void 0 ? void 0 : _c.code) !== null && _d !== void 0 ? _d : null;
+            this.paymentMethodChange.emit(this.selectedPaymentMethod);
+            return;
+        }
         let selectedMethodCode = null;
         if ((this.prepaymentAmount === 0 && paymentMethods.length === 1 && paymentMethods[0].is_payment_gateway) ||
             (this.prepaymentAmount === 0 && !paymentMethods.some(pm => !pm.is_payment_gateway))) {
@@ -38,7 +46,7 @@ export class IrPaymentView {
         this.selectedPaymentMethod = selectedMethodCode;
     }
     setPaymentDetails() {
-        const paymentMethods = app_store.property.allowed_payment_methods.filter(p => p.is_active) || [];
+        const paymentMethods = app_store.property.allowed_payment_methods.filter(p => p.is_active && (!this.onlinePaymentMethodsOnly || p.is_payment_gateway)) || [];
         const filteredMap = paymentMethods
             .filter(apm => !(apm.is_payment_gateway && this.prepaymentAmount === 0)) // Filter out inactive gateways for zero prepayment
             .map(apm => ({
@@ -86,6 +94,10 @@ export class IrPaymentView {
         const payment_code = e.detail;
         this.selectedPaymentMethod = payment_code;
         this.imageLoadError = false;
+        if (this.onlinePaymentMethodsOnly) {
+            this.paymentMethodChange.emit(payment_code);
+            return;
+        }
         checkout_store.payment.code = payment_code;
     }
     renderPaymentMethod() {
@@ -148,9 +160,15 @@ export class IrPaymentView {
                     ((_k = (_j = method.localizables) === null || _j === void 0 ? void 0 : _j.find(d => d.language.code.toLowerCase() === 'en')) === null || _k === void 0 ? void 0 : _k.description) }))));
         }
     }
+    renderPaymentSelect(filteredMap) {
+        return (h("ir-select", { variant: "double-line", value: this.selectedPaymentMethod.toString(), label: localizedWords.entries.Lcz_SelectYourPaymentMethod, data: filteredMap, onValueChange: this.handlePaymentSelectionChange.bind(this) }));
+    }
     renderPaymentOptions() {
         var _a, _b;
         const { filteredMap, paymentMethods } = this.paymentDetails;
+        if (this.onlinePaymentMethodsOnly) {
+            return filteredMap.length > 0 ? this.renderPaymentSelect(filteredMap) : null;
+        }
         const paymentLength = paymentMethods.length;
         if ((this.prepaymentAmount === 0 && !paymentMethods.some(pm => !pm.is_payment_gateway)) || paymentLength === 0) {
             return h("p", { class: "text-center" }, localizedWords.entries.Lcz_NoDepositRequired);
@@ -168,7 +186,7 @@ export class IrPaymentView {
             else if (filteredMap.length === 1 && ['001', '005'].includes(filteredMap[0].id)) {
                 return null;
             }
-            return (h("ir-select", { variant: "double-line", value: this.selectedPaymentMethod.toString(), label: localizedWords.entries.Lcz_SelectYourPaymentMethod, data: filteredMap, onValueChange: this.handlePaymentSelectionChange.bind(this) }));
+            return this.renderPaymentSelect(filteredMap);
         }
         const paymentOption = app_store.property.allowed_payment_methods[0];
         if (this.prepaymentAmount === 0 && paymentOption.is_payment_gateway) {
@@ -181,12 +199,12 @@ export class IrPaymentView {
     }
     render() {
         var _a, _b, _c, _d, _e;
-        const hasAgentWithCode001 = booking_store.bookingAvailabilityParams.agent && booking_store.bookingAvailabilityParams.agent.payment_mode.code === '001';
+        const hasAgentWithCode001 = !this.onlinePaymentMethodsOnly && booking_store.bookingAvailabilityParams.agent && booking_store.bookingAvailabilityParams.agent.payment_mode.code === '001';
         const selectedPaymentMethodImage = (_c = (_b = (_a = app_store === null || app_store === void 0 ? void 0 : app_store.property) === null || _a === void 0 ? void 0 : _a.allowed_payment_methods) === null || _b === void 0 ? void 0 : _b.find(p => p.code === this.selectedPaymentMethod)) === null || _c === void 0 ? void 0 : _c.img_url;
-        return (h("div", { key: '9b1cb02aef4fcc08111d552c28c252d5d5d64782', class: "w-full space-y-4 rounded-md border border-solid bg-white  p-4" }, !hasAgentWithCode001 && this.prepaymentAmount === 0 && this.selectedPaymentMethod === '001' && h("p", { key: '65f176d95969d0f9cacdc8ade6c1b577ee339023' }, localizedWords.entries.Lcz_PaymentSecurity), !hasAgentWithCode001 && this.renderPaymentOptions(), !hasAgentWithCode001 && this.renderPaymentMethod(), hasAgentWithCode001 && h("p", { key: '2a00c86f425e840ab92aaf0a016a3c0a5e287924', class: 'text-center' }, localizedWords.entries.Lcz_OnCredit), this.cardType !== '' &&
+        return (h("div", { key: 'ef70239f9f106e7a3fb5294d751e54d9a7012ce1', class: "w-full space-y-4 rounded-md border border-solid bg-white  p-4" }, !hasAgentWithCode001 && this.prepaymentAmount === 0 && this.selectedPaymentMethod === '001' && h("p", { key: '56bf26169c93965ec9921db56e91bc9e672f28e5' }, localizedWords.entries.Lcz_PaymentSecurity), !hasAgentWithCode001 && this.renderPaymentOptions(), !hasAgentWithCode001 && this.renderPaymentMethod(), hasAgentWithCode001 && h("p", { key: '30670f1016ed56d60db1d33462e1fc147961d568', class: 'text-center' }, localizedWords.entries.Lcz_OnCredit), this.cardType !== '' &&
             this.cardType === 'AMEX' &&
-            !app_store.property.allowed_cards.find(c => { var _a; return c.name.toLowerCase().includes(this.cardType === 'AMEX' ? 'american express' : (_a = this.cardType) === null || _a === void 0 ? void 0 : _a.toLowerCase()); }) && (h("p", { key: '312f234ca8ccb2460cc7ba2728628caf232ce02e', class: 'text-red-500' }, localizedWords.entries.Lcz_CardTypeNotSupport, ' ', (_e = (_d = app_store.property) === null || _d === void 0 ? void 0 : _d.allowed_cards) === null || _e === void 0 ? void 0 :
-            _e.map((c, i) => { var _a; return `${c.name}${i < ((_a = app_store.property) === null || _a === void 0 ? void 0 : _a.allowed_cards.length) - 1 ? ', ' : ''}`; }))), selectedPaymentMethodImage && !this.imageLoadError && (h("img", { key: 'bb30eefa8ddfce8fa1550864e1fd68ca2b0664cc', style: {
+            !app_store.property.allowed_cards.find(c => { var _a; return c.name.toLowerCase().includes(this.cardType === 'AMEX' ? 'american express' : (_a = this.cardType) === null || _a === void 0 ? void 0 : _a.toLowerCase()); }) && (h("p", { key: '625cd7a09788746e91ace250ae8def3aec8e6844', class: 'text-red-500' }, localizedWords.entries.Lcz_CardTypeNotSupport, ' ', (_e = (_d = app_store.property) === null || _d === void 0 ? void 0 : _d.allowed_cards) === null || _e === void 0 ? void 0 :
+            _e.map((c, i) => { var _a; return `${c.name}${i < ((_a = app_store.property) === null || _a === void 0 ? void 0 : _a.allowed_cards.length) - 1 ? ', ' : ''}`; }))), selectedPaymentMethodImage && !this.imageLoadError && (h("img", { key: '46e8cab9fad9453de3524f5cb7878e0d4bb1b9c8', style: {
                 maxWidth: '270px',
                 marginLeft: 'auto',
                 marginRight: 'auto',
@@ -257,6 +275,45 @@ export class IrPaymentView {
                 },
                 "getter": false,
                 "setter": false
+            },
+            "onlinePaymentMethodsOnly": {
+                "type": "boolean",
+                "mutable": false,
+                "complexType": {
+                    "original": "boolean",
+                    "resolved": "boolean",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Restricts the choice to active payment gateways and reports the selection through `paymentMethodChange` instead of the checkout store."
+                },
+                "getter": false,
+                "setter": false,
+                "attribute": "online-payment-methods-only",
+                "reflect": false,
+                "defaultValue": "false"
+            },
+            "defaultPaymentMethodCode": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "Payment method code selected initially when it is part of the available methods."
+                },
+                "getter": false,
+                "setter": false,
+                "attribute": "default-payment-method-code",
+                "reflect": false
             }
         };
     }
@@ -267,6 +324,24 @@ export class IrPaymentView {
             "paymentDetails": {},
             "imageLoadError": {}
         };
+    }
+    static get events() {
+        return [{
+                "method": "paymentMethodChange",
+                "name": "paymentMethodChange",
+                "bubbles": true,
+                "cancelable": true,
+                "composed": true,
+                "docs": {
+                    "tags": [],
+                    "text": ""
+                },
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                }
+            }];
     }
     static get watchers() {
         return [{

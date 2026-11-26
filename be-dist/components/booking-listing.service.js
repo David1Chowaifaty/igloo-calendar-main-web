@@ -1,5 +1,5 @@
 import { b as app_store } from './app.store.js';
-import { d as dateFns, u as formatAmount, l as localizedWords } from './utils.js';
+import { j as isBefore, C as formatAmount, l as localizedWords } from './utils.js';
 
 class BookingListingAppService {
     detectPaymentOrigin(booking) {
@@ -17,7 +17,7 @@ class BookingListingAppService {
     getBookingActions(booking) {
         // const canView = booking.status.code !== '003';
         const canView = true;
-        const canCancel = booking.status.code !== '003' && dateFns.isBefore(new Date(), new Date(booking.from_date)) && !booking.is_requested_to_cancel;
+        const canCancel = booking.status.code !== '003' && isBefore(new Date(), new Date(booking.from_date)) && !booking.is_requested_to_cancel;
         const canMakePayment = booking.status.code === '001' && app_store.property.allowed_payment_methods.some(paymentMethod => paymentMethod.is_payment_gateway);
         let makePaymentLabel = '';
         let formattedAmount = '';

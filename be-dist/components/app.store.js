@@ -18505,6 +18505,8 @@ const initialState = {
         property_id: null,
         injected: false,
         roomtype_id: null,
+        city: null,
+        area: null,
         tag: null,
         source: null,
         hideGoogleSignIn: false,

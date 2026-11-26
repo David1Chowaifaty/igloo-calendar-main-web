@@ -307,7 +307,7 @@ export class PropertyService {
         });
         Object.values(booking_store.ratePlanSelections).forEach(ratePlanSelections => {
             Object.values(ratePlanSelections).forEach((rp) => {
-                var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x;
+                var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y;
                 if (!(rp === null || rp === void 0 ? void 0 : rp.reserved))
                     return;
                 const selectedRoomType = (_a = roomTypeLookup.get(rp.roomtype.id)) !== null && _a !== void 0 ? _a : null;
@@ -330,19 +330,20 @@ export class PropertyService {
                     const nights = (_o = (_m = resolvedVariation === null || resolvedVariation === void 0 ? void 0 : resolvedVariation.nights) !== null && _m !== void 0 ? _m : checkoutVariation === null || checkoutVariation === void 0 ? void 0 : checkoutVariation.nights) !== null && _o !== void 0 ? _o : [];
                     rooms.push({
                         identifier: null,
+                        agent: booking_store.bookingAvailabilityParams.agent ? { id: (_p = booking_store.bookingAvailabilityParams.agent) === null || _p === void 0 ? void 0 : _p.id } : null,
                         roomtype: selectedRoomType !== null && selectedRoomType !== void 0 ? selectedRoomType : rp.roomtype,
                         rateplan: selectedRatePlan,
                         prepayment_amount_gross: hasDifferentCurrency
-                            ? ((_p = resolvedVariation === null || resolvedVariation === void 0 ? void 0 : resolvedVariation.prepayment_amount_gross) !== null && _p !== void 0 ? _p : 0)
-                            : ((_s = (_r = (_q = rp.selected_variation) === null || _q === void 0 ? void 0 : _q.prepayment_amount_gross) !== null && _r !== void 0 ? _r : resolvedVariation === null || resolvedVariation === void 0 ? void 0 : resolvedVariation.prepayment_amount_gross) !== null && _s !== void 0 ? _s : 0),
+                            ? ((_q = resolvedVariation === null || resolvedVariation === void 0 ? void 0 : resolvedVariation.prepayment_amount_gross) !== null && _q !== void 0 ? _q : 0)
+                            : ((_t = (_s = (_r = rp.selected_variation) === null || _r === void 0 ? void 0 : _r.prepayment_amount_gross) !== null && _s !== void 0 ? _s : resolvedVariation === null || resolvedVariation === void 0 ? void 0 : resolvedVariation.prepayment_amount_gross) !== null && _t !== void 0 ? _t : 0),
                         unit: null,
-                        smoking_option: (_u = (_t = rp.checkoutSmokingSelection) === null || _t === void 0 ? void 0 : _t[index]) !== null && _u !== void 0 ? _u : null,
+                        smoking_option: (_v = (_u = rp.checkoutSmokingSelection) === null || _u === void 0 ? void 0 : _u[index]) !== null && _v !== void 0 ? _v : null,
                         occupancy: {
                             adult_nbr: checkoutVariation.adult_nbr,
-                            children_nbr: Math.max(0, ((_v = checkoutVariation.child_nbr) !== null && _v !== void 0 ? _v : 0) - infants),
+                            children_nbr: Math.max(0, ((_w = checkoutVariation.child_nbr) !== null && _w !== void 0 ? _w : 0) - infants),
                             infant_nbr: infants,
                         },
-                        bed_preference: rp.is_bed_configuration_enabled ? ((_x = (_w = rp.checkoutBedSelection) === null || _w === void 0 ? void 0 : _w[index]) !== null && _x !== void 0 ? _x : null) : null,
+                        bed_preference: rp.is_bed_configuration_enabled ? ((_y = (_x = rp.checkoutBedSelection) === null || _x === void 0 ? void 0 : _x[index]) !== null && _y !== void 0 ? _y : null) : null,
                         from_date: booking_store.bookingAvailabilityParams.from_date.locale('en').format('YYYY-MM-DD'),
                         to_date: booking_store.bookingAvailabilityParams.to_date.locale('en').format('YYYY-MM-DD'),
                         notes: null,

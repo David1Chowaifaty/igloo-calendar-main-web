@@ -3,7 +3,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 const index = require('./index-af8decdc.js');
-const v4 = require('./v4-9b297151.js');
+const uuid = require('uuid');
 
 let activeModals = [];
 class Modal {
@@ -90,7 +90,7 @@ const IrDrawer = class {
         this.sixAfterHide = index.createEvent(this, "six-drawer-after-hide", 7);
         this.sixInitialFocus = index.createEvent(this, "six-drawer-initial-focus", 7);
         this.sixOverlayDismiss = index.createEvent(this, "six-drawer-overlay-dismiss", 7);
-        this.componentId = `drawer-${v4.v4()}`;
+        this.componentId = `drawer-${uuid.v4()}`;
         this.willShow = false;
         this.willHide = false;
         this.hasFooter = false;

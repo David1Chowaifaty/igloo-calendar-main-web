@@ -72,8 +72,7 @@ export const formatAmount = (amount, currency = 'USD', decimals = 2) => {
     return numberFormatter.format(amount);
 };
 export function getDateDifference(date1, date2) {
-    // return differenceInCalendarDays(date2, date1);
-    return date2.diff(date1, 'days');
+    return moment.utc(date2.format('YYYY-MM-DD')).diff(moment.utc(date1.format('YYYY-MM-DD')), 'days');
 }
 export function renderTime(time) {
     return time < 10 ? time.toString().padStart(2, '0') : time.toString();

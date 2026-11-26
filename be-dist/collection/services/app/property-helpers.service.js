@@ -6,6 +6,7 @@ import app_store from "../../stores/app.store";
 import { PickupService } from "./pickup.service";
 export class PropertyHelpers {
     async convertPickup(pickup, hasDifferentCurrency) {
+        var _a;
         let selected_option = pickup.selected_option;
         let total = Number(pickup.due_upon_booking);
         let currency = app_store.property.currency;
@@ -43,6 +44,7 @@ export class PropertyHelpers {
             nbr_of_units: pickup.number_of_vehicles,
             selected_option,
             total,
+            agent: booking_store.bookingAvailabilityParams.agent ? { id: (_a = booking_store.bookingAvailabilityParams.agent) === null || _a === void 0 ? void 0 : _a.id } : null,
         };
         return res;
     }

@@ -14,6 +14,34 @@ export class PaymentService {
         const res = data['My_Result'];
         return res;
     }
+    /**
+     * Returns the overdue bracket the booking is currently in, evaluated in the hotel's time.
+     *
+     * The current bracket is the overdue entry with the latest `due_on` that is at or before now.
+     * Its `amount` is the total owed in that bracket, so earlier brackets are not added to it.
+     *
+     * @param {IExposedCancellationDueAmount[]} dueAmounts - Result of `getExposedCancellationDueAmount`.
+     * @returns {IExposedCancellationDueAmount | null} The current overdue bracket, or `null` when none has started yet.
+     */
+    getCurrentOverdueBracket(dueAmounts) {
+        var _a, _b, _c, _d;
+        const offsetInMinutes = ((_d = (_b = (_a = app_store.property.city) === null || _a === void 0 ? void 0 : _a.gmt_offset) !== null && _b !== void 0 ? _b : (_c = app_store.property.country) === null || _c === void 0 ? void 0 : _c.gmt_offset) !== null && _d !== void 0 ? _d : 0) * 60;
+        const now = moment().utcOffset(offsetInMinutes);
+        let currentBracket = null;
+        let currentBracketStart = null;
+        for (const dueAmount of dueAmounts !== null && dueAmounts !== void 0 ? dueAmounts : []) {
+            if (dueAmount.type !== 'overdue') {
+                continue;
+            }
+            // due_on carries no timezone: it is a wall-clock time at the hotel
+            const start = moment.utc(dueAmount.due_on, 'MM/DD/YYYY hh:mm:ss A').utcOffset(offsetInMinutes, true);
+            if (start.isSameOrBefore(now) && (!currentBracketStart || start.isAfter(currentBracketStart))) {
+                currentBracket = dueAmount;
+                currentBracketStart = start;
+            }
+        }
+        return currentBracket;
+    }
     async GeneratePaymentCaller({ token, params, onRedirect, onScriptRun, }) {
         const { data } = await axios.post('/Generate_Payment_Caller', Object.assign(Object.assign({}, params), { callback_url: generateCheckoutUrl(app_store.property.perma_link) }), { headers: { Authorization: token } });
         if (data['ExceptionMsg'] !== '') {

@@ -7,6 +7,7 @@ import app_store from "../../stores/app.store";
 import moment from "moment/min/moment-with-locales";
 import Token from "../../models/Token";
 import localizedWords from "../../stores/localization.store";
+import { ALL_LOCATIONS, applyAreaChange, applyCityChange, buildLocationQueryParams, getAreaOptions, getLocationIndex, } from "../../utils/multi-property";
 export class IrBookingWidget {
     constructor() {
         this.position = 'fixed';
@@ -23,6 +24,7 @@ export class IrBookingWidget {
         };
         this.linkedProperties = [];
         this.isFetchingProperty = true;
+        this.location = { city: ALL_LOCATIONS, area: ALL_LOCATIONS };
         this.baseUrl = 'https://gateway.igloorooms.com/IRBE';
         this.token = new Token();
         this.commonService = new CommonService();
@@ -60,6 +62,11 @@ export class IrBookingWidget {
         }
         else {
             this.selectedProperty = null;
+        }
+    }
+    handleMultiPropertyChange(newValue, oldValue) {
+        if ((newValue === null || newValue === void 0 ? void 0 : newValue.id) !== (oldValue === null || oldValue === void 0 ? void 0 : oldValue.id)) {
+            this.location = { city: ALL_LOCATIONS, area: ALL_LOCATIONS };
         }
     }
     async handlePropertyChange(newValue, oldValue) {
@@ -125,6 +132,14 @@ export class IrBookingWidget {
     get isLevel2Mode() {
         const city_perma_links = this.parseCommaSeparated(this.l);
         return (city_perma_links === null || city_perma_links === void 0 ? void 0 : city_perma_links.length) > 0 && !!this.pool && !this.isMultiProperties;
+    }
+    get locationIndex() {
+        var _a;
+        if (!((_a = this.property) === null || _a === void 0 ? void 0 : _a.is_multi_property)) {
+            return null;
+        }
+        const index = getLocationIndex(this.property.roomtypes);
+        return index.showCitySelect || index.showAreaSelect ? index : null;
     }
     get isSingleProperty() {
         const properties = this.parseCommaSeparated(this.p);
@@ -275,7 +290,8 @@ export class IrBookingWidget {
         const roomTypeId = this.roomTypeId ? `u=${this.roomTypeId}` : '';
         const affiliate = this.aff ? `aff=${this.aff}` : '';
         const ages = this.guests.childrenCount > 0 && this.guests.childrenAges.length > 0 ? `ages=${this.guests.childrenAges.join('_')}` : '';
-        const queryParams = [fromDate, toDate, adults, children, roomTypeId, affiliate, ages];
+        const locationParams = this.locationIndex ? buildLocationQueryParams(this.location) : [];
+        const queryParams = [fromDate, toDate, adults, children, roomTypeId, affiliate, ages, ...locationParams];
         const queryString = queryParams.filter(param => param !== '').join('&');
         window.open(`https://${currentDomain}?${queryString}`, '_blank');
     }
@@ -312,6 +328,11 @@ export class IrBookingWidget {
                 this.dates = e.detail;
             }, onGuestsChange: e => (this.guests = Object.assign({}, e.detail)), onBookNow: () => this.handleBooknow() }));
     }
+    renderLocationSelects(index) {
+        var _a, _b, _c, _d, _e, _f;
+        const allLabel = (_b = (_a = localizedWords.entries) === null || _a === void 0 ? void 0 : _a.Lcz_All) !== null && _b !== void 0 ? _b : 'All';
+        return (h(Fragment, null, index.showCitySelect && (h("select", { part: "property-select city-select", class: "ir-widget__property-select", "aria-label": (_d = (_c = localizedWords.entries) === null || _c === void 0 ? void 0 : _c.Lcz_City) !== null && _d !== void 0 ? _d : 'City', onChange: e => (this.location = applyCityChange(index, this.location, e.target.value)) }, h("option", { value: ALL_LOCATIONS, selected: this.location.city === ALL_LOCATIONS }, allLabel), index.cities.map(city => (h("option", { value: city.id, selected: this.location.city === city.id }, city.name))))), index.showAreaSelect && (h("select", { part: "property-select area-select", class: "ir-widget__property-select", "aria-label": (_f = (_e = localizedWords.entries) === null || _e === void 0 ? void 0 : _e.Lcz_Area) !== null && _f !== void 0 ? _f : 'Area', onChange: e => (this.location = applyAreaChange(index, this.location, e.target.value)) }, h("option", { value: ALL_LOCATIONS, selected: this.location.area === ALL_LOCATIONS }, allLabel), getAreaOptions(index, this.location.city).map(area => (h("option", { value: area.id, selected: this.location.area === area.id }, area.name)))))));
+    }
     disconnectedCallback() {
         if (this.elTimout) {
             clearTimeout(this.elTimout);
@@ -332,12 +353,14 @@ export class IrBookingWidget {
                     this.mainWidgetPopupRef.close();
                 }, iconName: "xmark", variants: "icon" })), this.renderMultiWidget()));
         }
-        return (h(Host, { "data-multi": this.isMultiProperties ? 'true' : 'false' }, h("div", { part: "container", class: "ir-widget", "data-multi": this.isMultiProperties ? 'true' : 'false', ref: el => (this.containerRef = el) }, h("div", { part: "hover", class: 'ir-widget__hover' }), this.isMultiProperties && (h("select", { part: "property-select", class: "ir-widget__property-select", onChange: e => {
+        const locationIndex = this.locationIndex;
+        const isMulti = this.isMultiProperties || !!locationIndex;
+        return (h(Host, { "data-multi": isMulti ? 'true' : 'false' }, h("div", { part: "container", class: "ir-widget", "data-multi": isMulti ? 'true' : 'false', ref: el => (this.containerRef = el) }, h("div", { part: "hover", class: 'ir-widget__hover' }), this.isMultiProperties && (h("select", { part: "property-select", class: "ir-widget__property-select", onChange: e => {
                 const propertyId = e.target.value;
                 this.selectedProperty = this.linkedProperties.find(p => p.id.toString() === propertyId);
-            } }, this.linkedProperties.map(property => (h("option", { selected: this.selectedProperty.id.toString() === property.id.toString(), value: property.id }, property.name))))), h(Fragment, null, h("ir-widget-date-popup", { class: "ir-widget__date-popup", dateModifiers: this.dateModifiers, exportparts: "date-trigger", dates: this.dates, locale: localization_store.selectedLocale, maxSpanDays: (_a = this.property) === null || _a === void 0 ? void 0 : _a.max_nights, onDateChange: e => {
+            } }, this.linkedProperties.map(property => (h("option", { selected: this.selectedProperty.id.toString() === property.id.toString(), value: property.id }, property.name))))), locationIndex && this.renderLocationSelects(locationIndex), h(Fragment, null, h("ir-widget-date-popup", { class: "ir-widget__date-popup", dateModifiers: this.dateModifiers, exportparts: "date-trigger", dates: this.dates, locale: localization_store.selectedLocale, maxSpanDays: (_a = this.property) === null || _a === void 0 ? void 0 : _a.max_nights, onDateChange: e => {
                 this.dates = e.detail;
-            } }), h("ir-widget-occupancy-popup", { exportparts: "guests-trigger", class: "ir-widget__guests-popup", error: this.error, guests: this.guests, property: this.property, onGuestsChange: e => (this.guests = Object.assign({}, e.detail)) })), h("button", { part: "cta", class: "ir-widget__cta", onClick: this.handleBooknow.bind(this) }, this.isMultiProperties ? (h("svg", { xmlns: "http://www.w3.org/2000/svg", height: 24, width: 24, viewBox: "0 0 640 640" }, h("path", { fill: "currentColor", d: "M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" }))) : (localizedWords.entries.Lcz_BookNow)))));
+            } }), h("ir-widget-occupancy-popup", { exportparts: "guests-trigger", class: "ir-widget__guests-popup", error: this.error, guests: this.guests, property: this.property, onGuestsChange: e => (this.guests = Object.assign({}, e.detail)) })), h("button", { part: "cta", class: "ir-widget__cta", onClick: this.handleBooknow.bind(this) }, isMulti ? (h("svg", { xmlns: "http://www.w3.org/2000/svg", height: 24, width: 24, viewBox: "0 0 640 640" }, h("path", { fill: "currentColor", d: "M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" }))) : (localizedWords.entries.Lcz_BookNow)))));
     }
     static get is() { return "ir-widget"; }
     static get encapsulation() { return "shadow"; }
@@ -566,7 +589,8 @@ export class IrBookingWidget {
             "guests": {},
             "linkedProperties": {},
             "selectedProperty": {},
-            "isFetchingProperty": {}
+            "isFetchingProperty": {},
+            "location": {}
         };
     }
     static get elementRef() { return "el"; }
@@ -574,6 +598,9 @@ export class IrBookingWidget {
         return [{
                 "propName": "selectedCity",
                 "methodName": "handleCityChange"
+            }, {
+                "propName": "property",
+                "methodName": "handleMultiPropertyChange"
             }, {
                 "propName": "selectedProperty",
                 "methodName": "handlePropertyChange"

@@ -157,7 +157,7 @@ export class IrUserProfile {
                 "mutable": false,
                 "complexType": {
                     "original": "TGuest",
-                    "resolved": "{ address?: string; id?: number; email?: string; country_id?: number; country_phone_prefix?: string; city?: string; dob?: string; first_name?: string; last_name?: string; mobile?: number; subscribe_to_news_letter?: boolean; alternative_email?: string; }",
+                    "resolved": "{ address?: string; city?: string; email?: string; country_phone_prefix?: string; id?: number; country_id?: number; dob?: string; first_name?: string; last_name?: string; mobile?: number; subscribe_to_news_letter?: boolean; alternative_email?: string; }",
                     "references": {
                         "TGuest": {
                             "location": "import",
