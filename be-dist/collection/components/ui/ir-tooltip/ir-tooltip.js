@@ -67,7 +67,7 @@ export class IrTooltip {
         document.removeEventListener('click', this.handleOutsideClick, true);
     }
     render() {
-        return (h(Host, { key: '4c480e28968dc6c6db67d88fdd3daff239e11ec2' }, h("button", { key: 'b13eba0ff6a4a713671220ab18b90a70f8d19e49', ref: el => (this.trigger = el), onMouseEnter: () => {
+        return (h(Host, { key: '80ab58993f44788fcc7765e90e0ff9324b5efa68' }, h("button", { key: '3fe734e8e3760aa5ea6101cd21e91060af8c4a8d', ref: el => (this.trigger = el), onMouseEnter: () => {
                 if (this.open_behavior === 'hover') {
                     this.toggleOpen(true);
                 }
@@ -78,7 +78,7 @@ export class IrTooltip {
                 if (this.open_behavior === 'click') {
                     this.toggleOpen(!this.open);
                 }
-            } }, h("slot", { key: '246516671cfce4569ec14d5b136ca69d158b4819', name: "tooltip-trigger" }, h("div", { key: '0f1956d306d9146768cc99aeb18aa2ea30a907cb', class: "tooltip-container" }, h("p", { key: '08ec08f4d4c7305570a2948cabbbd36ca6f55fe6', class: `tooltip-label label-${this.labelColors}` }, this.label), h("svg", { key: 'c20d1b0852f385f950f27c2b80fa58da3bc6e1be', "data-toggle": "tooltip", "data-placement": "top", xmlns: "http://www.w3.org/2000/svg", height: "16", width: "16", class: "tooltip-icon", viewBox: "0 0 512 512" }, h("path", { key: '2943b3977084f6dba0a30bebda098a3a72acb73e', fill: 'currentColor', d: "M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" }))))), h("div", { key: 'eba8de34371e8b027367b6ca0eb338c805ef68cc', ref: el => (this.content = el), class: "z-50", role: "tooltip" }, this.open && (h(Fragment, { key: '8bd0832fcbd1fbee02dda37fa71bd931bba12352' }, h("div", { key: 'f43e62dcc6cbd162efba168960b90f6d0bd71609', class: "tooltip-content max-w-xs rounded-lg\r\n              px-3 py-2 text-xs " }, h("div", { key: 'c52c3411b5a1609860a14768cbe270771e126aa4', innerHTML: this.message })))))));
+            } }, h("slot", { key: 'bde487bea59a018b97d221e689d014d3502b0f28', name: "tooltip-trigger" }, h("div", { key: '597f55d6537bfbe739f60a528b697ef37a45675e', class: "tooltip-container" }, h("p", { key: '5387759f9c050b4586235e616c2f62e7d242ea4c', class: `tooltip-label label-${this.labelColors}` }, this.label), h("svg", { key: 'b6640df17761dc2fffaf8203935a19f7bec997df', "data-toggle": "tooltip", "data-placement": "top", xmlns: "http://www.w3.org/2000/svg", height: "16", width: "16", class: "tooltip-icon", viewBox: "0 0 512 512" }, h("path", { key: 'c30da78e6c07d2ff8f2d6ca6361570c68a6cd4c0', fill: 'currentColor', d: "M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" }))))), h("div", { key: '55de69f3a77dcd9ff1edc2e7236fe1529fe95881', ref: el => (this.content = el), class: "z-50", role: "tooltip" }, this.open && (h(Fragment, { key: 'd61600614e636c2883424dd94c52da7bc5a8b406' }, h("div", { key: 'a76befe3568f745432ce5bf988b163224f04913e', class: "tooltip-content max-w-xs rounded-lg\r\n              px-3 py-2 text-xs " }, h("div", { key: '679fb73c230b440afd1fc8723dbe60daa63b7975', innerHTML: this.message })))))));
     }
     static get is() { return "ir-tooltip"; }
     static get encapsulation() { return "shadow"; }

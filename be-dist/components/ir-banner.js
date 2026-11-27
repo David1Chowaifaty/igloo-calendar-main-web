@@ -10,7 +10,7 @@ const IrBanner$1 = /*@__PURE__*/ proxyCustomElement(class IrBanner extends HTMLE
         this.__attachShadow();
     }
     render() {
-        return h("div", { key: '17c6b4720b366c86fd388671df810dfd029c16d9', class: "banner" });
+        return h("div", { key: '944f6feaea647ec06b937e1cc45b70ad28d1731f', class: "banner" });
     }
     static get style() { return IrBannerStyle0; }
 }, [1, "ir-banner"]);

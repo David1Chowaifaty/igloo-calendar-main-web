@@ -67,7 +67,7 @@ const IrPortal = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '3acca3a58924faabe1d272cd7fe586e049a4838c' }, index.h("slot", { key: '03f3c424ceb579a86debe3b0157c0074a93cecfe', name: "portal-body" })));
+        return (index.h(index.Host, { key: '59e4cc0eaf2b627ffa4d72eb201ddfc13131516b' }, index.h("slot", { key: 'aa87c4de41141da8f5d4ddc11186a6f3213787b5', name: "portal-body" })));
     }
     get hostElement() { return index.getElement(this); }
 };

@@ -7,15 +7,15 @@ export class IrBadgeGroup {
         this.messagePosition = 'default';
     }
     render() {
-        return (h("div", { key: '4e8d1dd7fd91a2d662932304f67a0a534ad45124', class: `badge-group ${this.variant} position-${this.messagePosition} ${this.clickable ? 'clickable' : ''}`, onClick: e => {
+        return (h("div", { key: '28b132148cdc19a3e2ec12ea5f905dba063fed2e', class: `badge-group ${this.variant} position-${this.messagePosition} ${this.clickable ? 'clickable' : ''}`, onClick: e => {
                 if (this.clickable) {
                     this.badgeClick.emit(e);
                 }
-            } }, h("p", { key: '97f9f18c56c74bfdaefc5cc979e760dd5251b485', class: "badge" }, this.badge), h("p", { key: '4714e2f64d14c011115f217e7fed1edc19869e21', class: "message" }, this.message), this.clickable && (h("button", { key: 'e16f279c5039ba1065aa96aa296d28bed3cdc48b', onClick: e => {
+            } }, h("p", { key: 'f775ff52b5f05fb69ab270dfd3527e681ce67820', class: "badge" }, this.badge), h("p", { key: '2b01e0fb3c5f0922b3cf498d3672aee4deadf86e', class: "message" }, this.message), this.clickable && (h("button", { key: 'ac16578720124b4e7b9531d00d18000ec24b249d', onClick: e => {
                 if (this.clickable) {
                     this.badgeClick.emit(e);
                 }
-            } }, h("ir-icons", { key: '112efc68da05ca443acfeaa8476f48a9f2aa1ddb', name: "arrow_right" })))));
+            } }, h("ir-icons", { key: 'a6b19ac228ead799d8a0dab0c4732fcf85ce09e6', name: "arrow_right" })))));
     }
     static get is() { return "ir-badge-group"; }
     static get encapsulation() { return "shadow"; }

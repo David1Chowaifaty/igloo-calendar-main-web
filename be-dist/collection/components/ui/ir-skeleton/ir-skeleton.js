@@ -1,7 +1,7 @@
 import { h } from "@stencil/core";
 export class IrSkeleton {
     render() {
-        return h("div", { key: 'b212447b6adbbe19ddb18847f06dc530a980e461', class: Object.assign({ 'animate block': true, [this.customClasses]: true }, this.styles) });
+        return h("div", { key: '97cf5e24b0cf928e70ae004260605dfc521fc666', class: Object.assign({ 'animate block': true, [this.customClasses]: true }, this.styles) });
     }
     static get is() { return "ir-skeleton"; }
     static get encapsulation() { return "shadow"; }

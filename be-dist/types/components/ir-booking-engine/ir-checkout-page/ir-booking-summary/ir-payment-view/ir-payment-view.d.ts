@@ -1,6 +1,25 @@
 import { AllowedPaymentMethod } from "../../../../../models/property";
 import { EventEmitter } from '../../../../../stencil-public-runtime';
 import { ZodIssue } from 'zod';
+/**
+ * @part base - The outer container.
+ * @part message - Centered informational text (no deposit required, pay by card, on credit).
+ * @part security-notice - Payment security notice shown for secure card capture with no prepayment.
+ * @part payment-select - The payment method `ir-select`.
+ * @part card-form - The card details form.
+ * @part card-form-fields - Column wrapping the card form fields.
+ * @part card-holder-field - Fieldset of the card holder name input.
+ * @part card-holder-input - The card holder name `ir-input`.
+ * @part card-number-input - The `ir-credit-card-input`.
+ * @part card-form-row - Row holding the expiry date field.
+ * @part expiry-field - Fieldset of the expiry date input.
+ * @part expiry-input - The expiry date `ir-input`.
+ * @part method-details - Container for non-card method details (e.g. bank transfer).
+ * @part method-name - Method name, shown when it is the only option.
+ * @part method-description - Localized method description.
+ * @part card-error - Unsupported card type warning.
+ * @part method-logo - Logo image of the selected payment method.
+ */
 export declare class IrPaymentView {
     prepaymentAmount: number;
     errors: Record<string, ZodIssue>;
@@ -26,6 +45,7 @@ export declare class IrPaymentView {
     private getExpiryMask;
     private handlePaymentSelectionChange;
     private renderPaymentMethod;
+    private renderMessage;
     private renderPaymentSelect;
     private renderPaymentOptions;
     render(): any;

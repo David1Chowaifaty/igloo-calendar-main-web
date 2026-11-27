@@ -12,7 +12,7 @@ const IrBanner = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return index.h("div", { key: '17c6b4720b366c86fd388671df810dfd029c16d9', class: "banner" });
+        return index.h("div", { key: '944f6feaea647ec06b937e1cc45b70ad28d1731f', class: "banner" });
     }
 };
 IrBanner.style = IrBannerStyle0;

@@ -5,6 +5,25 @@ import localizedWords from "../../../../../stores/localization.store";
 import { ZCreditCardSchemaWithCvc } from "../../../../../validators/checkout.validator";
 import { h } from "@stencil/core";
 import IMask from "imask";
+/**
+ * @part base - The outer container.
+ * @part message - Centered informational text (no deposit required, pay by card, on credit).
+ * @part security-notice - Payment security notice shown for secure card capture with no prepayment.
+ * @part payment-select - The payment method `ir-select`.
+ * @part card-form - The card details form.
+ * @part card-form-fields - Column wrapping the card form fields.
+ * @part card-holder-field - Fieldset of the card holder name input.
+ * @part card-holder-input - The card holder name `ir-input`.
+ * @part card-number-input - The `ir-credit-card-input`.
+ * @part card-form-row - Row holding the expiry date field.
+ * @part expiry-field - Fieldset of the expiry date input.
+ * @part expiry-input - The expiry date `ir-input`.
+ * @part method-details - Container for non-card method details (e.g. bank transfer).
+ * @part method-name - Method name, shown when it is the only option.
+ * @part method-description - Localized method description.
+ * @part card-error - Unsupported card type warning.
+ * @part method-logo - Logo image of the selected payment method.
+ */
 export class IrPaymentView {
     constructor() {
         this.prepaymentAmount = 0;
@@ -108,12 +127,12 @@ export class IrPaymentView {
         }
         const method = (_a = app_store.property) === null || _a === void 0 ? void 0 : _a.allowed_payment_methods.find(apm => apm.code === this.selectedPaymentMethod);
         if (this.selectedPaymentMethod === '000') {
-            return h("p", { class: "text-center" }, localizedWords.entries.Lcz_NoDepositRequired);
+            return this.renderMessage(localizedWords.entries.Lcz_NoDepositRequired);
         }
         if (this.selectedPaymentMethod === '001' || this.selectedPaymentMethod === '004')
-            return (h("form", { class: "flex w-full gap-4", key: method.code }, h("div", { class: 'flex-1 space-y-4' }, h("fieldset", null, h("ir-input", { placeholder: "", onTextChanged: e => {
+            return (h("form", { class: "card-form", part: "card-form", key: method.code }, h("div", { class: "card-form__fields", part: "card-form-fields" }, h("fieldset", { class: "card-form__fieldset", part: "card-holder-field" }, h("ir-input", { placeholder: "", onTextChanged: e => {
                     checkout_store.payment = Object.assign(Object.assign({}, checkout_store.payment), { cardHolderName: e.detail });
-                }, autocomplete: "cc-name", "data-state": ((_b = this.errors) === null || _b === void 0 ? void 0 : _b.cardHolderName) ? 'error' : '', label: localizedWords.entries.Lcz_NameOnCard, class: "w-full", onInputBlur: e => {
+                }, autocomplete: "cc-name", "data-state": ((_b = this.errors) === null || _b === void 0 ? void 0 : _b.cardHolderName) ? 'error' : '', label: localizedWords.entries.Lcz_NameOnCard, class: "card-form__input", part: "card-holder-input", onInputBlur: e => {
                     var _a;
                     const cardHolderNameSchema = ZCreditCardSchemaWithCvc.pick({ cardHolderName: true });
                     const cardHolderNameValidation = cardHolderNameSchema.safeParse({ cardHolderName: (_a = checkout_store.payment) === null || _a === void 0 ? void 0 : _a.cardHolderName });
@@ -131,11 +150,11 @@ export class IrPaymentView {
                     const target = e.target;
                     if (target.hasAttribute('data-state'))
                         target.removeAttribute('data-state');
-                } })), h("ir-credit-card-input", { "data-state": ((_c = this.errors) === null || _c === void 0 ? void 0 : _c.cardNumber) ? 'error' : '', onCreditCardChange: e => {
+                } })), h("ir-credit-card-input", { class: "card-form__input", part: "card-number-input", "data-state": ((_c = this.errors) === null || _c === void 0 ? void 0 : _c.cardNumber) ? 'error' : '', onCreditCardChange: e => {
                     const { cardType, value } = e.detail;
                     this.cardType = cardType;
                     checkout_store.payment = Object.assign(Object.assign({}, checkout_store.payment), { cardNumber: value });
-                } }), h("div", { class: "flex flex-col gap-2.5 sm:flex-row sm:items-center" }, h("fieldset", { class: "w-full" }, h("ir-input", { autocomplete: "cc-exp", "data-state": ((_d = this.errors) === null || _d === void 0 ? void 0 : _d.expiryDate) ? 'error' : '', type: "text", value: "", placeholder: "MM/YY", mask: this.getExpiryMask(), label: localizedWords.entries.Lcz_ExpirationDate, class: "w-full", rightIcon: true, onTextChanged: e => {
+                } }), h("div", { class: "card-form__row", part: "card-form-row" }, h("fieldset", { class: "card-form__fieldset", part: "expiry-field" }, h("ir-input", { autocomplete: "cc-exp", part: "expiry-input", "data-state": ((_d = this.errors) === null || _d === void 0 ? void 0 : _d.expiryDate) ? 'error' : '', type: "text", value: "", placeholder: "MM/YY", mask: this.getExpiryMask(), label: localizedWords.entries.Lcz_ExpirationDate, class: "card-form__input", rightIcon: true, onTextChanged: e => {
                     checkout_store.payment = Object.assign(Object.assign({}, checkout_store.payment), { expiry_month: e.detail, expiry_year: e.detail });
                 }, onInputBlur: e => {
                     var _a;
@@ -157,12 +176,15 @@ export class IrPaymentView {
                         target.removeAttribute('data-state');
                 } }, h("svg", { slot: "right-icon", width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg" }, h("path", { "fill-rule": "evenodd", "clip-rule": "evenodd", d: "M2 7C2 6.20435 2.31607 5.44129 2.87868 4.87868C3.44129 4.31607 4.20435 4 5 4H19C19.7956 4 20.5587 4.31607 21.1213 4.87868C21.6839 5.44129 22 6.20435 22 7V8H2V7ZM2 10V17C2 17.7956 2.31607 18.5587 2.87868 19.1213C3.44129 19.6839 4.20435 20 5 20H19C19.7956 20 20.5587 19.6839 21.1213 19.1213C21.6839 18.5587 22 17.7956 22 17V10H2ZM7 12C6.73478 12 6.48043 12.1054 6.29289 12.2929C6.10536 12.4804 6 12.7348 6 13C6 13.2652 6.10536 13.5196 6.29289 13.7071C6.48043 13.8946 6.73478 14 7 14H12C12.2652 14 12.5196 13.8946 12.7071 13.7071C12.8946 13.5196 13 13.2652 13 13C13 12.7348 12.8946 12.4804 12.7071 12.2929C12.5196 12.1054 12.2652 12 12 12H7Z", fill: "#EAECF0" }), h("rect", { x: "14.5", y: "11.5", width: "6", height: "3", rx: "0.5", stroke: "#FE4F42" }))))))));
         if (this.selectedPaymentMethod === '005') {
-            return (h("div", { class: "flex w-full gap-4" }, h("div", { class: "flex-1 space-y-1.5" }, ((_f = (_e = this.paymentDetails) === null || _e === void 0 ? void 0 : _e.filteredMap) === null || _f === void 0 ? void 0 : _f.length) === 1 && h("p", null, method.description), h("p", { class: "text-xs text-gray-700", innerHTML: ((_h = (_g = method.localizables) === null || _g === void 0 ? void 0 : _g.find(d => d.language.code.toLowerCase() === app_store.userPreferences.language_id.toLowerCase())) === null || _h === void 0 ? void 0 : _h.description) ||
+            return (h("div", { class: "method-details", part: "method-details" }, h("div", { class: "method-details__content" }, ((_f = (_e = this.paymentDetails) === null || _e === void 0 ? void 0 : _e.filteredMap) === null || _f === void 0 ? void 0 : _f.length) === 1 && (h("p", { class: "method-details__name", part: "method-name" }, method.description)), h("p", { class: "method-details__description", part: "method-description", innerHTML: ((_h = (_g = method.localizables) === null || _g === void 0 ? void 0 : _g.find(d => d.language.code.toLowerCase() === app_store.userPreferences.language_id.toLowerCase())) === null || _h === void 0 ? void 0 : _h.description) ||
                     ((_k = (_j = method.localizables) === null || _j === void 0 ? void 0 : _j.find(d => d.language.code.toLowerCase() === 'en')) === null || _k === void 0 ? void 0 : _k.description) }))));
         }
     }
+    renderMessage(text) {
+        return (h("p", { class: "message", part: "message" }, text));
+    }
     renderPaymentSelect(filteredMap) {
-        return (h("ir-select", { variant: "double-line", value: this.selectedPaymentMethod.toString(), label: localizedWords.entries.Lcz_SelectYourPaymentMethod, data: filteredMap, onValueChange: this.handlePaymentSelectionChange.bind(this) }));
+        return (h("ir-select", { class: "payment-select", part: "payment-select", variant: "double-line", value: this.selectedPaymentMethod.toString(), label: localizedWords.entries.Lcz_SelectYourPaymentMethod, data: filteredMap, onValueChange: this.handlePaymentSelectionChange.bind(this) }));
     }
     renderPaymentOptions() {
         var _a, _b;
@@ -172,17 +194,17 @@ export class IrPaymentView {
         }
         const paymentLength = paymentMethods.length;
         if ((this.prepaymentAmount === 0 && !paymentMethods.some(pm => !pm.is_payment_gateway)) || paymentLength === 0) {
-            return h("p", { class: "text-center" }, localizedWords.entries.Lcz_NoDepositRequired);
+            return this.renderMessage(localizedWords.entries.Lcz_NoDepositRequired);
         }
         if (paymentLength === 1 && paymentMethods[0].is_payment_gateway) {
-            return h("p", { class: 'text-center' }, `${(_a = localizedWords.entries[`Lcz_Pay_${paymentMethods[0].code}`]) !== null && _a !== void 0 ? _a : localizedWords.entries.Lcz_PayByCard}`);
+            return this.renderMessage((_a = localizedWords.entries[`Lcz_Pay_${paymentMethods[0].code}`]) !== null && _a !== void 0 ? _a : localizedWords.entries.Lcz_PayByCard);
         }
         // if (paymentLength === 1 && paymentMethods[0].code === '001') {
         //   return <p>{localizedWords.entries.Lcz_SecureByCard}</p>;
         // }
         if (paymentLength > 1) {
             if (filteredMap.length === 0) {
-                return h("p", { class: "text-center" }, localizedWords.entries.Lcz_NoDepositRequired);
+                return this.renderMessage(localizedWords.entries.Lcz_NoDepositRequired);
             }
             else if (filteredMap.length === 1 && ['001', '005'].includes(filteredMap[0].id)) {
                 return null;
@@ -191,10 +213,10 @@ export class IrPaymentView {
         }
         const paymentOption = app_store.property.allowed_payment_methods[0];
         if (this.prepaymentAmount === 0 && paymentOption.is_payment_gateway) {
-            return h("p", { class: "text-center" }, localizedWords.entries.Lcz_NoDepositRequired);
+            return this.renderMessage(localizedWords.entries.Lcz_NoDepositRequired);
         }
         if (paymentOption.is_payment_gateway) {
-            return h("p", { class: "text-center" }, `${(_b = localizedWords.entries[`Lcz_Pay_${paymentOption.code}`]) !== null && _b !== void 0 ? _b : localizedWords.entries.Lcz_PayByCard}`, " ");
+            return this.renderMessage((_b = localizedWords.entries[`Lcz_Pay_${paymentOption.code}`]) !== null && _b !== void 0 ? _b : localizedWords.entries.Lcz_PayByCard);
         }
         return null;
     }
@@ -202,15 +224,10 @@ export class IrPaymentView {
         var _a, _b, _c, _d, _e;
         const hasAgentWithCode001 = !this.onlinePaymentMethodsOnly && booking_store.bookingAvailabilityParams.agent && booking_store.bookingAvailabilityParams.agent.payment_mode.code === '001';
         const selectedPaymentMethodImage = (_c = (_b = (_a = app_store === null || app_store === void 0 ? void 0 : app_store.property) === null || _a === void 0 ? void 0 : _a.allowed_payment_methods) === null || _b === void 0 ? void 0 : _b.find(p => p.code === this.selectedPaymentMethod)) === null || _c === void 0 ? void 0 : _c.img_url;
-        return (h("div", { key: '1c05ec93b54fab91a04198238726a03ddf6e9ed7', class: "w-full space-y-4 rounded-md border border-solid bg-white  p-4" }, !hasAgentWithCode001 && this.prepaymentAmount === 0 && this.selectedPaymentMethod === '001' && h("p", { key: 'c19d7fb1b524361f63008cb38acf681e285ab4a7' }, localizedWords.entries.Lcz_PaymentSecurity), !hasAgentWithCode001 && this.renderPaymentOptions(), !hasAgentWithCode001 && this.renderPaymentMethod(), hasAgentWithCode001 && h("p", { key: '891924788126208132b67ae80c892171b54d7124', class: 'text-center' }, localizedWords.entries.Lcz_OnCredit), this.cardType !== '' &&
+        return (h("div", { key: 'a004db2b7b726600a6ebeefd9adffc971e9e393b', class: "payment-view", part: "base" }, !hasAgentWithCode001 && this.prepaymentAmount === 0 && this.selectedPaymentMethod === '001' && (h("p", { key: '396903dff0e83c1e63aeaf0b1b756a118e168825', class: "security-notice", part: "security-notice" }, localizedWords.entries.Lcz_PaymentSecurity)), !hasAgentWithCode001 && this.renderPaymentOptions(), !hasAgentWithCode001 && this.renderPaymentMethod(), hasAgentWithCode001 && this.renderMessage(localizedWords.entries.Lcz_OnCredit), this.cardType !== '' &&
             this.cardType === 'AMEX' &&
-            !app_store.property.allowed_cards.find(c => { var _a; return c.name.toLowerCase().includes(this.cardType === 'AMEX' ? 'american express' : (_a = this.cardType) === null || _a === void 0 ? void 0 : _a.toLowerCase()); }) && (h("p", { key: '99be2d5df9c8c6e92bf92fb810e562175148fe0a', class: 'text-red-500' }, localizedWords.entries.Lcz_CardTypeNotSupport, ' ', (_e = (_d = app_store.property) === null || _d === void 0 ? void 0 : _d.allowed_cards) === null || _e === void 0 ? void 0 :
-            _e.map((c, i) => { var _a; return `${c.name}${i < ((_a = app_store.property) === null || _a === void 0 ? void 0 : _a.allowed_cards.length) - 1 ? ', ' : ''}`; }))), selectedPaymentMethodImage && !this.imageLoadError && (h("img", { key: 'f8df19d23e6981346e3b006c3d899e1091c92699', style: {
-                maxWidth: '270px',
-                marginLeft: 'auto',
-                marginRight: 'auto',
-                height: '24px',
-            }, src: selectedPaymentMethodImage, onError: () => {
+            !app_store.property.allowed_cards.find(c => { var _a; return c.name.toLowerCase().includes(this.cardType === 'AMEX' ? 'american express' : (_a = this.cardType) === null || _a === void 0 ? void 0 : _a.toLowerCase()); }) && (h("p", { key: 'ef9f4793e16ad0059db9252d8ea28725c15d5767', class: "card-error", part: "card-error" }, localizedWords.entries.Lcz_CardTypeNotSupport, ' ', (_e = (_d = app_store.property) === null || _d === void 0 ? void 0 : _d.allowed_cards) === null || _e === void 0 ? void 0 :
+            _e.map((c, i) => { var _a; return `${c.name}${i < ((_a = app_store.property) === null || _a === void 0 ? void 0 : _a.allowed_cards.length) - 1 ? ', ' : ''}`; }))), selectedPaymentMethodImage && !this.imageLoadError && (h("img", { key: 'dd40349a75eedaa6add4d16fb80672a283c08250', class: "method-logo", part: "method-logo", src: selectedPaymentMethodImage, onError: () => {
                 this.imageLoadError = true;
             }, onLoad: () => {
                 this.imageLoadError = false;

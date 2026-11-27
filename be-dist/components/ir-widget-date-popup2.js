@@ -71,11 +71,11 @@ const IrWidgetDatePopup = /*@__PURE__*/ proxyCustomElement(class IrWidgetDatePop
             } }));
     }
     render() {
-        return (h(Host, { key: 'f67a1acc36e75c9d21d2723cfd683a5f9368474f' }, h("ir-popup", { key: '39d51223cf3b3ed419f26d4e44c35fe35c7e91ea', modal: true, withArrow: true, class: "ir-multi-property-date-popup__popup", ref: el => (this.mobileDatePopupModal = el) }, this.isLoading ? this.renderLoadingTrigger('anchor') : this.renderDateTrigger('anchor'), !this.isLoading && (h("header", { key: '4c62383e58bb1c56ae22233a1e60ff6c1dfbf09b', class: 'ir-multi-property-date-popup__header' }, h("ir-button", { key: '242a92260e3a6d7a7059c4cd7c16b80d88d4ebfd', onButtonClick: e => {
+        return (h(Host, { key: '29d9b4cd4953c45e35402b63abb6a430e860ed0d' }, h("ir-popup", { key: '8d030eb7d8ffdb69e920ec62b27fc7f23ea1ef04', modal: true, withArrow: true, class: "ir-multi-property-date-popup__popup", ref: el => (this.mobileDatePopupModal = el) }, this.isLoading ? this.renderLoadingTrigger('anchor') : this.renderDateTrigger('anchor'), !this.isLoading && (h("header", { key: '382fe0b1262a11f097f2855a700e2c97abfc6700', class: 'ir-multi-property-date-popup__header' }, h("ir-button", { key: '927a80aceaf52976fa67d867245f5cd9f44fe7e5', onButtonClick: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.mobileDatePopupModal.close();
-            }, iconName: "xmark", variants: "icon" }))), !this.isLoading && this.renderDateRange()), h("ir-popup", { key: '57e684d42b907805e6391f2a35fb3e53481606e6', withArrow: true, class: "ir-multi-property-date-popup__popup", ref: el => (this.dateWidgetPopupRef = el) }, this.isLoading ? this.renderLoadingTrigger('anchor') : this.renderDateTrigger('anchor'), !this.isLoading && this.renderDateRange())));
+            }, iconName: "xmark", variants: "icon" }))), !this.isLoading && this.renderDateRange()), h("ir-popup", { key: '9a441f22e2c00e1ce7fa2f1a4db1d17ac4f35f35', withArrow: true, class: "ir-multi-property-date-popup__popup", ref: el => (this.dateWidgetPopupRef = el) }, this.isLoading ? this.renderLoadingTrigger('anchor') : this.renderDateTrigger('anchor'), !this.isLoading && this.renderDateRange())));
     }
     static get style() { return IrWidgetDatePopupStyle0; }
 }, [1, "ir-widget-date-popup", {

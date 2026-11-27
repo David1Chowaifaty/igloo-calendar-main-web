@@ -7,7 +7,7 @@ export class IrTextarea {
         this.error = false;
     }
     render() {
-        return (h("div", { key: 'ecc7806623d30c8eb45e49625dadeae30c0f2b8b', class: `textarea-container ${this.value ? 'has-value' : ''}` }, h("textarea", { key: 'e790679bd0998d8f51073d9ace8f99e653f26740', name: this.name, autoFocus: this.autofocus, disabled: this.disabled, value: this.value, class: this.error ? 'error' : '', id: this.inputId, maxLength: this.maxlength, onFocus: e => this.inputFocus.emit(e), onBlur: e => this.inputBlur.emit(e), onInput: e => this.textChanged.emit(e.target.value) }), h("label", { key: '7b388467a7ae864a4de112873a00770cca82a326', htmlFor: this.inputid }, this.label)));
+        return (h("div", { key: 'ddc9f246080b3edf87b87ac996dae7ea46a393aa', class: `textarea-container ${this.value ? 'has-value' : ''}` }, h("textarea", { key: '12a4d0830923751c61eab0f687be190c8544967a', name: this.name, autoFocus: this.autofocus, disabled: this.disabled, value: this.value, class: this.error ? 'error' : '', id: this.inputId, maxLength: this.maxlength, onFocus: e => this.inputFocus.emit(e), onBlur: e => this.inputBlur.emit(e), onInput: e => this.textChanged.emit(e.target.value) }), h("label", { key: '5e60ed73bae2a777de8a6637bffc2e294023a9e8', htmlFor: this.inputid }, this.label)));
     }
     static get is() { return "ir-textarea"; }
     static get encapsulation() { return "shadow"; }

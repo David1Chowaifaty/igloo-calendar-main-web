@@ -13,7 +13,7 @@ const IrSocialButton = class {
         this.socialButtonClick = index.createEvent(this, "socialButtonClick", 7);
     }
     render() {
-        return (index.h("button", { key: '2648584b67f90700630db8de2d26ae8b4cdb7cae', class: "social-button", type: "button", onClick: e => this.socialButtonClick.emit(e) }, index.h("div", { key: '9fa8ac95e674705e1931412b065068773704a507', class: "icon" }, index.h("slot", { key: '3748830a72b5df2e676e4be61551abb141f38fa9', name: "icon" })), index.h("span", { key: 'f6aa4d10ac479bd1110a63b8433b90719b99252f' }, this.label)));
+        return (index.h("button", { key: 'f6adeb3fcfc261e898f23287ab37bfb9b3298147', class: "social-button", type: "button", onClick: e => this.socialButtonClick.emit(e) }, index.h("div", { key: '91a1c9846027e776c9623df0058971959eb6cf22', class: "icon" }, index.h("slot", { key: 'c1107e87e88faf777e23f45af348833bdc1443ff', name: "icon" })), index.h("span", { key: '18e62088e49e1e26f8c3aa41ccfbeb13c9d1cbc6' }, this.label)));
     }
 };
 IrSocialButton.style = IrSocialButtonStyle0;

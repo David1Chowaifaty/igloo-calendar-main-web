@@ -122,7 +122,7 @@ export class IrModal {
         }
     }
     render() {
-        return (h("ir-dialog", { key: 'b9cb5544a61bd516bfc271c6606806233c7a65c7', ref: el => (this.dialogRef = el) }, h("ir-auth", { key: '24c8a8ae090e13fc33e5302382a744a011490cd6', slot: "modal-body", onCloseDialog: () => this.closeModal() })));
+        return (h("ir-dialog", { key: '4f0ae9846fd62a4c3dfa7d116079e2111e2df55c', ref: el => (this.dialogRef = el) }, h("ir-auth", { key: '210bf7011d06e4b30a9a9eea44c1ee705252d3b7', slot: "modal-body", onCloseDialog: () => this.closeModal() })));
     }
     static get is() { return "ir-modal"; }
     static get originalStyleUrls() {

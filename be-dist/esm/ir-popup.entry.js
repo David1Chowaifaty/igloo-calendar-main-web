@@ -2485,11 +2485,11 @@ const IrPopup = class {
         }
     }
     render() {
-        return (h(Host, { key: 'ccb54ec29ceab1dd3a9fd7a200e44f5376cd1701' }, h("slot", { key: 'ab3db8f7b04db8a17c5e60f90b37b7b8f015a9b1', name: "anchor", onSlotchange: this.handleAnchorSlotChange }), h("dialog", { key: 'f572038b443bc7c020634894c6e755b7f421a2ad', id: this.dialogId, class: "dialog", role: "dialog", "aria-modal": this.modal ? 'true' : 'false',
+        return (h(Host, { key: '75eda9711f0ad6054b168f94c83ef4560dc6aa46' }, h("slot", { key: '6b2917b2862815ff746063f53612b90a16df2938', name: "anchor", onSlotchange: this.handleAnchorSlotChange }), h("dialog", { key: 'c518ff9112d4d90d7f7615fe257c619f0b52d5e7', id: this.dialogId, class: "dialog", role: "dialog", "aria-modal": this.modal ? 'true' : 'false',
             // aria-label={this.ariaLabel}
             // aria-labelledby={this.ariaLabelledby}
             // aria-describedby={this.ariaDescribedby}
-            ref: el => (this.dialogRef = el) }, h("div", { key: '4d14b4f0d2f17047b81f8f7fd44bc154ab4c9ce3', class: "popup-content", part: "content", ref: el => (this.contentElement = el) }, this.withArrow && h("div", { key: 'b0d8a6478ec9e06525d3ab7ead82faabcdf61ad3', part: "arrow", class: "arrow", role: "presentation" }), h("div", { key: 'e8597a72192a277ed34e145633994797e4641e74', class: 'body', part: "body" }, h("slot", { key: '1fa59aa6530a5b630b37094704dafcdeafc9979d' }))))));
+            ref: el => (this.dialogRef = el) }, h("div", { key: '9c4377731533fd91e226bb494de016f4f2f6138c', class: "popup-content", part: "content", ref: el => (this.contentElement = el) }, this.withArrow && h("div", { key: '06c9e12457846c013b818628f461e725a29291a0', part: "arrow", class: "arrow", role: "presentation" }), h("div", { key: '3455c986b57a1e67bed0890c87cc33cffc3bb524', class: 'body', part: "body" }, h("slot", { key: '119b359983a5f39aa977fc09920a6050a6473200' }))))));
     }
     get host() { return getElement(this); }
     static get watchers() { return {

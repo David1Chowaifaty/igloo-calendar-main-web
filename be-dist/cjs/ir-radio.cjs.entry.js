@@ -16,9 +16,9 @@ const IrRadio = class {
         this.radioId = id.generateId();
     }
     render() {
-        return (index.h("button", { key: '9c5572a44f59dbe82d7279ba30246f26cb7fcbf5', role: "radio", class: "radio-button", onClick: () => {
+        return (index.h("button", { key: '92aaf7675447b0d17e7e41b466bf643e0265cf7f', role: "radio", class: "radio-button", onClick: () => {
                 this.checkChange.emit(!this.checked);
-            }, id: this.radioId, "data-state": this.checked ? 'checked' : 'unchecked', "aria-checked": this.checked ? 'true' : 'false' }, index.h("div", { key: '7ce8aabc33f0a71ef9b55ed87055d512b19e73ef', class: "thumb", "data-state": this.checked ? 'checked' : 'unchecked' }), index.h("input", { key: '4f15c502e0d427ce51662cc881f8668b711037f3', type: "radio", "aria-hidden": "true", tabindex: "-1", checked: this.checked, class: 'radio-input' })));
+            }, id: this.radioId, "data-state": this.checked ? 'checked' : 'unchecked', "aria-checked": this.checked ? 'true' : 'false' }, index.h("div", { key: '62f4c8cdf429f9ae25a7605ddedf4bd4fee54cf1', class: "thumb", "data-state": this.checked ? 'checked' : 'unchecked' }), index.h("input", { key: 'aad08149689caee32a684cd8d5fdcfedccade689', type: "radio", "aria-hidden": "true", tabindex: "-1", checked: this.checked, class: 'radio-input' })));
     }
 };
 IrRadio.style = IrRadioStyle0;

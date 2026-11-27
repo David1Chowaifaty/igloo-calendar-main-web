@@ -20,7 +20,7 @@ export class IrGoogleMaps {
         });
     }
     render() {
-        return (h(Host, { key: '100b4e382dd835b8626370a70474b0fde37cf227' }, h("div", { key: 'f9c37577d4c5af6ffce33f19737da9c3a31392e0', id: "map", class: "h-full w-full" })));
+        return (h(Host, { key: '4cec42642cf6e96d2fcc9eb0a06e37b994c5e13b' }, h("div", { key: 'c3b836dadc7d51e282ae4d1706b8626d4a8a4fd9', id: "map", class: "h-full w-full" })));
     }
     static get is() { return "ir-google-maps"; }
     static get encapsulation() { return "shadow"; }

@@ -65,7 +65,7 @@ const IrPortal$1 = /*@__PURE__*/ proxyCustomElement(class IrPortal extends HTMLE
         });
     }
     render() {
-        return (h(Host, { key: '3acca3a58924faabe1d272cd7fe586e049a4838c' }, h("slot", { key: '03f3c424ceb579a86debe3b0157c0074a93cecfe', name: "portal-body" })));
+        return (h(Host, { key: '59e4cc0eaf2b627ffa4d72eb201ddfc13131516b' }, h("slot", { key: 'aa87c4de41141da8f5d4ddc11186a6f3213787b5', name: "portal-body" })));
     }
     get hostElement() { return this; }
     static get style() { return IrPortalStyle0; }

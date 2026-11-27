@@ -29,7 +29,7 @@ export class IrImage {
         }
     }
     render() {
-        return (h("div", { key: '9ad34feb08619787ecb620e2f2cd281b7f9e4061', class: "image-container" }, this.blurDataUrl && !this.thumbnail && h("img", { key: '0a58019b5be74314e16b2c7ae5d537ff6bd27b8f', src: this.blurDataUrl, class: `placeholder ${this.loaded ? 'hidden' : ''}`, alt: "placeholder" }), this.thumbnail !== undefined && h("img", { key: 'a55b0a998471949b9e17449021e1d1fae071ad68', src: `data:image/png;base64,${this.thumbnail}`, class: `placeholder ${this.loaded ? 'hidden' : ''}`, alt: "placeholder" }), h("img", { key: '9b364c88a956c3c13e6bb01663531cf60fadc804', ref: el => {
+        return (h("div", { key: 'd604599cd888403a4fcb060f2e6bdfc7e65fa4c0', class: "image-container" }, this.blurDataUrl && !this.thumbnail && h("img", { key: '736e8ef17cadfbdc065c12299fa37c14cdf2cb95', src: this.blurDataUrl, class: `placeholder ${this.loaded ? 'hidden' : ''}`, alt: "placeholder" }), this.thumbnail !== undefined && h("img", { key: 'cca0ae31da1ed0de7aa1d82b002867f89c04ec6b', src: `data:image/png;base64,${this.thumbnail}`, class: `placeholder ${this.loaded ? 'hidden' : ''}`, alt: "placeholder" }), h("img", { key: '6dc4bb81c459ca27f169b3b4b0f489f4b34c5e4c', ref: el => {
                 this.imageRef = el;
                 // Removed checkImageCached() from here
             }, src: this.src, class: `original  visible`,
