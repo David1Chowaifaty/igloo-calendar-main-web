@@ -1,9 +1,9 @@
 import { h } from "@stencil/core";
-import { v4 } from "uuid";
+import { generateId } from "../../../utils/id";
 import IMask from "imask";
 export class IrInput {
     constructor() {
-        this.inputId = v4();
+        this.inputId = generateId();
         this.leftIcon = false;
         this.rightIcon = false;
         this.type = 'text';
@@ -91,7 +91,7 @@ export class IrInput {
         }
     }
     render() {
-        return (h("div", { key: '4067f71e2f16529ea8d2bb0d05386c1caf117072', ref: el => (this.inputEl = el), class: `input-container  ${this.disabled ? 'disabled' : ''}`, "data-context": this.leftIcon ? 'icon' : '' }, this.leftIcon && (h("label", { key: '9b3fcd058d76375e8ee4419973a8206453c84d1b', htmlFor: this.inputId, class: "left-icon" }, h("slot", { key: 'c6de5e03df1c0046919a6a7af55a9c305d3d110f', name: "left-icon" }))), h("input", { key: 'eb6069806357ab4ef26d80d9785cb9c3d5fef64d', type: this.type, name: this.name, placeholder: this.placeholder, id: this.inputId, class: `ir-input-field${this.class ? ` ${this.class}` : ''}`, required: this.required, disabled: this.disabled, readonly: this.readonly, maxlength: this.maxlength, min: this.min, max: this.max, step: this.step, pattern: this.pattern, autocomplete: this.autocomplete, autofocus: this.autofocus, size: this.size, multiple: this.multiple, value: this.value, onInput: e => this.textChanged.emit(e.target.value), onBlur: this.handleBlur.bind(this), onFocus: e => this.inputFocus.emit(e) }), h("p", { key: '0b0afbe8afa046bce08881c310ec2af74a587268', slot: "tooltip-trigger", title: this.tooltip, class: "placeholder", style: { '--label-background': this.labelBackground } }, this.label), this.rightIcon && (h("label", { key: 'ac99d33c37c98349fe7f64990aec5061c4b45b3a', htmlFor: this.inputId, class: "right-icon" }, h("slot", { key: '915b8995807814a50928b3fd0ab4ed5d13cabc10', name: "right-icon" })))));
+        return (h("div", { key: '04e7309689affdb4e012c53b326af9bf76f8f73b', ref: el => (this.inputEl = el), class: `input-container  ${this.disabled ? 'disabled' : ''}`, "data-context": this.leftIcon ? 'icon' : '' }, this.leftIcon && (h("label", { key: '2f4f8afe6f3ebfd285eedf3957f89e345dc84670', htmlFor: this.inputId, class: "left-icon" }, h("slot", { key: 'de8da8899486b93aae94e29e5f2043a7eae7d6b8', name: "left-icon" }))), h("input", { key: '12c2cabf416808ffd2ca05d5160207baf9027478', type: this.type, name: this.name, placeholder: this.placeholder, id: this.inputId, class: `ir-input-field${this.class ? ` ${this.class}` : ''}`, required: this.required, disabled: this.disabled, readonly: this.readonly, maxlength: this.maxlength, min: this.min, max: this.max, step: this.step, pattern: this.pattern, autocomplete: this.autocomplete, autofocus: this.autofocus, size: this.size, multiple: this.multiple, value: this.value, onInput: e => this.textChanged.emit(e.target.value), onBlur: this.handleBlur.bind(this), onFocus: e => this.inputFocus.emit(e) }), h("p", { key: '3b0cc7ceae03463e22e393c00baeca0bcea602a2', slot: "tooltip-trigger", title: this.tooltip, class: "placeholder", style: { '--label-background': this.labelBackground } }, this.label), this.rightIcon && (h("label", { key: '24d47d6bec6f18fcc7fa218df31e6893c5aa6c43', htmlFor: this.inputId, class: "right-icon" }, h("slot", { key: '2f61b777adcecd8fe6199fa7edf2ffff56dddbee', name: "right-icon" })))));
     }
     static get is() { return "ir-input"; }
     static get encapsulation() { return "scoped"; }
@@ -125,7 +125,7 @@ export class IrInput {
                 "setter": false,
                 "attribute": "input-id",
                 "reflect": false,
-                "defaultValue": "v4()"
+                "defaultValue": "generateId()"
             },
             "leftIcon": {
                 "type": "boolean",
@@ -216,8 +216,8 @@ export class IrInput {
                 "type": "string",
                 "mutable": false,
                 "complexType": {
-                    "original": "| 'button'\r\n    | 'checkbox'\r\n    | 'color'\r\n    | 'date'\r\n    | 'datetime-local'\r\n    | 'email'\r\n    | 'file'\r\n    | 'hidden'\r\n    | 'image'\r\n    | 'month'\r\n    | 'number'\r\n    | 'password'\r\n    | 'radio'\r\n    | 'range'\r\n    | 'reset'\r\n    | 'search'\r\n    | 'submit'\r\n    | 'tel'\r\n    | 'text'\r\n    | 'time'\r\n    | 'url'\r\n    | 'week'",
-                    "resolved": "\"number\" | \"color\" | \"date\" | \"email\" | \"button\" | \"time\" | \"image\" | \"text\" | \"hidden\" | \"search\" | \"url\" | \"reset\" | \"week\" | \"month\" | \"password\" | \"submit\" | \"checkbox\" | \"datetime-local\" | \"file\" | \"radio\" | \"range\" | \"tel\"",
+                    "original": "| 'button'\n    | 'checkbox'\n    | 'color'\n    | 'date'\n    | 'datetime-local'\n    | 'email'\n    | 'file'\n    | 'hidden'\n    | 'image'\n    | 'month'\n    | 'number'\n    | 'password'\n    | 'radio'\n    | 'range'\n    | 'reset'\n    | 'search'\n    | 'submit'\n    | 'tel'\n    | 'text'\n    | 'time'\n    | 'url'\n    | 'week'",
+                    "resolved": "\"number\" | \"color\" | \"button\" | \"time\" | \"image\" | \"text\" | \"hidden\" | \"search\" | \"date\" | \"email\" | \"url\" | \"reset\" | \"week\" | \"month\" | \"password\" | \"submit\" | \"checkbox\" | \"datetime-local\" | \"file\" | \"radio\" | \"range\" | \"tel\"",
                     "references": {}
                 },
                 "required": false,

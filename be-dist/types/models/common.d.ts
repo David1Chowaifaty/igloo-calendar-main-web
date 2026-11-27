@@ -6,13 +6,13 @@ export declare const ZCurrency: z.ZodObject<{
     id: z.ZodOptional<z.ZodNumber>;
 }, "strip", z.ZodTypeAny, {
     symbol?: string;
-    name?: string;
     code?: string;
+    name?: string;
     id?: number;
 }, {
     symbol?: string;
-    name?: string;
     code?: string;
+    name?: string;
     id?: number;
 }>;
 export type TCurrency = z.infer<typeof ZCurrency>;

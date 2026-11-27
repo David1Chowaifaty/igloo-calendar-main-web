@@ -1,13 +1,8 @@
 import { IAllowedOptions, IPickupCurrency } from './calendarData';
 import { ICurrency } from './common';
-import { IExposedProperty } from './property';
+import { Agent, IExposedProperty } from './property';
 export interface Booking {
-    agent: {
-        code: string;
-        id: number;
-        name: string;
-        verification_mode: null;
-    } | null;
+    agent: Agent | null;
     arrival: Arrival;
     is_requested_to_cancel: boolean;
     allowed_actions: IAllowedActions[];

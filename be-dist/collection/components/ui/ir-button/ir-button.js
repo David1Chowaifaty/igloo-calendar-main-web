@@ -1,11 +1,11 @@
 import { cn } from "../../../utils/utils";
 import { h } from "@stencil/core";
-import { v4 } from "uuid";
+import { generateId } from "../../../utils/id";
 export class IrButton {
     constructor() {
         this.size = 'sm';
         this.name = '';
-        this.buttonId = v4();
+        this.buttonId = generateId();
         this.type = 'button';
         this.haveLeftIcon = false;
         this.variants = 'default';
@@ -142,7 +142,7 @@ export class IrButton {
                 "setter": false,
                 "attribute": "button-id",
                 "reflect": false,
-                "defaultValue": "v4()"
+                "defaultValue": "generateId()"
             },
             "type": {
                 "type": "string",
@@ -293,7 +293,7 @@ export class IrButton {
                 "mutable": false,
                 "complexType": {
                     "original": "TIcons",
-                    "resolved": "\"child\" | \"coupon\" | \"image\" | \"search\" | \"user\" | \"calendar\" | \"clock\" | \"wifi\" | \"car\" | \"pets\" | \"bed\" | \"hotel\" | \"utencils\" | \"credit_card\" | \"check\" | \"danger\" | \"bell\" | \"football\" | \"burger_menu\" | \"home\" | \"xmark\" | \"snowflake\" | \"sun\" | \"minus\" | \"heart\" | \"dimensions\" | \"user_group\" | \"smoking\" | \"ban_smoking\" | \"double_bed\" | \"arrow_right\" | \"arrow_left\" | \"circle_info\" | \"globe\" | \"facebook\" | \"twitter\" | \"whatsapp\" | \"instagram\" | \"youtube\" | \"angle_left\" | \"angle_right\" | \"location_dot\" | \"plus\" | \"elipse_vertical\" | \"taxi\" | \"angle_down\" | \"angle_up\" | \"ellipsis\" | \"arrow-up-right-from-square\" | \"circle-user\" | \"baby\" | \"location-dot\"",
+                    "resolved": "\"image\" | \"search\" | \"user\" | \"calendar\" | \"clock\" | \"wifi\" | \"car\" | \"pets\" | \"bed\" | \"hotel\" | \"utencils\" | \"credit_card\" | \"check\" | \"danger\" | \"bell\" | \"football\" | \"burger_menu\" | \"home\" | \"xmark\" | \"snowflake\" | \"sun\" | \"minus\" | \"heart\" | \"dimensions\" | \"user_group\" | \"smoking\" | \"ban_smoking\" | \"double_bed\" | \"arrow_right\" | \"arrow_left\" | \"circle_info\" | \"child\" | \"globe\" | \"facebook\" | \"twitter\" | \"whatsapp\" | \"instagram\" | \"youtube\" | \"angle_left\" | \"angle_right\" | \"coupon\" | \"location_dot\" | \"plus\" | \"elipse_vertical\" | \"taxi\" | \"angle_down\" | \"angle_up\" | \"ellipsis\" | \"arrow-up-right-from-square\" | \"circle-user\" | \"baby\" | \"location-dot\"",
                     "references": {
                         "TIcons": {
                             "location": "import",

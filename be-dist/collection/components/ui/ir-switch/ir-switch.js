@@ -1,10 +1,10 @@
 import { Host, h } from "@stencil/core";
-import { v4 } from "uuid";
+import { generateId } from "../../../utils/id";
 export class IrSwitch {
     constructor() {
         this.checked = false;
         this.disabled = false;
-        this._id = v4();
+        this._id = generateId();
     }
     componentDidLoad() {
         if (!this.switchRoot) {
@@ -18,7 +18,7 @@ export class IrSwitch {
         this.checkChange.emit(this.checked);
     }
     render() {
-        return (h(Host, { key: '697e5e8d36a4583d0622941bfb93dc01322b0630' }, h("button", { key: 'bc89ed547204be85b2bd29536812cbd7559a763a', disabled: this.disabled, ref: el => (this.switchRoot = el), type: "button", id: this.switchId || this._id, onClick: this.handleCheckChange.bind(this), role: "switch", "data-state": this.checked ? 'checked' : 'unchecked', value: 'on', class: "SwitchRoot" }, h("span", { key: '3c406a35739bc0f1a3e2978b1bae8a7ba4c4ff1d', class: "SwitchThumb", "data-state": this.checked ? 'checked' : 'unchecked' })), h("input", { key: '31babddcaa551f9c800c9d688b136efcac35b24c', type: "checkbox", checked: this.checked, "aria-hidden": "true", tabIndex: -1, value: 'on', class: "hidden-input" })));
+        return (h(Host, { key: '01258322ac626ca6a3815ee6fbbe35a07055a2cd' }, h("button", { key: '0c92b102588c169ae202649cdf7a05c404215027', disabled: this.disabled, ref: el => (this.switchRoot = el), type: "button", id: this.switchId || this._id, onClick: this.handleCheckChange.bind(this), role: "switch", "data-state": this.checked ? 'checked' : 'unchecked', value: 'on', class: "SwitchRoot" }, h("span", { key: 'e177a7b69924b9d24dd20f39f4602242f07ccfb7', class: "SwitchThumb", "data-state": this.checked ? 'checked' : 'unchecked' })), h("input", { key: 'ebb5a2595d4a58f183e9bdaa79ac71d8e66bcb74', type: "checkbox", checked: this.checked, "aria-hidden": "true", tabIndex: -1, value: 'on', class: "hidden-input" })));
     }
     static get is() { return "ir-switch"; }
     static get encapsulation() { return "shadow"; }

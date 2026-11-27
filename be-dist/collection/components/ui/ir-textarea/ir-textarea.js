@@ -1,13 +1,13 @@
 import { h } from "@stencil/core";
-import { v4 } from "uuid";
+import { generateId } from "../../../utils/id";
 export class IrTextarea {
     constructor() {
-        this.inputId = v4();
+        this.inputId = generateId();
         this.leftIcon = false;
         this.error = false;
     }
     render() {
-        return (h("div", { key: '56dbfee59ea8546c61024d648d20289b29d22304', class: `textarea-container ${this.value ? 'has-value' : ''}` }, h("textarea", { key: '90d9065c18a5f8685a1354da1bb59c426735c45d', name: this.name, autoFocus: this.autofocus, disabled: this.disabled, value: this.value, class: this.error ? 'error' : '', id: this.inputId, maxLength: this.maxlength, onFocus: e => this.inputFocus.emit(e), onBlur: e => this.inputBlur.emit(e), onInput: e => this.textChanged.emit(e.target.value) }), h("label", { key: '8471c313d2fbf88e6c93aec4574aa1b313339d85', htmlFor: this.inputid }, this.label)));
+        return (h("div", { key: 'ecc7806623d30c8eb45e49625dadeae30c0f2b8b', class: `textarea-container ${this.value ? 'has-value' : ''}` }, h("textarea", { key: 'e790679bd0998d8f51073d9ace8f99e653f26740', name: this.name, autoFocus: this.autofocus, disabled: this.disabled, value: this.value, class: this.error ? 'error' : '', id: this.inputId, maxLength: this.maxlength, onFocus: e => this.inputFocus.emit(e), onBlur: e => this.inputBlur.emit(e), onInput: e => this.textChanged.emit(e.target.value) }), h("label", { key: '7b388467a7ae864a4de112873a00770cca82a326', htmlFor: this.inputid }, this.label)));
     }
     static get is() { return "ir-textarea"; }
     static get encapsulation() { return "shadow"; }
@@ -41,7 +41,7 @@ export class IrTextarea {
                 "setter": false,
                 "attribute": "input-id",
                 "reflect": false,
-                "defaultValue": "v4()"
+                "defaultValue": "generateId()"
             },
             "leftIcon": {
                 "type": "boolean",

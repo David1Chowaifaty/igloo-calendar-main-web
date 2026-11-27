@@ -11,27 +11,27 @@ export declare const IrUserFormData: z.ZodObject<{
     country_phone_prefix: z.ZodString;
     id: z.ZodDefault<z.ZodNullable<z.ZodNumber>>;
 }, "strip", z.ZodTypeAny, {
-    message?: string;
-    email?: string;
-    mobile_number?: number;
-    country_phone_prefix?: string;
     id?: number;
+    email?: string;
+    message?: string;
     arrival_time?: string;
     firstName?: string;
     lastName?: string;
+    mobile_number?: number;
     bookingForSomeoneElse?: boolean;
     country_id?: number;
+    country_phone_prefix?: string;
 }, {
-    message?: string;
-    email?: string;
-    mobile_number?: number;
-    country_phone_prefix?: string;
     id?: number;
+    email?: string;
+    message?: string;
     arrival_time?: string;
     firstName?: string;
     lastName?: string;
+    mobile_number?: number;
     bookingForSomeoneElse?: boolean;
     country_id?: number;
+    country_phone_prefix?: string;
 }>;
 export type TUserFormData = z.infer<typeof IrUserFormData>;
 export declare const IrGuest: z.ZodObject<{
@@ -49,11 +49,11 @@ export declare const IrGuest: z.ZodObject<{
     alternative_email: z.ZodNullable<z.ZodOptional<z.ZodString>>;
 }, "strip", z.ZodTypeAny, {
     address?: string;
-    city?: string;
-    email?: string;
-    country_phone_prefix?: string;
     id?: number;
+    email?: string;
     country_id?: number;
+    country_phone_prefix?: string;
+    city?: string;
     dob?: string;
     first_name?: string;
     last_name?: string;
@@ -62,11 +62,11 @@ export declare const IrGuest: z.ZodObject<{
     alternative_email?: string;
 }, {
     address?: string;
-    city?: string;
-    email?: string;
-    country_phone_prefix?: string;
     id?: number;
+    email?: string;
     country_id?: number;
+    country_phone_prefix?: string;
+    city?: string;
     dob?: string;
     first_name?: string;
     last_name?: string;

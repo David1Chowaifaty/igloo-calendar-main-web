@@ -1,5 +1,4 @@
 import { Booking } from "../../models/booking.dto";
-import { AllowedPaymentMethod } from "../../models/property";
 export declare class IrInvoice {
     email: string;
     propertyId: number;
@@ -47,9 +46,9 @@ export declare class IrInvoice {
     setAmountAndCancelationPolicy(): Promise<void>;
     renderBookingDetailHeader(): string;
     getPropertyEmail(): string;
-    renderPaymentText(paymentOption: AllowedPaymentMethod): any;
     private renderFinancialSummary;
     private processPayment;
+    private get showsFinancialSummary();
     private get isOnCreditBooking();
     private get onlinePaymentMethods();
     private get canPayBalance();
@@ -57,7 +56,10 @@ export declare class IrInvoice {
     private get paymentMethodToCharge();
     /** Payment Mode with an amount owed now lets the guest pay it or the full balance. */
     private get offersAmountChoice();
+    private get offersPaymentMethodChoice();
+    private get needsPaymentDialog();
     private get chosenAmount();
+    private get chosenPaymentMethod();
     private handlePay;
     private pay;
     private get isBookingRequestingConfirmation();

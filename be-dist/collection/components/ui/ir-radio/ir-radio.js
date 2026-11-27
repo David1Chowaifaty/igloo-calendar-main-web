@@ -1,14 +1,14 @@
 import { h } from "@stencil/core";
-import { v4 } from "uuid";
+import { generateId } from "../../../utils/id";
 export class IrRadio {
     constructor() {
         this.checked = false;
-        this.radioId = v4();
+        this.radioId = generateId();
     }
     render() {
-        return (h("button", { key: '99f15de42f8323808de1e27d40c63344c2abb18b', role: "radio", class: "radio-button", onClick: () => {
+        return (h("button", { key: '9c5572a44f59dbe82d7279ba30246f26cb7fcbf5', role: "radio", class: "radio-button", onClick: () => {
                 this.checkChange.emit(!this.checked);
-            }, id: this.radioId, "data-state": this.checked ? 'checked' : 'unchecked', "aria-checked": this.checked ? 'true' : 'false' }, h("div", { key: '678cb6ae8f00e1d13d88734a2c928e13907af3dc', class: "thumb", "data-state": this.checked ? 'checked' : 'unchecked' }), h("input", { key: 'f33551b4b4b72a46141bf51a140a527639d1b8fe', type: "radio", "aria-hidden": "true", tabindex: "-1", checked: this.checked, class: 'radio-input' })));
+            }, id: this.radioId, "data-state": this.checked ? 'checked' : 'unchecked', "aria-checked": this.checked ? 'true' : 'false' }, h("div", { key: '7ce8aabc33f0a71ef9b55ed87055d512b19e73ef', class: "thumb", "data-state": this.checked ? 'checked' : 'unchecked' }), h("input", { key: '4f15c502e0d427ce51662cc881f8668b711037f3', type: "radio", "aria-hidden": "true", tabindex: "-1", checked: this.checked, class: 'radio-input' })));
     }
     static get is() { return "ir-radio"; }
     static get originalStyleUrls() {
@@ -61,7 +61,7 @@ export class IrRadio {
                 "setter": false,
                 "attribute": "radio-id",
                 "reflect": false,
-                "defaultValue": "v4()"
+                "defaultValue": "generateId()"
             }
         };
     }

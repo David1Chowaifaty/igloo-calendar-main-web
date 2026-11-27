@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h, g as getElement } from './index-243eecac.js';
-import { v4 } from 'uuid';
+import { g as generateId } from './id-98cfe3f5.js';
 
 let activeModals = [];
 class Modal {
@@ -86,7 +86,7 @@ const IrDrawer = class {
         this.sixAfterHide = createEvent(this, "six-drawer-after-hide", 7);
         this.sixInitialFocus = createEvent(this, "six-drawer-initial-focus", 7);
         this.sixOverlayDismiss = createEvent(this, "six-drawer-overlay-dismiss", 7);
-        this.componentId = `drawer-${v4()}`;
+        this.componentId = `drawer-${generateId()}`;
         this.willShow = false;
         this.willHide = false;
         this.hasFooter = false;
@@ -191,7 +191,7 @@ const IrDrawer = class {
         this.open ? this.sixAfterShow.emit() : this.sixAfterHide.emit();
     }
     render() {
-        return (h("div", { key: 'e4dfa1d4141a0749c992ba1f7dc95b27c445e831', ref: el => (this.drawer = el), part: "base", class: {
+        return (h("div", { key: 'c5bd37f20f5623f8381ddf29de18ccc28e2c0904', ref: el => (this.drawer = el), part: "base", class: {
                 'drawer': true,
                 'drawer--open': this.open,
                 'drawer--visible': this.isVisible,
@@ -202,7 +202,7 @@ const IrDrawer = class {
                 'drawer--contained': this.contained,
                 'drawer--fixed': !this.contained,
                 'drawer--has-footer': this.hasFooter,
-            }, onKeyDown: this.handleKeyDown, onTransitionEnd: this.handleTransitionEnd }, h("div", { key: '36bb446448c417008279a91113821867a3028902', part: "overlay", class: "drawer__overlay", onClick: this.handleOverlayClick, tabIndex: -1 }), h("div", { key: '72af01e669dd1278004a1c15545ef97ab5d8e402', ref: el => (this.panel = el), part: "panel", class: "drawer__panel", role: "dialog", "aria-modal": "true", "aria-hidden": this.open ? 'false' : 'true', "aria-label": this.noHeader ? this.label : null, "aria-labelledby": !this.noHeader ? `${this.componentId}-title` : null, tabIndex: 0 }, !this.noHeader && (h("header", { key: 'ffe8e9dbadeb152c78d45bc5ccb93db7791f89e3', part: "header", class: "drawer__header" }, h("span", { key: '0d88a5b90fce66ccbe0075f587aa76a92beac8f5', part: "title", class: "drawer__title", id: `${this.componentId}-title` }, h("slot", { key: 'c85bd2a9625ea6b019e245dd2675fb95fdd201a0', name: "label" }, this.label || String.fromCharCode(65279))), h("six-icon-button", { key: '2e5e8add74f16050630e1f368be91e3cc96b3f74', exportparts: "base:close-button", class: "drawer__close", name: "close", onClick: this.handleCloseClick }))), h("div", { key: '47e5a1d2a8d788f1a3a1408aef7e9d4742af9b3a', part: "body", class: "drawer__body" }, h("slot", { key: 'deb1277006c3eccd7e374bd5fd07bd50f1327318' })), h("footer", { key: 'ab2267e6081c6980f0ae97352043bb31d95d286e', part: "footer", class: "drawer__footer" }, h("slot", { key: '577368fedcd0c067b357444a17cb9f2ecf25870d', name: "footer", onSlotchange: this.handleSlotChange })))));
+            }, onKeyDown: this.handleKeyDown, onTransitionEnd: this.handleTransitionEnd }, h("div", { key: '36550738b4f99f63364cbaabcfd635fc878677cb', part: "overlay", class: "drawer__overlay", onClick: this.handleOverlayClick, tabIndex: -1 }), h("div", { key: '5c296560e15b1a1a0acaebdad49adea50284196e', ref: el => (this.panel = el), part: "panel", class: "drawer__panel", role: "dialog", "aria-modal": "true", "aria-hidden": this.open ? 'false' : 'true', "aria-label": this.noHeader ? this.label : null, "aria-labelledby": !this.noHeader ? `${this.componentId}-title` : null, tabIndex: 0 }, !this.noHeader && (h("header", { key: 'a30757b0830966fcc2844bfd517b97bcabb7fbdf', part: "header", class: "drawer__header" }, h("span", { key: '26b793e6ed29facab104df002b745038b136f395', part: "title", class: "drawer__title", id: `${this.componentId}-title` }, h("slot", { key: '268bf245f56bedd51ebb10633645c9ff13e8f42f', name: "label" }, this.label || String.fromCharCode(65279))), h("six-icon-button", { key: 'e518ec4ade358282332c35b222413156cb728ef7', exportparts: "base:close-button", class: "drawer__close", name: "close", onClick: this.handleCloseClick }))), h("div", { key: '418f85d11e51ff44eca3872dc8f2d3abd8812187', part: "body", class: "drawer__body" }, h("slot", { key: '42b0c9cb2f81e697513fc85f35348d59249c4926' })), h("footer", { key: 'dcbdfa53ed2a9a1c61126b1103b42d54bb0621c1', part: "footer", class: "drawer__footer" }, h("slot", { key: '53d7423bf7831b0801f4537590c281b4485039bb', name: "footer", onSlotchange: this.handleSlotChange })))));
     }
     get host() { return getElement(this); }
     static get watchers() { return {

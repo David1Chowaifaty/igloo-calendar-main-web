@@ -2,7 +2,7 @@ import app_store from "../../../../stores/app.store";
 import localizedWords from "../../../../stores/localization.store";
 import { formatImageAlt } from "../../../../utils/utils";
 import { Fragment, h } from "@stencil/core";
-import { v4 } from "uuid";
+import { generateId } from "../../../../utils/id";
 export class IrPropertyGallery {
     constructor() {
         this.display = 'default';
@@ -38,18 +38,18 @@ export class IrPropertyGallery {
                 var _a;
                 return ({
                     alt: formatImageAlt(img.tooltip, (_a = this.roomType) === null || _a === void 0 ? void 0 : _a.name),
-                    id: v4(),
+                    id: generateId(),
                     image_uri: img.url,
                     thumbnail: img.thumbnail,
                 });
             }) })), this.showPlanLimitations({ showMoreTag: true, withRoomSize: true })), this.display === 'default' && (h("div", { class: "hidden  md:block" }, h("div", { class: "carousel-container relative mb-1 w-full rounded-md  md:w-auto  " }, this.roomType.images.length === 0 ? (h(Fragment, null, h("div", { onClick: () => this.irDialog.openModal(), class: "gallery-img icon hover:bg-gray-400" }, h("ir-icons", { name: "image", svgClassName: "size-10 mb-4" })), this.showPlanLimitations({ showMoreTag: true, withRoomSize: true }))) : ((_d = this.roomType.images) === null || _d === void 0 ? void 0 : _d.length) === 1 ? (h(Fragment, null, h("div", { onClick: () => this.irDialog.openModal(), class: "gallery-img icon hover:bg-gray-400" }, h("img", {
             // onClick={() => this.irDialog.openModal()}
-            src: this.roomType.images[0].url, alt: formatImageAlt(this.roomType.images[0].tooltip, (_e = this.roomType) === null || _e === void 0 ? void 0 : _e.name), class: "single-image h-full w-full cursor-pointer\r\n                   object-cover "
+            src: this.roomType.images[0].url, alt: formatImageAlt(this.roomType.images[0].tooltip, (_e = this.roomType) === null || _e === void 0 ? void 0 : _e.name), class: "single-image h-full w-full cursor-pointer\n                   object-cover "
         })), this.showPlanLimitations({ showMoreTag: true, withRoomSize: true }))) : (h(Fragment, null, h("ir-carousel", { onCarouselImageIndexChange: e => (this.activeIndex = e.detail), slides: (_f = this.roomType.images) === null || _f === void 0 ? void 0 : _f.map(img => {
                 var _a;
                 return ({
                     alt: formatImageAlt(img.tooltip, (_a = this.roomType) === null || _a === void 0 ? void 0 : _a.name),
-                    id: v4(),
+                    id: generateId(),
                     image_uri: img.url,
                     thumbnail: img.thumbnail,
                 });
@@ -58,15 +58,15 @@ export class IrPropertyGallery {
     render() {
         var _a, _b, _c, _d, _e, _f, _g;
         const images = (_d = (this.property_state === 'carousel' ? (_a = this.roomType.images) === null || _a === void 0 ? void 0 : _a.slice(0, 16) : (_c = (_b = app_store.property) === null || _b === void 0 ? void 0 : _b.images) === null || _c === void 0 ? void 0 : _c.slice(0, 24))) !== null && _d !== void 0 ? _d : [];
-        return (h("div", { key: '03241aa1153f38a717a2c6130caf706ad618e291' }, this.property_state === 'gallery' ? (h("ir-gallery", { totalImages: images === null || images === void 0 ? void 0 : images.length, images: images === null || images === void 0 ? void 0 : images.map(i => ({ url: i.url, alt: formatImageAlt(i.tooltip), thumbnail: i === null || i === void 0 ? void 0 : i.thumbnail })), maxLength: 5, disableCarouselClick: true, enableCarouselSwipe: true })) : (this.renderRoomtypeImages()), h("ir-dialog", { key: 'a080a9bc6506663e036baddcbb99a37997b63951', ref: el => (this.irDialog = el), closeButton: false }, h("div", { key: '3716ac010b5747ce878f19ab5669d642b9cf7c73', slot: "modal-body", class: this.property_state !== 'carousel'
+        return (h("div", { key: 'baebca216eeaa793421464edc7bf985d76ea72a1' }, this.property_state === 'gallery' ? (h("ir-gallery", { totalImages: images === null || images === void 0 ? void 0 : images.length, images: images === null || images === void 0 ? void 0 : images.map(i => ({ url: i.url, alt: formatImageAlt(i.tooltip), thumbnail: i === null || i === void 0 ? void 0 : i.thumbnail })), maxLength: 5, disableCarouselClick: true, enableCarouselSwipe: true })) : (this.renderRoomtypeImages()), h("ir-dialog", { key: 'a086fa20d3578bf8a4677efae4fb2959592036e6', ref: el => (this.irDialog = el), closeButton: false }, h("div", { key: '595491648fa0dfefa8dbfae7f4346e19922be451', slot: "modal-body", class: this.property_state !== 'carousel'
                 ? 'modal-container relative max-h-[80vh] overflow-y-auto p-0'
-                : 'modal-container max-h-[90vh] overflow-y-auto px-4 pb-4  pt-0 md:p-4 md:pt-0', dir: "ltr" }, h("div", { key: '4ffe33589d81af3102fcb612d5c0a9c2a312acad', style: { width: this.property_state !== 'carousel' ? '720px' : '100%' }, class: this.property_state !== 'carousel'
+                : 'modal-container max-h-[90vh] overflow-y-auto px-4 pb-4  pt-0 md:p-4 md:pt-0', dir: "ltr" }, h("div", { key: 'ba22b834f2837f6239db94dbcdd263468a089159', style: { width: this.property_state !== 'carousel' ? '720px' : '100%' }, class: this.property_state !== 'carousel'
                 ? 'absolute left-8  top-8 z-50 flex w-72 items-center justify-between text-white '
-                : 'sticky top-0 z-50 mb-2 flex w-full  items-center justify-between bg-white py-2 md:pt-4', dir: app_store.dir }, h("h2", { key: 'e4bfe01f539923061b1fb336c3f4a306f8c00b7b', class: "text-lg font-semibold md:text-xl" }, this.property_state === 'carousel' ? this.roomType.name : (_e = app_store.property) === null || _e === void 0 ? void 0 : _e.name), h("ir-button", { key: '00c8260b0fafcbc2b3e48805af3b0f4f11d8c29b', buttonStyles: { background: 'var(--gray-200, #eaecf0)', padding: '5px' }, iconName: "xmark", variants: "icon", onButtonClick: () => this.irDialog.closeModal() })), h("section", { key: '71b788a530b5e0e53cc5688b30ff1affdca18517', class: "max-h-[80vh]" }, (images === null || images === void 0 ? void 0 : images.length) > 0 && (h("div", { key: 'a6e9d6596bf27e1216fe3990ff71ef354836f2ed', class: "carousel_gallery_container hidden sm:block" }, h("ir-carousel", { enableCarouselSwipe: true, activeIndex: this.activeIndex, dir: app_store.dir, key: ((_f = this.roomType) === null || _f === void 0 ? void 0 : _f.id) + '_' + app_store.dir, style: this.property_state !== 'carousel' && { '--image-radius': ' min(var(--radius, 0.5rem), 0.5rem)' }, slides: images === null || images === void 0 ? void 0 : images.map(img => {
+                : 'sticky top-0 z-50 mb-2 flex w-full  items-center justify-between bg-white py-2 md:pt-4', dir: app_store.dir }, h("h2", { key: '030e741fb6c0b863695d6870de8887d1a4d1bcb4', class: "text-lg font-semibold md:text-xl" }, this.property_state === 'carousel' ? this.roomType.name : (_e = app_store.property) === null || _e === void 0 ? void 0 : _e.name), h("ir-button", { key: '8821b5d2c062044c0ae802fabe9cd16bc1810817', buttonStyles: { background: 'var(--gray-200, #eaecf0)', padding: '5px' }, iconName: "xmark", variants: "icon", onButtonClick: () => this.irDialog.closeModal() })), h("section", { key: 'f95d1753601e2e159f5cf3c21c0b7a46ff26e19b', class: "max-h-[80vh]" }, (images === null || images === void 0 ? void 0 : images.length) > 0 && (h("div", { key: '34397f45223eae27575165700c238eaeb96b5f39', class: "carousel_gallery_container hidden sm:block" }, h("ir-carousel", { enableCarouselSwipe: true, activeIndex: this.activeIndex, dir: app_store.dir, key: ((_f = this.roomType) === null || _f === void 0 ? void 0 : _f.id) + '_' + app_store.dir, style: this.property_state !== 'carousel' && { '--image-radius': ' min(var(--radius, 0.5rem), 0.5rem)' }, slides: images === null || images === void 0 ? void 0 : images.map(img => {
                 var _a;
                 return ({
                     alt: formatImageAlt(img.tooltip, (_a = this.roomType) === null || _a === void 0 ? void 0 : _a.name),
-                    id: v4(),
+                    id: generateId(),
                     image_uri: img.url,
                     thumbnail: img.thumbnail,
                 });
@@ -74,7 +74,7 @@ export class IrPropertyGallery {
                 e.preventDefault();
                 e.stopImmediatePropagation();
                 e.stopPropagation();
-            } }))), this.property_state === 'carousel' && (h("section", { key: '5b1f000619b9213455785bc1e51a1482807c8b61', class: 'z-0 py-4 text-sm', dir: app_store.dir }, h("ir-room-type-amenities", { key: 'e42e1f773e7725e6063277f03cbf89ccdf177be4', amenities: (_g = app_store.property) === null || _g === void 0 ? void 0 : _g.amenities, roomType: this.roomType }))))))));
+            } }))), this.property_state === 'carousel' && (h("section", { key: 'ac7274f3edb5cee9947e4168a650606d24624197', class: 'z-0 py-4 text-sm', dir: app_store.dir }, h("ir-room-type-amenities", { key: '9872ab1c0f19a7e6d6ec4b599b718d416f9f4d4f', amenities: (_g = app_store.property) === null || _g === void 0 ? void 0 : _g.amenities, roomType: this.roomType }))))))));
     }
     static get is() { return "ir-property-gallery"; }
     static get encapsulation() { return "shadow"; }
