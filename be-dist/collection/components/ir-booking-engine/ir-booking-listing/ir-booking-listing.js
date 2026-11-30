@@ -196,7 +196,7 @@ export class IrBookingListing {
         return (h(Fragment, null, this.headerShown && (h("ir-nav", { isBookingListing: true, showBookingCode: false, showCurrency: false, website: (_a = app_store.property) === null || _a === void 0 ? void 0 : _a.space_theme.website, logo: (_c = (_b = app_store.property) === null || _b === void 0 ? void 0 : _b.space_theme) === null || _c === void 0 ? void 0 : _c.logo })), h("div", { class: `mx-auto max-w-6xl ` }, this.renderPages()), this.footerShown && h("ir-footer", { version: this.version }), this.footerShown && h("ir-privacy-policy", { hideTrigger: true, ref: el => (this.privacyPolicyRef = el) })));
     }
     render() {
-        return (h(Host, { key: '470089c950a55c5218b99e2604c0ea66a59e0141' }, !this.be && h("ir-interceptor", { key: '1299c71071f4368d9afb9b017348e9625a208b15' }), !this.isSignedIn ? this.renderAuthScreen() : this.renderBookingsScreen()));
+        return (h(Host, { key: '8287ff9a696a2f0cc894a2155bb0fd229df92e6a' }, !this.be && h("ir-interceptor", { key: '3efe40b39b0f7e3ef5f18ff74c93288a4dc86127' }), !this.isSignedIn ? this.renderAuthScreen() : this.renderBookingsScreen()));
     }
     static get is() { return "ir-booking-listing"; }
     static get originalStyleUrls() {

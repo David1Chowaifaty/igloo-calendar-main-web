@@ -447,7 +447,7 @@ export class IrBookingOverview {
                     "text": ""
                 },
                 "complexType": {
-                    "original": "{\r\n    route: 'booking' | 'booking-details';\r\n    params?: unknown;\r\n  }",
+                    "original": "{\n    route: 'booking' | 'booking-details';\n    params?: unknown;\n  }",
                     "resolved": "{ route: \"booking\" | \"booking-details\"; params?: unknown; }",
                     "references": {}
                 }

@@ -63,11 +63,11 @@ export class IrDialog {
         removeOverlay();
     }
     render() {
-        return (h(Host, { key: '785b2d9b8b6324152290df817fd083301daae593' }, h("div", { key: 'e75dab0459f61794cec3d4fc1d26aa04d1e291ee', class: "backdrop", "data-state": this.isOpen ? 'opened' : 'closed', onClick: () => this.closeModal() }), this.isOpen && (h("div", { key: '6dc36fd87386bf7fd2494f93500947ce14e579d7', class: "modal-container", tabIndex: -1, role: "dialog", "aria-labelledby": "dialog1Title", "aria-describedby": "dialog1Desc" }, h("div", { key: 'cb3c8ae2244010ee4429aae41719802216f734d5', class: 'modal-title', id: "dialog1Title" }, h("slot", { key: '6c7b896c79570b9d3e423aad2b8a3c2ef445f67a', name: "modal-title" })), h("div", { key: 'f329bc540950ffd7b825d49b484bb5a892280572', class: "modal-body", id: "dialog1Desc" }, this.closeButton && (h("ir-button", { key: 'f5ba32a0334034726b268559140414a2fb8217fb', onButtonClick: e => {
+        return (h(Host, { key: 'd21f54923769a12b70c5c7a9938468056fdd5dfd' }, h("div", { key: 'aaac453296a9b4ebdd30169fe9e3c063df750f9f', class: "backdrop", "data-state": this.isOpen ? 'opened' : 'closed', onClick: () => this.closeModal() }), this.isOpen && (h("div", { key: '02804679168eeac4cabad7d4f1a126129e3b232e', class: "modal-container", tabIndex: -1, role: "dialog", "aria-labelledby": "dialog1Title", "aria-describedby": "dialog1Desc" }, h("div", { key: '55add240497e3ddb65623fc679e5e9eab4771f06', class: 'modal-title', id: "dialog1Title" }, h("slot", { key: '0949dccb435257d10686c986e1c29053a4518fbc', name: "modal-title" })), h("div", { key: '6addc4404f5dc0a4d82a1fc7a7a190f1eb182367', class: "modal-body", id: "dialog1Desc" }, this.closeButton && (h("ir-button", { key: '2b00d70d22ce74dad816b75b1f7187e57ca3a186', onButtonClick: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeModal();
-            }, variants: "icon", title: localizedWords.entries.Lcz_Close, class: "dialog-close-btn", iconName: "xmark" })), h("slot", { key: 'e4fc254892ffea973a7ce3c8bc225d766fcc4271', name: "modal-body" })), h("div", { key: '7087b5800d3465933ac1722058c0fb304caef9a2', class: "modal-footer" }, h("slot", { key: '86eacd4e709f1dffceea7444f97c7ee4b097b993', name: "modal-footer" }))))));
+            }, variants: "icon", title: localizedWords.entries.Lcz_Close, class: "dialog-close-btn", iconName: "xmark" })), h("slot", { key: 'e6ce08ea220e1a8894f3af2c3ce21414bc1643b3', name: "modal-body" })), h("div", { key: 'c8ab860baafed4984c112b0896f658a4c2aaec5d', class: "modal-footer" }, h("slot", { key: 'a11114250ce44c167ae5ec8b54e92b9bd5a6a3fb', name: "modal-footer" }))))));
     }
     static get is() { return "ir-dialog"; }
     static get encapsulation() { return "shadow"; }
