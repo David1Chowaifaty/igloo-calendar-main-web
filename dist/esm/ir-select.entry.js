@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
 import './locale-scope-Jre4lb6k.js';
 
@@ -117,7 +117,7 @@ const IrSelect = class {
             className.push('border-danger');
         }
         let label = this.label ? (this.floatingLabel ? (h("label", { id: this.labelId, class: `floating-label active`, htmlFor: this.selectId }, this.label, this.required ? '*' : '')) : (h("div", { class: `input-group-prepend col-${this.labelWidth} p-0 text-${this.labelColor}` }, h("label", { htmlFor: this.selectId, class: `input-group-text ${this.labelPosition === 'right' ? 'justify-content-end' : this.labelPosition === 'center' ? 'justify-content-center' : ''} ${this.labelBackground ? 'bg-' + this.labelBackground : ''} flex-grow-1 text-${this.labelColor} border-${this.labelBorder === 'none' ? 0 : this.labelBorder} ` }, this.label, this.required ? '*' : '')))) : null;
-        return (h("div", { key: '1609b889475d4eb12e8bb1c356867c1f8d7958fa', class: `form-group m-0 ${this.selectContainerStyle}` }, h("div", { key: '0586498a54e3f2da343aa15885d25095966ab8f9', class: "input-group row m-0" }, label, h("select", { key: '075c6c9393932d05ee896e920a4d12ad53d827c1', disabled: this.disabled, "aria-invalid": this.error ? 'true' : 'false', "data-testid": this.testId, style: this.selectForcedStyles, ref: el => (this.selectEl = el), id: this.selectId, class: `${this.selectStyles} ${this.error ? 'border-danger' : ''} ${className.join(' ')} form-control-${this.size} text-${this.textSize} `, onInput: this.handleSelectChange.bind(this), required: this.required }, this.showFirstOption && h("option", { key: '273ba6d60d404050c3a63baf303661cc0190adf5', value: '' }, this.firstOption || t('Lcz_Select', { fallback: 'Select' })), this.data.map(item => {
+        return (h("div", { key: '3ee3f9597df7341ed6cd9da5c2275364dd62a5f3', class: `form-group m-0 ${this.selectContainerStyle}` }, h("div", { key: '036fd8a6aa3017ab151e9b340e85a5070a06ffc4', class: "input-group row m-0" }, label, h("select", { key: '0a47eec07c6dc7aaefcd855f21c0cc7ff63f0bd9', disabled: this.disabled, "aria-invalid": this.error ? 'true' : 'false', "data-testid": this.testId, style: this.selectForcedStyles, ref: el => (this.selectEl = el), id: this.selectId, class: `${this.selectStyles} ${this.error ? 'border-danger' : ''} ${className.join(' ')} form-control-${this.size} text-${this.textSize} `, onInput: this.handleSelectChange.bind(this), required: this.required }, this.showFirstOption && h("option", { key: '7a49580fb52322ab1d74667224316ebf59e8993b', value: '' }, this.firstOption || t('Lcz_Select', { fallback: 'Select' })), this.data.map(item => {
             return (h("option", { selected: this.selectedValue === item.value, value: item.value }, item.text));
         })))));
     }

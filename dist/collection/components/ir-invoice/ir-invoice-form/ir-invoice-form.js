@@ -6,11 +6,13 @@ import { Host, h } from "@stencil/core";
 import moment from "moment";
 import calendar_data from "../../../stores/calendar-data";
 import axios from "axios";
-import { FdTypes, InOut } from "../../../types/enums";
+import { FdTypes, InOut, PayTypes } from "../../../types/enums";
 import { _formatTime } from "../../ir-booking-details/functions";
 import { formatDate } from "../../../utils/date/index";
 import { LocaleController } from "../../../services/locale/locale.controller";
 import { t } from "../../../services/locale/t";
+/** Booking payments that are invoiced as their own line. Each needs a label in `paymentLabel`. */
+const INVOICED_PAYMENT_TYPES = new Set([PayTypes.CancellationPenalty, PayTypes.Discount, PayTypes.CancellationAdjustment]);
 export class IrInvoiceForm {
     /**
      * Controls how the invoice form behaves (e.g., "invoice", "proforma", "preview").
@@ -403,7 +405,25 @@ export class IrInvoiceForm {
         const keysToSelect = this.viewMode === 'proforma'
             ? items.filter(item => !this.alreadyInvoicedItemKeys.has(this.getSelectableKey(item))).map(item => this.getSelectableKey(item))
             : items.filter(item => item.is_invoiceable && item.reason?.code !== '001').map(item => this.getSelectableKey(item));
-        this.syncSelectedItems(new Set(keysToSelect));
+        // Never pre-select an item the user can't see: it would be invoiced with no way to untick it.
+        const displayedKeys = this.getDisplayedKeys();
+        this.syncSelectedItems(new Set(keysToSelect.filter(key => displayedKeys.has(key))));
+    }
+    /**
+     * The keys of every booking entity the form renders a checkbox for. Mirrors the lookups in
+     * `renderRooms`, `renderPickup`, the extra-services list and `renderPaymentItems`.
+     */
+    getDisplayedKeys() {
+        const keys = new Set();
+        (this.booking?.rooms ?? []).forEach(room => keys.add(room.system_id));
+        keys.add(this.booking?.pickup_info?.['system_id']);
+        (this.booking?.extra_services ?? []).forEach(extra => keys.add(extra.system_id));
+        (this.booking?.financial?.payments ?? []).forEach(payment => {
+            if (INVOICED_PAYMENT_TYPES.has(payment.payment_type?.code)) {
+                keys.add(payment.system_id);
+            }
+        });
+        return keys;
     }
     /**
      * Resolves the correct checkbox key to use for a given invoiceable item.
@@ -778,24 +798,44 @@ export class IrInvoiceForm {
             }, defaultChecked: isSelected, checked: isSelected, class: "ir-invoice__checkbox" }, h("div", { class: "ir-invoice__room-checkbox-container" }, h("div", { class: 'ir-invoice__room-info' }, h("span", null, t('Lcz_Pickup', { fallback: 'Pickup' })), this.getDateView(this.booking.pickup_info.date, null)), this.renderPriceColumn(this.booking.pickup_info.selected_option.amount, sysId)))));
     }
     /**
-     * Renders the cancellation penalty checkbox when the booking contains one.
+     * Payment types that are invoiced as their own line, with the label each row shows.
      */
-    renderCancellationPenalty() {
-        const cancellationPenalty = this.booking.financial.payments?.find(p => p.payment_type?.code === '013');
-        if (!cancellationPenalty) {
-            return null;
+    paymentLabel(code) {
+        switch (code) {
+            case PayTypes.CancellationPenalty:
+                return t('Lcz_CancellationPenalty', { fallback: 'Cancellation penalty' });
+            case PayTypes.Discount:
+                return t('Lcz_Discount', { fallback: 'Discount' });
+            case PayTypes.CancellationAdjustment:
+                return t('Lcz_CancellationAdjustment', { fallback: 'Cancellation adjustment' });
+            default:
+                return null;
         }
-        const sysId = cancellationPenalty?.system_id;
-        if (!this.invoicableKey.has(sysId)) {
-            return null;
-        }
-        const item = this.invoicableKey.get(sysId);
+    }
+    /**
+     * Renders a checkbox for every invoiceable booking payment (cancellation penalty, discount, …).
+     * Credits (`operation === 'CR'`) are shown as negative because they reduce the invoice total;
+     * the API returns them as positive amounts.
+     */
+    renderPaymentItems() {
+        return (this.booking.financial?.payments ?? []).map(payment => {
+            const sysId = payment.system_id;
+            if (!INVOICED_PAYMENT_TYPES.has(payment.payment_type?.code) || !this.invoicableKey.has(sysId)) {
+                return null;
+            }
+            const label = this.paymentLabel(payment.payment_type.code);
+            const item = this.invoicableKey.get(sysId);
+            const amount = payment.payment_type?.operation === 'CR' ? -Math.abs(item.amount) : item.amount;
+            return this.renderPaymentItem({ sysId, label, date: payment.date, amount });
+        });
+    }
+    renderPaymentItem({ sysId, label, date, amount }) {
         const isSelected = this.isSelected([sysId]);
         const isDisabled = this.isDisabled([sysId]);
-        return (h("div", { class: "ir-invoice__service" }, h("wa-checkbox", { disabled: isDisabled, size: "s", onchange: e => {
+        return (h("div", { class: "ir-invoice__service", key: sysId }, h("wa-checkbox", { disabled: isDisabled, size: "s", onchange: e => {
                 const value = e.target.checked;
                 this.handleCheckChange({ checked: value, system_id: sysId });
-            }, defaultChecked: isSelected, checked: isSelected, class: "ir-invoice__checkbox" }, h("div", { class: "ir-invoice__room-checkbox-container" }, h("div", { class: 'ir-invoice__room-info' }, h("span", null, t('Lcz_CancellationPenalty', { fallback: 'Cancellation penalty' })), this.getDateView(cancellationPenalty.date, null)), this.renderPriceColumn(item.amount, sysId)))));
+            }, defaultChecked: isSelected, checked: isSelected, class: "ir-invoice__checkbox" }, h("div", { class: "ir-invoice__room-checkbox-container" }, h("div", { class: 'ir-invoice__room-info' }, h("span", null, label), this.getDateView(date, null)), this.renderPriceColumn(amount, sysId)))));
     }
     category(service) {
         return this.svcCategories?.find(c => c.CODE_NAME === service?.category?.code);
@@ -843,7 +883,7 @@ export class IrInvoiceForm {
                     const value = e.target.checked;
                     this.handleCheckChange({ checked: value, system_id: sysId });
                 }, defaultChecked: isSelected, class: "ir-invoice__checkbox", checked: isSelected }, h("div", { class: "ir-invoice__room-checkbox-container" }, h("div", { class: 'ir-invoice__room-info' }, h("span", null, this.description(extra_service), extra_service.category.code === 'DUZ' && (h("span", null, ": ", this.formatDayUseTime(extra_service.from_time), " \u2013 ", this.formatDayUseTime(extra_service.to_time)))), extra_service.category?.code === 'DUZ' ? (h("div", null, formatDate(new Date(extra_service.start_date), 'MMM DD, YYYY'), " ")) : (this.getDateView(extra_service.start_date, extra_service.end_date))), this.renderPriceColumn(extra_service.price, sysId)))));
-        }), this.renderCancellationPenalty()))))));
+        }), this.renderPaymentItems()))))));
     }
     static get is() { return "ir-invoice-form"; }
     static get encapsulation() { return "scoped"; }

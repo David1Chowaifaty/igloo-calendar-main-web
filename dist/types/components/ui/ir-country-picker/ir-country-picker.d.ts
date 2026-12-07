@@ -2,6 +2,7 @@ import { ICountry } from "../../../models/IBooking";
 import { EventEmitter } from '../../../stencil-public-runtime';
 import { NativeWaInput } from '../ir-input/ir-input';
 export declare class IrCountryPicker {
+    el: HTMLIrCountryPickerElement;
     placeholder: string;
     /** The input's size. */
     size: NativeWaInput['size'];
@@ -51,11 +52,16 @@ export declare class IrCountryPicker {
      */
     searching: boolean;
     /**
+     * Mirrors the host's `aria-invalid` attribute so it can be forwarded to the inner `ir-picker` (modern variant).
+     */
+    ariaInvalidValue: string | null;
+    /**
      * Event emitted when a country is selected.
      */
     countryChange: EventEmitter<ICountry>;
     private debounceTimeout;
     componentWillLoad(): void;
+    handleAriaInvalidChange(newValue: string | null): void;
     handleCountryChange(newCountry: ICountry, oldCountry: ICountry): void;
     /**
      * Filters the list of countries based on the current input.

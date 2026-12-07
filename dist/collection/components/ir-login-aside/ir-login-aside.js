@@ -6,7 +6,10 @@ export class IrLoginAside {
     imageSrc;
     /** Alternative text for the image. Empty means decorative. */
     imageAlt = '';
-    /** Server-provided `Lcz_*` translations, passed through to every view that shows copy. */
+    /**
+     * Host-provided `Lcz_*` translations, passed through to every view that shows copy. Each label
+     * comes from the `locales` store when it has the key, then from these entries, then English.
+     */
     localeEntries = null;
     render() {
         if (this.view === 'calendar') {
@@ -42,7 +45,7 @@ export class IrLoginAside {
                     "references": {
                         "LoginAsideView": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-login-aside/ir-login-aside.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-login-aside/ir-login-aside.tsx",
                             "id": "src/components/ir-login-aside/ir-login-aside.tsx::LoginAsideView"
                         }
                     }
@@ -117,7 +120,7 @@ export class IrLoginAside {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "Server-provided `Lcz_*` translations, passed through to every view that shows copy."
+                    "text": "Host-provided `Lcz_*` translations, passed through to every view that shows copy. Each label\ncomes from the `locales` store when it has the key, then from these entries, then English."
                 },
                 "getter": false,
                 "setter": false,

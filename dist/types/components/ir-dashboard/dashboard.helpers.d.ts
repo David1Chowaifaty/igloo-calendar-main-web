@@ -63,8 +63,8 @@ export type PropertyFlags = {
     inactiveUnitIds?: ReadonlySet<number>;
 };
 /**
- * Counts the units blocked on `date` across every active unit of every active room type, each unit once: out of service
- * (status 004) and blocked (the other block statuses, 002 and 003).
+ * Counts the units blocked on `date` across every active unit of every active, real (not virtual) room type, each unit once:
+ * out of service (status 004) and blocked (the other block statuses, 002 and 003).
  */
 export declare function countBlockedUnits(roomTypes: CalendarDayRoomType[], date: ISODate, flags?: PropertyFlags): Pick<DashboardUnits, 'outOfService' | 'blocked'>;
 /**
@@ -78,6 +78,8 @@ export declare function computeOccupancy(roomTypes: CalendarDayRoomType[], flags
  * and the occupancy of real and virtual room types (see `computeOccupancy`).
  */
 export declare function sumUnits(roomTypes: CalendarDayRoomType[], date: ISODate, flags?: PropertyFlags): DashboardUnits;
+/** Rooms across all bookings whose room type is real, not virtual — flagged `is_virtual` on the room's room type or listed in `flags.virtualIds`. */
+export declare function countRealRooms(bookings: Booking[], flags?: PropertyFlags): number;
 /** Revenue per available room = ADR × occupancy. */
 export declare function computeRevPar(adr: number, occupancyPercent: number): number;
 /**

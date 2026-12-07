@@ -707,7 +707,7 @@ export class IrDateSelect {
                     "references": {
                         "DateChangeEvent": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ui/date-picker/ir-date-select/ir-date-select.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ui/date-picker/ir-date-select/ir-date-select.tsx",
                             "id": "src/components/ui/date-picker/ir-date-select/ir-date-select.tsx::DateChangeEvent"
                         }
                     }

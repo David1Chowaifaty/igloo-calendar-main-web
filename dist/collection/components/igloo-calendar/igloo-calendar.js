@@ -1911,7 +1911,7 @@ export class IglooCalendar {
                     "references": {
                         "CalendarSidebarState": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/igloo-calendar/igloo-calendar.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/igloo-calendar/igloo-calendar.tsx",
                             "id": "src/components/igloo-calendar/igloo-calendar.tsx::CalendarSidebarState"
                         }
                     }

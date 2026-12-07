@@ -2,7 +2,7 @@
 
 var index = require('./index-IDeZZwEK.js');
 var number = require('./number-xBpNWk3H.js');
-var t = require('./t-CqJPQrfm.js');
+var t = require('./t-Bzpk4HGQ.js');
 require('./ir-date-CbkOKs2C.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./language-observer-DKp37LIu.js');

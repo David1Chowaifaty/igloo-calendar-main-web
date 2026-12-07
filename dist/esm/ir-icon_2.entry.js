@@ -11,7 +11,7 @@ const IrIcon = class {
     type = 'button';
     iconClickHandler;
     render() {
-        return (h("button", { key: 'b45d46f184f17a699871cb5f97b4e027d819e1f6', type: this.type, class: "icon-button", onClick: () => this.iconClickHandler.emit() }, h("slot", { key: '33902eb3d5983de7116d4d4d2ddd9cef6cc121ab', name: "icon" })));
+        return (h("button", { key: '642d05ecc497cdd88fd6bbd553f5351728ed2724', type: this.type, class: "icon-button", onClick: () => this.iconClickHandler.emit() }, h("slot", { key: '41ba3256c339436daf89ae03772790bec5778a18', name: "icon" })));
     }
 };
 IrIcon.style = irIconCss();
@@ -38,9 +38,9 @@ const IrTitle = class {
         }
     }
     render() {
-        return (h(Host, { key: 'b3b6650260830b61121a0da9d2b219948ce25c1b' }, h("h4", { key: '3f7eee1e0dc05d5edcaedf27c73bec0d9e3bbe8e', class: "ir-text-start label font-medium-2 py-0 my-0" }, this.label), this.displayContext === 'sidebar' && (h("ir-icon", { key: 'fdb18c96feb5e7357411a7978d655e9a5b29028d', class: 'close', onIconClickHandler: () => {
+        return (h(Host, { key: '134495f0891bce2d117f12c5233c30c8617bafb1' }, h("h4", { key: '2d8b129b328cf2bc93214554ee735b2accc13ec9', class: "ir-text-start label font-medium-2 py-0 my-0" }, this.label), this.displayContext === 'sidebar' && (h("ir-icon", { key: '3cc43b64014d95fcb8306b2233eb7b16ff55d4fb', class: 'close', onIconClickHandler: () => {
                 this.closeSideBar.emit(null);
-            } }, h("svg", { key: '4325f8831607c25adf24207a943fc1fda96b0396', slot: "icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 384 512", height: 20, width: 20 }, h("path", { key: '5f54b31936082a2e2cb79a7ad9087244cac779d6', d: "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" })))), this.displayContext !== 'sidebar' && (h("div", { key: '30b91bcb5b7b7d9b2f0be309c76b008d508c686e', class: 'title-body' }, h("slot", { key: '01fcc9508b15a598adc4512bebcd04acacbd9c6a', name: "title-body" })))));
+            } }, h("svg", { key: '680d4c9cebf0709501a122ab5bd052e4c2c9b581', slot: "icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 384 512", height: 20, width: 20 }, h("path", { key: '69354a29ac045461a7e58b7685ba6a4ca9c8adbf', d: "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" })))), this.displayContext !== 'sidebar' && (h("div", { key: 'e81549de4bd715423c5285dc65ecce1cb8f97ece', class: 'title-body' }, h("slot", { key: '41f54f686fe088d602084034d1d25f3e126d3943', name: "title-body" })))));
     }
     static get watchers() { return {
         "justifyContent": [{

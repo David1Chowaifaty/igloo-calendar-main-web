@@ -1,11 +1,17 @@
 import axios from "axios";
 import Auth from "./Auth";
+import { requestLanguage } from "./language-injector";
 class ApiClient extends Auth {
     baseUrl = 'https://gateway.igloorooms.com/IR';
     static token = '';
     static modifiedBaseUrl = false;
     static isInterceptorAdded = false;
     static isBaseUrlRouterAdded = false;
+    static isLanguageHeaderAdded = false;
+    /**
+     * Header carrying the language the request is sent in. `Accept-Language` is left to the browser.
+     */
+    static LANGUAGE_HEADER = 'Content-Language';
     static IRBE_BASE_URL = 'https://gateway.igloorooms.com/IRBE';
     /** Base URL used for every request when `window.environment === 'alpha'`. */
     static ALPHA_BASE_URL = 'https://gateway.igloorooms.com/IRALPHA';
@@ -19,6 +25,7 @@ class ApiClient extends Auth {
     constructor() {
         super();
         this.addBaseUrlRouter();
+        ApiClient.addLanguageHeader();
         if (ApiClient.modifiedBaseUrl) {
             return;
         }
@@ -40,6 +47,24 @@ class ApiClient extends Auth {
             return config;
         });
         ApiClient.isBaseUrlRouterAdded = true;
+    }
+    /**
+     * Sends the request's language as `Content-Language` on every request, so the header always
+     * agrees with the `language`/`lang` in the body (or query string on GET/HEAD): an explicit one
+     * from a `lang` subtree, else the selected app language the injector fills in. Read per
+     * request, so it follows a language switch. It only sets this header: the payload and
+     * `Accept-Language` are untouched. Needs no ticket, so it is installed with the base URL
+     * router rather than in {@link initialize}.
+     */
+    static addLanguageHeader() {
+        if (ApiClient.isLanguageHeaderAdded) {
+            return;
+        }
+        axios.interceptors.request.use(config => {
+            config.headers[ApiClient.LANGUAGE_HEADER] = requestLanguage(config);
+            return config;
+        });
+        ApiClient.isLanguageHeaderAdded = true;
     }
     /** Read per request so a host page can set `window.environment` after this module loads. */
     static isAlpha() {

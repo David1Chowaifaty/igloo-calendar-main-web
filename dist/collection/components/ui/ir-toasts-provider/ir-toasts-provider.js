@@ -169,7 +169,7 @@ export class IrToastsProvider {
                         },
                         "ToastOptions": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ui/ir-toasts-provider/ir-toasts-provider.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ui/ir-toasts-provider/ir-toasts-provider.tsx",
                             "id": "src/components/ui/ir-toasts-provider/ir-toasts-provider.tsx::ToastOptions"
                         },
                         "HTMLElement": {

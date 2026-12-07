@@ -19,13 +19,13 @@ export declare const AssignUnitParamsSchema: z.ZodObject<{
     check_in?: boolean;
 }>;
 export type AssignUnitParams = z.infer<typeof AssignUnitParamsSchema>;
-export declare const GetAggregatedUnAssignedRoomsByDateRangeParamsSchema: z.ZodObject<{
+export declare const GetAggregatedUnAssignedRoomsByDateRangeParamsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     propertyid: z.ZodNumber;
     from_date: z.ZodEffects<z.ZodString, string, string>;
     to_date: z.ZodEffects<z.ZodString, string, string>;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     from_date?: string;
     to_date?: string;

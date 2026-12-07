@@ -25,15 +25,15 @@ export class IrRoomHeader {
     /** Registration card exists once the guest checked in — and stays printable after check-out. */
     get canPrintRegistrationCard() {
         const code = this.room?.in_out?.code;
-        return code === ROOM_IN_OUT.CHECKIN || code === ROOM_IN_OUT.CHECKOUT;
+        return (code === ROOM_IN_OUT.CHECKIN || code === ROOM_IN_OUT.CHECKOUT) && calendar_data.property.is_frontdesk_enabled;
     }
     render() {
         const canEdit = this.isEditable && (this.hasRoomEdit || this.hasRoomDelete || !!this.unitId);
-        return (h("div", { key: 'e8b83da3942468f431053847814c575b08cbc99a', class: "booking-room__summary-row" }, h("p", { key: '649a63e328b2b701fc93a5f1579e078cfc431765', class: "booking-room__summary-text" }, h("span", { key: 'c74b487a9baffc673f3c2ee23e4efb922b1fa68c', class: "booking-room__summary-highlight" }, this.myRoomTypeFoodCat || '', " "), " ", this.mealCodeName, ' ', this.room.rateplan.is_non_refundable && ` - ${t('Lcz_NonRefundable', { fallback: 'Non-refundable' })}`, ' ', this.isHalfBoard && (h("wa-button", { key: '752f26b58b9b463ed29fa652aec70db31b9db55d', size: "xs", class: "booking-room__meal-report-button", appearance: "filled", variant: this.room?.hb_preference ? 'brand' : 'warning', onClick: () => this.openHbDialog.emit() }, this.room?.hb_preference === HbPreference.Lunch
+        return (h("div", { key: '87ad07e54ac3be84c842f93d64321b246c3e7aed', class: "booking-room__summary-row" }, h("p", { key: 'ac8626843a795750ea50d56e5a353244c65546c5', class: "booking-room__summary-text" }, h("span", { key: '8de586eddfaa0eb06ca3198c5b1b9417b48a7698', class: "booking-room__summary-highlight" }, this.myRoomTypeFoodCat || '', " "), " ", this.mealCodeName, ' ', this.room.rateplan.is_non_refundable && ` - ${t('Lcz_NonRefundable', { fallback: 'Non-refundable' })}`, ' ', this.isHalfBoard && (h("wa-button", { key: '03960e9123b9d63cce83034cc24dcd1b057ff792', size: "xs", class: "booking-room__meal-report-button", appearance: "filled", variant: this.room?.hb_preference ? 'brand' : 'warning', onClick: () => this.openHbDialog.emit() }, this.room?.hb_preference === HbPreference.Lunch
             ? t('Lcz_WithLunch', { fallback: 'With lunch' })
             : this.room?.hb_preference === HbPreference.Dinner
                 ? t('Lcz_WithDinner', { fallback: 'With dinner' })
-                : t('Lcz_ChooseLunchOrDinner', { fallback: 'Choose lunch or dinner' })))), h("div", { key: '949c40d5005a8f4ead35bfc9d6de233b74b31b48', class: "booking-room__price-row" }, h("span", { key: '033ac9b7a51c8012f19b967f77d7e9e8c9fe8d58', class: "booking-room__price" }, formatAmount(this.currency, this.room['gross_total'])), (canEdit || this.canPrintRegistrationCard) && (h("div", { key: 'bf418846aa385c5547b238907118d994a9a36bc6', class: "booking-room__actions" }, h("wa-dropdown", { key: '789a550c100385668d93bab4e7d21a460ff1cd80', "onwa-show": e => {
+                : t('Lcz_ChooseLunchOrDinner', { fallback: 'Choose lunch or dinner' })))), h("div", { key: 'e3177ee0022db65b8c848052569bff19e8f0b2b4', class: "booking-room__price-row" }, h("span", { key: 'b8110571279f33ef2217c8e5ff19bf6229ad99b0', class: "booking-room__price" }, formatAmount(this.currency, this.room['gross_total'])), (canEdit || this.canPrintRegistrationCard) && (h("div", { key: '0e0db05a580fc6e267ca61075af4d00a744ab49d', class: "booking-room__actions" }, h("wa-dropdown", { key: '800264c5429b342867632e6dfb02af1e2a680e04', "onwa-show": e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
             }, "onwa-hide": e => {
@@ -41,10 +41,10 @@ export class IrRoomHeader {
                 e.stopPropagation();
             }, "onwa-select": async (e) => {
                 this.action.emit(e.detail.item.value);
-            } }, h("ir-custom-button", { key: '73e72b00f33b9ee0ec528797cfcf9a6a4aa7ef46', slot: "trigger", size: "s", class: "booking-room__edit-button", appearance: "plain", id: `actions-room-${this.room.identifier}`, iconBtn: true, variant: "neutral", style: { marginBottom: '4px' } }, h("wa-icon", { key: '603256ded976d71ae2b59ab7e4e4e042ccaf190e', style: { fontSize: '1rem' }, label: t('Lcz_Actions', { fallback: 'Actions' }), name: "ellipsis-vertical" })), this.isEditable && this.hasRoomEdit && h("wa-dropdown-item", { key: 'acdbbabf33eaece46ea06e20405ad7dd14793095', value: "edit" }, t('Lcz_EditUnit', { fallback: 'Edit unit' })), this.isEditable && this.hasRoomEdit && h("wa-dropdown-item", { key: '0826fbe4a60c94bc18d143749599545205b5fc97', value: "edit-rates" }, t('Lcz_EditNightlyRates', { fallback: 'Edit Nightly Rates' })), this.isEditable && isAgentMode(this.agent) && this.hasRoomEdit && (h("wa-dropdown-item", { key: 'd886d7c500ebd4eaf947301e7b17412c79f60df5', value: "toggle" }, t('Lcz_ReassignFolioDropdown', {
+            } }, h("ir-custom-button", { key: '261f6f123939390176101858b2349e4996c1f024', slot: "trigger", size: "s", class: "booking-room__edit-button", appearance: "plain", id: `actions-room-${this.room.identifier}`, iconBtn: true, variant: "neutral", style: { marginBottom: '4px' } }, h("wa-icon", { key: '6099e822bfc5cf344ebbb236e6ceea82bb3ea29d', style: { fontSize: '1rem' }, label: t('Lcz_Actions', { fallback: 'Actions' }), name: "ellipsis-vertical" })), this.isEditable && this.hasRoomEdit && h("wa-dropdown-item", { key: 'd5c502aadcdde9075eebf1a808c186cc4ccaaaaa', value: "edit" }, t('Lcz_EditUnit', { fallback: 'Edit unit' })), this.isEditable && this.hasRoomEdit && h("wa-dropdown-item", { key: '45c4c75725ac9932caa5ce59fe2c9364fbe6f007', value: "edit-rates" }, t('Lcz_EditNightlyRates', { fallback: 'Edit Nightly Rates' })), this.isEditable && isAgentMode(this.agent) && this.hasRoomEdit && (h("wa-dropdown-item", { key: 'a1c38146f6e3228abe6d26baa0f8d9be4b33228a', value: "toggle" }, t('Lcz_ReassignFolioDropdown', {
             fallback: 'Re-assign %1 folio',
             params: [this.room.agent ? t('Lcz_GuestLowercase', { fallback: 'guest' }) : t('Lcz_AgentLowercase', { fallback: 'agent' })],
-        }))), this.isEditable && !!this.unitId && (h("wa-dropdown-item", { key: '2404c67d7d794ce8585f197c3308c722226bf5ff', value: "add-extra-service" }, t('Lcz_AddExtraServiceToUnit', { fallback: 'Add extra service to this unit' }))), this.canPrintRegistrationCard && (h("wa-dropdown-item", { key: '1823a8ca875cdf4a4f388f98f893c4ebb09c9c2c', value: "print-registration-card" }, t('Lcz_PrintRegistrationCard', { fallback: 'Print registration card' }))), this.isEditable && this.hasRoomDelete && (h("wa-dropdown-item", { key: '61aa0a45ff6ebabb4609a3c411867a3efbde2aaf', value: "delete", variant: "danger" }, t('Lcz_Delete', { fallback: 'Delete' })))))))));
+        }))), this.isEditable && !!this.unitId && (h("wa-dropdown-item", { key: 'fe57f5fda21493156a41db8dd61e5c6188090d17', value: "add-extra-service" }, t('Lcz_AddExtraServiceToUnit', { fallback: 'Add extra service to this unit' }))), this.canPrintRegistrationCard && (h("wa-dropdown-item", { key: '08811a4ef13fa7188f9d78f392ba291b3823af7a', value: "print-registration-card" }, t('Lcz_PrintRegistrationCard', { fallback: 'Print registration card' }))), this.isEditable && this.hasRoomDelete && (h("wa-dropdown-item", { key: '54edba0c712a0abee621a34511c6ee5a3d48ea71', value: "delete", variant: "danger" }, t('Lcz_Delete', { fallback: 'Delete' })))))))));
     }
     static get is() { return "ir-room-header"; }
     static get encapsulation() { return "scoped"; }
@@ -244,7 +244,7 @@ export class IrRoomHeader {
                     "references": {
                         "IrRoomHeaderAction": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-booking-details/ir-room/ir-room-header/ir-room-header.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-booking-details/ir-room/ir-room-header/ir-room-header.tsx",
                             "id": "src/components/ir-booking-details/ir-room/ir-room-header/ir-room-header.tsx::IrRoomHeaderAction"
                         }
                     }

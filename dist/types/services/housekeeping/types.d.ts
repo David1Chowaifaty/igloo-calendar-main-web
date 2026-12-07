@@ -69,11 +69,11 @@ export type GetHkIssuesParams = {
     unit_id?: number;
     property_id: number;
 };
-export declare const GetExposedHKSetupParamsSchema: z.ZodObject<{
+export declare const GetExposedHKSetupParamsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     property_id: z.ZodNumber;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     property_id?: number;
 }, {

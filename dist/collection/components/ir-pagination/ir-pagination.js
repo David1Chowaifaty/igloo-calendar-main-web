@@ -291,7 +291,7 @@ export class IrPagination {
                     "references": {
                         "PaginationRange": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
                             "id": "src/components/ir-pagination/ir-pagination.tsx::PaginationRange"
                         }
                     }
@@ -405,7 +405,7 @@ export class IrPagination {
                     "references": {
                         "PaginationChangeEvent": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
                             "id": "src/components/ir-pagination/ir-pagination.tsx::PaginationChangeEvent"
                         }
                     }
@@ -426,7 +426,7 @@ export class IrPagination {
                     "references": {
                         "PaginationChangeEvent": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
                             "id": "src/components/ir-pagination/ir-pagination.tsx::PaginationChangeEvent"
                         }
                     }
@@ -447,7 +447,7 @@ export class IrPagination {
                     "references": {
                         "PaginationChangeEvent": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
                             "id": "src/components/ir-pagination/ir-pagination.tsx::PaginationChangeEvent"
                         }
                     }
@@ -468,7 +468,7 @@ export class IrPagination {
                     "references": {
                         "PaginationChangeEvent": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
                             "id": "src/components/ir-pagination/ir-pagination.tsx::PaginationChangeEvent"
                         }
                     }
@@ -489,7 +489,7 @@ export class IrPagination {
                     "references": {
                         "PaginationChangeEvent": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
                             "id": "src/components/ir-pagination/ir-pagination.tsx::PaginationChangeEvent"
                         }
                     }
@@ -510,7 +510,7 @@ export class IrPagination {
                     "references": {
                         "PaginationChangeEvent": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-pagination/ir-pagination.tsx",
                             "id": "src/components/ir-pagination/ir-pagination.tsx::PaginationChangeEvent"
                         }
                     }

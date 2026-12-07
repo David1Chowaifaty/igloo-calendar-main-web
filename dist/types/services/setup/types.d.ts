@@ -313,3 +313,22 @@ export declare const ZDuplicatedSetupEntriesAcrossTablesSchema: z.ZodObject<{
 }>;
 export type Entry = z.infer<typeof ZEntrySchema>;
 export type DuplicatedSetupEntriesAcrossTables = z.infer<typeof ZDuplicatedSetupEntriesAcrossTablesSchema>;
+export declare const ExportSetupEntriesToCSVParamsSchema: z.ZodObject<{
+    language: z.ZodString;
+}, "strip", z.ZodTypeAny, {
+    language?: string;
+}, {
+    language?: string;
+}>;
+export type ExportSetupEntriesToCSVParams = z.infer<typeof ExportSetupEntriesToCSVParamsSchema>;
+export declare const ImportSetupEntriesFromCSVParamsSchema: z.ZodObject<{
+    language: z.ZodString;
+    csv_base64: z.ZodString;
+}, "strip", z.ZodTypeAny, {
+    language?: string;
+    csv_base64?: string;
+}, {
+    language?: string;
+    csv_base64?: string;
+}>;
+export type ImportSetupEntriesFromCSVParams = z.infer<typeof ImportSetupEntriesFromCSVParamsSchema>;

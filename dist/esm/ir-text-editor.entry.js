@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DKZeCK8T.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import { c as commonjsGlobal, g as getDefaultExportFromCjs } from './_commonjsHelpers-BFTU3MAI.js';
 import './locale-scope-Jre4lb6k.js';
 

@@ -1,9 +1,6 @@
-import { Booking, ExposedBookingEvent } from "../../../../models/booking.dto";
+import { ExposedBookingEvent } from "../../../../models/booking.dto";
 export declare class IrEventsLog {
-    bookingNumber: string;
-    booking: Booking;
-    bookingEvents: ExposedBookingEvent[];
-    componentWillLoad(): void;
-    private init;
+    /** Booking events, rendered in the order received. */
+    events: ExposedBookingEvent[];
     render(): any;
 }

@@ -19,7 +19,7 @@ export declare class DashboardService {
     /** Bookings created on `date`. */
     getNewBookings({ property_id, date, language }: DashboardDayParams): Promise<Booking[]>;
     /**
-     * Units (rooms) in bookings made on `date` that still await confirmation.
+     * Units (rooms) of real room types in bookings made on `date` that still await confirmation; virtual room types' rooms aren't counted.
      * Only meaningful when the property's booking criteria list the pending status (001).
      */
     getPendingUnits({ property_id, date, language }: DashboardDayParams): Promise<number>;

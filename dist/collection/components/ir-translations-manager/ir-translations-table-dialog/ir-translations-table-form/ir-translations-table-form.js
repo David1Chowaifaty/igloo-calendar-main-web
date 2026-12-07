@@ -87,7 +87,7 @@ export class IrTranslationsTableForm {
         }
     };
     render() {
-        return (h("form", { key: '8a4885c5e31d9c34cb55184d102e377572c0e9ad', id: this.formId, class: "table-form__body", onSubmit: this.handleSubmit, novalidate: true }, h("ir-input", { key: '9289afc759e1a36651b94f4e9521a0a2b29ea7f0', label: t('Lcz_Name', { fallback: 'Name' }), autocomplete: "off", value: this.name, placeholder: "e.g. Booking emails", "onText-change": e => this.handleNameChange(e.detail), ref: el => (this.nameInputRef = el) }), this.isDuplicateName && (h("p", { key: '3377af330b960dc13944c8a912627d04a8867d08', class: "table-form__error", role: "alert" }, "A table with this name already exists."))));
+        return (h("form", { key: 'a1c5f15aa86c367f70aa61b33376293018c57088', id: this.formId, class: "table-form__body", onSubmit: this.handleSubmit, novalidate: true }, h("ir-input", { key: '8e88dc7e8f4a28e06385b208a2dab068cea237ad', label: t('Lcz_Name', { fallback: 'Name' }), autocomplete: "off", value: this.name, placeholder: "e.g. Booking emails", "onText-change": e => this.handleNameChange(e.detail), ref: el => (this.nameInputRef = el) }), this.isDuplicateName && (h("p", { key: 'b0480829ec80b10c01bf64233ce8564e2f8e5b6a', class: "table-form__error", role: "alert" }, "A table with this name already exists."))));
     }
     static get is() { return "ir-translations-table-form"; }
     static get encapsulation() { return "scoped"; }

@@ -85,7 +85,7 @@ export class IrFiscalDocumentPreview {
                     "references": {
                         "FiscalDocumentPreviewMode": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-fiscal-documents/ir-fiscal-document-preview/ir-fiscal-document-preview.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-fiscal-documents/ir-fiscal-document-preview/ir-fiscal-document-preview.tsx",
                             "id": "src/components/ir-fiscal-documents/ir-fiscal-document-preview/ir-fiscal-document-preview.tsx::FiscalDocumentPreviewMode"
                         }
                     }

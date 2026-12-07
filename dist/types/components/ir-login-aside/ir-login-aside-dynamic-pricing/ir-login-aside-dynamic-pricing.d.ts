@@ -3,8 +3,8 @@ import { Beat } from './dynamic-pricing-story';
 export declare class IrLoginAsideDynamicPricing {
     el: HTMLElement;
     /**
-     * Translated labels from the server, keyed by `Lcz_*`. Any key that's missing (or the whole
-     * object, until it arrives) falls back to the built-in English text.
+     * Translated labels from the host, keyed by `Lcz_*`. The `locales` store wins when it has a
+     * key; a key missing from both (or the whole object, until it arrives) falls back to English.
      */
     localeEntries: TLocaleEntries | null;
     beat: Beat;

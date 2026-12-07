@@ -1,21 +1,22 @@
 import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import { S as SetupService } from './index-BIRpWXgv.js';
-import { g as showToast } from './utils-BBOkGbMg.js';
+import { S as SetupService } from './index-B8i3MY6Z.js';
+import { j as showToast } from './utils-D-dlFcfS.js';
 import { b as buildEditSetupParams } from './setup-mapping-CkK5DDbX.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './utils-BYV2qc6i.js';
-import './IBooking-B4waZCSK.js';
-import './types-CB66a07H.js';
-import './commonSchemas-Cxq3bLiY.js';
-import './locale.controller-Bs0lwnpi.js';
+import './index-DeW5X45W.js';
+import './utils-D0_Gqgyy.js';
+import './IBooking-CTtD1rpE.js';
+import './commonSchemas-D5MFbfV4.js';
+import './locale.controller-f2aHNeZI.js';
 import './locale-scope-Jre4lb6k.js';
+import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
 import './moment-Mki5YqAR.js';
-import './calendar-data-DknGMMFc.js';
-import './booking.dto-DGwE7ON6.js';
-import './type-9FR4Ndkd.js';
+import './calendar-data-DWzivSW-.js';
+import './booking.dto-Ck0tMxK6.js';
+import './type-B558UoTO.js';
 import './ir-date-XXNYhmSL.js';
 import './calendar-dates-D3hVfsrC.js';
 
@@ -101,7 +102,7 @@ const IrTranslationsTableForm = class {
         }
     };
     render() {
-        return (h("form", { key: '8a4885c5e31d9c34cb55184d102e377572c0e9ad', id: this.formId, class: "table-form__body", onSubmit: this.handleSubmit, novalidate: true }, h("ir-input", { key: '9289afc759e1a36651b94f4e9521a0a2b29ea7f0', label: t('Lcz_Name', { fallback: 'Name' }), autocomplete: "off", value: this.name, placeholder: "e.g. Booking emails", "onText-change": e => this.handleNameChange(e.detail), ref: el => (this.nameInputRef = el) }), this.isDuplicateName && (h("p", { key: '3377af330b960dc13944c8a912627d04a8867d08', class: "table-form__error", role: "alert" }, "A table with this name already exists."))));
+        return (h("form", { key: 'a1c5f15aa86c367f70aa61b33376293018c57088', id: this.formId, class: "table-form__body", onSubmit: this.handleSubmit, novalidate: true }, h("ir-input", { key: '8e88dc7e8f4a28e06385b208a2dab068cea237ad', label: t('Lcz_Name', { fallback: 'Name' }), autocomplete: "off", value: this.name, placeholder: "e.g. Booking emails", "onText-change": e => this.handleNameChange(e.detail), ref: el => (this.nameInputRef = el) }), this.isDuplicateName && (h("p", { key: 'b0480829ec80b10c01bf64233ce8564e2f8e5b6a', class: "table-form__error", role: "alert" }, "A table with this name already exists."))));
     }
 };
 IrTranslationsTableForm.style = irTranslationsTableFormCss();

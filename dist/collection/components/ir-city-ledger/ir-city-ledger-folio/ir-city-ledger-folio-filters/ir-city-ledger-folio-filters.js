@@ -47,7 +47,7 @@ export class IrCityLedgerFolioFilters {
         this.emitFilters();
     }
     render() {
-        return (h("form", { key: 'b5fc66de4236d583019a8549e8dfecba9ac2a718', onSubmit: e => {
+        return (h("form", { key: '7ab764c7407a8a794ac534bb7c51af615c8df7a3', onSubmit: e => {
                 e.preventDefault();
                 this.applyFilters.emit({
                     fromDate: this.dates.from?.format('YYYY-MM-DD'),
@@ -55,20 +55,20 @@ export class IrCityLedgerFolioFilters {
                     status: this.statusFilter,
                     search: this.searchQuery,
                 });
-            } }, h("div", { key: 'eace39d2e2d74677d69a94977579f11de11ab186', class: "filters-bar" }, h("ir-validator", { key: '867687b755189838a21bc7af6c0f17b4ad5ab616', value: this.dates?.from?.format('YYYY-MM-DD') || this.dates?.to?.format('YYYY-MM-DD'), schema: z.string().nonempty(), class: "filters-bar__dates" }, h("ir-date-range-filter", { key: '30db82f42004198b342e0bb5012a374824ccc4ba', maxDate: moment().format('YYYY-MM-DD'), class: "filters-bar__date_picker", fromDate: this.dates.from?.format('YYYY-MM-DD') ?? undefined, toDate: this.dates.to?.format('YYYY-MM-DD') ?? undefined, onDatesChanged: e => {
+            } }, h("div", { key: '4fc9bdf66f82dcbd3f9059a0cb5ebfec0d9bfd60', class: "filters-bar" }, h("ir-validator", { key: 'a49b13312237e84054f34d2fba2e7654f38cc46f', value: this.dates?.from?.format('YYYY-MM-DD') || this.dates?.to?.format('YYYY-MM-DD'), schema: z.string().nonempty(), class: "filters-bar__dates" }, h("ir-date-range-filter", { key: '9763e666442faf90216ad88222be1685809312c2', maxDate: moment().format('YYYY-MM-DD'), class: "filters-bar__date_picker", fromDate: this.dates.from?.format('YYYY-MM-DD') ?? undefined, toDate: this.dates.to?.format('YYYY-MM-DD') ?? undefined, onDatesChanged: e => {
                 const { from, to } = e.detail;
                 this.dates = {
                     from: from ? moment(from, 'YYYY-MM-DD') : null,
                     to: to ? moment(to, 'YYYY-MM-DD') : null,
                 };
                 this.emitFilters();
-            } })), h("div", { key: '9bf49948de49a3e1a6290cbb4f58e927c815b94c', class: "filters-bar__search-group" }, h("wa-select", { key: '4b6a993e68c852204fae7aa04c3766a594106401', class: "filters-bar__status-select", value: this.statusFilter, onchange: e => {
+            } })), h("div", { key: 'cbde6ddbca5b062b4695e9b949b1f8690c80fee4', class: "filters-bar__search-group" }, h("wa-select", { key: '215184a2a58728ec1a68bd661dd5e54726731e6c', class: "filters-bar__status-select", value: this.statusFilter, onchange: e => {
                 this.statusFilter = e.target.value?.toString();
                 this.emitFilters();
             }, "onwa-clear": () => {
                 this.statusFilter = 'all';
                 this.emitFilters();
-            }, placeholder: t('Lcz_Status', { fallback: 'Status' }), size: "s", withClear: true }, this.statuses.map(s => (h("wa-option", { value: s.value, label: s.label }, s.label)))), h("ir-input", { key: '8296bde8329459b0f767234789d814f04c083c78', class: "filters-bar__search-input", "onText-change": e => {
+            }, placeholder: t('Lcz_Status', { fallback: 'Status' }), size: "s", withClear: true }, this.statuses.map(s => (h("wa-option", { value: s.value, label: s.label }, s.label)))), h("ir-input", { key: '9b8e74796bd283b65c2b05164daa1d2dae9df9f7', class: "filters-bar__search-input", "onText-change": e => {
                 const wasCleared = this.searchQuery !== '' && e.detail === '';
                 this.searchQuery = e.detail;
                 if (wasCleared) {
@@ -89,7 +89,7 @@ export class IrCityLedgerFolioFilters {
                 toDate: this.dates.to?.format('YYYY-MM-DD'),
                 status: this.statusFilter,
                 search: '',
-            }), value: this.searchQuery, placeholder: t('Lcz_BookingOrDocNumberPlaceholder', { fallback: 'Booking# or doc number' }), withClear: true }, h("wa-icon", { key: 'b1e6b6e8d3f68c9e40d7dccd8225f4547aa26645', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" })), h("ir-custom-button", { key: 'c5f6e221f21c59236f4cbf07fd69c366c42b000d', variant: "neutral", type: "submit", appearance: "outlined" }, h("wa-icon", { key: '576c2531ab1ea3f4cbe5d369d1413d936bfef86f', name: "magnifying-glass" }))), h("div", { key: '8b9bd4353f69a68c333f8c1d2d78727ac91082f9', class: "filters-bar__actions" }, h("ir-custom-button", { key: 'f8f905470082253fef35a16ca35d1d093c95467b', loading: this.isExporting, appearance: "outlined", disabled: !this.dates.from && !this.dates.to, onClickHandler: () => this.exportFolio.emit() }, h("wa-icon", { key: 'bce4429fbda7b3dbed614448eb25e751583fd6de', name: "download", slot: "start" }), h("span", { key: 'd744d4185811f575e9d015097f97b21f3ebb02a3' }, t('Lcz_Export', { fallback: 'Export' }))), h("ir-custom-button", { key: 'f77f01496b27e9f6204001a97a85dec9443a561d', variant: "brand", appearance: "outlined", onClickHandler: () => this.addEntry.emit() }, t('Lcz_AddEntry', { fallback: 'Add Entry' }))))));
+            }), value: this.searchQuery, placeholder: t('Lcz_BookingOrDocNumberPlaceholder', { fallback: 'Booking# or doc number' }), withClear: true }, h("wa-icon", { key: '88b5c0a7a36fb9dba7e2f43830acce6dd25d1808', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" })), h("ir-custom-button", { key: 'f314224626722438f0e189b732b9a0a4866c83a6', variant: "neutral", type: "submit", appearance: "outlined" }, h("wa-icon", { key: '45eb7f4543050ea940a61be8ff86e6fa5585c3d9', name: "magnifying-glass" }))), h("div", { key: '43152562d5de47c0d72de36ee4c133ccecf4c725', class: "filters-bar__actions" }, h("ir-custom-button", { key: '3be1e8bd8e31c536b2b1a274f3266c90d70bb229', loading: this.isExporting, appearance: "outlined", disabled: !this.dates.from && !this.dates.to, onClickHandler: () => this.exportFolio.emit() }, h("wa-icon", { key: 'b9099a32323ce0723ae07ae22399a41fdc93822e', name: "download", slot: "start" }), h("span", { key: 'c188e474dc6fb23043e8f825ba77f6ec599a0b27' }, t('Lcz_Export', { fallback: 'Export' }))), h("ir-custom-button", { key: 'a27561558b6e1a64664ed596644fd38301c82f89', variant: "brand", appearance: "outlined", onClickHandler: () => this.addEntry.emit() }, t('Lcz_AddEntry', { fallback: 'Add Entry' }))))));
     }
     static get is() { return "ir-city-ledger-folio-filters"; }
     static get encapsulation() { return "scoped"; }

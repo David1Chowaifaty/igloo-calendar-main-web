@@ -1,27 +1,28 @@
 import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host } from './index-DKZeCK8T.js';
-import { V as VariationService, b as booking_store, B as BookingService, m as modifyBookingStore, s as setBookingDraft, r as resetBookingStore, c as calculateTotalRooms, a as resetReserved, d as setBookingSelectOptions, e as reserveRooms } from './booking.store-B5MGal6o.js';
-import { S as SetupService } from './index-BIRpWXgv.js';
-import { k as extras, h as handleBodyOverflow, o as getReleaseHoursString } from './utils-BBOkGbMg.js';
+import { V as VariationService, b as booking_store, B as BookingService, m as modifyBookingStore, s as setBookingDraft, r as resetBookingStore, c as calculateTotalRooms, a as resetReserved, d as setBookingSelectOptions, e as reserveRooms } from './booking.store-DshyGEDH.js';
+import { S as SetupService } from './index-B8i3MY6Z.js';
+import { e as extras, l as handleBodyOverflow, g as getReleaseHoursString } from './utils-D-dlFcfS.js';
 import { I as ISO_FORMAT } from './calendar-dates-D3hVfsrC.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { i as isRequestPending } from './ir-interceptor.store-DjDNm9TC.js';
-import { t } from './t-Bvz1wS_D.js';
-import { R as RoomGuestSchema, B as BookingGuestSchema } from './types-CgK3rIGZ.js';
-import { L as LocaleController } from './locale.controller-Bs0lwnpi.js';
+import { t } from './t-kZ3CEDjP.js';
+import { R as RoomGuestSchema, B as BookingGuestSchema } from './types-BY4aJRRa.js';
+import { L as LocaleController } from './locale.controller-f2aHNeZI.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './IBooking-B4waZCSK.js';
-import './types-CB66a07H.js';
-import './booking-BL7IneTY.js';
+import './IBooking-CTtD1rpE.js';
+import './index-DeW5X45W.js';
+import './booking-DWWi0kfr.js';
 import './locale-scope-Jre4lb6k.js';
-import './calendar-data-DknGMMFc.js';
-import './functions-Dr77r0o_.js';
+import './calendar-data-DWzivSW-.js';
+import './functions-B3-8FRNh.js';
 import './ir-date-XXNYhmSL.js';
 import './language-observer-CHgzsZkY.js';
-import './commonSchemas-Cxq3bLiY.js';
-import './utils-BYV2qc6i.js';
-import './booking.dto-DGwE7ON6.js';
-import './type-9FR4Ndkd.js';
+import './commonSchemas-D5MFbfV4.js';
+import './utils-D0_Gqgyy.js';
+import './booking.dto-Ck0tMxK6.js';
+import './type-B558UoTO.js';
+import './language-injector-CNdaG-6c.js';
 
 class IglBookPropertyService {
     hasUnderscore(str) {

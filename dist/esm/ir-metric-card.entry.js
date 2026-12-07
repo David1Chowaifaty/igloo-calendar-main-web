@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
 import { d as formatPercent, c as formatNumber } from './number-B8waOzTO.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import './ir-date-XXNYhmSL.js';
 import './locale-scope-Jre4lb6k.js';
 import './language-observer-CHgzsZkY.js';

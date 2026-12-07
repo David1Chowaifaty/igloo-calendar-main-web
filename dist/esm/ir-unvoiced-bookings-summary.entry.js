@@ -7,7 +7,7 @@ const IrUnvoicedBookingsSummary = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: '100cb705df76772ac03c15a75e468c0d352a2369' }, h("slot", { key: 'feb39ef6c6322dc183c24eca792b7364538d040f' })));
+        return (h(Host, { key: '44a829d319df72eea8beec980babf659086f4232' }, h("slot", { key: '63ba4e59e779c12500077d3bcd3c574484f70786' })));
     }
 };
 IrUnvoicedBookingsSummary.style = irUnvoicedBookingsSummaryCss();

@@ -148,7 +148,7 @@ export class IrBookedByCell {
                     "references": {
                         "BookedByCellGuest": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/table-cells/booking/ir-booked-by-cell/ir-booked-by-cell.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/table-cells/booking/ir-booked-by-cell/ir-booked-by-cell.tsx",
                             "id": "src/components/table-cells/booking/ir-booked-by-cell/ir-booked-by-cell.tsx::BookedByCellGuest"
                         }
                     }

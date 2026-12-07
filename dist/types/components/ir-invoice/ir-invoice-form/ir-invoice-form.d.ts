@@ -139,6 +139,11 @@ export declare class IrInvoiceForm {
      */
     private applyDefaultSelections;
     /**
+     * The keys of every booking entity the form renders a checkbox for. Mirrors the lookups in
+     * `renderRooms`, `renderPickup`, the extra-services list and `renderPaymentItems`.
+     */
+    private getDisplayedKeys;
+    /**
      * Resolves the correct checkbox key to use for a given invoiceable item.
      */
     private getSelectableKey;
@@ -198,9 +203,16 @@ export declare class IrInvoiceForm {
      */
     private renderPickup;
     /**
-     * Renders the cancellation penalty checkbox when the booking contains one.
+     * Payment types that are invoiced as their own line, with the label each row shows.
      */
-    private renderCancellationPenalty;
+    private paymentLabel;
+    /**
+     * Renders a checkbox for every invoiceable booking payment (cancellation penalty, discount, …).
+     * Credits (`operation === 'CR'`) are shown as negative because they reduce the invoice total;
+     * the API returns them as positive amounts.
+     */
+    private renderPaymentItems;
+    private renderPaymentItem;
     private category;
     private categoryLabel;
     private description;

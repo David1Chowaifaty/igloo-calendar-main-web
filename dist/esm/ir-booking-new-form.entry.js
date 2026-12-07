@@ -1,5 +1,5 @@
 import { r as registerInstance, h, H as Host } from './index-DKZeCK8T.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import { t as todayISO, a as addDaysISO } from './calendar-dates-D3hVfsrC.js';
 import './locale-scope-Jre4lb6k.js';
 import './moment-Mki5YqAR.js';
@@ -39,9 +39,9 @@ const IrBookingNewForm = class {
         };
     }
     render() {
-        return (h(Host, { key: 'e62522217d3d6676e345532760e4897523933a7c', lang: this.language || undefined }, h("div", { key: 'd613a3779f4d18023a03291dc3a3d6938a94a43b', onClick: () => {
+        return (h(Host, { key: '4f4ad574fcebea6310e9a89a38012907f04303bc', lang: this.language || undefined }, h("div", { key: '6280c5e18419cb4ccd2801aad12b990c15680ed1', onClick: () => {
                 this.handleTriggerClicked();
-            } }, h("slot", { key: 'afc2cf1da5945ef8eda1e72ebeb2aa71aa44b047', name: "trigger" }, h("ir-custom-button", { key: 'd14877b88023bd461a0470f8d4fd8226bc745fb6', appearance: "plain", variant: "brand" }, h("wa-icon", { key: '964461d48e7ceeba785c37cb3947793f9eb8779a', name: "circle-plus", style: { fontSize: '1.2rem' } })))), h("ir-booking-editor-drawer", { key: 'e7174123d18195287a866cd0bd5e8ca95428bd98', onBookingEditorClosed: e => {
+            } }, h("slot", { key: 'b015371d2afb6189ca1e386380412fc5d1ceda47', name: "trigger" }, h("ir-custom-button", { key: 'ca5e50460d4778e0b8b8043853ad733a786e6d1f', appearance: "plain", variant: "brand" }, h("wa-icon", { key: '2e98dee22bccb4cadaf6a6edf082d76df79c26b6', name: "circle-plus", style: { fontSize: '1.2rem' } })))), h("ir-booking-editor-drawer", { key: '824e28558a94adb098d1d7463b90200350f4a864', onBookingEditorClosed: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.bookingItem = null;

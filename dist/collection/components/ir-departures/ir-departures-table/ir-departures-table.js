@@ -160,7 +160,7 @@ export class IrDeparturesTable {
                     "references": {
                         "CheckoutRoomEvent": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-departures/ir-departures-table/ir-departures-table.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-departures/ir-departures-table/ir-departures-table.tsx",
                             "id": "src/components/ir-departures/ir-departures-table/ir-departures-table.tsx::CheckoutRoomEvent"
                         }
                     }

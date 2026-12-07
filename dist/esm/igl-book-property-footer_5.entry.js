@@ -1,29 +1,30 @@
 import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host } from './index-DKZeCK8T.js';
-import { c as calendar_data } from './calendar-data-DknGMMFc.js';
+import { c as calendar_data } from './calendar-data-DWzivSW-.js';
 import { t as todayISO } from './calendar-dates-D3hVfsrC.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { i as isRequestPending } from './ir-interceptor.store-DjDNm9TC.js';
-import { B as BookingService, b as booking_store, s as setBookingDraft, m as modifyBookingStore, f as setBookedByGuestManualEditState } from './booking.store-B5MGal6o.js';
-import { g as showToast, v as validateEmail } from './utils-BBOkGbMg.js';
+import { B as BookingService, b as booking_store, s as setBookingDraft, m as modifyBookingStore, f as setBookedByGuestManualEditState } from './booking.store-DshyGEDH.js';
+import { l as libExports } from './index-DeW5X45W.js';
+import { j as showToast, v as validateEmail } from './utils-D-dlFcfS.js';
 import { f as formatDate } from './ir-date-XXNYhmSL.js';
 import { a as formatBookingNumber, b as formatCount, f as formatAmount } from './number-B8waOzTO.js';
-import { n as numberType, s as stringType } from './types-CB66a07H.js';
-import './booking.dto-DGwE7ON6.js';
+import './booking.dto-Ck0tMxK6.js';
 import './locale-scope-Jre4lb6k.js';
 import { I as IMask } from './index-BA2Li5R1.js';
-import { B as BookingGuestSchema } from './types-CgK3rIGZ.js';
-import { d as getSetupEntryLabel } from './utils-BYV2qc6i.js';
+import { B as BookingGuestSchema } from './types-BY4aJRRa.js';
+import { e as getSetupEntryLabel } from './utils-D0_Gqgyy.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './IBooking-B4waZCSK.js';
-import './booking-BL7IneTY.js';
-import './functions-Dr77r0o_.js';
-import './commonSchemas-Cxq3bLiY.js';
-import './locale.controller-Bs0lwnpi.js';
+import './IBooking-CTtD1rpE.js';
+import './booking-DWWi0kfr.js';
+import './functions-B3-8FRNh.js';
+import './commonSchemas-D5MFbfV4.js';
+import './locale.controller-f2aHNeZI.js';
+import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
-import './type-9FR4Ndkd.js';
+import './type-B558UoTO.js';
 
 const iglBookPropertyFooterCss = () => `.sc-igl-book-property-footer-h{width:100% !important;background:#000}`;
 
@@ -177,7 +178,7 @@ const IglBookPropertyHeader = class {
     }
     getAdultChildConstraints() {
         const { adults, children } = booking_store.bookingDraft.occupancy;
-        return (h(Fragment, null, h("ir-validator", { value: adults, schema: numberType().min(1), autovalidate: this.autoValidate }, h("wa-select", { class: "fd-book-property__adults-select", "onwa-hide": e => {
+        return (h(Fragment, null, h("ir-validator", { value: adults, schema: libExports.z.number().min(1), autovalidate: this.autoValidate }, h("wa-select", { class: "fd-book-property__adults-select", "onwa-hide": e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
             }, onchange: e => {
@@ -662,7 +663,7 @@ const IglPropertyBookedBy = class {
                     return;
                 }
                 if (this.guests.length === 0) {
-                    if (stringType().email().safeParse(email).success) {
+                    if (libExports.z.string().email().safeParse(email).success) {
                         this.bookedByData = {
                             ...this.bookedByData,
                             email,

@@ -290,7 +290,7 @@ export class IrDropdown {
                     "references": {
                         "DropdownItem": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ui/ir-dropdown/ir-dropdown.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ui/ir-dropdown/ir-dropdown.tsx",
                             "id": "src/components/ui/ir-dropdown/ir-dropdown.tsx::DropdownItem"
                         }
                     }
@@ -373,7 +373,7 @@ export class IrDropdown {
                     "references": {
                         "DropdownItem": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ui/ir-dropdown/ir-dropdown.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ui/ir-dropdown/ir-dropdown.tsx",
                             "id": "src/components/ui/ir-dropdown/ir-dropdown.tsx::DropdownItem"
                         }
                     }

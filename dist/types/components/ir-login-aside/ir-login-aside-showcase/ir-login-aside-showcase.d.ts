@@ -1,6 +1,6 @@
 import type { TLocaleEntries } from "../../../stores/locales.store";
 export declare class IrLoginAsideShowcase {
-    /** Server-provided `Lcz_*` translations, passed through to the slides. */
+    /** Host-provided `Lcz_*` translations, passed through to the slides. The `locales` store wins when it has a key. */
     localeEntries: TLocaleEntries | null;
     /** Index into `SLIDES` of the slide on show. */
     active: number;

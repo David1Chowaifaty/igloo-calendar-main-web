@@ -1,28 +1,29 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var index$1 = require('./index-9D7XLiv8.js');
-var t = require('./t-CqJPQrfm.js');
-var room_service = require('./room.service-48-OJVIL.js');
-var index$2 = require('./index-CIgXktVB.js');
+var index$1 = require('./index-BP8L-27U.js');
+var t = require('./t-Bzpk4HGQ.js');
+var room_service = require('./room.service-Ddp5Izem.js');
+var index$2 = require('./index-mHK9qEEm.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
 var irInterceptor_store = require('./ir-interceptor.store-GIfc0Pi9.js');
-var utils = require('./utils-BJ6tgqps.js');
+var utils = require('./utils-Cb9i1VIS.js');
 var number = require('./number-xBpNWk3H.js');
-var utils$1 = require('./utils-BwXEit5a.js');
-require('./types-BVJQZ50e.js');
+var utils$1 = require('./utils-CUpSolTL.js');
+require('./index-CLqkDPTC.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
-require('./commonSchemas-kIlurDum.js');
-require('./locale.controller-BE9t6L_N.js');
+require('./commonSchemas-C9ysfI69.js');
+require('./locale.controller-B7kOTUre.js');
+require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
-require('./booking.dto-CMx8s-oW.js');
-require('./type-DxODN41W.js');
+require('./booking.dto-CoE7ybFw.js');
+require('./type-CGs9vIqN.js');
 require('./ir-date-CbkOKs2C.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./IBooking-hDE_y33g.js');
+require('./IBooking-BT0vyd3Z.js');
 
 const irHkDeleteDialogCss = () => `:host{display:contents}.delete-modal__description{margin:0;font-size:var(--wa-font-size-m);color:var(--wa-color-text-quiet);line-height:var(--wa-line-height-normal)}.delete-modal__footer{display:flex;justify-content:flex-end;gap:0.5rem}`;
 
@@ -153,12 +154,12 @@ const IrHkOperationsCard = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '93cfaecf2f938f13d57e29b0d993afa7e1d82545' }, index.h("wa-card", { key: 'cb443dbcf45a1f70d4177897a22d3b9496f5a51b', appearance: "plain", class: "hk-operation__card" }, index.h("div", { key: '045bedd8763860388aa7d80c48b65f2a3340084b', slot: "header" }, index.h("span", { key: '336c8ed1b6f6c006c5096db6080e85c2d985ae84', class: "ops-header__title" }, t.t('Lcz_OperationsSettings', { fallback: 'Operations Settings' }))), index.h("div", { key: 'f06de844b2d56cf24271ba65243b91b7b5c77088', class: "ops-settings" }, index.h("div", { key: 'c2476a45f383817fb2529324e0962f6b77104359', class: "ops-setting-item" }, index.h("div", { key: '1ec9b9c3aab4d5ac775655f1ad6da696da6a167f', class: "ops-setting-item__info" }, index.h("span", { key: '62f739d810b949723d57556818842060382711cf', class: "ops-setting-item__title" }, t.t('Lcz_AutomaticCheckInCheckout', { fallback: 'Automatic Check-in & Check-out' })), index.h("span", { key: '24b0452d8ad57c17a74fd67dd17d58240d12fa74', class: "ops-setting-item__subtitle" }, t.t('Lcz_ProcessGuestsAutomaticallyBasedOnPropertyRules', { fallback: 'Process guests automatically based on property rules' }))), index.h("div", { key: 'a2bfd45dd58b1b77f312b847b78cf799a81b58e9', class: "ops-setting-item__controls" }, index.h("wa-select", { key: '4eed5e6e7951319157feffefeaeca1771102d82d', size: "s", style: { minWidth: '260px' }, value: calendarData.calendar_data.is_automatic_check_in_out ? 'auto' : 'manual', defaultValue: calendarData.calendar_data.is_automatic_check_in_out ? 'auto' : 'manual', onchange: (e) => this.saveAutomaticCheckInCheckout(e) }, index.h("wa-option", { key: 'b4bb5bdf98acad1e80cf596e4e4dfcec544d3f8a', value: "auto" }, t.t('Lcz_YesAsPerPropertyPolicy', { fallback: 'Yes, as per the property policy.' })), index.h("wa-option", { key: '7134a844f8da7b56441a1984cf7a8dd23c52447c', value: "manual" }, t.t('Lcz_NoIWillDoItManually', { fallback: 'No, I will do it manually.' })))))), index.h("div", { key: '4db7e1f785d70c53e246672e0aa74fabddb6cdf9', class: "ops-tasks__header" }, index.h("p", { key: '5dba3880ba118f9dffcf13ad1f5576d424d230d1', class: "ops-tasks__title" }, t.t('Lcz_RecurringTasks', { fallback: 'Recurring Tasks' })), index.h("p", { key: 'e5e4f78a089126c2507a88e56693cd71fa33049a', class: "ops-tasks__subtitle" }, t.t('Lcz_DefineYourHousekeepingTasksAndFrequency', { fallback: 'Define your housekeeping tasks and frequency' }))), index.h("div", { key: '18c1bacb586e4dead3b1f71752aa07cb70033814', class: "ops-tasks__list" }, index.h("div", { key: '21732ef66c447106e82436ed7600e81d43026400', class: "ops-task-row ops-task-row--locked" }, index.h("wa-badge", { key: 'b19cb11fb5848a4d88bdf60a80989414e6047faa', variant: "danger", appearance: "filled" }, t.t('Lcz_CleaningAbbreviation', { fallback: 'CL' })), index.h("span", { key: '3d887623280aeef6759d95e8cfa517042b4544f0', class: "ops-task-locked-label" }, t.t('Lcz_Cleaning', { fallback: 'Cleaning' })), index.h("wa-select", { key: '377a0844ed0cce631c8a0ad881f3602c35b22ec0', class: "ops-task-select", size: "s", value: this.selectedCleaningFrequency, defaultValue: this.selectedCleaningFrequency, onchange: (e) => {
+        return (index.h(index.Host, { key: '0fcca92bdbfbe707e2f51906438eb8cedc330bf7' }, index.h("wa-card", { key: '5f276535d251ed96c1c2160d140e77603edcedd7', appearance: "plain", class: "hk-operation__card" }, index.h("div", { key: '975f48f81cb937cac224e9a63935909625e784bb', slot: "header" }, index.h("span", { key: 'cf312f07660a1a33d4fb7bb870e89567a71f918a', class: "ops-header__title" }, t.t('Lcz_OperationsSettings', { fallback: 'Operations Settings' }))), index.h("div", { key: '06ac68f068d7d37a93d7fa35d48f1b41f1432783', class: "ops-settings" }, index.h("div", { key: '5a4286620cf7dea73fce744596f078dafcbb0fd6', class: "ops-setting-item" }, index.h("div", { key: 'af18911f6c387d4d0e851a33ca9cf2486105d5ad', class: "ops-setting-item__info" }, index.h("span", { key: '796781d660859ca3eb25920333b9314041276edf', class: "ops-setting-item__title" }, t.t('Lcz_AutomaticCheckInCheckout', { fallback: 'Automatic Check-in & Check-out' })), index.h("span", { key: '10a05c6517479e2d63270ec31628afb261b4c964', class: "ops-setting-item__subtitle" }, t.t('Lcz_ProcessGuestsAutomaticallyBasedOnPropertyRules', { fallback: 'Process guests automatically based on property rules' }))), index.h("div", { key: 'fe0679a377d5271877f479d785322df380436382', class: "ops-setting-item__controls" }, index.h("wa-select", { key: 'ead0c02ce41b8f84fa2a314b6ec8170904144178', size: "s", style: { minWidth: '260px' }, value: calendarData.calendar_data.is_automatic_check_in_out ? 'auto' : 'manual', defaultValue: calendarData.calendar_data.is_automatic_check_in_out ? 'auto' : 'manual', onchange: (e) => this.saveAutomaticCheckInCheckout(e) }, index.h("wa-option", { key: 'c837cf9df094e518ecdc886bf2ca7284763b9d2a', value: "auto" }, t.t('Lcz_YesAsPerPropertyPolicy', { fallback: 'Yes, as per the property policy.' })), index.h("wa-option", { key: 'b5d486b6daa738cf6d7c88388425e5b23a29f150', value: "manual" }, t.t('Lcz_NoIWillDoItManually', { fallback: 'No, I will do it manually.' })))))), index.h("div", { key: 'd2d12b3afd40bf5320dfd07b22ede7d7a14b7c0b', class: "ops-tasks__header" }, index.h("p", { key: '2e8187cc9cbb69cde0c6d876a79d3ca53f40c902', class: "ops-tasks__title" }, t.t('Lcz_RecurringTasks', { fallback: 'Recurring Tasks' })), index.h("p", { key: 'b30486fdb2ffbbeb7a8f40f3f9a600405ed0d55a', class: "ops-tasks__subtitle" }, t.t('Lcz_DefineYourHousekeepingTasksAndFrequency', { fallback: 'Define your housekeeping tasks and frequency' }))), index.h("div", { key: '07aec89db6246226c8c5df028710e7543fd051db', class: "ops-tasks__list" }, index.h("div", { key: '752b88380e14afcc0309def156426dd505d316ea', class: "ops-task-row ops-task-row--locked" }, index.h("wa-badge", { key: 'f296764279fa3303dccdcb8db7c6bba0b5edbbec', variant: "danger", appearance: "filled" }, t.t('Lcz_CleaningAbbreviation', { fallback: 'CL' })), index.h("span", { key: '6a1352f60860beb75f6b82f88dc11f9bf34ee0c3', class: "ops-task-locked-label" }, t.t('Lcz_Cleaning', { fallback: 'Cleaning' })), index.h("wa-select", { key: '89cbdb985780ac2684243dea76482433e6ccea4b', class: "ops-task-select", size: "s", value: this.selectedCleaningFrequency, defaultValue: this.selectedCleaningFrequency, onchange: (e) => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.selectedCleaningFrequency = e.target.value;
                 this.dialog.openModal();
-            } }, index$1.housekeeping_store?.hk_criteria?.cleaning_frequencies.map(v => (index.h("wa-option", { key: v.code, value: v.code }, v.description)))), index.h("span", { key: 'a70309fbab2cea67402f746a21af13fe26bbacbd' })), this.hkTasks.map((task, i) => (index.h("div", { key: i, class: "ops-task-row" }, index.h("wa-badge", { variant: i === 0 ? 'success' : 'brand', appearance: "filled" }, t.t('Lcz_TaskAbbreviation', { fallback: 'T%1', params: [number.formatCount(i + 1)] })), index.h("ir-input", { class: "ops-task-input", size: "s", placeholder: i === 0 ? t.t('Lcz_ChangeSheetsPlaceholder', { fallback: 'Change sheets, ...' }) : t.t('Lcz_AmenitiesRefillPlaceholder', { fallback: 'Amenities refill, ...' }), maxlength: 30, value: task.name, onChange: (e) => {
+            } }, index$1.housekeeping_store?.hk_criteria?.cleaning_frequencies.map(v => (index.h("wa-option", { key: v.code, value: v.code }, v.description)))), index.h("span", { key: 'a5f102bfb62499d51ee0d5bfc8a79cca329bee57' })), this.hkTasks.map((task, i) => (index.h("div", { key: i, class: "ops-task-row" }, index.h("wa-badge", { variant: i === 0 ? 'success' : 'brand', appearance: "filled" }, t.t('Lcz_TaskAbbreviation', { fallback: 'T%1', params: [number.formatCount(i + 1)] })), index.h("ir-input", { class: "ops-task-input", size: "s", placeholder: i === 0 ? t.t('Lcz_ChangeSheetsPlaceholder', { fallback: 'Change sheets, ...' }) : t.t('Lcz_AmenitiesRefillPlaceholder', { fallback: 'Amenities refill, ...' }), maxlength: 30, value: task.name, onChange: (e) => {
                 const updated = [...this.hkTasks];
                 updated[i] = { ...updated[i], name: e.target.value };
                 this.hkTasks = updated;
@@ -173,10 +174,10 @@ const IrHkOperationsCard = class {
                 updated[i] = { name: '', frequency: '' };
                 this.hkTasks = updated;
                 this.saveHkTasks();
-            } })))))), index.h("ir-dialog", { key: '6c26b5c438b3c84f8ca56be70ed7892f9d404379', ref: el => (this.dialog = el), label: t.t('Lcz_Confirmation', { fallback: 'Confirmation' }), lightDismiss: false }, index.h("span", { key: '2670295b72ffe6224348a3856aec571e0de40c6b' }, t.t('Lcz_RescheduleCleaningTasksConfirmation', { fallback: 'This action will reschedule all cleaning tasks. Do you want to continue?' })), index.h("div", { key: '96cc5bb123d5857f3e7b8082965b3fa540818400', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: '79ca07e5e85e4f0d21551f603744047316a6db72', size: "m", appearance: "filled", variant: "neutral", onClickHandler: () => {
+            } })))))), index.h("ir-dialog", { key: 'abb148f925f83aeb7f1787a0db57399d6efe0b64', ref: el => (this.dialog = el), label: t.t('Lcz_Confirmation', { fallback: 'Confirmation' }), lightDismiss: false }, index.h("span", { key: 'e467f00764701ae3c40743e64fa261807452377a' }, t.t('Lcz_RescheduleCleaningTasksConfirmation', { fallback: 'This action will reschedule all cleaning tasks. Do you want to continue?' })), index.h("div", { key: 'ccf74d632b9152479546bd0d7f443d0d8c3d9671', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: 'd264edc5d266838cc6fc702310707346e3481a60', size: "m", appearance: "filled", variant: "neutral", onClickHandler: () => {
                 this.selectedCleaningFrequency = (calendarData.calendar_data.cleaning_frequency ?? index$1.housekeeping_store?.hk_criteria?.cleaning_frequencies?.[0])?.code ?? null;
                 this.dialog.closeModal();
-            } }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: 'caefb18f55a02a3d773620ca820e10065797353a', size: "m", appearance: "filled", variant: "brand", loading: irInterceptor_store.isRequestPending('/Set_Exposed_Cleaning_Frequency'), onClickHandler: () => this.saveCleaningFrequency() }, t.t('Lcz_Confirm', { fallback: 'Confirm' }))))));
+            } }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: 'cc45eb7f21760fa4552a0d0fcea464190e41a7e1', size: "m", appearance: "filled", variant: "brand", loading: irInterceptor_store.isRequestPending('/Set_Exposed_Cleaning_Frequency'), onClickHandler: () => this.saveCleaningFrequency() }, t.t('Lcz_Confirm', { fallback: 'Confirm' }))))));
     }
 };
 IrHkOperationsCard.style = irHkOperationsCardCss();
@@ -355,7 +356,7 @@ const IrHkUnassignedUnits = class {
         });
     }
     render() {
-        return (index.h("div", { key: 'b109f9a8b82ca5892a3f951561ebf33712f2cb87', class: "sheet-container" }, index.h("ir-title", { key: '1dff8aa545950696bedbf7d796ff5154ad05f1fe', class: "title sheet-header px-1", displayContext: "sidebar", label: !this.user ? t.t('Lcz_AssingnUnitsTypo', { fallback: 'Assingn Units' }) : `${t.t('Lcz_AssignmentForUser', { fallback: 'Assignment for' })} ${this.user.name}` }), index.h("section", { key: 'e51da5c2a737d3b358a7cb8b4045fb7fe9b6b324', class: "px-1 sheet-body" }, index.h("table", { key: '209970e1267a6693b7563064ac8c3ea3d089e639' }, index.h("thead", { key: 'a42a4e1c06d4eec70469e1b7f471f3db5d43e14e' }, index.h("th", { key: 'fc9a2a8f30af35ffa8788bc8257978a6a07adc1f', class: "sr-only" }, t.t('Lcz_RoomName', { fallback: 'room name' })), index.h("th", { key: 'd9a17e31cc5ff018793f5f0832ca09c0a7a6bd74', class: "sr-only" }, t.t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), index.h("th", { key: '37f955cec6adf29cace2f78e35e5cc6af27a4589', class: "sr-only" }, t.t('Lcz_Actions', { fallback: 'Actions' }))), index.h("tbody", { key: '20ddfdd967b38d22dcec268dcc5e77363f8f47fc' }, this.renderRooms()))), index.h("div", { key: '02e0ffdec536ff2454cb8041f343bfaaa054a064', class: "sheet-footer" }, index.h("ir-button", { key: '313776ce98b860baf042a9a94be04f07cfe37a2a', onClickHandler: () => this.closeSideBar.emit(null), class: "flex-fill", btn_styles: "w-100 justify-content-center align-items-center", btn_color: "secondary", text: t.t('Lcz_Cancel', { fallback: 'Cancel' }) }), index.h("ir-button", { key: 'b3d85468c2ffa82306bf96b77946ab7101c0eab5', isLoading: irInterceptor_store.isRequestPending('/Manage_Exposed_Assigned_Unit_To_HKM'), onClickHandler: this.assignUnits.bind(this), class: "flex-fill", btn_styles: "w-100  justify-content-center align-items-center", text: t.t('Lcz_Confirm', { fallback: 'Confirm' }) }))));
+        return (index.h("div", { key: '9ec84c0ab4e713c6e410276af4a0216fd63ee141', class: "sheet-container" }, index.h("ir-title", { key: 'b7e7d3f6c709910e0802c002df2373c4fa1cb6e2', class: "title sheet-header px-1", displayContext: "sidebar", label: !this.user ? t.t('Lcz_AssingnUnitsTypo', { fallback: 'Assingn Units' }) : `${t.t('Lcz_AssignmentForUser', { fallback: 'Assignment for' })} ${this.user.name}` }), index.h("section", { key: '97af7e4dcb839b59aa3c84d0fccf524822cb5f5e', class: "px-1 sheet-body" }, index.h("table", { key: '208c5b27a26a7b46ea33490f25ed94811922c5fc' }, index.h("thead", { key: 'c0d65204813daaf79d3c294668b62fb938c53180' }, index.h("th", { key: 'dd1bb6babea727bf6518acdf203fdaefb910662d', class: "sr-only" }, t.t('Lcz_RoomName', { fallback: 'room name' })), index.h("th", { key: 'e1c4c2f0dab12fe393a67d2cb3707f40806e9526', class: "sr-only" }, t.t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), index.h("th", { key: '0997501312ec835d0def5e5b171d59bef0a5c175', class: "sr-only" }, t.t('Lcz_Actions', { fallback: 'Actions' }))), index.h("tbody", { key: 'd9109c18b9b21a9f43bf28ce7f388522a0c42b3d' }, this.renderRooms()))), index.h("div", { key: 'e80aa34c3a94a15db71f860380b9d24cf57dfb02', class: "sheet-footer" }, index.h("ir-button", { key: '91c75594d07cdaa9aec8b3680566a6bc80996711', onClickHandler: () => this.closeSideBar.emit(null), class: "flex-fill", btn_styles: "w-100 justify-content-center align-items-center", btn_color: "secondary", text: t.t('Lcz_Cancel', { fallback: 'Cancel' }) }), index.h("ir-button", { key: '398e298b5d112466296cb86138bff5125b9dc549', isLoading: irInterceptor_store.isRequestPending('/Manage_Exposed_Assigned_Unit_To_HKM'), onClickHandler: this.assignUnits.bind(this), class: "flex-fill", btn_styles: "w-100  justify-content-center align-items-center", text: t.t('Lcz_Confirm', { fallback: 'Confirm' }) }))));
     }
 };
 IrHkUnassignedUnits.style = irHkUnassignedUnitsCss() + sheetCss();
@@ -372,13 +373,13 @@ const IrHkUnassignedUnitsDrawer = class {
     closeSideBar;
     formId = 'hk-unassigned-units-drawer-form';
     render() {
-        return (index.h("ir-drawer", { key: 'e5f2cff137a181ec774af766fe3216b873f231c4', label: !this.user
+        return (index.h("ir-drawer", { key: '920a605271613b6086699cbd016b06eba271e55d', label: !this.user
                 ? t.t('Lcz_AssingnUnitsTypo', { fallback: 'Assingn Units' })
                 : `${t.t('Lcz_AssignmentForUser', { fallback: 'Assignment for' })} ${this.user.name}`, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeSideBar.emit(null);
-            }, style: { '--ir-drawer-width': 'max-content' }, open: this.open }, this.open && index.h("ir-hk-unassigned-units-drawer-form", { key: 'd5f0cb053159055bf1a6d25eda20290e6f329dcd', formId: this.formId, user: this.user }), index.h("div", { key: '0a38c99a1bf096beadab221aeab4ee1165e8f10e', slot: "footer", class: "ir__drawer-footer" }, index.h("ir-custom-button", { key: '584c2030b999c556d64d92cac9424b79fa1166aa', "data-drawer": "close", variant: "neutral", size: "m", appearance: "filled" }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '5cb4714f1481a158397efa12fd04e89dcb77e910', loading: irInterceptor_store.isRequestPending('/Manage_Exposed_Assigned_Unit_To_HKM'), variant: "brand", type: "submit", form: this.formId, appearance: "accent", size: "m" }, t.t('Lcz_Save', { fallback: 'Save' })))));
+            }, style: { '--ir-drawer-width': 'max-content' }, open: this.open }, this.open && index.h("ir-hk-unassigned-units-drawer-form", { key: 'f9ed88c029ad50ce09e14d4f081f92863abbcbd1', formId: this.formId, user: this.user }), index.h("div", { key: 'b99ee284967cb13dba16cbec20c88b4fc99b928b', slot: "footer", class: "ir__drawer-footer" }, index.h("ir-custom-button", { key: '1dc456da2761ee28db39e3ef953a6cf055aba360', "data-drawer": "close", variant: "neutral", size: "m", appearance: "filled" }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: 'b95b2b34accb52b72ca7ddd5665f3ce4eea059ee', loading: irInterceptor_store.isRequestPending('/Manage_Exposed_Assigned_Unit_To_HKM'), variant: "brand", type: "submit", form: this.formId, appearance: "accent", size: "m" }, t.t('Lcz_Save', { fallback: 'Save' })))));
     }
 };
 IrHkUnassignedUnitsDrawer.style = irHkUnassignedUnitsDrawerCss();
@@ -397,13 +398,13 @@ const IrHkUserDrawer = class {
     closeSideBar;
     formId = 'hk-user-drawer-form';
     render() {
-        return (index.h("ir-drawer", { key: 'eece2fae99050ca619d31f96efc6c839a848d490', open: this.open, onDrawerHide: () => {
+        return (index.h("ir-drawer", { key: 'd844e0145cbe1f7ce8c736d03857d72e9b7c782e', open: this.open, onDrawerHide: () => {
                 this.closeSideBar.emit(null);
-            }, label: this.isEdit ? t.t('Lcz_EditHousekeeperProfile', { fallback: 'Edit Housekeeper Profile' }) : t.t('Lcz_CreateHousekeeperProfile', { fallback: 'Create housekeeper profile' }) }, this.open && (index.h("ir-hk-user-drawer-form", { key: '76e67eb975027eedbd8c07908fcdf8127cef085e', onLoadingChanged: e => {
+            }, label: this.isEdit ? t.t('Lcz_EditHousekeeperProfile', { fallback: 'Edit Housekeeper Profile' }) : t.t('Lcz_CreateHousekeeperProfile', { fallback: 'Create housekeeper profile' }) }, this.open && (index.h("ir-hk-user-drawer-form", { key: 'db0ab4eb85608689b71dac8e237a6ea1e69a6873', onLoadingChanged: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.isLoading = e.detail;
-            }, isEdit: this.isEdit, user: this.user, formId: this.formId })), index.h("div", { key: '564fcff87c8ae1a7a97953378f15aeae7d382334', slot: "footer", class: "ir__drawer-footer" }, index.h("ir-custom-button", { key: 'd5fd6ecd9290b62f706737a0abf29b0b8347897c', "data-drawer": "close", variant: "neutral", size: "m", appearance: "filled" }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '4297a94637634a2212a3da7e36a1ca262d346598', loading: this.isLoading, variant: "brand", type: "submit", form: this.formId, appearance: "accent", size: "m" }, t.t('Lcz_Save', { fallback: 'Save' })))));
+            }, isEdit: this.isEdit, user: this.user, formId: this.formId })), index.h("div", { key: '3981091961dd508efa1f825701f40c4f57a8365c', slot: "footer", class: "ir__drawer-footer" }, index.h("ir-custom-button", { key: '18fc63dbfc5a7867a83bcc7da8d2c7f175b505ca', "data-drawer": "close", variant: "neutral", size: "m", appearance: "filled" }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: 'd19d04293008fc0b2205480ad6d71ee520185b45', loading: this.isLoading, variant: "brand", type: "submit", form: this.formId, appearance: "accent", size: "m" }, t.t('Lcz_Save', { fallback: 'Save' })))));
     }
 };
 IrHkUserDrawer.style = irHkUserDrawerCss();

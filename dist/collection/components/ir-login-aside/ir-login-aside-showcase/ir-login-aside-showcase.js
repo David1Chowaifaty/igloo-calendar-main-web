@@ -1,4 +1,5 @@
 import { h } from "@stencil/core";
+import { createLoginAsideTranslate } from "../login-aside-text";
 import { STORY_MS } from "../ir-login-aside-dynamic-pricing/dynamic-pricing-story";
 /** Keep in step with `aside-showcase-in` in the stylesheet. */
 const CROSSFADE_MS = 420;
@@ -10,7 +11,7 @@ const SLIDES = [
     { id: 'dynamic-pricing', labelKey: 'Lcz_LoginPromoSlideDynamicPricing', label: 'Dynamic Pricing', durationMs: STORY_MS - CROSSFADE_MS },
 ];
 export class IrLoginAsideShowcase {
-    /** Server-provided `Lcz_*` translations, passed through to the slides. */
+    /** Host-provided `Lcz_*` translations, passed through to the slides. The `locales` store wins when it has a key. */
     localeEntries = null;
     /** Index into `SLIDES` of the slide on show. */
     active = 0;
@@ -21,7 +22,7 @@ export class IrLoginAsideShowcase {
     /** Half-turns of the loop icon: it only ever spins forward. */
     turns = 0;
     crossfadeTimeout;
-    tr = (key, fallback) => this.localeEntries?.[key] || fallback;
+    tr = createLoginAsideTranslate(() => this.localeEntries);
     disconnectedCallback() {
         window.clearTimeout(this.crossfadeTimeout);
     }
@@ -51,10 +52,10 @@ export class IrLoginAsideShowcase {
     render() {
         const tr = this.tr;
         const nextLabel = tr('Lcz_LoginPromoShowNext', 'Show next');
-        return (h("section", { key: '91dd82c5883490efbef64437005e72f7ddaa2b08', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, h("div", { key: 'd3a3b0765318e88269981c606923632abfb55eb6', class: "aside-showcase__controls" }, SLIDES.map((slide, index) => {
+        return (h("section", { key: '9b01703c376944ef2353b1750d7364c2a75e88ba', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, h("div", { key: 'd0f152db0d1e30aec94e1bd155e70fd7b69ba74a', class: "aside-showcase__controls" }, SLIDES.map((slide, index) => {
             const label = tr(slide.labelKey, slide.label);
             return (h("button", { type: "button", class: "aside-showcase__segment", title: label, "aria-label": label, "aria-current": index === this.active ? 'true' : undefined, onClick: () => this.show(index) }, h("span", { class: "aside-showcase__track" }, index === this.active && h("span", { class: "aside-showcase__fill", style: { animationDuration: `${slide.durationMs}ms` }, onAnimationEnd: this.next }))));
-        }), h("button", { key: '40a42a2adcd216b3594116902497b895dec192a5', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, h("wa-icon", { key: '0b8258f73f492a78478a3ca48523cadd09b62da5', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), h("div", { key: '3fef949d12f58445559c23fedf90cdc818f62579', class: "aside-showcase__stage" }, SLIDES.map((slide, index) => {
+        }), h("button", { key: 'be9f73e24b4df310bf8fd662698894718ea3c89e', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, h("wa-icon", { key: 'f0a2439a2afbf79dda01884c618d2765d870584f', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), h("div", { key: '9fb5d5d887d2af9d7b4ed1d8568ece691db54e93', class: "aside-showcase__stage" }, SLIDES.map((slide, index) => {
             const isActive = index === this.active;
             if (!isActive && index !== this.leaving) {
                 return null;
@@ -94,7 +95,7 @@ export class IrLoginAsideShowcase {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "Server-provided `Lcz_*` translations, passed through to the slides."
+                    "text": "Host-provided `Lcz_*` translations, passed through to the slides. The `locales` store wins when it has a key."
                 },
                 "getter": false,
                 "setter": false,

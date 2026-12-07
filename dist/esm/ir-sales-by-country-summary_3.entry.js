@@ -1,15 +1,15 @@
 import { r as registerInstance, h, c as createEvent } from './index-DKZeCK8T.js';
-import { r as calculateTrend } from './utils-BBOkGbMg.js';
-import { c as calendar_data } from './calendar-data-DknGMMFc.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t as calculateTrend } from './utils-D-dlFcfS.js';
+import { c as calendar_data } from './calendar-data-DWzivSW-.js';
+import { t } from './t-kZ3CEDjP.js';
 import { f as formatAmount, b as formatCount, d as formatPercent } from './number-B8waOzTO.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
-import './booking.dto-DGwE7ON6.js';
+import './booking.dto-Ck0tMxK6.js';
 import './ir-date-XXNYhmSL.js';
 import './locale-scope-Jre4lb6k.js';
+import './index-DeW5X45W.js';
 import './calendar-dates-D3hVfsrC.js';
-import './types-CB66a07H.js';
-import './type-9FR4Ndkd.js';
+import './type-B558UoTO.js';
 import './language-observer-CHgzsZkY.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 
@@ -35,7 +35,7 @@ const IrSalesByCountrySummary = class {
         const lastYearTotalGuests = this.calculateTotalValues('number_of_guests', true);
         const lastYearTotalRevenue = this.calculateTotalValues('revenue', true);
         const hasLastYear = Boolean(this.salesReports?.length && this.filters?.include_previous_year);
-        return (h("div", { key: '5a1baf8457a1247826a3f78d9fb66c525510c479', class: "summary-row" }, h("ir-metric-card", { key: 'a84ac5135341165d2edbcde6c165d24b0a1db07a', class: "summary-metric", icon: "moon", label: t('Lcz_TotalRoomNights', { fallback: 'Total Room Nights' }), value: formatCount(totalRoomNights), trend: hasLastYear ? calculateTrend(totalRoomNights, lastYearTotalRoomNights) : undefined, trendLabel: t('Lcz_VsLastYear', { fallback: 'vs last year' }), caption: hasLastYear ? `${t('Lcz_LastYear', { fallback: 'Last year:' })} ${formatCount(lastYearTotalRoomNights)}` : undefined }), h("ir-metric-card", { key: '90e28c03ff7ea363c23d8dc1a5d0d6bfeadbae53', class: "summary-metric", icon: "user-group", label: t('Lcz_TotalGuests', { fallback: 'Total Guests' }), value: formatCount(totalGuests), trend: hasLastYear ? calculateTrend(totalGuests, lastYearTotalGuests) : undefined, trendLabel: t('Lcz_VsLastYear', { fallback: 'vs last year' }), caption: hasLastYear ? `${t('Lcz_LastYear', { fallback: 'Last year:' })} ${formatCount(lastYearTotalGuests)}` : undefined }), h("ir-metric-card", { key: '60df1bfd979300abc5d9d8cb8fb73b8aba5d91e3', class: "summary-metric", icon: "money-bill", label: t('Lcz_TotalRevenue', { fallback: 'Total Revenue' }), value: formatAmount(calendar_data.currency.symbol, totalRevenue), trend: hasLastYear ? calculateTrend(totalRevenue, lastYearTotalRevenue) : undefined, trendLabel: t('Lcz_VsLastYear', { fallback: 'vs last year' }), caption: hasLastYear ? `${t('Lcz_LastYear', { fallback: 'Last year:' })} ${formatAmount(calendar_data.currency.symbol, lastYearTotalRevenue)}` : undefined })));
+        return (h("div", { key: '37386b9fc2dac6dcab629beaec41df8e621908c9', class: "summary-row" }, h("ir-metric-card", { key: 'd6d61bc03f5bc7ae2b009bc3bf08903e9c13d7d1', class: "summary-metric", icon: "moon", label: t('Lcz_TotalRoomNights', { fallback: 'Total Room Nights' }), value: formatCount(totalRoomNights), trend: hasLastYear ? calculateTrend(totalRoomNights, lastYearTotalRoomNights) : undefined, trendLabel: t('Lcz_VsLastYear', { fallback: 'vs last year' }), caption: hasLastYear ? `${t('Lcz_LastYear', { fallback: 'Last year:' })} ${formatCount(lastYearTotalRoomNights)}` : undefined }), h("ir-metric-card", { key: '953de227bafa1da6c4dfd436ee18c93a6910a208', class: "summary-metric", icon: "user-group", label: t('Lcz_TotalGuests', { fallback: 'Total Guests' }), value: formatCount(totalGuests), trend: hasLastYear ? calculateTrend(totalGuests, lastYearTotalGuests) : undefined, trendLabel: t('Lcz_VsLastYear', { fallback: 'vs last year' }), caption: hasLastYear ? `${t('Lcz_LastYear', { fallback: 'Last year:' })} ${formatCount(lastYearTotalGuests)}` : undefined }), h("ir-metric-card", { key: '29239fd6e8c65c8b2be8e8cdff9df5ac78996c70', class: "summary-metric", icon: "money-bill", label: t('Lcz_TotalRevenue', { fallback: 'Total Revenue' }), value: formatAmount(calendar_data.currency.symbol, totalRevenue), trend: hasLastYear ? calculateTrend(totalRevenue, lastYearTotalRevenue) : undefined, trendLabel: t('Lcz_VsLastYear', { fallback: 'vs last year' }), caption: hasLastYear ? `${t('Lcz_LastYear', { fallback: 'Last year:' })} ${formatAmount(calendar_data.currency.symbol, lastYearTotalRevenue)}` : undefined })));
     }
 };
 IrSalesByCountrySummary.style = irSalesByCountrySummaryCss();
@@ -72,9 +72,9 @@ const IrSalesFilters = class {
         this.applyFilters.emit(this.filters);
     }
     render() {
-        return (h("ir-filter-card", { key: '954e069eaf54b84728a4bd42b17a18ca35473e8a' }, h("wa-radio-group", { key: 'b07e5f17cd0d0c08d11754b8310724009ae1e189', label: t('Lcz_Rooms', { fallback: 'Rooms' }), orientation: "horizontal", size: "s", style: { width: '100%' }, value: this.filters?.BOOK_CASE, onchange: (e) => {
+        return (h("ir-filter-card", { key: 'cf3cd11ec3f906249856a338f2dcccd11d7aa901' }, h("wa-radio-group", { key: '22711766f7154c109960cf6e983ba42959b7be9f', label: t('Lcz_Rooms', { fallback: 'Rooms' }), orientation: "horizontal", size: "s", style: { width: '100%' }, value: this.filters?.BOOK_CASE, onchange: (e) => {
                 this.updateFilter({ BOOK_CASE: e.target.value });
-            } }, h("wa-radio", { key: '5c1ac78e932f2e27a5214390f9026bf9dcb26a8e', style: { flex: '1 1 0%' }, appearance: "button", value: "001" }, t('Lcz_Booked', { fallback: 'Booked' })), h("wa-radio", { key: 'd32bfeacc6b036652977b6cb1d695c61ed26a25a', style: { flex: '1 1 0%' }, appearance: "button", value: "002" }, t('Lcz_Stayed', { fallback: 'Stayed' }))), h("wa-select", { key: '6e5a95a30892f4e07f827b3b2ae6965e9a5b1d50', label: t('Lcz_SelectedPeriod', { fallback: 'Selected period' }), size: "s", value: this.window, defaultValue: this.window, onchange: (e) => {
+            } }, h("wa-radio", { key: '73187de21ad09acf56d9d911409204c666904503', style: { flex: '1 1 0%' }, appearance: "button", value: "001" }, t('Lcz_Booked', { fallback: 'Booked' })), h("wa-radio", { key: '0bde07c57bed5b5e2783c88af4bd5f535246da9c', style: { flex: '1 1 0%' }, appearance: "button", value: "002" }, t('Lcz_Stayed', { fallback: 'Stayed' }))), h("wa-select", { key: '36013993b9b0efa332953035f9d20fa306ab4d7e', label: t('Lcz_SelectedPeriod', { fallback: 'Selected period' }), size: "s", value: this.window, defaultValue: this.window, onchange: (e) => {
                 const val = e.target.value;
                 const dateDiff = Number(val);
                 this.updateFilter({
@@ -83,17 +83,17 @@ const IrSalesFilters = class {
                     FROM_DATE: hooks().subtract(dateDiff, 'days').format('YYYY-MM-DD'),
                 });
                 this.window = val;
-            } }, h("wa-option", { key: '43cb12bb0bc580abb9a7dc3292509eb87d2b2710', value: "7" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(7)] })), h("wa-option", { key: '84481f7bb5f3bfd1a9f35840dfe717b0f8ec9477', value: "14" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(14)] })), h("wa-option", { key: '9247310314cd90807bdbb9f288680096f5a76f60', value: "30" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(30)] })), h("wa-option", { key: '14632d58e68a46da282fc4d2562484f3ee0f655c', value: "60" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(60)] })), h("wa-option", { key: '601b23a04a6e723780af2cbb37178dab02aad9df', value: "90" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(90)] })), h("wa-option", { key: 'ce237a7aba0c64206f80957c88e40213e0015128', value: "365" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(365)] }))), h("div", { key: '1c6afec3b297ef097a851f2a2375a271cf6c9198', class: "or-divider" }, h("span", { key: 'd5523e4384da72c82472ed2e333e39aa82c67ef8', class: "or-divider__line" }), h("span", { key: 'f46ea96efe8b124c66069a21eebee69d22d2c632', class: "or-divider__text" }, t('Lcz_Or', { fallback: 'Or' })), h("span", { key: '8df256b26bfd44113272653a28a8c7d4534018cd', class: "or-divider__line" })), h("ir-date-range-filter", { key: '02afb6d3a8aa6554c5dd779c4c35f1ce730ef869', label: t('Lcz_DateRange', { fallback: 'Date range' }), fromDate: this.filters?.FROM_DATE, toDate: this.filters?.TO_DATE, maxDate: hooks().format('YYYY-MM-DD'), selectionMode: "auto", showQuickActions: false, withClear: false, onDatesChanged: e => {
+            } }, h("wa-option", { key: '02bf8350732c0aa3ddfee804fdbc6d6962f9b150', value: "7" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(7)] })), h("wa-option", { key: '1e7343ca0717b6287a5fd67d69eba56c16fb0c55', value: "14" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(14)] })), h("wa-option", { key: 'ab31fe8a96711e2ed16dd9dc1f64c1b7d97e10f5', value: "30" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(30)] })), h("wa-option", { key: '14681629f9db219e2d627a56a82b22c8354c1c52', value: "60" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(60)] })), h("wa-option", { key: '7751629b7b165f06c17749c50cbae693845e34f3', value: "90" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(90)] })), h("wa-option", { key: '7882968e362be89687a2ca54723c656804657032', value: "365" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(365)] }))), h("div", { key: 'bfc0e21a199b6b045f69fa6dda1930818a9b3c34', class: "or-divider" }, h("span", { key: '50091e78ea3b6b309dae943f787e6364c25cee9d', class: "or-divider__line" }), h("span", { key: '72fa28f9a1eeab29c57e073e78f2072dc9582cff', class: "or-divider__text" }, t('Lcz_Or', { fallback: 'Or' })), h("span", { key: 'eda083be23725cdb781c45814eb5698cd42ebd05', class: "or-divider__line" })), h("ir-date-range-filter", { key: '41db957bedb5c043f29a3ac74dbc324cdf8d6ba2', label: t('Lcz_DateRange', { fallback: 'Date range' }), fromDate: this.filters?.FROM_DATE, toDate: this.filters?.TO_DATE, maxDate: hooks().format('YYYY-MM-DD'), selectionMode: "auto", showQuickActions: false, withClear: false, onDatesChanged: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 const { from, to } = e.detail;
                 this.updateFilter({ FROM_DATE: from, TO_DATE: to });
                 this.window = '';
-            } }), h("wa-checkbox", { key: '9cd28dc8712308863fcc10341442f1331c13edd8', checked: this.filters?.include_previous_year, onchange: (e) => {
+            } }), h("wa-checkbox", { key: 'ffaf595acf454f163868a9d94b82b239c212ec62', checked: this.filters?.include_previous_year, onchange: (e) => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.updateFilter({ include_previous_year: e.target.checked });
-            } }, t('Lcz_CompareWithPreviousYear', { fallback: 'Compare with previous year' })), h("div", { key: '3f1c15d388531c22df9da233d99dd4116916f390', slot: "footer" }, h("ir-custom-button", { key: '516aa30b22d896c613dc79183f6f1b9aca31fc24', variant: "neutral", appearance: "outlined", onClickHandler: e => this.resetFilters(e) }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: 'f3d344082e4ecb51ab07f81e9c5bf5c99f17f44b', variant: "brand", loading: this.isLoading, onClickHandler: e => this.applyFiltersEvt(e) }, t('Lcz_Apply', { fallback: 'Apply' })))));
+            } }, t('Lcz_CompareWithPreviousYear', { fallback: 'Compare with previous year' })), h("div", { key: 'c662605e91ac21512db6b1b92cf27b578f798c97', slot: "footer" }, h("ir-custom-button", { key: '27df6fe2b90dad48f61a213532679973f75b7c21', variant: "neutral", appearance: "outlined", onClickHandler: e => this.resetFilters(e) }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: '2153d19afab988d16b961f1589382242300d4262', variant: "brand", loading: this.isLoading, onClickHandler: e => this.applyFiltersEvt(e) }, t('Lcz_Apply', { fallback: 'Apply' })))));
     }
 };
 IrSalesFilters.style = irSalesFiltersCss();

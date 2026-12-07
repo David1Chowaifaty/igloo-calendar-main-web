@@ -1,23 +1,24 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment } from './index-DKZeCK8T.js';
-import { A as ApiClient } from './ApiClient-BHOzIdlE.js';
+import { A as ApiClient } from './ApiClient--oCAQ0mh.js';
 import { A as AuthService } from './authenticate.service-C4X_z1zf.js';
 import { S as SystemService } from './system.service-BqMFLSUd.js';
 import { C as CONSTANTS } from './constants-DI4DZmiQ.js';
-import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-Bs0lwnpi.js';
-import { t } from './t-Bvz1wS_D.js';
-import { o as objectType, s as stringType, Z as ZodError, u as unionType, l as literalType, c as coerce } from './types-CB66a07H.js';
-import { U as UserService } from './user.service-Blx34nXj.js';
-import { c as calendar_data } from './calendar-data-DknGMMFc.js';
-import { _ as _formatTime } from './functions-Dr77r0o_.js';
+import { l as libExports } from './index-DeW5X45W.js';
+import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-f2aHNeZI.js';
+import { t } from './t-kZ3CEDjP.js';
+import { U as UserService } from './user.service-bQy95oay.js';
+import { c as calendar_data } from './calendar-data-DWzivSW-.js';
+import { _ as _formatTime } from './functions-B3-8FRNh.js';
 import { f as formatDate } from './ir-date-XXNYhmSL.js';
 import './moment-Mki5YqAR.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
+import './language-injector-CNdaG-6c.js';
 import './locale-scope-Jre4lb6k.js';
 import './language-observer-CHgzsZkY.js';
-import './utils-BBOkGbMg.js';
-import './booking.dto-DGwE7ON6.js';
-import './type-9FR4Ndkd.js';
+import './utils-D-dlFcfS.js';
+import './booking.dto-Ck0tMxK6.js';
+import './type-B558UoTO.js';
 import './calendar-dates-D3hVfsrC.js';
 
 const irResetPasswordCss = () => `.base-host.sc-ir-reset-password{height:100vh;display:grid;align-content:center;padding:2rem;box-sizing:border-box;background-position:center;background-repeat:no-repeat;background-size:cover;background:white}p.sc-ir-reset-password,input.sc-ir-reset-password,button.sc-ir-reset-password{margin:0}p.sc-ir-reset-password,input.sc-ir-reset-password,button.sc-ir-reset-password,div.sc-ir-reset-password,section.sc-ir-reset-password,form.sc-ir-reset-password{box-sizing:border-box}.lock-icon.sc-ir-reset-password{align-self:center}.form-container.sc-ir-reset-password{padding:1rem;display:flex;flex-direction:column;height:100%;background:white;border-radius:0.25rem;gap:1rem;width:100%;max-width:38rem;margin-inline-start:auto;margin-inline-end:auto}.separator-container.sc-ir-reset-password{display:flex;align-items:center;gap:0.5rem;padding-top:1.5rem;padding-bottom:1rem}.separator-container.sc-ir-reset-password p.sc-ir-reset-password{color:#6b6f82;font-size:1rem}.separator.sc-ir-reset-password{flex:1 1 0%;height:1px;background:#dadada}.login-btn.sc-ir-reset-password{margin-top:1rem}.logo.sc-ir-reset-password{align-self:center}.app_links.sc-ir-reset-password{display:flex;align-items:center;justify-content:center;gap:1rem;padding-block:0.5rem}.app_links.sc-ir-reset-password a.sc-ir-reset-password img.sc-ir-reset-password{width:70%}.password_toggle.sc-ir-reset-password{all:unset;position:absolute;top:2px;inset-inline-end:1rem}`;
@@ -74,9 +75,10 @@ const IrResetPassword = class {
         ]);
         this.initialized = false;
     }
-    ResetPasswordSchema = objectType({
-        password: stringType().regex(CONSTANTS.PASSWORD),
-        confirm_password: stringType()
+    ResetPasswordSchema = libExports.z.object({
+        password: libExports.z.string().regex(CONSTANTS.PASSWORD),
+        confirm_password: libExports.z
+            .string()
             .nullable()
             .refine(password => {
             if (!CONSTANTS.PASSWORD.test(password)) {
@@ -109,7 +111,7 @@ const IrResetPassword = class {
             }
         }
         catch (error) {
-            if (error instanceof ZodError) {
+            if (error instanceof libExports.ZodError) {
                 let validationErrors = {};
                 error.issues.map(issue => {
                     const path = issue.path[0];
@@ -142,13 +144,13 @@ const IrResetPassword = class {
         // if (!locales.entries && !insideSidebar) {
         //   return <ir-loading-screen></ir-loading-screen>;
         // }
-        return (h("div", { key: 'e758515c6a74a816983baad8808a637320b69a3a', class: { 'base-host': !insideSidebar, 'h-100': insideSidebar } }, h(Fragment, { key: '9226a0b2d156c5376bdd884e89520b4088ec7085' }, !insideSidebar && (h(Fragment, { key: '5b937f94b22d901b1f2b9b0abfebfd89f47ee4fb' }, h("ir-interceptor", { key: 'a74d2d64587214555f7a4bedac95df9c66d6be4d', suppressToastEndpoints: ['/Change_User_Pwd'] }), h("ir-toast", { key: 'dc6f668a356982d939bd8b9f0d3cc7cc03c6c59c' }))), h("form", { key: '0221e422ad794c21104233cb0fa5a5e5a985761c', onSubmit: this.handleChangePassword.bind(this), class: { 'sheet-container': insideSidebar } }, insideSidebar && h("ir-title", { key: 'a3be1ba66cfa864331fccf6a03e1fe85d12c69bb', class: "px-1 sheet-header", displayContext: "sidebar", label: t('Lcz_ChangePassword', { fallback: 'Change Password' }) }), h("div", { key: '48f2a2e02d5ef562023582391bec3b3466723482', class: { 'form-container': true, 'sheet-body px-1': insideSidebar, 'px-2': !insideSidebar } }, h("svg", { key: '45ec6daab75d925fcd7e0013381a635b599cd247', class: "lock-icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 448 512", height: 24, width: 24 }, h("path", { key: '3ceef94bce1ca37bb8643caa17e6194a6d2eb86c', fill: "currentColor", d: "M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z" })), h("div", { key: '427d7f5dc363cffb9473f5058441d53f24078eac', class: "text-center mb-2" }, h("h4", { key: '61908d82cf3844c0ffe14e11535ce6dd5d98ac8b', class: "mb-1" }, t('Lcz_SetNewPassword')), this.submitted ? (h("p", null, t('Lcz_EmailSentConfirmPasswordChange', { fallback: 'An email has been sent to your address. Please check your inbox to confirm the password change.' }))) : (h("p", null, t('Lcz_NewPasswordMustBeDifferent', { fallback: 'Your new password must be different to previously used password' })))), !this.submitted && (h("section", { key: '1127095ef2bb24df5225da9265861402c2f01c53' }, h("div", { key: '9249e1ee3456b661e6d881d4dab8107ef6a774b8', class: 'mb-2 d-flex flex-column', style: { gap: '1rem' } }, h("div", { key: '0aaad499c0e86857a9b2ad823caeaefb379d1cd5', class: "m-0 p-0" }, h("div", { key: 'ba742bbd4e54ba932c78f3412f92a72dab8ee642', class: 'position-relative' }, h("ir-validator", { key: 'a5fb48a3e602eb80b2812934e8bb95ad5b6a60ee', schema: this.ResetPasswordSchema.shape.password, value: this.password }, h("ir-input", { key: '0c64512250b37866d654f6c87b493b62bf7a6d24', type: "password", passwordToggle: true, "onText-change": e => (this.password = e.detail), onInputFocus: () => (this.showValidator = true), placeholder: t('Lcz_NewPassword', { fallback: 'New password' }), value: this.password }))), this.showValidator && h("ir-password-validator", { key: '1632edf715cde2be7d22103e11c374228bde3730', class: "mb-1", password: this.password })), h("div", { key: '67f4be25777635e624b4e489b5bdcfd46e7551cc', class: 'position-relative' }, h("ir-validator", { key: '44a0a00d809ad41c78a24c2cb3cd72aaa9baad82', schema: this.ResetPasswordSchema.shape.confirm_password, value: this.confirmPassword }, h("ir-input", { key: 'f2955df8b812d04b040a86d100b8cee846d21228', type: "password", passwordToggle: true, "onText-change": e => (this.confirmPassword = e.detail), placeholder: t('Lcz_ConfirmPassword', { fallback: 'Confirm password' }), value: this.confirmPassword })))), !insideSidebar && (h("div", { key: '0e8edceb0404e2c5102d0e7cb69a649f8fdef8a8', class: "d-flex flex-column mt-2 flex-sm-row align-items-sm-center", style: { gap: '0.5rem' } }, h("ir-custom-button", { key: '4a1c74b45d59d01fb60e5689e0d769fd817cedb1',
+        return (h("div", { key: '90c3f4c73bceed9b6487fb3009a7cf73bce275cb', class: { 'base-host': !insideSidebar, 'h-100': insideSidebar } }, h(Fragment, { key: '117b8e16debbd3afc19ab268ee2b9dd449509be5' }, !insideSidebar && (h(Fragment, { key: 'a7b7382dba676730fd9f13f6c2cf0372bec8384e' }, h("ir-interceptor", { key: '5140f945c9ce3601a821643cc86476a4d7e2f506', suppressToastEndpoints: ['/Change_User_Pwd'] }), h("ir-toast", { key: '4d3d3aa21f3e5b18d1851afdf64631758886409c' }))), h("form", { key: '68d77c877a06f747a3aab165ba07b8e0a02113a8', onSubmit: this.handleChangePassword.bind(this), class: { 'sheet-container': insideSidebar } }, insideSidebar && h("ir-title", { key: '10416c8efde55cccea996a5b914591e4bdee36cb', class: "px-1 sheet-header", displayContext: "sidebar", label: t('Lcz_ChangePassword', { fallback: 'Change Password' }) }), h("div", { key: 'b5afa3977e2780a7b53a7a1581aa2cb326b0d69c', class: { 'form-container': true, 'sheet-body px-1': insideSidebar, 'px-2': !insideSidebar } }, h("svg", { key: 'fe7cac2d02c5d134e636d0d117e4a06de84c169e', class: "lock-icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 448 512", height: 24, width: 24 }, h("path", { key: 'bafaa6b80fbc02eebcb3107b2249cf178a7bbb20', fill: "currentColor", d: "M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z" })), h("div", { key: '838dd6bc5a611177cc8a59a7416137954682e12b', class: "text-center mb-2" }, h("h4", { key: '520667f6edf6de59d37b5f8e4616de146b9bc220', class: "mb-1" }, t('Lcz_SetNewPassword')), this.submitted ? (h("p", null, t('Lcz_EmailSentConfirmPasswordChange', { fallback: 'An email has been sent to your address. Please check your inbox to confirm the password change.' }))) : (h("p", null, t('Lcz_NewPasswordMustBeDifferent', { fallback: 'Your new password must be different to previously used password' })))), !this.submitted && (h("section", { key: '61584610f4fc86add7446583bc966f03f7c8ba7e' }, h("div", { key: '838b71982031d92cdcbf075a5d1b8394541d7411', class: 'mb-2 d-flex flex-column', style: { gap: '1rem' } }, h("div", { key: 'cbc406fd35d5b23e33b98509300f5a716433c090', class: "m-0 p-0" }, h("div", { key: '3aa6bc461ad75c01de2db363e2de7992fc238094', class: 'position-relative' }, h("ir-validator", { key: '3a6c98292ed7d998d2f71008aa2056f409041c65', schema: this.ResetPasswordSchema.shape.password, value: this.password }, h("ir-input", { key: '4b75afa39d04e91d748185508882e68dde76d606', type: "password", passwordToggle: true, "onText-change": e => (this.password = e.detail), onInputFocus: () => (this.showValidator = true), placeholder: t('Lcz_NewPassword', { fallback: 'New password' }), value: this.password }))), this.showValidator && h("ir-password-validator", { key: '82442b22ab9ab25cca67e0626a148b678d29e99d', class: "mb-1", password: this.password })), h("div", { key: 'c04ab6b736bce7b5cb1eea778670e3938977648e', class: 'position-relative' }, h("ir-validator", { key: '3ffa2b0b83fd551c965d77cd417e001381e32ab3', schema: this.ResetPasswordSchema.shape.confirm_password, value: this.confirmPassword }, h("ir-input", { key: '57a199317a6f9a6baba27232a31a1f30b8cf2e08', type: "password", passwordToggle: true, "onText-change": e => (this.confirmPassword = e.detail), placeholder: t('Lcz_ConfirmPassword', { fallback: 'Confirm password' }), value: this.confirmPassword })))), !insideSidebar && (h("div", { key: 'd5b0f8eea81d8efc9e76c524305d06d38b97e5bb', class: "d-flex flex-column mt-2 flex-sm-row align-items-sm-center", style: { gap: '0.5rem' } }, h("ir-custom-button", { key: 'abd0e70c1b25b02312c5faf1b5f64df82731210e',
             // btn_styles={'flex-fill'}
             onClickHandler: () => window.history.back(), class: "flex-fill",
             // text={t('Lcz_Cancel', { fallback: 'Cancel' })}
-            size: "m", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '91230ffab60b340399ed73b0ec3c2f6c5085a682',
+            size: "m", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '33e57c947bc28a1684090859c4aef4ac98488d03',
             // btn_styles={'flex-fill'}
-            class: "flex-fill", loading: this.isLoading, type: "submit", size: "m", variant: "brand" }, t('Lcz_ChangePassword', { fallback: 'Change Password' }))))))), insideSidebar && (h("div", { key: '7bd2830c2db3aa6e76152685b7e1667f573d2f5b', class: 'sheet-footer w-full' }, h("ir-custom-button", { key: '6b6c57b38a32188405607742895e8f24f940d30e', onClickHandler: () => this.closeSideBar.emit(null), class: "flex-fill", appearance: "filled", variant: "neutral", size: "m" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '74130369f6f8433a3073de4f2625217153d9b2f2', variant: "brand", loading: this.isLoading, class: "flex-fill", type: "submit", size: "m" }, t('Lcz_ChangePassword', { fallback: 'Change Password' }))))))));
+            class: "flex-fill", loading: this.isLoading, type: "submit", size: "m", variant: "brand" }, t('Lcz_ChangePassword', { fallback: 'Change Password' }))))))), insideSidebar && (h("div", { key: '6f6261ef2fbb288b0ac8c1e79351e3e0fed78972', class: 'sheet-footer w-full' }, h("ir-custom-button", { key: 'ac2faef615b780a84535d818b0dcb61bd28ff2f7', onClickHandler: () => this.closeSideBar.emit(null), class: "flex-fill", appearance: "filled", variant: "neutral", size: "m" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '888f5164aedcfa46fedd93c6a1bde6a2d87fc343', variant: "brand", loading: this.isLoading, class: "flex-fill", type: "submit", size: "m" }, t('Lcz_ChangePassword', { fallback: 'Change Password' }))))))));
     }
     static get watchers() { return {
         "ticket": [{
@@ -1667,9 +1669,10 @@ const IrUserFormPanel = class {
     ApiClient = new ApiClient();
     mobileMask = {};
     // Messages are functions so they resolve when validation runs, in the current language — not once at construction.
-    userSchema = objectType({
-        mobile: stringType().optional(),
-        email: stringType({ errorMap: () => ({ message: t('Lcz_InvalidEmail', { fallback: 'Invalid email' }) }) })
+    userSchema = libExports.z.object({
+        mobile: libExports.z.string().optional(),
+        email: libExports.z
+            .string({ errorMap: () => ({ message: t('Lcz_InvalidEmail', { fallback: 'Invalid email' }) }) })
             .email()
             .refine(async (email) => {
             if (this.user && this.user.email === email) {
@@ -1681,7 +1684,8 @@ const IrUserFormPanel = class {
             });
             return !exists;
         }, () => ({ message: t('Lcz_EmailAlreadyExists', { fallback: 'Email already exists.' }) })),
-        password: stringType()
+        password: libExports.z
+            .string()
             .nullable()
             // .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()\-_=+]).{8,16}$/)
             .refine(password => {
@@ -1690,8 +1694,9 @@ const IrUserFormPanel = class {
             }
             return CONSTANTS.PASSWORD.test(password);
         }, () => ({ message: t('Lcz_PasswordMinLength', { fallback: 'Password must be at least 8 characters long.' }) })),
-        type: unionType([literalType(1), literalType(Number(this.superAdminId?.toString() ?? '5')), coerce.string().nonempty().min(2)]),
-        username: stringType()
+        type: libExports.z.union([libExports.z.literal(1), libExports.z.literal(Number(this.superAdminId?.toString() ?? '5')), libExports.z.coerce.string().nonempty().min(2)]),
+        username: libExports.z
+            .string()
             .min(3)
             .refine(async (name) => {
             if (this.user && this.user.username) {
@@ -1753,14 +1758,14 @@ const IrUserFormPanel = class {
         }
     }
     render() {
-        return (h("form", { key: '22102a17ed1f01c4577b4b8eb2af7263c3d9d094', id: this.formId,
+        return (h("form", { key: '491b538718306a54dfc95cfa4e7098d81ffa178e', id: this.formId,
             // class="sheet-container"
             onSubmit: async (e) => {
                 e.preventDefault();
                 await this.createOrUpdateUser();
-            } }, h("div", { key: '7ebbd855bb3c5b001f75aafd3ed48898114a4f2f', class: "d-flex flex-column", style: { gap: '1rem' } }, h("ir-validator", { key: '5dce136209a94d9ddbd79f97c1a93f83b21a0eef', asyncValidation: true, showErrorMessage: true, value: this.userInfo.email, schema: this.userSchema.shape.email }, h("ir-input", { key: '225094b33e721107e8c1b0a0ebeabf2fa98595bf', maxlength: 40, "onText-change": e => this.updateUserField('email', e.detail), value: this.userInfo.email, label: t('Lcz_Email', { fallback: 'Email' }), "data-testid": "email", id: "user-email" })), h("ir-validator", { key: '3764ff88b477580b990148a5d4ba4d9b5fec66cd', showErrorMessage: true, value: this.userInfo.mobile, schema: this.userSchema.shape.mobile }, h("ir-input", { key: 'e93f2264abfbf785fe59d00c2733ce8596ff865c', "onText-change": e => this.updateUserField('mobile', e.detail), value: this.userInfo.mobile, label: t('Lcz_Mobile', { fallback: 'Mobile' }), "data-testid": "mobile", mask: this.mobileMask })), (this.user && this.user?.type?.toString() === this.superAdminId) || this.isPropertyAdmin ? null : (h("ir-validator", { value: this.userInfo.type?.toString(), schema: this.userSchema.shape.type }, h("wa-select", { "data-testId": "user_type",
+            } }, h("div", { key: 'fecd1c788277464cc1523b810ebc388635f672cf', class: "d-flex flex-column", style: { gap: '1rem' } }, h("ir-validator", { key: '3c5368626d9c9d73cb96ad0c9d6c028cdadc3ad5', asyncValidation: true, showErrorMessage: true, value: this.userInfo.email, schema: this.userSchema.shape.email }, h("ir-input", { key: '2487fccc265ed7dcdebe566227dc0a089673dc92', maxlength: 40, "onText-change": e => this.updateUserField('email', e.detail), value: this.userInfo.email, label: t('Lcz_Email', { fallback: 'Email' }), "data-testid": "email", id: "user-email" })), h("ir-validator", { key: 'de908876630fd80cc3c4ba3376401adfe3a613e6', showErrorMessage: true, value: this.userInfo.mobile, schema: this.userSchema.shape.mobile }, h("ir-input", { key: 'cf99121c418bf106bd22d6e13b8be41813ff5777', "onText-change": e => this.updateUserField('mobile', e.detail), value: this.userInfo.mobile, label: t('Lcz_Mobile', { fallback: 'Mobile' }), "data-testid": "mobile", mask: this.mobileMask })), (this.user && this.user?.type?.toString() === this.superAdminId) || this.isPropertyAdmin ? null : (h("ir-validator", { value: this.userInfo.type?.toString(), schema: this.userSchema.shape.type }, h("wa-select", { "data-testId": "user_type",
             // error={this.errors?.type && !this.userInfo.type}
-            disabled: this.disableFields, label: t('Lcz_Role', { fallback: 'Role' }), value: this.userInfo.type?.toString(), size: "s", defaultValue: this.userInfo.type?.toString(), placeholder: t('Lcz_Select', { fallback: 'Select' }), onchange: e => this.updateUserField('type', e.target.value) }, this.allowedUsersTypes.map(t => (h("wa-option", { value: t.code }, t.value)))))), this.user?.type?.toString() !== '5' && (h(Fragment, { key: '67907a0f20a22680144d286c1d618a2a9db7a883' }, h("input", { key: 'e0aaccef2708f92f5c55b52e9c9ad42f485c7b39', type: "text", name: "dummy", style: { display: 'none' } }), h("ir-validator", { key: '711cc9631d753274dd329af0eec1480815067cfd', asyncValidation: true, schema: this.userSchema.shape.username, value: this.userInfo.username }, h("ir-input", { key: '9ab3510e5fabf42c695af953c87d9781d3808797', "onText-change": e => this.updateUserField('username', e.detail), autocomplete: "off", maxlength: 40, value: this.userInfo.username, disabled: this.disableFields, label: t('Lcz_Username', { fallback: 'Username' }) })))), !this.user ? (h(Fragment, null, h("input", { type: "text", name: "dummy", style: { display: 'none' } }), h("ir-validator", { value: this.userInfo.password, schema: this.userSchema.shape.password }, h("ir-input", { "data-testId": "password", label: t('Lcz_Password', { fallback: 'Password' }), value: this.userInfo.password, autocomplete: "off", passwordToggle: true, type: "password", id: "password", maxlength: 16, onInputFocus: () => (this.showPasswordValidation = true), "onInput-blur": () => {
+            disabled: this.disableFields, label: t('Lcz_Role', { fallback: 'Role' }), value: this.userInfo.type?.toString(), size: "s", defaultValue: this.userInfo.type?.toString(), placeholder: t('Lcz_Select', { fallback: 'Select' }), onchange: e => this.updateUserField('type', e.target.value) }, this.allowedUsersTypes.map(t => (h("wa-option", { value: t.code }, t.value)))))), this.user?.type?.toString() !== '5' && (h(Fragment, { key: '0ff638e596f644a0fc25fb8cc3fd900ce386ef47' }, h("input", { key: 'bf2bebc6515b12692bfb1243ef074314349482f6', type: "text", name: "dummy", style: { display: 'none' } }), h("ir-validator", { key: '0137c98adcb20cc849a65b801d7719433b69325a', asyncValidation: true, schema: this.userSchema.shape.username, value: this.userInfo.username }, h("ir-input", { key: 'd4d504f70dcfdb4240c2eb3174fe9d342c6d7406', "onText-change": e => this.updateUserField('username', e.detail), autocomplete: "off", maxlength: 40, value: this.userInfo.username, disabled: this.disableFields, label: t('Lcz_Username', { fallback: 'Username' }) })))), !this.user ? (h(Fragment, null, h("input", { type: "text", name: "dummy", style: { display: 'none' } }), h("ir-validator", { value: this.userInfo.password, schema: this.userSchema.shape.password }, h("ir-input", { "data-testId": "password", label: t('Lcz_Password', { fallback: 'Password' }), value: this.userInfo.password, autocomplete: "off", passwordToggle: true, type: "password", id: "password", maxlength: 16, onInputFocus: () => (this.showPasswordValidation = true), "onInput-blur": () => {
                 // if (this.user) this.showPasswordValidation = false;
             }, "onText-change": e => this.updateUserField('password', e.detail) })), this.showPasswordValidation && h("ir-password-validator", { class: "mb-1", password: this.userInfo.password }))) : (
         // this.haveAdminPrivileges &&
@@ -1768,16 +1773,16 @@ const IrUserFormPanel = class {
         // (this.user?.type.toString() === '17' && this.userTypeCode?.toString() === '17' ? null : (
         h("div", { class: "d-flex mt-2 align-items-center justify-content-between" }, h("h4", { class: "m-0 p-0 logins-history-title" }, t('Lcz_Password', { fallback: 'Password' })), h("ir-button", { size: "sm", btn_styles: 'ir-pe-0', onClickHandler: () => (this.isOpen = true), text: t('Lcz_ChangePassword', { fallback: 'Change Password' }), btn_color: "link" }))
         // ))
-        )), this.user?.sign_ins?.length > 0 && (h("section", { key: '553853b47cf759f35b9266b14935948b23f77977', class: "logins-history-section mt-2" }, h("div", { key: '6fc003d86dffb22d1502495ff2ca0f0bb8c67ca2', class: "d-flex align-items-center logins-history-title-container justify-content-between" }, h("h4", { key: 'eefc9303bb5fa4c027ea088ccf69cfa78080c76c', class: "logins-history-title m-0 p-0" }, t('Lcz_RecentSignins', { fallback: 'Recent sign-ins' })), this.user.sign_ins.length > 5 && (h("ir-button", { key: 'cf50bffa753b16d02884c4b2ffab6f3107aa6bb1', btn_styles: 'ir-pe-0', text: !this.showFullHistory ? t('Lcz_ViewAll', { fallback: 'View all' }) : t('Lcz_ViewLess', { fallback: 'View less' }), btn_color: "link", size: "sm", onClickHandler: () => (this.showFullHistory = !this.showFullHistory) }))), h("ul", { key: 'f6b0336090ac3735a6f86bfa7fa28a062b092837', class: "logins-history-list" }, this.user.sign_ins.slice(0, this.showFullHistory ? this.user.sign_ins.length : 5).map((s, i) => {
+        )), this.user?.sign_ins?.length > 0 && (h("section", { key: '0251e3bf54762fc848b233107c56ef11b7b68be7', class: "logins-history-section mt-2" }, h("div", { key: '180b6f1b579688d4d1cc6c2d37a6a085d832492e', class: "d-flex align-items-center logins-history-title-container justify-content-between" }, h("h4", { key: '5bcc70fadd9b151ffc0ee47e01b8c0f8fa0fee04', class: "logins-history-title m-0 p-0" }, t('Lcz_RecentSignins', { fallback: 'Recent sign-ins' })), this.user.sign_ins.length > 5 && (h("ir-button", { key: '4ccd9aca91d647c8c4e171fb10c92541e01144e1', btn_styles: 'ir-pe-0', text: !this.showFullHistory ? t('Lcz_ViewAll', { fallback: 'View all' }) : t('Lcz_ViewLess', { fallback: 'View less' }), btn_color: "link", size: "sm", onClickHandler: () => (this.showFullHistory = !this.showFullHistory) }))), h("ul", { key: '6c9cdc6107e840164fe84b5b9866c57c778b4bd5', class: "logins-history-list" }, this.user.sign_ins.slice(0, this.showFullHistory ? this.user.sign_ins.length : 5).map((s, i) => {
             const ua = uaParserExports.UAParser(s.user_agent);
             return (h("li", { class: "login-entry", key: s.date + '_' + i }, h("div", { class: "login-meta" }, h("p", { class: "login-datetime" }, formatDate(s.date, 'DD-MMM-YYYY'), " ", _formatTime(s.hour?.toString(), s.minute?.toString()), " |"), h("p", { class: "login-location" }, h("span", { class: "login-ip" }, t('Lcz_IP', { fallback: 'IP' }), ": ", s.ip), ' ', "\u00A0|\u00A0", h("span", { class: "login-country" }, t('Lcz_Location', { fallback: 'Location' }), ": ", s.country), ' ', "\u00A0|\u00A0", h("span", { class: "login-os" }, t('Lcz_OS', { fallback: 'OS' }), ": ", ua.os.name ?? t('Lcz_NotAvailable', { fallback: 'N/A' }), " ", ua.os.version)))));
-        })))), h("ir-sidebar", { key: '114053a696f0da53c986b6a54fdcdecff37c912f', open: this.isOpen, showCloseButton: false, style: {
+        })))), h("ir-sidebar", { key: 'ea02defda0bbfc3abfc3b0af7f8287d1a3979d56', open: this.isOpen, showCloseButton: false, style: {
                 '--sidebar-block-padding': '0',
             }, onIrSidebarToggle: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.isOpen = false;
-            } }, this.isOpen && (h("ir-reset-password", { key: '9d90173773f7725851bff7b6c03ce38dcef1627e', ticket: this.ApiClient.getToken(), skip2Fa: true, username: this.user.username, onCloseSideBar: e => {
+            } }, this.isOpen && (h("ir-reset-password", { key: '1f80ad181933cf722f2c7c0e08ee6091e59a9b55', ticket: this.ApiClient.getToken(), skip2Fa: true, username: this.user.username, onCloseSideBar: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.isOpen = false;

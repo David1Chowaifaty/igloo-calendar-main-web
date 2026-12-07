@@ -1,0 +1,1 @@
+import{a}from"./t.js";function r(r){return(t,o,s)=>a(t,{fallback:r()?.[t]||o,params:s})}export{r as c}

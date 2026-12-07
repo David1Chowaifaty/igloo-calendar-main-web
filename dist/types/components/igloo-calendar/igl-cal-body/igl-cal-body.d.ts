@@ -168,6 +168,5 @@ export declare class IglCalBody {
      * shape as `hasDayUseBookingBetween`; reuses the existing `isCellDisabled` cache so no new
      * per-day data structure is needed.
      */
-    private hasUnavailableCellBetween;
     render(): any;
 }

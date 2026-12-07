@@ -8,7 +8,7 @@ export class IrBookedOnCell {
     showTime = true;
     render() {
         const { date, hour, minute } = this.bookedOn;
-        return (h(Host, { key: 'c5fc541063b8f3b2bb15f6582fcc7d17950b0fe8' }, this.label && h("p", { key: '7492811fe4f0a95bd5d0c2e216372073020cca45', class: "cell-label" }, this.label, ":"), h("p", { key: '0d1dd9fc98cf8872e16269dfec4ab08371093f77', class: "booked-on-cell__date" }, formatDate(date, 'DD MMM YYYY')), this.showTime && h("p", { key: 'dc84e21968d4f9ef1b7a4a6bba35cdec7b3fe3e3', class: "booked-on-cell__time" }, _formatTime(hour.toString(), minute.toString()))));
+        return (h(Host, { key: 'da00f597249de4d6fefd1741d11608e57de294c5' }, this.label && h("p", { key: 'aec8914049686d3ccdcfdc716c6051dcf49d9f6e', class: "cell-label" }, this.label, ":"), h("p", { key: 'ef14a22c75317625b5739fde2bfcf0cb0087f43b', class: "booked-on-cell__date" }, formatDate(date, 'DD MMM YYYY')), this.showTime && h("p", { key: 'd2dfc9253970296756a68af12f1e48a71fadc747', class: "booked-on-cell__time" }, _formatTime(hour.toString(), minute.toString()))));
     }
     static get is() { return "ir-booked-on-cell"; }
     static get encapsulation() { return "scoped"; }

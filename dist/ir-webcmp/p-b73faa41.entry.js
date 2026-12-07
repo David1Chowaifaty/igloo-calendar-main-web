@@ -1,0 +1,1 @@
+import{r as c,h as e}from"./p-DKZeCK8T.js";const s=class{constructor(e){c(this,e)}text;connectedCallback(){}disconnectedCallback(){}render(){return e("span",{key:"65e72203500a8100ff64023d03c35dbc799e4cbb"},this.text)}};export{s as ir_span}

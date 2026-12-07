@@ -1,20 +1,20 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var InterceptorError = require('./InterceptorError-dgiPmI-5.js');
+var index$1 = require('./index-CLqkDPTC.js');
 var axios = require('./axios-EresIryl.js');
-var languageSync = require('./language-sync-BcZsAQty.js');
-var locale_controller = require('./locale.controller-BE9t6L_N.js');
-var t = require('./t-CqJPQrfm.js');
-var utils = require('./utils-BJ6tgqps.js');
-var types = require('./types-BVJQZ50e.js');
+var languageSync = require('./language-sync-D7YjR-Sz.js');
+var locale_controller = require('./locale.controller-B7kOTUre.js');
+var t = require('./t-Bzpk4HGQ.js');
+var utils = require('./utils-Cb9i1VIS.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./locale-scope-Cch-vf1R.js');
+require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
 require('./calendar-data-ShS6b-Ns.js');
-require('./booking.dto-CMx8s-oW.js');
-require('./type-DxODN41W.js');
+require('./booking.dto-CoE7ybFw.js');
+require('./type-CGs9vIqN.js');
 require('./ir-date-CbkOKs2C.js');
 require('./calendar-dates-BxDGM1ix.js');
 
@@ -218,7 +218,7 @@ const IrAuth = class {
         // Rebuilt only when the translations change: a new schema object re-runs every validator.
         const key = Object.values(messages).join('\u0000');
         if (this.schemaCache?.key !== key) {
-            const required = (message) => types.stringType().trim().min(1, message);
+            const required = (message) => index$1.libExports.z.string().trim().min(1, message);
             const username = required(messages.username);
             this.schemaCache = {
                 key,
@@ -226,7 +226,7 @@ const IrAuth = class {
                     username,
                     password: required(messages.password),
                     forgotPasswordUsername: username,
-                    email: required(messages.email).pipe(types.stringType().email(messages.validEmail)),
+                    email: required(messages.email).pipe(index$1.libExports.z.string().email(messages.validEmail)),
                 },
             };
         }
@@ -297,7 +297,7 @@ const IrAuth = class {
             }
         }
         catch (error) {
-            this.toastError(error);
+            this.logError(error);
         }
         finally {
             if (!this.redirecting) {
@@ -332,7 +332,7 @@ const IrAuth = class {
             this.switchView('login');
         }
         catch (error) {
-            this.toastError(error);
+            this.logError(error);
         }
         finally {
             this.isLoading = false;
@@ -350,7 +350,7 @@ const IrAuth = class {
             this.switchView('login');
         }
         catch (error) {
-            this.toastError(error);
+            this.logError(error);
         }
         finally {
             this.isLoading = false;
@@ -359,14 +359,9 @@ const IrAuth = class {
     toastSuccess(title) {
         utils.showToast({ type: 'success', title, description: '', position: 'top-right' });
     }
-    toastError(error) {
+    /** Error toasts belong to `ir-interceptor` (rendered below); ir-auth only logs. */
+    logError(error) {
         console.error('[ir-auth]', error);
-        // `ir-interceptor` has already shown the API's message.
-        if (error instanceof InterceptorError.InterceptorError) {
-            return;
-        }
-        const message = error instanceof Error ? error.message : String(error);
-        utils.showToast({ type: 'error', title: message, description: '', position: 'top-right' });
     }
     /* Storage can throw in private windows or with site data blocked; the form must still work. */
     readStorage(key) {
@@ -428,7 +423,7 @@ const IrAuth = class {
         return (index.h("div", { class: "pms-auth__lang" }, index.h("wa-dropdown", { id: "language-selector", "onwa-select": e => this.authLanguageChange.emit({ code: e.detail.item.value }) }, index.h("wa-button", { slot: "trigger", class: "pms-auth__lang-trigger", size: "s", appearance: "outlined", variant: "neutral", "with-caret": true }, current?.label ?? this.language?.toUpperCase()), this.languageList.map(({ code, label }) => (index.h("wa-dropdown-item", { key: code, value: code }, label))))));
     }
     render() {
-        return (index.h(index.Host, { key: '20fda71ceff2b36b981daa979dd96856684fa3a1' }, index.h("ir-interceptor", { key: 'fadcf2b075567f0eb429a234ec734a29029a3b2a' }), index.h("ir-toast", { key: '1d368b17585cad243ae130e821427408da64550f' }), index.h("div", { key: '81166c46fc936b689ba3e9143b76d3207ba7baa3', class: "pms-auth__topbar" }, index.h("div", { key: '9706fb54592e60a8a8b433e9217aff029eb36088', class: "pms-auth__brand" }, this.logoUrl && index.h("img", { key: '2eda9e1021aa6ce12016b9f8f5e69d08e4a151be', class: "pms-auth__logo", src: this.logoUrl, alt: "igloorooms" })), this.renderLanguageSelector()), index.h("div", { key: '0b93bddcdd6bafc311bf70a8494e83142989be8b', class: "pms-auth__card" }, index.h("div", { key: 'c48efa7728a21882536e21b6e94025b522192308', class: "pms-auth__form", onKeyDown: e => this.handleKeyDown(e) }, this.view === 'login' && this.renderLogin(), this.view === 'forgotPassword' && this.renderForgotPassword(), this.view === 'forgotUsername' && this.renderForgotUsername()), !this.insideMpo && (index.h("div", { key: '0d58200398571285db899686f498fe23ef506c1c', class: "pms-auth__extras" }, index.h("div", { key: 'a47d9a63db13be26bcc6e065a7d795c4148e770a', class: "pms-auth__apps" }, index.h("a", { key: '7aee215771e8fd5c6012c3cf25d507f78235beb5', class: "pms-auth__link pms-auth__link--plain pms-auth__app-link", href: "https://apps.apple.com/lb/app/igloorooms/id1607846173", target: "_new", "aria-label": t.t('Lcz_InstallIglooroomsIosApp', { fallback: 'Install igloorooms iOS App' }) }, index.h("wa-icon", { key: '8a7408ce7c0aa7cb51e73019c4581ac7e3d69a2a', class: "pms-auth__app-icon", name: "app-store", family: "brands" })), index.h("a", { key: 'b8eea1f5218612427a67a2eb6a5c07e98958810c', class: "pms-auth__link pms-auth__link--plain pms-auth__app-link", href: "https://play.google.com/store/apps/details?id=com.iglooroomsapp", target: "_new", "aria-label": t.t('Lcz_InstallIglooroomsAndroidApp', { fallback: 'Install igloorooms Android App' }) }, index.h("wa-icon", { key: 'ebb2e0c6bfa252275002dcc3eee776b88d9c33b1', class: "pms-auth__app-icon", name: "google-play", family: "brands" }))), index.h("ir-custom-button", { key: '679d5bc5c48857003c0e0aa18554d4bd7de91ceb', class: "pms-auth__signup", appearance: "outlined", variant: "neutral", size: "l", href: "https://info.igloorooms.com/signup", target: "_blank" }, t.t('Lcz_NewToIgloorooms', { fallback: 'New to igloorooms?' }))))), index.h("div", { key: '413161e409eca5330aa9afc75d6b557a5a13b666', class: "pms-auth__footer" }, this.renderLegalNotice(), index.h("p", { key: '7d86954a65ed1cb9e858e4505000514d781f043e', class: "pms-auth__help" }, t.t('Lcz_NeedHelpContactSupport', { fallback: 'Need help? support@igloorooms.com' })))));
+        return (index.h(index.Host, { key: '913afec067e0319ef20dc98c58dfbc13516917f6' }, index.h("ir-interceptor", { key: '550295cf18078a3dd67f1ba6d4ad07e470a42744' }), index.h("ir-toast", { key: 'e08e7f217b85f1c07bd899311593364d704076f3' }), index.h("div", { key: '8da338d4e66c81fa413db9b51c9d5e75843d2bf7', class: "pms-auth__topbar" }, index.h("div", { key: '34c297414ffabaf1450d3f991347dbb7e82926de', class: "pms-auth__brand" }, this.logoUrl && index.h("img", { key: '1551b7ce89e2544c6ba52b8b1e5a89b070839883', class: "pms-auth__logo", src: this.logoUrl, alt: "igloorooms" })), this.renderLanguageSelector()), index.h("div", { key: '3a0bfb1e75da8a16ad57b33f3b494c4639890edf', class: "pms-auth__card" }, index.h("div", { key: '1b6646ad20d5cfe138dfc7ba783eb294d9b9cce0', class: "pms-auth__form", onKeyDown: e => this.handleKeyDown(e) }, this.view === 'login' && this.renderLogin(), this.view === 'forgotPassword' && this.renderForgotPassword(), this.view === 'forgotUsername' && this.renderForgotUsername()), !this.insideMpo && (index.h("div", { key: 'bb82c7f642d101bd2ac72d53efb204c6d8f8ff78', class: "pms-auth__extras" }, index.h("div", { key: '0e7d163ab01d46d8620081727701a07d5e640fb8', class: "pms-auth__apps" }, index.h("a", { key: '981ae3f1a92fb0f5e246c15f291ed4a9bfba7abc', class: "pms-auth__link pms-auth__link--plain pms-auth__app-link", href: "https://apps.apple.com/lb/app/igloorooms/id1607846173", target: "_new", "aria-label": t.t('Lcz_InstallIglooroomsIosApp', { fallback: 'Install igloorooms iOS App' }) }, index.h("wa-icon", { key: '0f31e03f11e2eb1cdafa620c94c0c48d898fc46d', class: "pms-auth__app-icon", name: "app-store", family: "brands" })), index.h("a", { key: 'ee2537dd5aec2cc936cecbd2551b0167bcdfed46', class: "pms-auth__link pms-auth__link--plain pms-auth__app-link", href: "https://play.google.com/store/apps/details?id=com.iglooroomsapp", target: "_new", "aria-label": t.t('Lcz_InstallIglooroomsAndroidApp', { fallback: 'Install igloorooms Android App' }) }, index.h("wa-icon", { key: '9360a4e0ae5c69af0e3474d5d4278095c4509b5b', class: "pms-auth__app-icon", name: "google-play", family: "brands" }))), index.h("ir-custom-button", { key: '7ce4f89bb324dc1dc3f969d8188662539d29c3b6', class: "pms-auth__signup", appearance: "outlined", variant: "neutral", size: "l", href: "https://info.igloorooms.com/signup", target: "_blank" }, t.t('Lcz_NewToIgloorooms', { fallback: 'New to igloorooms?' }))))), index.h("div", { key: 'c0a87d3d3bc02466b81ddd99198b1d6d036924f6', class: "pms-auth__footer" }, this.renderLegalNotice(), index.h("p", { key: 'e231e1133fe03d93cee348fc8e7a4b3b12ec106a', class: "pms-auth__help" }, t.t('Lcz_NeedHelpContactSupport', { fallback: 'Need help? support@igloorooms.com' })))));
     }
     static get watchers() { return {
         "language": [{

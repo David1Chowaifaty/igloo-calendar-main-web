@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import './locale-scope-Jre4lb6k.js';
 
 const irCloneRatesReviewCss = () => `.sc-ir-clone-rates-review-h{display:contents}.clone-rates-review__summary.sc-ir-clone-rates-review{display:flex;flex-direction:column;gap:var(--wa-space-s);margin:0}.clone-rates-review__row.sc-ir-clone-rates-review{display:flex;flex-wrap:wrap;gap:var(--wa-space-2xs)}.clone-rates-review__row.sc-ir-clone-rates-review dt.sc-ir-clone-rates-review{font-weight:var(--wa-font-weight-bold)}.clone-rates-review__row.sc-ir-clone-rates-review dd.sc-ir-clone-rates-review{margin:0}`;
@@ -32,7 +32,7 @@ const IrCloneRatesReview = class {
         }
     }
     render() {
-        return (h("ir-dialog", { key: '698ad069c15022414da7f46cad66fe3053456f72', label: t('Lcz_ReviewYourSelections', { fallback: 'Review your selections' }), lightDismiss: false, ref: el => (this.dialogRef = el), onIrDialogHide: () => this.goBack.emit() }, h("dl", { key: 'c73cc366ead9aecab0031ea6b176cec90c840f2b', class: "clone-rates-review__summary" }, this.rows.map(row => (h("div", { class: "clone-rates-review__row", key: row.label }, h("dt", null, row.label, ":"), h("dd", null, row.value))))), h("div", { key: 'f72db9f8ce4dd1c0afb35bb4fb4439f32a5f9a97', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'd08ad2115b2aa032a9eedd2a05bfb56ffe31b056', size: "m", appearance: "outlined", variant: "neutral", disabled: this.loading, onClickHandler: () => this.goBack.emit() }, t('Lcz_GoBack', { fallback: 'Go back' })), h("ir-custom-button", { key: '010814e5501f866a29c83d8814d2f6581aabfd4a', size: "m", variant: "brand", loading: this.loading, onClickHandler: () => this.confirmClone.emit() }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
+        return (h("ir-dialog", { key: '26493977c73474f4f18ae33f410674a1e40670ee', label: t('Lcz_ReviewYourSelections', { fallback: 'Review your selections' }), lightDismiss: false, ref: el => (this.dialogRef = el), onIrDialogHide: () => this.goBack.emit() }, h("dl", { key: '9c8fc373be4fff3da764d0d5222f2fd7a8a28749', class: "clone-rates-review__summary" }, this.rows.map(row => (h("div", { class: "clone-rates-review__row", key: row.label }, h("dt", null, row.label, ":"), h("dd", null, row.value))))), h("div", { key: '45a8652f08dd43661bcfe764ce538eda11f6b456', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'b6eb19e9e9bdead356b28b368a2ab9357a8aed97', size: "m", appearance: "outlined", variant: "neutral", disabled: this.loading, onClickHandler: () => this.goBack.emit() }, t('Lcz_GoBack', { fallback: 'Go back' })), h("ir-custom-button", { key: 'b490193f8efebfe7262ee080bc7892ab5f712074', size: "m", variant: "brand", loading: this.loading, onClickHandler: () => this.confirmClone.emit() }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
     }
     static get watchers() { return {
         "open": [{

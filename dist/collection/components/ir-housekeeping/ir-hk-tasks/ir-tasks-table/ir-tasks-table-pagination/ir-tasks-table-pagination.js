@@ -8,7 +8,7 @@ export class IrTasksTablePagination {
         const start = totalTasks === 0 ? 0 : (currentPage - 1) * pageSize + 1;
         const end = Math.min(currentPage * pageSize, totalTasks);
         const pageSizes = hkTasksStore.pagination.tasksList[0] > totalTasks ? hkTasksStore.pagination.tasksList.slice(0, 1) : hkTasksStore.pagination.tasksList;
-        return (h(Host, { key: 'f388d84a2f1f8fea7dc293cea6dbebc6bb32e509' }, shouldLoadMore() && (h("ir-custom-button", { key: '40afb7844b7697651b572e3a5f929258e2853368', variant: "brand", size: "s", class: "tasks-load-more", onClickHandler: () => loadMoreTasks(mobileCurrentPage + 1) }, t('Lcz_LoadMore', { fallback: 'Load more' }))), h("ir-pagination", { key: 'c56f46d0f139557a86adcbd4b3ecef0b735f4b54', showing: {
+        return (h(Host, { key: '1cd169f8b7102ab77eda6fb560af09fc8c67c404' }, shouldLoadMore() && (h("ir-custom-button", { key: 'bc06d60563c6510a698f5718f50bb7fb4c4641b0', variant: "brand", size: "s", class: "tasks-load-more", onClickHandler: () => loadMoreTasks(mobileCurrentPage + 1) }, t('Lcz_LoadMore', { fallback: 'Load more' }))), h("ir-pagination", { key: '63c68c85c4b4d3559c4d2e0315497e299c8219cd', showing: {
                 from: start,
                 to: end,
             }, allowPageSizeChange: true,

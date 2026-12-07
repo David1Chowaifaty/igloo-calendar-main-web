@@ -1,5 +1,6 @@
 import { Host, h } from "@stencil/core";
 import { v4 } from "uuid";
+import { Subject, Subscription, buffer, concatMap, defer, share, switchMap, take, zip } from "rxjs";
 import moment from "moment";
 import { realtimeService } from "../../../services/realtime/realtime.service";
 import { mapClTxToFolioRow } from "./types";
@@ -28,18 +29,36 @@ export class IrCityLedgerFolio {
     pageSize = 25;
     isFetchingExcel = false;
     folioSummaryUpdate;
+    /** An entry was saved or deleted here, so account-level totals shown outside the folio are stale. */
+    folioEntriesChanged;
     cityLedgerService = new CityLedgerService();
     unsubscribeRealtime = null;
     clLockingPending = new Map();
     clLockingTimer = null;
-    componentDidLoad() {
-        this.unsubscribeRealtime = realtimeService.subscribe(this.propertyId, async (msg) => {
-            await this.handleFolioMessage(msg.reason, msg.payload);
-        });
+    /** Socket messages for this property. */
+    realtime$ = new Subject();
+    /** Reload requests. A newer one cancels an older one still in flight, so a stale answer never lands. */
+    folioRequests$ = new Subject();
+    subscriptions = null;
+    connectedCallback() {
+        this.subscriptions = new Subscription();
+        this.subscriptions.add(this.realtime$.pipe(concatMap(msg => this.handleFolioMessage(msg))).subscribe());
+        this.subscriptions.add(this.folioRequests$
+            .pipe(switchMap(() => {
+            const loaded$ = defer(() => this.loadFolio()).pipe(share());
+            // A reload can be answered before a change it overlaps was saved, so the messages that arrive
+            // while it is in flight are replayed on top of its data. Every handler is safe to run twice.
+            const missed$ = this.realtime$.pipe(buffer(loaded$), take(1));
+            return zip(loaded$, missed$);
+        }), concatMap(([folio, missed]) => this.applyFolio(folio, missed)))
+            .subscribe());
+        this.unsubscribeRealtime = realtimeService.subscribe(this.propertyId, msg => this.realtime$.next({ reason: msg.reason, payload: msg.payload }));
     }
     disconnectedCallback() {
         this.unsubscribeRealtime?.();
         this.unsubscribeRealtime = null;
+        this.subscriptions?.unsubscribe();
+        this.subscriptions = null;
         if (this.clLockingTimer !== null) {
             clearTimeout(this.clLockingTimer);
             this.clLockingTimer = null;
@@ -118,6 +137,9 @@ export class IrCityLedgerFolio {
                 const tx = payload;
                 if (tx.TRAVEL_AGENCY_ID !== this.agent?.id)
                     return;
+                // The refetch after a save can already hold this tx by the time its socket message arrives.
+                if (this.data.some(r => r._raw.CL_TX_ID === tx.CL_TX_ID))
+                    return;
                 const row = { ...mapClTxToFolioRow(tx), _rowId: v4() };
                 let running = this.startingBalance;
                 this.data = [...this.data, row].map(r => {
@@ -128,11 +150,13 @@ export class IrCityLedgerFolio {
             },
         };
     }
-    async handleFolioMessage(reason, payload) {
-        const handler = this.getFolioSocketHandlers()[reason];
-        if (!handler)
-            return;
-        await handler(payload);
+    async handleFolioMessage({ reason, payload }) {
+        try {
+            await this.getFolioSocketHandlers()[reason]?.(payload);
+        }
+        catch (error) {
+            console.error(`Failed to apply realtime ${reason}`, error);
+        }
     }
     applyClLockingUpdates() {
         const pending = this.clLockingPending;
@@ -164,7 +188,8 @@ export class IrCityLedgerFolio {
                 IS_DELETE: true,
             });
             this.deleteTarget = null;
-            await this.fetchFolioData();
+            this.folioEntriesChanged.emit();
+            this.fetchFolioData();
         }
         catch (error) {
             console.error('Failed to delete city ledger entry', error);
@@ -250,13 +275,16 @@ export class IrCityLedgerFolio {
             this.isFetchingExcel = false;
         }
     }
-    async fetchFolioData() {
+    fetchFolioData() {
         if (!this.agent?.id || (!this.filters?.fromDate && !this.filters?.toDate))
             return;
+        this.isLoading = true;
+        this.folioRequests$.next();
+    }
+    async loadFolio() {
         const effectiveFrom = this.filters.fromDate ? this.filters.fromDate : moment(this.filters.toDate).subtract(5, 'years').format('YYYY-MM-DD');
         const effectiveTo = this.filters.toDate ? this.filters.toDate : moment(this.filters.fromDate).add(5, 'years').format('YYYY-MM-DD');
         try {
-            this.isLoading = true;
             const currencyId = calendar_data?.property?.currency?.id;
             const [result, statement] = await Promise.all([
                 this.fetchCl(),
@@ -267,6 +295,20 @@ export class IrCityLedgerFolio {
                     END_DATE: effectiveTo,
                 }),
             ]);
+            return { result, statement };
+        }
+        catch (error) {
+            console.error('Failed to fetch city ledger folio', error);
+            return null;
+        }
+    }
+    async applyFolio(folio, missed) {
+        try {
+            if (!folio) {
+                this.data = [];
+                return;
+            }
+            const { result, statement } = folio;
             const txList = result?.My_Cl_tx ?? [];
             this.totalCount = result?.TOTAL_COUNT ?? 0;
             const startingBal = statement?.STARTING_BALANCE ?? 0;
@@ -291,10 +333,9 @@ export class IrCityLedgerFolio {
                 currentBalance: this.closingBalance,
                 unbilledCount,
             });
-        }
-        catch (error) {
-            console.error('Failed to fetch city ledger folio', error);
-            this.data = [];
+            for (const msg of missed) {
+                await this.handleFolioMessage(msg);
+            }
         }
         finally {
             this.isLoading = false;
@@ -302,33 +343,34 @@ export class IrCityLedgerFolio {
         }
     }
     render() {
-        return (h(Host, { key: '333440feb07230998775c4be5a021d88db4066b5' }, h("ir-city-ledger-folio-filters", { key: '7aa5c045d0c617501e787249daf4d18a15e94cca', onFiltersChange: e => (this.filters = e.detail), onApplyFilters: async (e) => {
+        return (h(Host, { key: 'c66a18a006b2cd43903715b3bb7c2ef8b31936a0' }, h("ir-city-ledger-folio-filters", { key: '93f7269c2666c86f347fc9049d19fc7d7e778952', onFiltersChange: e => (this.filters = e.detail), onApplyFilters: e => {
                 this.filters = e.detail;
                 this.pageIndex = 0;
-                await this.fetchFolioData();
+                this.fetchFolioData();
             }, onAddEntry: () => {
                 this.editingTransaction = null;
                 this.isTransactionOpen = true;
             }, isExporting: this.isFetchingExcel, onExportFolio: () => {
                 this.fetchCl(true);
-            } }), h("ir-city-ledger-folio-table", { key: '65204099d35d375df1047b26406711159c142833', agentId: this.agent?.id, propertyId: this.propertyId, ticket: this.ticket, language: this.language, hideBalanceInfo: !!(this.filters.search || (this.filters.status && this.filters.status !== 'all')), data: this.data, isLoading: this.isLoading, hasFetched: this.hasFetched, startingBalance: this.startingBalance, closingBalance: this.closingBalance, totalCount: this.totalCount, pageIndex: this.pageIndex, pageSize: this.pageSize, fromDate: this.filters?.fromDate, toDate: this.filters?.toDate, currencySymbol: calendar_data.property?.currency?.symbol, currencies: this.currencies, serviceCategoryOptions: this.serviceCategoryOptions, onPageChange: async (e) => {
+            } }), h("ir-city-ledger-folio-table", { key: '6cebdcadeb16e7aced7d527cd95dbd29253d0944', agentId: this.agent?.id, propertyId: this.propertyId, ticket: this.ticket, language: this.language, hideBalanceInfo: !!(this.filters.search || (this.filters.status && this.filters.status !== 'all')), data: this.data, isLoading: this.isLoading, hasFetched: this.hasFetched, startingBalance: this.startingBalance, closingBalance: this.closingBalance, totalCount: this.totalCount, pageIndex: this.pageIndex, pageSize: this.pageSize, fromDate: this.filters?.fromDate, toDate: this.filters?.toDate, currencySymbol: calendar_data.property?.currency?.symbol, currencies: this.currencies, serviceCategoryOptions: this.serviceCategoryOptions, onPageChange: e => {
                 this.pageIndex = e.detail.pageIndex;
                 this.pageSize = e.detail.pageSize;
-                await this.fetchFolioData();
-            }, onFetchRequested: async () => {
+                this.fetchFolioData();
+            }, onFetchRequested: () => {
                 this.pageIndex = 0;
-                await this.fetchFolioData();
+                this.fetchFolioData();
             }, onGenerateInvoice: e => console.log('Generate invoice for', e.detail), onEditEntry: e => {
                 this.editingTransaction = e.detail;
                 this.isTransactionOpen = true;
             }, onDeleteEntry: e => {
                 this.deleteTarget = e.detail;
-            } }), h("ir-dialog", { key: '2c611a9c2627fb54d75303634abe84c704e69354', label: t('Lcz_DeleteEntry', { fallback: 'Delete Entry' }), open: !!this.deleteTarget, onIrDialogHide: e => {
+            } }), h("ir-dialog", { key: '57bd0c5ec5f31c21485381e695af7bc1a825190e', label: t('Lcz_DeleteEntry', { fallback: 'Delete Entry' }), open: !!this.deleteTarget, onIrDialogHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 if (!this.isDeleting)
                     this.deleteTarget = null;
-            } }, h("p", { key: '2ef6e2617ef57455b519dca179861afe2970bf11' }, t('Lcz_ConfirmDeleteFolioEntry', { fallback: 'Are you sure you want to delete this entry? This action cannot be undone.' })), h("div", { key: 'caf3cb603b014ea5e30a048c6b2f5db201799717', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '7705266627516643c61be53dd3bd8006d386eadb', size: "m", appearance: "filled", variant: "neutral", onClickHandler: () => (this.deleteTarget = null) }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '6676c20ed2896d1a55f3b56c712d88f886f430ca', size: "m", variant: "danger", loading: this.isDeleting, onClickHandler: () => this.handleDelete() }, t('Lcz_Delete', { fallback: 'Delete' })))), h("ir-city-ledger-transaction-drawer", { key: '71a936b4e56d1f16f9288908ba7107fab7c6973a', open: this.isTransactionOpen, serviceCategoryOptions: this.serviceCategoryOptions, agent: this.agent, transaction: this.editingTransaction, drawerLabel: this.editingTransaction ? t('Lcz_EditEntryTitle', { fallback: 'Edit Entry' }) : t('Lcz_NewEntryTitle', { fallback: 'New Entry' }), onTransactionSaved: () => {
+            } }, h("p", { key: 'ebd3d41477e19ad90a938783e63a0444b40bcf77' }, t('Lcz_ConfirmDeleteFolioEntry', { fallback: 'Are you sure you want to delete this entry? This action cannot be undone.' })), h("div", { key: '3e628bc266dcaf52981a31fcef2beb27305ac459', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'a314638f252751782baf71daee6f0e204a4791c4', size: "m", appearance: "filled", variant: "neutral", onClickHandler: () => (this.deleteTarget = null) }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'c6ff835465f7ad7271835835185a06ee0880db9d', size: "m", variant: "danger", loading: this.isDeleting, onClickHandler: () => this.handleDelete() }, t('Lcz_Delete', { fallback: 'Delete' })))), h("ir-city-ledger-transaction-drawer", { key: 'd27f77d6fbe30226aa64e7c32996baaf45a0645b', open: this.isTransactionOpen, serviceCategoryOptions: this.serviceCategoryOptions, agent: this.agent, transaction: this.editingTransaction, drawerLabel: this.editingTransaction ? t('Lcz_EditEntryTitle', { fallback: 'Edit Entry' }) : t('Lcz_NewEntryTitle', { fallback: 'New Entry' }), onTransactionSaved: () => {
+                this.folioEntriesChanged.emit();
                 this.fetchFolioData();
             }, onCloseDrawer: () => {
                 this.isTransactionOpen = false;
@@ -524,6 +566,21 @@ export class IrCityLedgerFolio {
                             "referenceLocation": "FolioSummary"
                         }
                     }
+                }
+            }, {
+                "method": "folioEntriesChanged",
+                "name": "folioEntriesChanged",
+                "bubbles": true,
+                "cancelable": true,
+                "composed": true,
+                "docs": {
+                    "tags": [],
+                    "text": "An entry was saved or deleted here, so account-level totals shown outside the folio are stale."
+                },
+                "complexType": {
+                    "original": "void",
+                    "resolved": "void",
+                    "references": {}
                 }
             }];
     }

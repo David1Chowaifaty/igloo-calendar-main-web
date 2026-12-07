@@ -133,7 +133,7 @@ export class IrDashboardStats {
         this.dateChange.emit(e.detail);
     }
     render() {
-        return (h(Host, { key: '405bea76bb737c8f6a54d4afa33f4a918e20ff49' }, h("ir-dashboard-date-navigator", { key: '1d4d77481e0db88086658710e6059c75ac8bb132', class: "stats__date", date: this.date, onDateChange: e => this.handleDateChange(e) }), h("wa-card", { key: '64fa9be7f472df78e499995099a50b567691eda3', class: "stats__card stats__card--occupancy", appearance: "plain" }, h("h2", { key: '1adb4ccae413cd4ccf9b119d2444cdd1b4cd8c28', class: "stats__title" }, this.title), this.isPms && this.renderOccupancy(), this.renderUnits()), this.renderPerformance()));
+        return (h(Host, { key: 'fc3129991e18e6dc27ecffda8d41dae8b7ac7fba' }, h("ir-dashboard-date-navigator", { key: 'd41e830a2a2dcc679c64e40d48d22e20f0372669', class: "stats__date", date: this.date, onDateChange: e => this.handleDateChange(e) }), h("wa-card", { key: '012e6652c9d7ce71bbe28ce3a41ee25e2e03d5f1', class: "stats__card stats__card--occupancy", appearance: "plain" }, h("h2", { key: '8064ed0b7fca9d8d4f0717134c3bed5e19968d85', class: "stats__title" }, this.title), this.isPms && this.renderOccupancy(), this.renderUnits()), this.renderPerformance()));
     }
     static get is() { return "ir-dashboard-stats"; }
     static get encapsulation() { return "scoped"; }

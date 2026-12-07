@@ -1,25 +1,16 @@
-import { isRequestPending } from "../../../../stores/ir-interceptor.store";
-import { Fragment, h } from "@stencil/core";
+import { h } from "@stencil/core";
 import { t } from "../../../../services/locale/t";
 import { formatDate } from "../../../../utils/date/index";
 import { formatNumber } from "../../../../utils/number";
+const pad = (n) => formatNumber(n, { minimumIntegerDigits: 2, useGrouping: false });
 export class IrEventsLog {
-    bookingNumber;
-    booking;
-    bookingEvents;
-    componentWillLoad() {
-        this.init();
-    }
-    async init() {
-        try {
-            this.bookingEvents = this.booking.events;
-        }
-        catch (error) {
-            console.error(error);
-        }
-    }
+    /** Booking events, rendered in the order received. */
+    events = [];
     render() {
-        return (h("div", { key: '5f69c342c674ed5a8791cab2095870dba5004e41', class: "" }, isRequestPending('/Get_Exposed_Booking_Events') ? (h("div", { class: 'd-flex align-items-center justify-content-center dialog-container-height' }, h("ir-spinner", null))) : (h(Fragment, null, h("table", { class: " dialog-container-height" }, h("thead", { class: "sr-only" }, h("tr", null, h("th", null, t('Lcz_DateLabel', { fallback: 'Date' })), h("th", null, t('Lcz_User', { fallback: 'user' })), h("th", null, t('Lcz_Status', { fallback: 'Status' })))), h("tbody", null, this.bookingEvents?.map(e => (h("tr", { key: e.id, class: "pb-1" }, h("td", { class: "event-row dates-row" }, h("span", null, formatDate(e.date, 'MMM DD, YYYY')), h("span", null, formatNumber(e.hour, { minimumIntegerDigits: 2, useGrouping: false }), ":", formatNumber(e.minute, { minimumIntegerDigits: 2, useGrouping: false }), ":", formatNumber(e.second, { minimumIntegerDigits: 2, useGrouping: false }))), h("td", { class: "ir-ps-3 event-row " }, e.type), h("td", { class: "ir-ps-1 event-row " }, e.user))))))))));
+        if (!this.events?.length) {
+            return h("ir-empty-state", { class: "events-log__empty" });
+        }
+        return (h("div", { class: "events-log" }, h("table", { class: "events-log__table" }, h("thead", { class: "sr-only" }, h("tr", null, h("th", { scope: "col" }, t('Lcz_DateLabel', { fallback: 'Date' })), h("th", { scope: "col" }, t('Lcz_Status', { fallback: 'Status' })), h("th", { scope: "col" }, t('Lcz_User', { fallback: 'User' })))), h("tbody", null, this.events.map(e => (h("tr", { key: e.id, class: "events-log__row", "data-testid": "events-log-entry" }, h("td", { class: "events-log__cell events-log__cell--when" }, h("span", { class: "events-log__date" }, formatDate(e.date, 'MMM DD, YYYY')), h("span", { class: "events-log__time" }, pad(e.hour), ":", pad(e.minute), ":", pad(e.second))), h("td", { class: "events-log__cell events-log__cell--event" }, h("span", { class: "events-log__event" }, e.type)), h("td", { class: "events-log__cell events-log__cell--user" }, e.user))))))));
     }
     static get is() { return "ir-events-log"; }
     static get encapsulation() { return "scoped"; }
@@ -35,37 +26,18 @@ export class IrEventsLog {
     }
     static get properties() {
         return {
-            "bookingNumber": {
-                "type": "string",
-                "mutable": false,
-                "complexType": {
-                    "original": "string",
-                    "resolved": "string",
-                    "references": {}
-                },
-                "required": false,
-                "optional": false,
-                "docs": {
-                    "tags": [],
-                    "text": ""
-                },
-                "getter": false,
-                "setter": false,
-                "reflect": false,
-                "attribute": "booking-number"
-            },
-            "booking": {
+            "events": {
                 "type": "unknown",
                 "mutable": false,
                 "complexType": {
-                    "original": "Booking",
-                    "resolved": "Booking",
+                    "original": "ExposedBookingEvent[]",
+                    "resolved": "ExposedBookingEvent[]",
                     "references": {
-                        "Booking": {
+                        "ExposedBookingEvent": {
                             "location": "import",
                             "path": "@/models/booking.dto",
-                            "id": "src/models/booking.dto.ts::Booking",
-                            "referenceLocation": "Booking"
+                            "id": "src/models/booking.dto.ts::ExposedBookingEvent",
+                            "referenceLocation": "ExposedBookingEvent"
                         }
                     }
                 },
@@ -73,16 +45,12 @@ export class IrEventsLog {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": ""
+                    "text": "Booking events, rendered in the order received."
                 },
                 "getter": false,
-                "setter": false
+                "setter": false,
+                "defaultValue": "[]"
             }
-        };
-    }
-    static get states() {
-        return {
-            "bookingEvents": {}
         };
     }
 }

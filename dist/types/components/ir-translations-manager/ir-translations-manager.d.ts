@@ -38,6 +38,10 @@ export declare class IrTranslationsManager {
     isLoadingEntries: boolean;
     /** True while any write is in flight — guards against overlapping edits. */
     isMutating: boolean;
+    /** True while Setup is building a CSV export. */
+    isExporting: boolean;
+    /** True while Setup is ingesting an uploaded CSV. */
+    isImporting: boolean;
     /** True once a drag reorder is applied locally but not yet persisted. */
     orderDirty: boolean;
     /** Table the user picked while an order was still unsaved — held until they resolve the prompt. */
@@ -61,6 +65,9 @@ export declare class IrTranslationsManager {
     private deleteDialogRef;
     private unsavedOrderDialogRef;
     private syncDialogRef;
+    private importFileInputRef;
+    /** Language picked from the Import menu, held while the native file picker is open. */
+    private importLanguageCode;
     private apiClientService;
     private setupService;
     /** Every keystroke in the header search. Debounced downstream — typing shouldn't be a query per character. */
@@ -207,6 +214,15 @@ export declare class IrTranslationsManager {
      */
     private handleMissingLanguagesChange;
     private handleSearchQueryChange;
+    /** Exports every setup entry in the picked language. The interceptor already toasts API exceptions, so only other failures are reported here. */
+    private handleExportCsv;
+    /** Import menu pick — remember the language, then let the user choose the file. */
+    private requestImportCsv;
+    /**
+     * Uploads the chosen CSV as base64, then refetches whatever is on screen — the import
+     * can touch any table, and duplicates may have shifted with it.
+     */
+    private handleImportFileChosen;
     /** The settings dialog only ever reports its state on Save — apply the used-tables filter, pins, and notes visibility together. */
     private handleSaveSettings;
     private renderPageActions;

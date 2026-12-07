@@ -18,7 +18,7 @@ export class IrServiceAssigneeSelect {
      */
     assignmentChange;
     render() {
-        return (h(Host, { key: '5a265501779128faffa8315869b40a0e29f89fad' }, h("wa-radio-group", { key: '1a4f0aef18c5cc1c922924abbf2c57e294ee17e8', onchange: e => this.assignmentChange.emit(e.target.value), defaultValue: this.assigneeType, value: this.assigneeType, size: "s", label: this.label || t('Lcz_AssignToFolio', { fallback: 'Assign to folio' }), orientation: "vertical" }, h("wa-radio", { key: '8f22ace0de1003d2a740a126a85d02b85a699ddc', value: "agent", appearance: "button" }, t('Lcz_Agent', { fallback: 'Agent' }), ": ", this.agent?.name), h("wa-radio", { key: '7647b9a88d654a57554a1b95bdf2a894aaf67e5b', value: "guest", appearance: "button" }, t('Lcz_Guest', { fallback: 'Guest' })))));
+        return (h(Host, { key: '454dec8ba047b8de61f44485b5533de0ec8a0620' }, h("wa-radio-group", { key: 'e53b45533f0d1a20916d82a5995f6c98592824fc', onchange: e => this.assignmentChange.emit(e.target.value), defaultValue: this.assigneeType, value: this.assigneeType, size: "s", label: this.label || t('Lcz_AssignToFolio', { fallback: 'Assign to folio' }), orientation: "vertical" }, h("wa-radio", { key: '19072245240f3f1cace2314008812ed53a4cce5c', value: "agent", appearance: "button" }, t('Lcz_Agent', { fallback: 'Agent' }), ": ", this.agent?.name), h("wa-radio", { key: '986cdaa58c916e56f4d2acdc2e51109241b3d9b9', value: "guest", appearance: "button" }, t('Lcz_Guest', { fallback: 'Guest' })))));
     }
     static get is() { return "ir-service-assignee-select"; }
     static get encapsulation() { return "scoped"; }

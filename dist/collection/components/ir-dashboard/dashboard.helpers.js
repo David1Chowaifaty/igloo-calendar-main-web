@@ -69,6 +69,8 @@ export function filterInHouse(bookings, date) {
 }
 /** The room types the dashboard counts: only active ones (`is_active` true). */
 const activeRoomTypes = (roomTypes) => (roomTypes ?? []).filter(rt => rt.is_active);
+/** Whether a room type is virtual: flagged `is_virtual` by the calendar or, when the calendar leaves the flag out, listed in `flags.virtualIds`. */
+const isVirtual = (roomType, { virtualIds } = {}) => roomType?.is_virtual ?? (roomType?.id != null && !!virtualIds?.has(roomType.id));
 /** The units the dashboard counts: only active ones — not flagged `is_active` false by the calendar or the property. */
 const activeUnits = (roomType, { inactiveUnitIds } = {}) => (roomType.physicalrooms ?? []).filter(unit => unit.is_active !== false && !(unit.id != null && inactiveUnitIds?.has(unit.id)));
 /**
@@ -86,13 +88,14 @@ function blockOn(cell, date) {
     });
 }
 /**
- * Counts the units blocked on `date` across every active unit of every active room type, each unit once: out of service
- * (status 004) and blocked (the other block statuses, 002 and 003).
+ * Counts the units blocked on `date` across every active unit of every active, real (not virtual) room type, each unit once:
+ * out of service (status 004) and blocked (the other block statuses, 002 and 003).
  */
 export function countBlockedUnits(roomTypes, date, flags) {
     let outOfService = 0;
     let blocked = 0;
-    for (const unit of activeRoomTypes(roomTypes).flatMap(rt => activeUnits(rt, flags))) {
+    const realRoomTypes = activeRoomTypes(roomTypes).filter(rt => !isVirtual(rt, flags));
+    for (const unit of realRoomTypes.flatMap(rt => activeUnits(rt, flags))) {
         const block = blockOn(unit.calendar_cell, date);
         if (!block) {
             continue;
@@ -141,10 +144,9 @@ function occupancyOf(roomTypes, flags) {
  */
 export function computeOccupancy(roomTypes, flags = {}) {
     const active = activeRoomTypes(roomTypes);
-    const isVirtual = (rt) => rt.is_virtual ?? (rt.id != null && !!flags.virtualIds?.has(rt.id));
-    const virtual = active.filter(isVirtual);
+    const virtual = active.filter(rt => isVirtual(rt, flags));
     return {
-        real: occupancyOf(active.filter(rt => !isVirtual(rt)), flags),
+        real: occupancyOf(active.filter(rt => !isVirtual(rt, flags)), flags),
         virtual: virtual.length ? occupancyOf(virtual, flags) : undefined,
     };
 }
@@ -155,7 +157,10 @@ export function computeOccupancy(roomTypes, flags = {}) {
  */
 export function sumUnits(roomTypes, date, flags) {
     const active = activeRoomTypes(roomTypes);
-    const inventories = active.map(rt => rt.exposed_inventory).filter(Boolean);
+    const inventories = active
+        .filter(rt => !isVirtual(rt, flags))
+        .map(rt => rt.exposed_inventory)
+        .filter(Boolean);
     const sum = (field) => (inventories.some(inv => typeof inv[field] === 'number') ? inventories.reduce((total, inv) => total + (inv[field] ?? 0), 0) : undefined);
     return {
         available: sum('rts') ?? 0,
@@ -163,6 +168,10 @@ export function sumUnits(roomTypes, date, flags) {
         total: sum('total'),
         occupancy: computeOccupancy(active, flags),
     };
+}
+/** Rooms across all bookings whose room type is real, not virtual — flagged `is_virtual` on the room's room type or listed in `flags.virtualIds`. */
+export function countRealRooms(bookings, flags) {
+    return roomsOf(bookings).filter(room => !isVirtual(room.roomtype, flags)).length;
 }
 /** Revenue per available room = ADR × occupancy. */
 export function computeRevPar(adr, occupancyPercent) {

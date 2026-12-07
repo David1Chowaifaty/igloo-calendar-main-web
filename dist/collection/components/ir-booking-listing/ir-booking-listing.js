@@ -435,7 +435,7 @@ export class IrBookingListing {
                 "getter": false,
                 "setter": false,
                 "reflect": false,
-                "attribute": "user-type"
+                "attribute": "usertype"
             }
         };
     }

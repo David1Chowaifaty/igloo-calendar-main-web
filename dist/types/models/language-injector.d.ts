@@ -1,4 +1,9 @@
 import { type InternalAxiosRequestConfig } from 'axios';
+/**
+ * The language `config` is sent in: the one its payload names, else the selected app language
+ * (the one {@link injectLanguage} fills in). Independent of interceptor order.
+ */
+export declare function requestLanguage(config: InternalAxiosRequestConfig): string;
 export declare function injectLanguage(config: InternalAxiosRequestConfig): InternalAxiosRequestConfig;
 /**
  * Gives every request on the shared axios instance the selected language — in the body,

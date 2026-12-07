@@ -199,15 +199,18 @@ export class IrCityLedgerFolioTable {
             size: 48,
             cell: info => {
                 const row = info.row.original;
-                if (row._raw.IS_LOCKED || row._raw.CL_TX_TYPE_CODE === ClTxTypeCode.OpeningBalance)
+                if (row._raw.IS_LOCKED)
                     return h("div", { class: 'fiscal-table__action-trigger --placeholder' });
-                const canEditOrDelete = actionableClTypes.has(row._raw.CL_TX_TYPE_CODE) && !row._raw.CATEGORY;
+                // An opening balance can only be edited: it is never held or deleted.
+                const isOpeningBalance = row._raw.CL_TX_TYPE_CODE === ClTxTypeCode.OpeningBalance;
+                const canEdit = isOpeningBalance || (actionableClTypes.has(row._raw.CL_TX_TYPE_CODE) && !row._raw.CATEGORY);
+                const canDelete = !isOpeningBalance && canEdit;
                 return (h("wa-dropdown", { "onwa-hide": e => {
                         e.stopImmediatePropagation();
                         e.stopPropagation();
                     }, "onwa-select": (e) => {
                         this.handleAction(e.detail.item.value, row);
-                    } }, h("wa-button", { slot: "trigger", size: "s", variant: "neutral", appearance: "plain", class: "fiscal-table__action-trigger" }, h("wa-icon", { name: "ellipsis-vertical", style: { fontSize: '1rem' } })), h("wa-dropdown-item", { value: "hold-transaction" }, row._raw.IS_HOLD ? t('Lcz_RevertToUnbilled', { fallback: 'Revert to Unbilled' }) : t('Lcz_HoldEntry', { fallback: 'Hold entry' })), canEditOrDelete && h("wa-dropdown-item", { value: "edit-transaction" }, t('Lcz_Edit', { fallback: 'Edit' })), canEditOrDelete && (h("wa-dropdown-item", { value: "delete-transaction", variant: "danger" }, t('Lcz_Delete', { fallback: 'Delete' })))));
+                    } }, h("wa-button", { slot: "trigger", size: "s", variant: "neutral", appearance: "plain", class: "fiscal-table__action-trigger" }, h("wa-icon", { name: "ellipsis-vertical", style: { fontSize: '1rem' } })), !isOpeningBalance && (h("wa-dropdown-item", { value: "hold-transaction" }, row._raw.IS_HOLD ? t('Lcz_RevertToUnbilled', { fallback: 'Revert to Unbilled' }) : t('Lcz_HoldEntry', { fallback: 'Hold entry' }))), canEdit && h("wa-dropdown-item", { value: "edit-transaction" }, t('Lcz_Edit', { fallback: 'Edit' })), canDelete && (h("wa-dropdown-item", { value: "delete-transaction", variant: "danger" }, t('Lcz_Delete', { fallback: 'Delete' })))));
             },
             enableSorting: false,
             enableGrouping: false,

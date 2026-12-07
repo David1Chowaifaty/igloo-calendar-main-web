@@ -86,3 +86,10 @@ export const ZDuplicatedSetupEntriesAcrossTablesSchema = z.object({
     ENTRIES: z.array(ZEntrySchema),
     OCCURRENCES: z.number(),
 });
+export const ExportSetupEntriesToCSVParamsSchema = z.object({
+    language: z.string(),
+});
+export const ImportSetupEntriesFromCSVParamsSchema = z.object({
+    language: z.string(),
+    csv_base64: z.string(),
+});

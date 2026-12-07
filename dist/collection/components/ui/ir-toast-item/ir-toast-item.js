@@ -167,7 +167,7 @@ export class IrToastItem {
                     "references": {
                         "ToastVariants": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ui/ir-toast-item/ir-toast-item.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ui/ir-toast-item/ir-toast-item.tsx",
                             "id": "src/components/ui/ir-toast-item/ir-toast-item.tsx::ToastVariants"
                         }
                     }

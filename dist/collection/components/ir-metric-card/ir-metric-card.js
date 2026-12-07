@@ -311,7 +311,7 @@ export class IrMetricCard {
                     "references": {
                         "MetricSize": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-metric-card/ir-metric-card.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-metric-card/ir-metric-card.tsx",
                             "id": "src/components/ir-metric-card/ir-metric-card.tsx::MetricSize"
                         }
                     }

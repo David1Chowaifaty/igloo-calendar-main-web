@@ -1,9 +1,11 @@
-import { countRooms, DASHBOARD_PAGE_SIZE, filterInHouse, sumUnits } from "../../components/ir-dashboard/dashboard.helpers";
+import { countRealRooms, DASHBOARD_PAGE_SIZE, filterInHouse, sumUnits } from "../../components/ir-dashboard/dashboard.helpers";
 import { BookingService } from "../booking-service/booking.service";
 import { BookingListingService } from "../booking-listing/index";
 import { PropertyService } from "../property/index";
 import calendar_data from "../../stores/calendar-data";
 export * from './types';
+/** The property's virtual room types' ids, for data that leaves the `is_virtual` flag out. */
+const virtualRoomTypeIds = () => new Set((calendar_data.property?.roomtypes ?? []).filter(rt => rt.is_virtual).map(rt => rt.id));
 /**
  * Data source for the dashboard widgets. Each method covers one day (`params.date`).
  */
@@ -26,7 +28,7 @@ export class DashboardService {
         const day = days.find(d => d.value === date) ?? days[0];
         // The property's room types flag the virtual ones and the inactive units too, in case the calendar leaves the flags out.
         const roomTypes = calendar_data.property?.roomtypes ?? [];
-        const virtualIds = new Set(roomTypes.filter(rt => rt.is_virtual).map(rt => rt.id));
+        const virtualIds = virtualRoomTypeIds();
         const inactiveUnitIds = new Set(roomTypes
             .flatMap(rt => rt.physicalrooms ?? [])
             .filter(unit => unit.is_active === false)
@@ -51,12 +53,12 @@ export class DashboardService {
         return this.getExposedBookings(property_id, date, { filter_type: '1', booking_status: '', language });
     }
     /**
-     * Units (rooms) in bookings made on `date` that still await confirmation.
+     * Units (rooms) of real room types in bookings made on `date` that still await confirmation; virtual room types' rooms aren't counted.
      * Only meaningful when the property's booking criteria list the pending status (001).
      */
     async getPendingUnits({ property_id, date, language }) {
         const bookings = await this.getExposedBookings(property_id, date, { filter_type: '1', booking_status: '001', language });
-        return countRooms(bookings);
+        return countRealRooms(bookings, { virtualIds: virtualRoomTypeIds() });
     }
     /** Bookings cancelled (deleted) on `date`. */
     async getCancellations({ property_id, date }) {

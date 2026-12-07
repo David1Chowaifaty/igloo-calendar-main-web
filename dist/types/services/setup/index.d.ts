@@ -1,5 +1,5 @@
 import type { SetupEntries, ISetupEntries } from "../../models/IBooking";
-import { type EditSetupParams, type EditSetupManyParams, type GetSetupEntryByCodeParams, type SetupEntry, type ExposedLanguages, type TableEntries, type PaymentEntries, MoveSetupEntryParams, MissingSetupEntriesParams, SearchSetupByDescriptionParams, DuplicatedSetupEntriesAcrossTables } from './types';
+import { type ExportSetupEntriesToCSVParams, type ImportSetupEntriesFromCSVParams, type EditSetupParams, type EditSetupManyParams, type GetSetupEntryByCodeParams, type SetupEntry, type ExposedLanguages, type TableEntries, type PaymentEntries, MoveSetupEntryParams, MissingSetupEntriesParams, SearchSetupByDescriptionParams, DuplicatedSetupEntriesAcrossTables } from './types';
 export * from './types';
 export * from './utils';
 export declare class SetupService {
@@ -115,4 +115,6 @@ export declare class SetupService {
      * @throws If the API returns an exception.
      */
     getDuplicatedSetupEntriesAcrossTables(): Promise<DuplicatedSetupEntriesAcrossTables[]>;
+    exportSetupEntriesToCSV(params: ExportSetupEntriesToCSVParams): Promise<string>;
+    importSetupEntriesFromCSV(params: ImportSetupEntriesFromCSVParams): Promise<string>;
 }

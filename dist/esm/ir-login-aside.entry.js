@@ -12,7 +12,10 @@ const IrLoginAside = class {
     imageSrc;
     /** Alternative text for the image. Empty means decorative. */
     imageAlt = '';
-    /** Server-provided `Lcz_*` translations, passed through to every view that shows copy. */
+    /**
+     * Host-provided `Lcz_*` translations, passed through to every view that shows copy. Each label
+     * comes from the `locales` store when it has the key, then from these entries, then English.
+     */
     localeEntries = null;
     render() {
         if (this.view === 'calendar') {

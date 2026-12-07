@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var t = require('./t-CqJPQrfm.js');
+var t = require('./t-Bzpk4HGQ.js');
 var v4 = require('./v4-_2BfiRUa.js');
 require('./locale-scope-Cch-vf1R.js');
 

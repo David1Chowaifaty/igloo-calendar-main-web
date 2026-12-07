@@ -18,7 +18,7 @@ export class IrBookingEmailLogs {
         }
     }
     render() {
-        return (h(Host, { key: 'df6dd0e6168745972722f09f5f49b311e5de8655', class: "p-1" }, h("ir-interceptor", { key: '97a204473a704f02de5ae2078f5e182490679543', handledEndpoints: ['/Get_Email_log_By_BOOK_NBR'] }), h("ir-toast", { key: 'fe11c5dc0d3989ab902ce4569e217c6315c60980' }), h("div", { key: '3840ab052007d1cd793dea2c4c95f3135da51b9f', class: "d-flex align-items-center mb-1", style: { gap: '0.5rem' } }, h("ir-input-text", { key: 'be88400613b675bd875c141fd72f02d6e755b694', class: "m-0", inputContainerStyle: { margin: '0' }, value: this.bookingNumber, onTextChange: e => (this.bookingNumber = e.detail), placeholder: t('Lcz_BookingNumber', { fallback: 'Booking number' }) }), h("ir-button", { key: '5d526bff27a90efe7f794a8fb1d8f9d4002b9c1b', size: "sm", text: t('Lcz_Search', { fallback: 'Search' }), onClickHandler: async () => {
+        return (h(Host, { key: '2471f106da0dd2ca17919ec0198084d584f0680a', class: "p-1" }, h("ir-interceptor", { key: '51b3360f4392aa57dc11c5ff76372c6c277d94b4', handledEndpoints: ['/Get_Email_log_By_BOOK_NBR'] }), h("ir-toast", { key: 'a0fdf11d316162b3dc56fbe26119cc395c6b42cf' }), h("div", { key: '3504eaa04af7500ec7ca7a8f3d24df4f4ff9cb50', class: "d-flex align-items-center mb-1", style: { gap: '0.5rem' } }, h("ir-input-text", { key: 'ae0e892f5f2a43f519874bf7d5a1d2805be62f61', class: "m-0", inputContainerStyle: { margin: '0' }, value: this.bookingNumber, onTextChange: e => (this.bookingNumber = e.detail), placeholder: t('Lcz_BookingNumber', { fallback: 'Booking number' }) }), h("ir-button", { key: 'c2ac6ff75b1b82ac3a66061eb8fcbdf14eee1f62', size: "sm", text: t('Lcz_Search', { fallback: 'Search' }), onClickHandler: async () => {
                 const { data } = await axios.post('/Get_Email_log_By_BOOK_NBR', {
                     BOOK_NBR: this.bookingNumber,
                 });
@@ -26,7 +26,7 @@ export class IrBookingEmailLogs {
                     return;
                 }
                 this.data = data.My_Result;
-            } })), h("p", { key: 'bf2338a04943daf7d2aeaf7f39990ab724e5f4de' }, JSON.stringify(this.data, null, 2))));
+            } })), h("p", { key: '940845f9641af5cbfe777a9e2c6a8a235f9a95c9' }, JSON.stringify(this.data, null, 2))));
     }
     static get is() { return "ir-booking-email-logs"; }
     static get encapsulation() { return "scoped"; }

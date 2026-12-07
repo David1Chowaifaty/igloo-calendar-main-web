@@ -1,0 +1,1 @@
+import{I as r,d as o}from"./ir-events-log-drawer2.js";const s=r,e=o;export{s as IrEventsLogDrawer,e as defineCustomElement}

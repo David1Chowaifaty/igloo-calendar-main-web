@@ -291,10 +291,10 @@ export class IglCalBody {
                     this.cancelSelectionWithConflictToast(t('Lcz_BlockedDatesBetweenSelectedDates', { fallback: 'Selection cancelled. These dates are blocked.' }));
                     return;
                 }
-                if (this.hasUnavailableCellBetween(roomId, startValue, endValue)) {
-                    this.cancelSelectionWithConflictToast(t('Lcz_UnavailableDatesBetweenSelectedDates', { fallback: 'Selection cancelled. These dates are not available.' }));
-                    return;
-                }
+                // if (this.hasUnavailableCellBetween(roomId, startValue, endValue)) {
+                //   this.cancelSelectionWithConflictToast(t('Lcz_UnavailableDatesBetweenSelectedDates', { fallback: 'Selection cancelled. These dates are not available.' }));
+                //   return;
+                // }
                 if (this.hasDayUseBookingBetween(roomId, startValue, endValue)) {
                     this.cancelSelectionWithConflictToast(t('Lcz_DayUseBookingBetweenSelectedDates', { fallback: 'Selection cancelled. A day-use booking already exists within the selected dates.' }));
                     return;
@@ -665,29 +665,29 @@ export class IglCalBody {
      * shape as `hasDayUseBookingBetween`; reuses the existing `isCellDisabled` cache so no new
      * per-day data structure is needed.
      */
-    hasUnavailableCellBetween(roomId, startValue, endValue) {
-        const start = moment(startValue, 'YYYY-MM-DD');
-        const end = moment(endValue, 'YYYY-MM-DD');
-        const [rangeStart, rangeEnd] = start.isBefore(end) ? [start, end] : [end, start];
-        const cursor = rangeStart.clone().add(1, 'days');
-        while (cursor.isBefore(rangeEnd, 'day')) {
-            if (this.isCellDisabled(roomId, cursor.format('YYYY-MM-DD'))) {
-                return true;
-            }
-            cursor.add(1, 'days');
-        }
-        return false;
-    }
+    // private hasUnavailableCellBetween(roomId: number, startValue: string, endValue: string): boolean {
+    //   const start = moment(startValue, 'YYYY-MM-DD');
+    //   const end = moment(endValue, 'YYYY-MM-DD');
+    //   const [rangeStart, rangeEnd] = start.isBefore(end) ? [start, end] : [end, start];
+    //   const cursor = rangeStart.clone().add(1, 'days');
+    //   while (cursor.isBefore(rangeEnd, 'day')) {
+    //     if (this.isCellDisabled(roomId, cursor.format('YYYY-MM-DD'))) {
+    //       return true;
+    //     }
+    //     cursor.add(1, 'days');
+    //   }
+    //   return false;
+    // }
     render() {
         const roomTopOffsets = this.getRoomTopOffsets();
         this.lastRenderedRoomTops = roomTopOffsets;
-        return (h(Host, { key: 'a175b17ea1aaedd494c89eca5ff8d7890abefe15', dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("div", { key: '9a18324b86d49421faadf69f501b427df093fcf5', class: "bodyContainer" }, this.getRoomRows(), h("div", { key: 'febb3d8530bc04a68fb0689a837bc2af5cc7cfad', class: "bookingEventsContainer preventPageScroll" }, this.getBookingData()?.map(bookingEvent => {
+        return (h(Host, { key: 'b27f6847e1b2e6e10885b239e7e153d02a08b85d', dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("div", { key: 'fbd9daddfdf012a1a89145b7249054b0486af5c2', class: "bodyContainer" }, this.getRoomRows(), h("div", { key: '8a5d9e5e423add5dd85bc99132d78f20dc9313c2', class: "bookingEventsContainer preventPageScroll" }, this.getBookingData()?.map(bookingEvent => {
             return (h("igl-booking-event", { key: bookingEvent.ID, "data-testid": `booking_${bookingEvent.BOOKING_NUMBER}`, "data-room-name": bookingEvent.roomsInfo?.find(r => r.id === bookingEvent.RATE_TYPE)?.physicalrooms.find(r => r.id === bookingEvent.PR_ID)?.name, language: this.language, is_vacation_rental: this.calendarData.is_vacation_rental, countries: this.countries, currency: this.currency, "data-component-id": bookingEvent.ID, bookingEvent: bookingEvent, getAllBookingEvents: this.getAllBookingEvents, roomTop: roomTopOffsets.get(Number(bookingEvent.PR_ID)) }));
-        }))), h("igl-housekeeping-dialog", { key: '134032ec1c88fba239200cfdd2aac3f21d0b3a9e', onIrAfterClose: e => {
+        }))), h("igl-housekeeping-dialog", { key: 'c7d3b5c303ba46467b252870684d0bd688da0ea2', onIrAfterClose: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.selectedRoom = null;
-            }, bookingNumber: this.selectedRoom ? this.bookingMap.get(this.selectedRoom?.id) : undefined, selectedRoom: this.selectedRoom, open: this.selectedRoom !== null }), h("igl-hk-issues-dialog", { key: '340527725cc9643d1de3b06d330a8eadc4f01693', open: this.issues !== null, issues: this.issues, unitName: this.issues?.length > 0 ? this.issues[0]?.unit?.name : '', propertyId: this.propertyId, onIrAfterClose: e => {
+            }, bookingNumber: this.selectedRoom ? this.bookingMap.get(this.selectedRoom?.id) : undefined, selectedRoom: this.selectedRoom, open: this.selectedRoom !== null }), h("igl-hk-issues-dialog", { key: 'f2bfadb5a91f05b227c7356919684996e01f739a', open: this.issues !== null, issues: this.issues, unitName: this.issues?.length > 0 ? this.issues[0]?.unit?.name : '', propertyId: this.propertyId, onIrAfterClose: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.issues = null;

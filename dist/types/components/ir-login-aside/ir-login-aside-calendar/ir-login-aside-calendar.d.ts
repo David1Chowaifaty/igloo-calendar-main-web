@@ -1,8 +1,8 @@
 import type { TLocaleEntries } from "../../../stores/locales.store";
 export declare class IrLoginAsideCalendar {
     /**
-     * Translated labels from the server, keyed by `Lcz_*`. Any key that's missing (or the whole
-     * object, until it arrives) falls back to the built-in English text.
+     * Translated labels from the host, keyed by `Lcz_*`. The `locales` store wins when it has a
+     * key; a key missing from both (or the whole object, until it arrives) falls back to English.
      */
     localeEntries: TLocaleEntries | null;
     private toast?;

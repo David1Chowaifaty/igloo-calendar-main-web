@@ -134,7 +134,7 @@ export class IrToastAlert {
                     "references": {
                         "ToastVariant": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-toast-alert/ir-toast-alert.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-toast-alert/ir-toast-alert.tsx",
                             "id": "src/components/ir-toast-alert/ir-toast-alert.tsx::ToastVariant"
                         }
                     }

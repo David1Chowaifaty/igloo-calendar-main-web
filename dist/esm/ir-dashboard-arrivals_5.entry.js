@@ -1,30 +1,31 @@
 import { r as registerInstance, h, H as Host, c as createEvent } from './index-DKZeCK8T.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import { t as todayISO, a as addDaysISO } from './calendar-dates-D3hVfsrC.js';
 import { f as formatDate } from './ir-date-XXNYhmSL.js';
 import './moment-Mki5YqAR.js';
-import { M as MAX_DAY_OFFSET, l as loadDepartures, c as computeRevPar } from './dashboard.data-DoW8n9Xn.js';
-import { i as isEarlyCheckout } from './booking-BL7IneTY.js';
-import { c as calendar_data } from './calendar-data-DknGMMFc.js';
+import { M as MAX_DAY_OFFSET, l as loadDepartures, c as computeRevPar } from './dashboard.data-LPbezJaV.js';
+import { i as isEarlyCheckout } from './booking-DWWi0kfr.js';
+import { c as calendar_data } from './calendar-data-DWzivSW-.js';
 import { b as formatCount, d as formatPercent, f as formatAmount } from './number-B8waOzTO.js';
-import './booking.dto-DGwE7ON6.js';
+import './booking.dto-Ck0tMxK6.js';
 import './locale-scope-Jre4lb6k.js';
 import './language-observer-CHgzsZkY.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './booking.store-B5MGal6o.js';
+import './booking.store-DshyGEDH.js';
 import './axios-B50ozOIF.js';
-import './IBooking-B4waZCSK.js';
-import './types-CB66a07H.js';
-import './utils-BBOkGbMg.js';
-import './commonSchemas-Cxq3bLiY.js';
-import './locale.controller-Bs0lwnpi.js';
-import './index-I2fEDSwA.js';
-import './index-v7hMbKnQ.js';
-import './arrivals.store-CbS-TeWT.js';
+import './IBooking-CTtD1rpE.js';
+import './index-DeW5X45W.js';
+import './utils-D-dlFcfS.js';
+import './commonSchemas-D5MFbfV4.js';
+import './locale.controller-f2aHNeZI.js';
+import './language-injector-CNdaG-6c.js';
+import './index-BATHWPgl.js';
+import './index-DVIQrtNA.js';
+import './arrivals.store-ChLqmENe.js';
 import './room-movement-time-DWm_ef3q.js';
-import './departures.store-BzYGWVI1.js';
-import './functions-Dr77r0o_.js';
-import './type-9FR4Ndkd.js';
+import './departures.store-C7xtoHmC.js';
+import './functions-B3-8FRNh.js';
+import './type-B558UoTO.js';
 
 const irDashboardArrivalsCss = () => `.sc-ir-dashboard-arrivals-h{display:flex;flex-direction:column}ir-arrivals-table.sc-ir-dashboard-arrivals{flex:1 1 auto;min-block-size:var(--dashboard-table-min-block-size, 60vh);inline-size:100%;max-inline-size:none;border:0}`;
 
@@ -43,7 +44,7 @@ const IrDashboardArrivals = class {
         this.roomGuestState = event.detail;
     }
     render() {
-        return (h(Host, { key: 'b7316a4ccafe6dbfdce5b488e455c09e521b0e58' }, h("ir-arrivals-table", { key: '8d475e72bc4da614eb165ed7f17d500472ff5dd5', hidePagination: true, pmsDisabled: this.pmsDisabled, onCheckInRoom: event => this.handleCheckInRoom(event) }), h("ir-room-guests", { key: '939da4e73e69de8c2056ab61e5026d736e39e856', open: this.roomGuestState !== null, countries: this.countries, language: this.language, identifier: this.roomGuestState?.identifier, bookingNumber: this.roomGuestState?.booking_nbr?.toString(), roomName: this.roomGuestState?.roomName, totalGuests: this.roomGuestState?.totalGuests, sharedPersons: this.roomGuestState?.sharing_persons, checkIn: this.roomGuestState?.checkin, onCloseModal: () => (this.roomGuestState = null) })));
+        return (h(Host, { key: '548595d0412a1486ffdeea77acbd84ce9d5e2d42' }, h("ir-arrivals-table", { key: '4c04b1b5c71c0c94df316658f74f912c5f03f474', hidePagination: true, pmsDisabled: this.pmsDisabled, onCheckInRoom: event => this.handleCheckInRoom(event) }), h("ir-room-guests", { key: '568f37c0d2dc45417dc9d133f654fd73819fa306', open: this.roomGuestState !== null, countries: this.countries, language: this.language, identifier: this.roomGuestState?.identifier, bookingNumber: this.roomGuestState?.booking_nbr?.toString(), roomName: this.roomGuestState?.roomName, totalGuests: this.roomGuestState?.totalGuests, sharedPersons: this.roomGuestState?.sharing_persons, checkIn: this.roomGuestState?.checkin, onCloseModal: () => (this.roomGuestState = null) })));
     }
 };
 IrDashboardArrivals.style = irDashboardArrivalsCss();
@@ -131,7 +132,7 @@ const IrDashboardDateNavigator = class {
         const days = Array.from({ length: MAX_DAY_OFFSET + 1 }, (_, index) => addDaysISO(today, index));
         // Locale- and calendar-aware (Gregorian or Hijri), like every other displayed date.
         const label = (day) => formatDate(day, 'dddd, D MMMM');
-        return (h(Host, { key: '06bb96dfc025aa195a77f7119de9185ab8501a8d' }, h("wa-dropdown", { key: '6481157e6927ad35de60b9b12c6d32562ad043d3', class: "date-navigator", placement: "bottom-start", "onwa-select": e => this.handleSelect(e) }, h("button", { key: '89ce2b496bac8298583a4be72f540985a15a1e29', type: "button", slot: "trigger", class: "date-navigator__trigger", "aria-label": t('Lcz_SelectDate', { fallback: 'Select date' }) }, h("wa-icon", { key: '5555a789d78c4158a555e7b453a4469e952f43a4', class: "date-navigator__icon", name: "calendar-days", "aria-hidden": "true" }), h("time", { key: 'f895620a31a160955ab9ba2a9c02fa7949a26f2c', class: "date-navigator__date", dateTime: this.date }, label(this.date)), h("wa-icon", { key: '0af1de9f06b800deead65e8dd8ec90537b354057', class: "date-navigator__chevron", name: "chevron-down", "aria-hidden": "true" })), days.map(day => (h("wa-dropdown-item", { key: day, value: day, type: "checkbox", checked: day === this.date }, label(day), day === today && (h("span", { slot: "details", class: "date-navigator__today" }, t('Lcz_Today', { fallback: 'Today' })))))))));
+        return (h(Host, { key: '5041630793429f9d43aa26d92f04dba31c1fd7d4' }, h("wa-dropdown", { key: '335ca23fa319133201dd4b971a9ba845e236d432', class: "date-navigator", placement: "bottom-start", "onwa-select": e => this.handleSelect(e) }, h("button", { key: '117e6d9cb190f5506a950b7abac253134f27f1dd', type: "button", slot: "trigger", class: "date-navigator__trigger", "aria-label": t('Lcz_SelectDate', { fallback: 'Select date' }) }, h("wa-icon", { key: '4cb390b7f229e9345feacd101babfa0871229e96', class: "date-navigator__icon", name: "calendar-days", "aria-hidden": "true" }), h("time", { key: '1dba90db8995d5d01d770b8998cdd608942d1181', class: "date-navigator__date", dateTime: this.date }, label(this.date)), h("wa-icon", { key: '01de438b6f9fe3564c769b11909cf18bdbdb6df9', class: "date-navigator__chevron", name: "chevron-down", "aria-hidden": "true" })), days.map(day => (h("wa-dropdown-item", { key: day, value: day, type: "checkbox", checked: day === this.date }, label(day), day === today && (h("span", { slot: "details", class: "date-navigator__today" }, t('Lcz_Today', { fallback: 'Today' })))))))));
     }
 };
 IrDashboardDateNavigator.style = irDashboardDateNavigatorCss();
@@ -186,7 +187,7 @@ const IrDashboardDepartures = class {
         this.invoiceState = null;
     }
     render() {
-        return (h(Host, { key: '2bb1d62da36d4739605a89783733c5136c6e66dd' }, h("ir-departures-table", { key: 'd0dec769efdefb61b322f939cdc1ca7a8d84a85c', hidePagination: true, pmsDisabled: this.pmsDisabled, onCheckoutRoom: event => this.handleCheckoutRoom(event) }), h("ir-checkout-dialog", { key: 'abedad5cf27b5ff719751232989739db1b6d3492', booking: this.checkoutState?.booking, identifier: this.checkoutState?.identifier, open: this.checkoutState !== null, onCheckoutDialogClosed: event => this.handleCheckoutDialogClosed(event) }), h("ir-invoice", { key: 'db3fa5543da1ecb0602e33ced3cf9c1374cec69b', booking: this.invoiceState?.booking, roomIdentifier: this.invoiceState?.identifier, open: this.invoiceState !== null, onInvoiceClose: event => this.handleInvoiceClose(event) })));
+        return (h(Host, { key: 'f3611be1572e7808eea0d2fd9cfcd4aff46bbad9' }, h("ir-departures-table", { key: '00e9c5edbbb5d11ee461a5d30802ee1d71e15bdf', hidePagination: true, pmsDisabled: this.pmsDisabled, onCheckoutRoom: event => this.handleCheckoutRoom(event) }), h("ir-checkout-dialog", { key: 'db1c0bfa4bcd10b932a4d132a3d844ffc2ed58d2', booking: this.checkoutState?.booking, identifier: this.checkoutState?.identifier, open: this.checkoutState !== null, onCheckoutDialogClosed: event => this.handleCheckoutDialogClosed(event) }), h("ir-invoice", { key: 'ae167660dc9f3317f950fc653a7ea0d2316e21b5', booking: this.invoiceState?.booking, roomIdentifier: this.invoiceState?.identifier, open: this.invoiceState !== null, onInvoiceClose: event => this.handleInvoiceClose(event) })));
     }
 };
 IrDashboardDepartures.style = irDashboardDeparturesCss();
@@ -313,7 +314,7 @@ const IrDashboardStats = class {
         this.dateChange.emit(e.detail);
     }
     render() {
-        return (h(Host, { key: '405bea76bb737c8f6a54d4afa33f4a918e20ff49' }, h("ir-dashboard-date-navigator", { key: '1d4d77481e0db88086658710e6059c75ac8bb132', class: "stats__date", date: this.date, onDateChange: e => this.handleDateChange(e) }), h("wa-card", { key: '64fa9be7f472df78e499995099a50b567691eda3', class: "stats__card stats__card--occupancy", appearance: "plain" }, h("h2", { key: '1adb4ccae413cd4ccf9b119d2444cdd1b4cd8c28', class: "stats__title" }, this.title), this.isPms && this.renderOccupancy(), this.renderUnits()), this.renderPerformance()));
+        return (h(Host, { key: 'fc3129991e18e6dc27ecffda8d41dae8b7ac7fba' }, h("ir-dashboard-date-navigator", { key: 'd41e830a2a2dcc679c64e40d48d22e20f0372669', class: "stats__date", date: this.date, onDateChange: e => this.handleDateChange(e) }), h("wa-card", { key: '012e6652c9d7ce71bbe28ce3a41ee25e2e03d5f1', class: "stats__card stats__card--occupancy", appearance: "plain" }, h("h2", { key: '8064ed0b7fca9d8d4f0717134c3bed5e19968d85', class: "stats__title" }, this.title), this.isPms && this.renderOccupancy(), this.renderUnits()), this.renderPerformance()));
     }
 };
 IrDashboardStats.style = irDashboardStatsCss();

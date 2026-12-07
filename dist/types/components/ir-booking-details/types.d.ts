@@ -5,7 +5,7 @@ export type OpenSidebarEvent<T> = {
     type: BookingDetailsSidebarEvents;
     payload?: T;
 };
-export type BookingDetailsDialogEvents = 'pms' | 'events-log';
+export type BookingDetailsDialogEvents = 'pms';
 export type OpenDialogEvent = {
     type: BookingDetailsDialogEvents;
     payload?: unknown;
@@ -37,6 +37,11 @@ export type CancellationStatement = {
 export type Payment = Omit<IPayment, 'time_stamp'>;
 export type PrintScreenOptions = {
     mode: 'printing' | 'invoice' | 'proforma' | 'creditnote';
+} | {
+    mode: 'printing';
+    payload: {
+        strip_prices: boolean;
+    };
 } | {
     mode: 'registration-card';
     payload: {

@@ -2,5 +2,12 @@ import { Agent, Agents, ExposedAgentProps, ExposedAgentsProps, HandleExposedAgen
 export declare class AgentsService {
     getExposedAgents(props: ExposedAgentsProps): Promise<Agents>;
     getExposedAgent(props: ExposedAgentProps): Promise<Agent>;
-    handleExposedAgent(props: HandleExposedAgentProps): Promise<any>;
+    /**
+     * Creates or updates an agent.
+     * Pass `skipValidation` for partial updates of an already-persisted agent (e.g. toggling `is_active`
+     * from the table), where the stored record may not satisfy the editor form's schema.
+     */
+    handleExposedAgent(props: HandleExposedAgentProps, { skipValidation }?: {
+        skipValidation?: boolean;
+    }): Promise<any>;
 }

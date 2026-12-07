@@ -1,28 +1,29 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var index$1 = require('./index-9D7XLiv8.js');
+var index$1 = require('./index-BP8L-27U.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
-var t = require('./t-CqJPQrfm.js');
-var booking_store = require('./booking.store-DnIu34Wa.js');
-var user_service = require('./user.service-Dm5xYT-a.js');
+var t = require('./t-Bzpk4HGQ.js');
+var booking_store = require('./booking.store-DiOBwZv0.js');
+var user_service = require('./user.service-CW-DJ7W9.js');
 var constants = require('./constants-BLID23LD.js');
-var types = require('./types-BVJQZ50e.js');
+var index$2 = require('./index-CLqkDPTC.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
-require('./commonSchemas-kIlurDum.js');
-require('./locale.controller-BE9t6L_N.js');
+require('./commonSchemas-C9ysfI69.js');
+require('./locale.controller-B7kOTUre.js');
+require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
-require('./IBooking-hDE_y33g.js');
-require('./utils-BJ6tgqps.js');
+require('./IBooking-BT0vyd3Z.js');
+require('./utils-Cb9i1VIS.js');
 require('./moment-CdViwxPQ.js');
-require('./booking.dto-CMx8s-oW.js');
-require('./type-DxODN41W.js');
+require('./booking.dto-CoE7ybFw.js');
+require('./type-CGs9vIqN.js');
 require('./ir-date-CbkOKs2C.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./booking-BwzBax0W.js');
-require('./functions-gJ2chOJv.js');
+require('./booking-_vIZApz7.js');
+require('./functions--I6nZAu4.js');
 
 const irHkUnassignedUnitsDrawerFormCss = () => `.sc-ir-hk-unassigned-units-drawer-form-h{display:block;min-width:20rem;--ir-root-active-color:#1e9ff2;--ir-root-inactive-color:#d2d2d2;text-align:start !important}table.sc-ir-hk-unassigned-units-drawer-form{width:100%}td.sc-ir-hk-unassigned-units-drawer-form{padding-top:3px;padding-bottom:3px}td.sc-ir-hk-unassigned-units-drawer-form:last-child{text-align:end}.title.sc-ir-hk-unassigned-units-drawer-form{min-width:230px !important}.ir-ps-1.sc-ir-hk-unassigned-units-drawer-form{padding-inline-start:0.25rem}`;
 
@@ -126,10 +127,10 @@ const IrHkUnassignedUnitsDrawerForm = class {
         });
     }
     render() {
-        return (index.h("form", { key: '8d05059d67118070b3e7a42da3896968b0ce906b', id: this.formId, onSubmit: e => {
+        return (index.h("form", { key: 'fe92f9cdf6a9988ac5de17dc0bf5a14d2606a427', id: this.formId, onSubmit: e => {
                 e.preventDefault();
                 this.assignUnits();
-            } }, index.h("table", { key: '0dcd344a1a0b76dd9463265987d203770ef849f1' }, index.h("thead", { key: 'f5b79ae793599c77002d7591ee78afafd44f6003' }, index.h("th", { key: '9abdf615e841d3b5409b0f7090406d8ff8cf4bed', class: "sr-only" }, t.t('Lcz_RoomName', { fallback: 'room name' })), index.h("th", { key: 'bb1bf28d50d3a8ca9ef8eafc33223d386fd954dc', class: "sr-only" }, t.t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), index.h("th", { key: '702a078d9da813428b77987491835bd9afce82db', class: "sr-only" }, t.t('Lcz_Actions', { fallback: 'Actions' }))), index.h("tbody", { key: 'b8c1c640a40a8da659ad705e9a4fc307f7b8fa97' }, this.renderRooms()))));
+            } }, index.h("table", { key: '4411f8af995ac72f7d1b598b5c55494e51bf15ab' }, index.h("thead", { key: 'db732c320c13a6e1ada9c8f6b67d789a2f040655' }, index.h("th", { key: '03428850d45bf1d4433fc95037ea3b1757a2da86', class: "sr-only" }, t.t('Lcz_RoomName', { fallback: 'room name' })), index.h("th", { key: 'a401266f0032ac008d38ba29bc5511259c0b2f91', class: "sr-only" }, t.t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), index.h("th", { key: 'fd846bff01ba03c47cfcc0d4c93b13e43528fb74', class: "sr-only" }, t.t('Lcz_Actions', { fallback: 'Actions' }))), index.h("tbody", { key: '98391e1f4eb8273a6b9a9b1ed6e5332d0bc46eab' }, this.renderRooms()))));
     }
 };
 IrHkUnassignedUnitsDrawerForm.style = irHkUnassignedUnitsDrawerFormCss();
@@ -210,11 +211,12 @@ const IrHkUserDrawerForm = class {
         }
     }
     buildSchemas() {
-        this.nameSchema = types.stringType().min(2, t.t('Lcz_NameMinLength', { fallback: 'Name must be at least 2 characters.' }));
-        this.mobileSchema = types.stringType()
+        this.nameSchema = index$2.libExports.z.string().min(2, t.t('Lcz_NameMinLength', { fallback: 'Name must be at least 2 characters.' }));
+        this.mobileSchema = index$2.libExports.z
+            .string()
             .min(1, t.t('Lcz_MobileRequired', { fallback: 'Mobile is required.' }))
             .max(14, t.t('Lcz_MobileMaxLength', { fallback: 'Mobile must be at most 14 characters.' }));
-        const usernameBaseSchema = types.stringType().min(3, t.t('Lcz_UsernameMinLength', { fallback: 'Username must be at least 3 characters.' }));
+        const usernameBaseSchema = index$2.libExports.z.string().min(3, t.t('Lcz_UsernameMinLength', { fallback: 'Username must be at least 3 characters.' }));
         this.usernameSchema = usernameBaseSchema.refine(async (name) => {
             if (this.user && this.user.username === name)
                 return true;
@@ -223,14 +225,15 @@ const IrHkUserDrawerForm = class {
             }
             return true;
         }, { message: t.t('Lcz_UsernameAlreadyExists', { fallback: 'Username already exists.' }) });
-        this.passwordSchema = types.stringType()
+        this.passwordSchema = index$2.libExports.z
+            .string()
             .nullable()
             .refine(password => {
             if (this.user && !this.userInfo?.password)
                 return true;
             return constants.CONSTANTS.PASSWORD.test(password);
         }, { message: t.t('Lcz_PasswordMinLength', { fallback: 'Password must be at least 8 characters long.' }) });
-        this.fullSchema = types.objectType({
+        this.fullSchema = index$2.libExports.z.object({
             name: this.nameSchema,
             mobile: this.mobileSchema,
             password: this.passwordSchema,
@@ -284,7 +287,7 @@ const IrHkUserDrawerForm = class {
         return (index.h("form", { id: this.formId, class: "hk-user-form hk-user-form--password-change", onSubmit: e => {
                 e.preventDefault();
                 this.addUser();
-            } }, index.h("ir-custom-button", { type: "button", class: "hk-user-form__back-btn", appearance: "plain", variant: "neutral", size: "s", onClickHandler: () => this.cancelPasswordChange() }, index.h("wa-icon", { class: "ir-flip-rtl", name: "arrow-left", "aria-hidden": "true", style: { fontSize: '1rem' } })), index.h("div", { class: "hk-user-form__password-fields" }, index.h("div", { class: "hk-user-form__password-header" }, index.h("wa-icon", { name: "lock", class: "hk-user-form__password-icon" }), index.h("h4", { class: "hk-user-form__password-title" }, t.t('Lcz_SetNewPassword', { fallback: 'Set new password' })), index.h("p", { class: "hk-user-form__password-hint" }, t.t('Lcz_NewPasswordMustBeDifferent', { fallback: 'Your new password must be different to previously used password' }))), index.h("ir-validator", { schema: this.passwordSchema, value: this.userInfo.password, valueEvent: "text-change", showErrorMessage: true }, index.h("ir-input", { placeholder: t.t('Lcz_NewPassword', { fallback: 'New password' }), value: this.userInfo.password, type: "password", maxlength: 16, passwordToggle: true, "onText-change": (e) => this.updateUserField('password', e.detail), onInputFocus: () => (this.showPasswordValidation = true) })), this.showPasswordValidation && index.h("ir-password-validator", { password: this.userInfo.password }), index.h("ir-validator", { schema: types.stringType().refine(v => v === this.userInfo.password, { message: t.t('Lcz_PasswordsDoNotMatch', { fallback: 'Passwords do not match.' }) }), value: this.confirmPassword, valueEvent: "text-change", showErrorMessage: true }, index.h("ir-input", { placeholder: t.t('Lcz_ConfirmPassword', { fallback: 'Confirm password' }), value: this.confirmPassword, type: "password", maxlength: 16, passwordToggle: true, "onText-change": (e) => (this.confirmPassword = e.detail) })))));
+            } }, index.h("ir-custom-button", { type: "button", class: "hk-user-form__back-btn", appearance: "plain", variant: "neutral", size: "s", onClickHandler: () => this.cancelPasswordChange() }, index.h("wa-icon", { class: "ir-flip-rtl", name: "arrow-left", "aria-hidden": "true", style: { fontSize: '1rem' } })), index.h("div", { class: "hk-user-form__password-fields" }, index.h("div", { class: "hk-user-form__password-header" }, index.h("wa-icon", { name: "lock", class: "hk-user-form__password-icon" }), index.h("h4", { class: "hk-user-form__password-title" }, t.t('Lcz_SetNewPassword', { fallback: 'Set new password' })), index.h("p", { class: "hk-user-form__password-hint" }, t.t('Lcz_NewPasswordMustBeDifferent', { fallback: 'Your new password must be different to previously used password' }))), index.h("ir-validator", { schema: this.passwordSchema, value: this.userInfo.password, valueEvent: "text-change", showErrorMessage: true }, index.h("ir-input", { placeholder: t.t('Lcz_NewPassword', { fallback: 'New password' }), value: this.userInfo.password, type: "password", maxlength: 16, passwordToggle: true, "onText-change": (e) => this.updateUserField('password', e.detail), onInputFocus: () => (this.showPasswordValidation = true) })), this.showPasswordValidation && index.h("ir-password-validator", { password: this.userInfo.password }), index.h("ir-validator", { schema: index$2.libExports.z.string().refine(v => v === this.userInfo.password, { message: t.t('Lcz_PasswordsDoNotMatch', { fallback: 'Passwords do not match.' }) }), value: this.confirmPassword, valueEvent: "text-change", showErrorMessage: true }, index.h("ir-input", { placeholder: t.t('Lcz_ConfirmPassword', { fallback: 'Confirm password' }), value: this.confirmPassword, type: "password", maxlength: 16, passwordToggle: true, "onText-change": (e) => (this.confirmPassword = e.detail) })))));
     }
     render() {
         if (this.isPageLoading) {

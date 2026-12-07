@@ -92,7 +92,8 @@ export declare class IrAuth {
     private forgotPassword;
     private forgotUsername;
     private toastSuccess;
-    private toastError;
+    /** Error toasts belong to `ir-interceptor` (rendered below); ir-auth only logs. */
+    private logError;
     private readStorage;
     private writeStorage;
     private renderBackToLogin;

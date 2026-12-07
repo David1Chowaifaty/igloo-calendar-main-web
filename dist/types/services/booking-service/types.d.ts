@@ -8,11 +8,11 @@ export declare const CurrencySchema: z.ZodObject<{
     id?: number;
 }>;
 export type Currency = z.infer<typeof CurrencySchema>;
-export declare const CurrencyWithCodeSchema: z.ZodObject<{
+export declare const CurrencyWithCodeSchema: z.ZodObject<z.objectUtil.extendShape<{
     id: z.ZodNumber;
-} & {
+}, {
     code: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     code?: string;
     id?: number;
 }, {
@@ -70,9 +70,9 @@ export declare const GetNextValuePropsSchema: z.ZodObject<{
     starter?: string;
 }>;
 export type GetNextValueProps = z.infer<typeof GetNextValuePropsSchema>;
-export declare const GetExposedApplicablePoliciesPropsSchema: z.ZodObject<{
+export declare const GetExposedApplicablePoliciesPropsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     booking_nbr: z.ZodOptional<z.ZodString>;
     currency_id: z.ZodNumber;
     rate_plan_id: z.ZodNumber;
@@ -80,7 +80,7 @@ export declare const GetExposedApplicablePoliciesPropsSchema: z.ZodObject<{
     property_id: z.ZodNumber;
     is_preserve_history: z.ZodOptional<z.ZodBoolean>;
     room_identifier: z.ZodOptional<z.ZodOptional<z.ZodString>>;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     property_id?: number;
     room_type_id?: number;
@@ -116,12 +116,12 @@ export declare const HandleExposedRoomInOutPropsSchema: z.ZodObject<{
 export type HandleExposedRoomInOutProps = z.infer<typeof HandleExposedRoomInOutPropsSchema> & {
     status: RoomInOut['code'];
 };
-export declare const GetPenaltyStatementPropsSchema: z.ZodObject<{
+export declare const GetPenaltyStatementPropsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     booking_nbr: z.ZodOptional<z.ZodString>;
     currency_id: z.ZodNumber;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     currency_id?: number;
     booking_nbr?: string;
@@ -171,9 +171,9 @@ export declare const ChangeExposedBookingStatusPropsSchema: z.ZodObject<{
     book_nbr?: string;
 }>;
 export type ChangeExposedBookingStatusProps = z.infer<typeof ChangeExposedBookingStatusPropsSchema>;
-export declare const GetBookingAvailabilityPropsSchema: z.ZodObject<{
+export declare const GetBookingAvailabilityPropsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     from_date: z.ZodOptional<z.ZodString>;
     to_date: z.ZodOptional<z.ZodString>;
     propertyid: z.ZodNumber;
@@ -190,11 +190,11 @@ export declare const GetBookingAvailabilityPropsSchema: z.ZodObject<{
     room_type_ids: z.ZodArray<z.ZodNumber, "many">;
     room_type_ids_to_update: z.ZodOptional<z.ZodArray<z.ZodNumber, "many">>;
     rate_plan_ids: z.ZodOptional<z.ZodArray<z.ZodNumber, "many">>;
-    currency: z.ZodObject<{
+    currency: z.ZodObject<z.objectUtil.extendShape<{
         id: z.ZodNumber;
-    } & {
+    }, {
         code: z.ZodOptional<z.ZodString>;
-    }, "strip", z.ZodTypeAny, {
+    }>, "strip", z.ZodTypeAny, {
         code?: string;
         id?: number;
     }, {
@@ -203,7 +203,7 @@ export declare const GetBookingAvailabilityPropsSchema: z.ZodObject<{
     }>;
     is_in_agent_mode: z.ZodOptional<z.ZodBoolean>;
     agent_id: z.ZodOptional<z.ZodUnion<[z.ZodNumber, z.ZodOptional<z.ZodString>]>>;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     currency?: {
         code?: string;
@@ -632,14 +632,14 @@ export interface IBookingProps {
         value: string;
     }[] | null;
 }
-export declare const GetRoomsToCheckInPropsSchema: z.ZodObject<{
+export declare const GetRoomsToCheckInPropsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     property_id: z.ZodString;
     check_in_date: z.ZodString;
     page_index: z.ZodDefault<z.ZodNumber>;
     page_size: z.ZodDefault<z.ZodNumber>;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     property_id?: string;
     page_index?: number;
@@ -653,14 +653,14 @@ export declare const GetRoomsToCheckInPropsSchema: z.ZodObject<{
     check_in_date?: string;
 }>;
 export type GetRoomsToCheckInProps = z.infer<typeof GetRoomsToCheckInPropsSchema>;
-export declare const GetRoomsToCheckOutPropsSchema: z.ZodObject<{
+export declare const GetRoomsToCheckOutPropsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     property_id: z.ZodString;
     check_out_date: z.ZodString;
     page_index: z.ZodDefault<z.ZodNumber>;
     page_size: z.ZodDefault<z.ZodNumber>;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     property_id?: string;
     page_index?: number;
@@ -678,11 +678,11 @@ export interface RoomsToProcessResult {
     bookings: Booking[];
     total_count: number;
 }
-export declare const GetBookingInvoiceInfoPropsSchema: z.ZodObject<{
+export declare const GetBookingInvoiceInfoPropsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     booking_nbr: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     booking_nbr?: string;
 }, {
@@ -1250,9 +1250,9 @@ export declare const SimulateDirectBookingParamsSchema: z.ZodObject<{
     booking_nbr?: string;
 }>;
 export type SimulateDirectBookingParams = z.infer<typeof SimulateDirectBookingParamsSchema>;
-export declare const DoDayUseParamsSchema: z.ZodObject<{
+export declare const DoDayUseParamsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     is_to_block: z.ZodDefault<z.ZodOptional<z.ZodBoolean>>;
     booking: z.ZodObject<{
         property: z.ZodObject<{
@@ -1420,7 +1420,7 @@ export declare const DoDayUseParamsSchema: z.ZodObject<{
         to_time?: string;
         gross_amount?: number;
     }>;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     extra_service?: {
         description?: string;
@@ -1530,13 +1530,13 @@ export declare const SetArrivalTimePropsSchema: z.ZodObject<{
     room_identifier?: string;
 }>;
 export type SetArrivalTimeProps = z.infer<typeof SetArrivalTimePropsSchema>;
-export declare const GetCalendarDataParamsSchema: z.ZodObject<{
+export declare const GetCalendarDataParamsSchema: z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
-} & {
+}, {
     propertyid: z.ZodNumber;
     from_date: z.ZodEffects<z.ZodString, string, string>;
     to_date: z.ZodEffects<z.ZodString, string, string>;
-}, "strip", z.ZodTypeAny, {
+}>, "strip", z.ZodTypeAny, {
     language?: string;
     from_date?: string;
     to_date?: string;

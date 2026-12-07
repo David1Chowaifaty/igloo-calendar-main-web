@@ -1,7 +1,7 @@
 import { h } from "@stencil/core";
 import { formatDate } from "../../../utils/date/index";
 import { formatNumber, formatPercent } from "../../../utils/number";
-import { interpolate } from "../../../services/locale/t";
+import { createLoginAsideTranslate } from "../login-aside-text";
 const CYCLE_MS = 5200;
 const TOAST_MS = 3200;
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
@@ -13,12 +13,7 @@ const TOAST_IN_OUT = [
     { opacity: 1, transform: 'translateY(0) scale(1)', offset: 0.92, easing: 'ease-in' },
     { opacity: 0, transform: 'translateY(-4px) scale(0.98)' },
 ];
-const TOAST_FADE = [
-    { opacity: 0 },
-    { opacity: 1, offset: 0.1 },
-    { opacity: 1, offset: 0.92 },
-    { opacity: 0 },
-];
+const TOAST_FADE = [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.92 }, { opacity: 0 }];
 // The bar wrapper itself is unskewed (only its base is), so these compose cleanly
 const BAR_OUT = [
     { opacity: 1, transform: 'scaleX(1)' },
@@ -126,8 +121,8 @@ function toastCopy(booking, tr) {
 }
 export class IrLoginAsideCalendar {
     /**
-     * Translated labels from the server, keyed by `Lcz_*`. Any key that's missing (or the whole
-     * object, until it arrives) falls back to the built-in English text.
+     * Translated labels from the host, keyed by `Lcz_*`. The `locales` store wins when it has a
+     * key; a key missing from both (or the whole object, until it arrives) falls back to English.
      */
     localeEntries = null;
     toast;
@@ -156,7 +151,7 @@ export class IrLoginAsideCalendar {
         { slot: 5, offset: 3, nights: 3, status: 'confirmed', channel: 'Airbnb', guest: 'R. Khoury', number: 'HMT8PL6', ota: true },
         { slot: 2, offset: 1, nights: 2, status: 'confirmed', channel: null, guest: null, number: '58214102' },
     ];
-    tr = (key, fallback, params) => interpolate(this.localeEntries?.[key] || fallback, params);
+    tr = createLoginAsideTranslate(() => this.localeEntries);
     componentDidLoad() {
         this.reduceMotion = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
         this.cycleTimeout = window.setTimeout(() => {
@@ -260,10 +255,10 @@ export class IrLoginAsideCalendar {
         const tr = this.tr;
         // The toast is invisible until the first cycle; this just keeps its markup meaningful
         const firstToast = toastCopy(this.bookings[0], tr);
-        return (h("aside", { key: 'a71b58b1bb5df7cafdce35e509ad68623aaada83', class: "pms-auth__promo" }, h("div", { key: 'bc23cd8db0f536c3ee72ef62f0c7f0c4ebf38457' }, h("h2", { key: '0d4b94a6f00429bbee0a7775094dbea48a69dddb', class: "pms-auth__promo-title" }, tr('Lcz_LoginPromoTitle', 'One calendar. Every booking.')), h("p", { key: '9e9fbd85e26f26c89a527ac0a7c929112e6b51cc', class: "pms-auth__promo-copy" }, tr('Lcz_LoginPromoCopy', 'Booking.com, Expedia, Airbnb and walk-ins all land on the same calendar. Your team always knows which rooms are taken, and double bookings stop slipping through.'))), h("div", { key: '569fdddfd725c9ec4609957be7715fa7be468a1c', class: "cal-wrap", "aria-hidden": "true" }, h("div", { key: 'e0a6dc495b0a934db18ca238d927f47a592d8fd7', class: "cal" }, h("div", { key: '76b4107b9572530da9fc2a41a6984a0e4f7e6eb3', class: "cal__toast", ref: el => (this.toast = el) }, h("span", { key: '726f6e378dddc3fd8f71fd311eb9f1e884cea223', class: "cal__toast-icon", style: { backgroundColor: STATUS.confirmed }, ref: el => (this.toastIcon = el) }, h("wa-icon", { key: '3e9b0afc31135cfe850a7c105dec0e873b4a5b5c', name: "calendar-plus", variant: "solid" })), h("span", { key: '801badbd29ac035fa9d7b4b29d095094713b1fb2' }, h("span", { key: 'fdf0b5c08984f0c70e294dce2a19e75a8e578ef3', ref: el => (this.toastTitle = el) }, firstToast.title), h("span", { key: '5a2d71a8a517c8c2366b40848e5e0676edc6c19c', class: "cal__toast-sub", ref: el => (this.toastSub = el) }, firstToast.detail))), h("div", { key: 'ee2a5c8d7f7c845546de35fd44cf2eb32fa2686a', class: "cal__grid", ref: el => (this.calBody = el) }, h("div", { key: '6c101289a03fdd3656d2637f747451612dcd6ec3', class: "cal__row cal__row--head" }, h("span", { key: '962bba6102be5eb05fd7b3fb6e232da523761a95', class: "cal__corner" }, h("span", { key: 'a395d58f9e38d0580d53fe6fe4b6748ddfc41b61', class: "cal__search" }, h("wa-icon", { key: 'c36cd2353e35c723d4c0bd0c7275d54be9a02cd1', name: "magnifying-glass" }), tr('Lcz_LoginPromoFindUnit', 'Find a unit'))), this.monthSegments.map((segment, i) => (h("span", { class: { 'cal__month': true, 'is-alt': i % 2 === 1 }, style: { gridColumn: `${2 + 2 * segment.start} / span ${2 * segment.days}` } }, segment.label))), this.week.map((day, i) => (h("span", { class: { 'cal__day': true, 'is-today': i === todayIndex, 'is-weekend': i === 0 || i === 6 }, style: { gridColumn: `${2 + 2 * i} / span 2` } }, h("span", { class: "cal__day-title" }, formatDate(day, 'ddd D')), h("span", { class: "cal__day-occupancy" }, formatPercent(OCCUPANCY[i])))))), CATEGORIES.map(category => [
+        return (h("aside", { key: 'f09e4dd00ba02a179ff1407b41bb5779c4ea812f', class: "pms-auth__promo" }, h("div", { key: 'cd4451a6a554dba4c3be8bf858f22df0fe1dc908' }, h("h2", { key: '48f9e79e3216df75b91395a2a703aa767793704b', class: "pms-auth__promo-title" }, tr('Lcz_LoginPromoTitle', 'One calendar. Every booking.')), h("p", { key: '2236c0bd58cbb5a7cc4f71b2785ed0c4633e7d00', class: "pms-auth__promo-copy" }, tr('Lcz_LoginPromoCopy', 'Booking.com, Expedia, Airbnb and walk-ins all land on the same calendar. Your team always knows which rooms are taken, and double bookings stop slipping through.'))), h("div", { key: '1f8ac89f255c38dd059352f24329dc4729f34d47', class: "cal-wrap", "aria-hidden": "true" }, h("div", { key: 'f94eade155dea5426bad3f07909b547b8efcecf0', class: "cal" }, h("div", { key: '461c5f21237b45ad82e62681c2d79981b83d7f9d', class: "cal__toast", ref: el => (this.toast = el) }, h("span", { key: 'd0f0cc0f772ddf1e89a408944d301af5f4a58732', class: "cal__toast-icon", style: { backgroundColor: STATUS.confirmed }, ref: el => (this.toastIcon = el) }, h("wa-icon", { key: 'ec50a8c21882fc97e1ab062874f67352f7d2c63b', name: "calendar-plus", variant: "solid" })), h("span", { key: 'd6ba3a036290964802cc0d65ad3253bc986d66f1' }, h("span", { key: '063c0fc256614be05be7ecf7e7e2023f20ff2f56', ref: el => (this.toastTitle = el) }, firstToast.title), h("span", { key: '4732686b78805212da09b10f3aa73faa2453658f', class: "cal__toast-sub", ref: el => (this.toastSub = el) }, firstToast.detail))), h("div", { key: '8d74b1e5b7cded83aaf39d645906b6fdd6f1bfd2', class: "cal__grid", ref: el => (this.calBody = el) }, h("div", { key: 'b638e8687418eb66530e6009b5d80e1da17830b4', class: "cal__row cal__row--head" }, h("span", { key: 'c5ef6240e12b42e78c342044fd981b6253dabe77', class: "cal__corner" }, h("span", { key: 'f882b20e8d03d26ee9523f81831084ae551d1a29', class: "cal__search" }, h("wa-icon", { key: '46efe2b6496a0a73ee8b3b7caca595ae7f527633', name: "magnifying-glass" }), tr('Lcz_LoginPromoFindUnit', 'Find a unit'))), this.monthSegments.map((segment, i) => (h("span", { class: { 'cal__month': true, 'is-alt': i % 2 === 1 }, style: { gridColumn: `${2 + 2 * segment.start} / span ${2 * segment.days}` } }, segment.label))), this.week.map((day, i) => (h("span", { class: { 'cal__day': true, 'is-today': i === todayIndex, 'is-weekend': i === 0 || i === 6 }, style: { gridColumn: `${2 + 2 * i} / span 2` } }, h("span", { class: "cal__day-title" }, formatDate(day, 'ddd D')), h("span", { class: "cal__day-occupancy" }, formatPercent(OCCUPANCY[i])))))), CATEGORIES.map(category => [
             h("div", { class: "cal__row cal__row--category" }, h("span", { class: "cal__label" }, tr(category.key, category.name)), this.renderCells(todayIndex, category.available)),
             ...category.units.map(unit => (h("div", { class: "cal__row" }, h("span", { class: "cal__label cal__label--unit" }, unit.name), this.renderCells(todayIndex), unit.past && this.renderBar(unit.past, todayIndex), this.renderBar(INITIAL_STAYS[unit.slot], todayIndex, unit.slot)))),
-        ])))), h("dl", { key: 'e09d5068b592f305c5c1ebb4da9c7d27d78cfa81', class: "promo-stats" }, h("div", { key: 'ceeba9045e819fbe435258e23de44e357f1487b6', class: "promo-stat" }, h("dt", { key: 'ca0eddd2d83b7a6b243cd3de04b5314e824c7d98', class: "promo-stat__label" }, h("wa-icon", { key: '9bffc7bfb40905dd05489a8f07c6946cc3c4d906', name: "calendar-days", variant: "solid" }), tr('Lcz_LoginPromoCalendarForEveryChannel', 'Calendar for every channel')), h("dd", { key: '3dcdaefe7f82bb82e52b0b667729d98c218e3d25', class: "promo-stat__num" }, formatNumber(1))), h("div", { key: 'bc249acae3247440483b11b5c9e41693d42c4d78', class: "promo-stat" }, h("dt", { key: '22ae87c6f0cd9fcd5c8e01405d7a687a6b976f9c', class: "promo-stat__label" }, h("wa-icon", { key: 'd5829143f80cc99758d02b8694a91772315822e1', name: "calendar-check", variant: "solid" }), tr('Lcz_LoginPromoBookingsToday', 'Bookings today')), h("dd", { key: 'dc39ec7d144bbeeebe7e309547741e52cb98eaae', class: "promo-stat__value" }, h("span", { key: '9c9306f658db05006d20eb6dd7f2ade71c0813f3', class: "promo-stat__num", ref: el => (this.statCount = el) }, formatNumber(this.bookingCount)), h("span", { key: 'd14e5f9a586c8b22b0bdfbc53aafba5cd49b2ec9', class: "promo-stat__delta", "aria-hidden": "true", ref: el => (this.statDelta = el) }, "+", formatNumber(1)))), h("div", { key: '7cb33aff7560ee3b2a91ac342eb54eb18b764d1a', class: "promo-stat" }, h("dt", { key: 'a8aae822b77f57b8d5a0a5cf91f32ade72c1779a', class: "promo-stat__label" }, h("wa-icon", { key: 'b7db7fe8472499ff54cd217e63c2a28f422b5208', name: "shield-halved", variant: "solid" }), tr('Lcz_LoginPromoDoubleBookings', 'Double bookings')), h("dd", { key: '4f7ac29de72860886421f0ee157b965cf0d11093', class: "promo-stat__num" }, formatNumber(0)))), h("a", { key: 'b43d9fe1c30abc11bf1b891da391a00b481d4c5c', class: "pms-auth__promo-link", href: "https://info.igloorooms.com", target: "_blank", rel: "noopener noreferrer" }, tr('Lcz_LoginPromoSeeHowItWorks', 'See how igloorooms works'), h("wa-icon", { key: 'f4329d2ff64cd5777b8a0160ba5ec81e55c02ae9', name: "arrow-right" }))));
+        ])))), h("dl", { key: 'b424e19a1ecb63265aa52275d704cc8fdcc22f82', class: "promo-stats" }, h("div", { key: '25db27091df905eedf9ae970356cf21e84d12d01', class: "promo-stat" }, h("dt", { key: '0700a27b6bbeaaf5ce5f6e36afe57f265f8e92af', class: "promo-stat__label" }, h("wa-icon", { key: '6bedb4ff9a23618c89ea8a4bed4b313236c9dec5', name: "calendar-days", variant: "solid" }), tr('Lcz_LoginPromoCalendarForEveryChannel', 'Calendar for every channel')), h("dd", { key: '937ab2a500e0c69764af7229e7ffd8cd47af3a66', class: "promo-stat__num" }, formatNumber(1))), h("div", { key: '5e538b26c3f9f427912c95952ee566810c539174', class: "promo-stat" }, h("dt", { key: '71a265bdbac1149a8f23cfb835844be6bb17eea3', class: "promo-stat__label" }, h("wa-icon", { key: '69e289bcbfaa968f3b8e73b88874ae6866f44722', name: "calendar-check", variant: "solid" }), tr('Lcz_LoginPromoBookingsToday', 'Bookings today')), h("dd", { key: '0f68072d0e3810e13599bed47d8c98668e6a7cd3', class: "promo-stat__value" }, h("span", { key: '6f73fd90cee37efc572011c8392726dd574ff738', class: "promo-stat__num", ref: el => (this.statCount = el) }, formatNumber(this.bookingCount)), h("span", { key: '4e47cbdfd65b0a1cc3d9638aa300f76d917e7e50', class: "promo-stat__delta", "aria-hidden": "true", ref: el => (this.statDelta = el) }, "+", formatNumber(1)))), h("div", { key: 'a5bf023612f39749bf89dbc3599785f558e2c1a3', class: "promo-stat" }, h("dt", { key: 'f027589a515e26fcd18067ba1d884c6df62a949d', class: "promo-stat__label" }, h("wa-icon", { key: 'a53de27c7e4660ef9bda6d8bc95a422f7ee60a8e', name: "shield-halved", variant: "solid" }), tr('Lcz_LoginPromoDoubleBookings', 'Double bookings')), h("dd", { key: '1a0b558a671aae7a55aea01d32fa52ae437ff783', class: "promo-stat__num" }, formatNumber(0)))), h("a", { key: '6a17cefe39e16d2930392acf707c2cd6b32ba27b', class: "pms-auth__promo-link", href: "https://info.igloorooms.com", target: "_blank", rel: "noopener noreferrer" }, tr('Lcz_LoginPromoSeeHowItWorks', 'See how igloorooms works'), h("wa-icon", { key: 'e681f394efbbcbab4c7aa2b3830a4e93d3ddcef0', name: "arrow-right" }))));
     }
     static get is() { return "ir-login-aside-calendar"; }
     static get originalStyleUrls() {
@@ -297,7 +292,7 @@ export class IrLoginAsideCalendar {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "Translated labels from the server, keyed by `Lcz_*`. Any key that's missing (or the whole\nobject, until it arrives) falls back to the built-in English text."
+                    "text": "Translated labels from the host, keyed by `Lcz_*`. The `locales` store wins when it has a\nkey; a key missing from both (or the whole object, until it arrives) falls back to English."
                 },
                 "getter": false,
                 "setter": false,

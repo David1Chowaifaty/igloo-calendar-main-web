@@ -1,6 +1,6 @@
 import axios from "axios";
 import * as z from "zod";
-import { DistinctSetupTablesResponseSchema, EditSetupParamsSchema, EditSetupManyParamsSchema, GetSetupEntryByCodeParamsSchema, SetupEntrySchema, ZExposedLanguagesSchema, MoveSetupEntryParamsSchema, MissingSetupEntriesParamsSchema, ZSearchSetupByDescriptionParamsSchema, } from "./types";
+import { DistinctSetupTablesResponseSchema, EditSetupParamsSchema, EditSetupManyParamsSchema, GetSetupEntryByCodeParamsSchema, SetupEntrySchema, ZExposedLanguagesSchema, ExportSetupEntriesToCSVParamsSchema, ImportSetupEntriesFromCSVParamsSchema, MoveSetupEntryParamsSchema, MissingSetupEntriesParamsSchema, ZSearchSetupByDescriptionParamsSchema, } from "./types";
 import { groupEntryTablesResult, toSetupEntries } from "./utils";
 export * from './types';
 export * from './utils';
@@ -139,5 +139,13 @@ export class SetupService {
      */
     getDuplicatedSetupEntriesAcrossTables() {
         return this.request('/Get_Duplicated_Setup_Entries_Across_Tables');
+    }
+    exportSetupEntriesToCSV(params) {
+        const payload = ExportSetupEntriesToCSVParamsSchema.parse(params);
+        return this.request('/Export_Setup_Entries_To_CSV', payload);
+    }
+    importSetupEntriesFromCSV(params) {
+        const payload = ImportSetupEntriesFromCSVParamsSchema.parse(params);
+        return this.request('/Import_Setup_Entries_From_CSV', payload);
     }
 }

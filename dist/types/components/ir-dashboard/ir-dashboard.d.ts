@@ -67,6 +67,9 @@ export declare class IrDashboard {
     private setupService;
     private dashboardService;
     private paymentFolioRef;
+    private drawerRef;
+    /** Set when the booking open in the drawer was changed; closing the drawer then reloads the day. */
+    private isBookingChanged;
     /** Guards against out-of-order responses when the day changes quickly. */
     private loadSeq;
     /** `loadSeq` each tab was last fetched under, so a tab is fetched at most once per load (background prefetch or show). */
@@ -103,7 +106,10 @@ export declare class IrDashboard {
     handlePayBookingBalance(e: CustomEvent): void;
     handleResetCancellationDueAmount(e: CustomEvent): void;
     handleUpdateRoomGuests(e: CustomEvent): void;
+    handleResetBooking(e: CustomEvent): void;
     private reloadAfterChange;
+    private isFromDrawer;
+    private handleDrawerClosed;
     private scheduleFitToPage;
     private fitToPage;
     /**

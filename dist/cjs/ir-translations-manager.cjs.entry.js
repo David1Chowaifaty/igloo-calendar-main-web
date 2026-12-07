@@ -1,29 +1,69 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var ApiClient = require('./ApiClient-_fT8lvlJ.js');
-var index$1 = require('./index-Br-j6MPt.js');
-var utils$1 = require('./utils-BJ6tgqps.js');
+var ApiClient = require('./ApiClient-BcwoTbU8.js');
+var index$1 = require('./index-Cax__db3.js');
+var utils$1 = require('./utils-Cb9i1VIS.js');
+var InterceptorError = require('./InterceptorError-dgiPmI-5.js');
 var index$2 = require('./index-Dssn3hdS.js');
 var duplicateSync = require('./duplicate-sync-Cly39mO6.js');
-var utils = require('./utils-Ii_DYaf_.js');
+var utils = require('./utils-DFWdg6zs.js');
 var setupMapping = require('./setup-mapping-D72fId4a.js');
-var t = require('./t-CqJPQrfm.js');
+var t = require('./t-Bzpk4HGQ.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
-require('./utils-BwXEit5a.js');
-require('./IBooking-hDE_y33g.js');
-require('./types-BVJQZ50e.js');
-require('./commonSchemas-kIlurDum.js');
-require('./locale.controller-BE9t6L_N.js');
+require('./language-injector-BAyhgjk2.js');
+require('./index-CLqkDPTC.js');
+require('./utils-CUpSolTL.js');
+require('./IBooking-BT0vyd3Z.js');
+require('./commonSchemas-C9ysfI69.js');
+require('./locale.controller-B7kOTUre.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
 require('./calendar-data-ShS6b-Ns.js');
-require('./booking.dto-CMx8s-oW.js');
-require('./type-DxODN41W.js');
+require('./booking.dto-CoE7ybFw.js');
+require('./type-CGs9vIqN.js');
 require('./ir-date-CbkOKs2C.js');
 require('./calendar-dates-BxDGM1ix.js');
+
+/**
+ * Exports every setup entry in one language. Setup builds the file server-side and
+ * answers with its URL. Language codes go up upper-cased, as Get_Missing_Setup_Entries
+ * expects too.
+ */
+async function exportSetupEntriesCsv(service, languageCode, download) {
+    const language = languageCode.toUpperCase();
+    const url = await service.exportSetupEntriesToCSV({ language });
+    if (!url) {
+        throw new Error(`Setup returned no CSV file for ${language}`);
+    }
+    download(url, `setup-entries-${language}.csv`);
+}
+
+/**
+ * Raw bytes → base64, so the file reaches Setup exactly as written (UTF-8, BOM and all).
+ * Chunked because spreading a whole file into `String.fromCharCode` overflows the call stack.
+ */
+async function toBase64(file) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(binary);
+}
+/**
+ * Imports one language's setup entries from a CSV the user picked. Language codes go up
+ * upper-cased, as Export_Setup_Entries_To_CSV expects too.
+ */
+async function importSetupEntriesCsv(service, languageCode, file) {
+    const language = languageCode.toUpperCase();
+    if (file.size === 0) {
+        throw new Error('The selected CSV file is empty');
+    }
+    return service.importSetupEntriesFromCSV({ language, csv_base64: await toBase64(file) });
+}
 
 const irTranslationsManagerCss = () => `.sc-ir-translations-manager-h{display:block;height:100%}.tm__page-actions.sc-ir-translations-manager{display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem 0.75rem}.translation-manager__page.sc-ir-translations-manager::part(body),.translation-manager__page.sc-ir-translations-manager [part~="body"]{height:100%}.tm__table-picker.sc-ir-translations-manager{display:flex;align-items:center;gap:0.35rem;min-width:0}.tm__table-select.sc-ir-translations-manager{flex:1 1 auto;min-width:0;width:15rem}.tm__table-select.sc-ir-translations-manager::part(label),.tm__table-select.sc-ir-translations-manager [part~="label"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}.tm__table-select.sc-ir-translations-manager::part(listbox),.tm__table-select.sc-ir-translations-manager [part~="listbox"]{max-height:300px;width:350px}.tm__search.sc-ir-translations-manager{flex:0 1 auto;min-width:0;width:14rem}.tm__missing-select.sc-ir-translations-manager{flex:0 1 auto;min-width:0;width:17rem;--tag-max-size:7ch}.tm__missing-select.sc-ir-translations-manager::part(tags),.tm__missing-select.sc-ir-translations-manager [part~="tags"]{flex-wrap:nowrap}.tm__search.sc-ir-translations-manager::part(label),.tm__search.sc-ir-translations-manager [part~="label"],.tm__missing-select.sc-ir-translations-manager::part(form-control-label),.tm__missing-select.sc-ir-translations-manager [part~="form-control-label"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}.tm__missing-select.sc-ir-translations-manager::part(listbox),.tm__missing-select.sc-ir-translations-manager [part~="listbox"]{max-height:300px}.tm__table-picker.sc-ir-translations-manager .tm__icon-btn.sc-ir-translations-manager,.tm__page-actions.sc-ir-translations-manager>.tm__icon-btn.sc-ir-translations-manager{flex:0 0 auto;--ir-c-btn-padding:0}@media (max-width: 575px){.tm__page-actions.sc-ir-translations-manager{width:100%}.tm__table-picker.sc-ir-translations-manager{flex:1 1 100%}.tm__table-select.sc-ir-translations-manager{width:auto}.tm__search.sc-ir-translations-manager,.tm__missing-select.sc-ir-translations-manager{flex:1 1 100%;width:auto}}.tm__loader-container.sc-ir-translations-manager{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;padding:3rem 1rem;color:var(--wa-color-text-quiet);font-size:var(--wa-font-size-s)}.tm__loader-container.sc-ir-translations-manager p.sc-ir-translations-manager{margin:0}.tm__confirm-text.sc-ir-translations-manager{margin:0}.tm__confirm-footer.sc-ir-translations-manager{display:flex;justify-content:flex-end;gap:0.5rem}`;
 
@@ -63,6 +103,10 @@ const IrTranslationsManager = class {
     isLoadingEntries = false;
     /** True while any write is in flight — guards against overlapping edits. */
     isMutating = false;
+    /** True while Setup is building a CSV export. */
+    isExporting = false;
+    /** True while Setup is ingesting an uploaded CSV. */
+    isImporting = false;
     /** True once a drag reorder is applied locally but not yet persisted. */
     orderDirty = false;
     /** Table the user picked while an order was still unsaved — held until they resolve the prompt. */
@@ -86,6 +130,9 @@ const IrTranslationsManager = class {
     deleteDialogRef;
     unsavedOrderDialogRef;
     syncDialogRef;
+    importFileInputRef;
+    /** Language picked from the Import menu, held while the native file picker is open. */
+    importLanguageCode = null;
     apiClientService = new ApiClient.ApiClient();
     setupService = new index$1.SetupService();
     /** Every keystroke in the header search. Debounced downstream — typing shouldn't be a query per character. */
@@ -778,6 +825,62 @@ const IrTranslationsManager = class {
     handleSearchQueryChange(query) {
         this.search$.next(query);
     }
+    /** Exports every setup entry in the picked language. The interceptor already toasts API exceptions, so only other failures are reported here. */
+    async handleExportCsv(languageCode) {
+        this.isExporting = true;
+        try {
+            await exportSetupEntriesCsv(this.setupService, languageCode, utils$1.downloadFile);
+        }
+        catch (error) {
+            console.error(error);
+            if (!(error instanceof InterceptorError.InterceptorError)) {
+                utils$1.showToast({ type: 'error', title: 'Unable to export CSV' });
+            }
+        }
+        finally {
+            this.isExporting = false;
+        }
+    }
+    /** Import menu pick — remember the language, then let the user choose the file. */
+    requestImportCsv(languageCode) {
+        this.importLanguageCode = languageCode;
+        this.importFileInputRef?.click();
+    }
+    /**
+     * Uploads the chosen CSV as base64, then refetches whatever is on screen — the import
+     * can touch any table, and duplicates may have shifted with it.
+     */
+    async handleImportFileChosen(input) {
+        const file = input.files?.[0];
+        const languageCode = this.importLanguageCode;
+        // Cleared so picking the same file again still fires `change`.
+        input.value = '';
+        this.importLanguageCode = null;
+        if (!file || !languageCode) {
+            return;
+        }
+        this.isImporting = true;
+        try {
+            await importSetupEntriesCsv(this.setupService, languageCode, file);
+            utils$1.showToast({ type: 'success', title: 'CSV imported' });
+            if (this.isCrossTableMode) {
+                this.refresh$.next();
+            }
+            else if (this.activeTableId) {
+                this.loadTableEntries(this.activeTableId);
+            }
+            this.loadDuplicatedSetupEntriesAcrossTables();
+        }
+        catch (error) {
+            console.error(error);
+            if (!(error instanceof InterceptorError.InterceptorError)) {
+                utils$1.showToast({ type: 'error', title: 'Unable to import CSV' });
+            }
+        }
+        finally {
+            this.isImporting = false;
+        }
+    }
     /** The settings dialog only ever reports its state on Save — apply the used-tables filter, pins, and notes visibility together. */
     handleSaveSettings(payload) {
         this.usedTablesOnly = payload.usedTablesOnly;
@@ -794,7 +897,7 @@ const IrTranslationsManager = class {
     }
     renderPageActions() {
         // const activeTable = this.activeTable;
-        return (index.h("div", { slot: "page-header", class: "tm__page-actions" }, index.h("div", { class: "tm__table-picker" }, index.h("ir-autocomplete", { class: "tm__table-select", size: "s", label: "Table", placeholder: "Select table", value: this.isCrossTableMode ? 'All tables' : this.tableQuery, disabled: this.isCrossTableMode, emitOnSameValue: false, withClear: true, "onText-change": (e) => (this.tableQuery = e.detail ?? ''), "onCombobox-change": (e) => this.requestActiveTableChange(e.detail), onFocusout: () => this.restoreTableQuery() }, index.h("wa-icon", { name: "table", slot: "start" }), this.filteredTables.map(table => (index.h("ir-autocomplete-option", { key: table.id, label: table.name, value: table.id }, table.name))))), index.h("wa-input", { class: "tm__search", size: "s", "with-clear": true, label: "Search eng in all tables", placeholder: "Search eng in all tables\u2026", autocomplete: "off", spellcheck: false, disabled: this.orderDirty, title: this.orderDirty ? 'Save or discard the pending order first' : undefined, oninput: (e) => this.handleSearchQueryChange(e.target.value) }, index.h("wa-icon", { name: "magnifying-glass", slot: "start", "aria-hidden": "true" })), index.h("wa-select", { class: "tm__missing-select", size: "s", multiple: true, "with-clear": true, "max-options-visible": 1, label: "Missing language in all tables\u2026", placeholder: "Missing language in all tables\u2026", value: this.missingLanguageCodes, disabled: this.orderDirty, title: this.orderDirty ? 'Save or discard the pending order first' : undefined, onchange: (e) => this.handleMissingLanguagesChange([...(e.target.value ?? [])]) }, this.auditableLanguages.map(language => (index.h("wa-option", { key: language.code, value: language.code }, language.name)))), index.h("ir-custom-button", { class: "tm__icon-btn", appearance: "outlined", variant: "neutral", onClickHandler: () => (this.settingsDialogOpen = true) }, index.h("wa-icon", { name: "gear", label: "Table settings" }))));
+        return (index.h("div", { slot: "page-header", class: "tm__page-actions" }, index.h("div", { class: "tm__table-picker" }, index.h("ir-autocomplete", { class: "tm__table-select", size: "s", label: "Table", placeholder: "Select table", value: this.isCrossTableMode ? 'All tables' : this.tableQuery, disabled: this.isCrossTableMode, emitOnSameValue: false, withClear: true, "onText-change": (e) => (this.tableQuery = e.detail ?? ''), "onCombobox-change": (e) => this.requestActiveTableChange(e.detail), onFocusout: () => this.restoreTableQuery() }, index.h("wa-icon", { name: "table", slot: "start" }), this.filteredTables.map(table => (index.h("ir-autocomplete-option", { key: table.id, label: table.name, value: table.id }, table.name))))), index.h("wa-input", { class: "tm__search", size: "s", "with-clear": true, label: "Search eng in all tables", placeholder: "Search eng in all tables\u2026", autocomplete: "off", spellcheck: false, disabled: this.orderDirty, title: this.orderDirty ? 'Save or discard the pending order first' : undefined, oninput: (e) => this.handleSearchQueryChange(e.target.value) }, index.h("wa-icon", { name: "magnifying-glass", slot: "start", "aria-hidden": "true" })), index.h("wa-select", { class: "tm__missing-select", size: "s", multiple: true, "with-clear": true, "max-options-visible": 1, label: "Missing language in all tables\u2026", placeholder: "Missing language in all tables\u2026", value: this.missingLanguageCodes, disabled: this.orderDirty, title: this.orderDirty ? 'Save or discard the pending order first' : undefined, onchange: (e) => this.handleMissingLanguagesChange([...(e.target.value ?? [])]) }, this.auditableLanguages.map(language => (index.h("wa-option", { key: language.code, value: language.code }, language.name)))), index.h("wa-dropdown", { "onwa-select": (e) => this.handleExportCsv(e.detail.item.value) }, index.h("ir-custom-button", { slot: "trigger", size: "s", appearance: "outlined", variant: "neutral", withCaret: true, loading: this.isExporting, disabled: this.languages.length === 0 }, index.h("wa-icon", { name: "file-csv", slot: "start" }), "Export CSV"), this.orderedLanguages.map(language => (index.h("wa-dropdown-item", { key: language.code, value: language.code }, language.name)))), index.h("wa-dropdown", { "onwa-select": (e) => this.requestImportCsv(e.detail.item.value) }, index.h("ir-custom-button", { slot: "trigger", size: "s", appearance: "outlined", variant: "neutral", withCaret: true, loading: this.isImporting, disabled: this.languages.length === 0 || this.orderDirty, title: this.orderDirty ? 'Save or discard the pending order first' : undefined }, index.h("wa-icon", { name: "file-import", slot: "start" }), "Import CSV"), this.orderedLanguages.map(language => (index.h("wa-dropdown-item", { key: language.code, value: language.code }, language.name)))), index.h("input", { type: "file", accept: ".csv,text/csv", hidden: true, ref: el => (this.importFileInputRef = el), onChange: (e) => this.handleImportFileChosen(e.target) }), index.h("ir-custom-button", { class: "tm__icon-btn", appearance: "outlined", variant: "neutral", onClickHandler: () => (this.settingsDialogOpen = true) }, index.h("wa-icon", { name: "gear", label: "Table settings" }))));
     }
     render() {
         const activeTable = this.activeTable;
@@ -802,15 +905,15 @@ const IrTranslationsManager = class {
         const sourceCode = utils.getSourceLanguage(this.languages)?.code;
         // In the cross-table view the drawer follows the row being edited, not the picker.
         const drawerTableName = this.entryDrawerEntry?.tableName ?? activeTable?.name;
-        return (index.h(index.Host, { key: '22d3a377eb3ffe070fd2583964d52c4ef2ef7bdc' }, index.h("ir-page", { key: 'df996a7c8ea67ffd7799dc507da906b67295fbc1', class: 'translation-manager__page', label: "Setup Entries" }, this.renderPageActions(), this.isLoading ? (index.h("div", { class: "tm__loader-container" }, index.h("ir-spinner", null), index.h("p", null, "Loading translation tables\u2026"))) : !activeTable && !this.isCrossTableMode ? (index.h("ir-empty-state", { message: "No translation tables yet \u2014 create one to start translating strings." }, index.h("ir-custom-button", { variant: "brand", appearance: "filled", onClickHandler: () => this.openCreateTable() }, "New table"))) : this.isCrossTableMode && !this.isLoadingCrossTable && this.allowedCrossTableEntries.length === 0 ? (index.h("ir-empty-state", { message: this.crossTableEmptyMessage })) : (index.h("ir-translations-entries-panel", { entries: this.displayedEntries, languages: this.displayedLanguages, sourceCode: sourceCode, isLoading: this.isLoadingEntries || this.isLoadingCrossTable, disableActions: this.isMutating, groupByTable: this.isCrossTableMode, tableNames: this.crossTableNames, disableCreate: this.isCrossTableMode, hasPendingOrder: this.orderDirty, changedEntryIds: this.changedEntryIds, duplicates: this.duplicates, showNotes: this.showNotesColumn, onCreateEntry: () => this.openCreateEntry(), onEditEntry: (e) => this.openEditEntry(e.detail),
+        return (index.h(index.Host, { key: '5a185486000f61a859b5e53a230696b4e874d79f' }, index.h("ir-page", { key: 'd968260a0dd346ac6e17cd92f6924081df260ee0', class: 'translation-manager__page', label: "Setup Entries" }, this.renderPageActions(), this.isLoading ? (index.h("div", { class: "tm__loader-container" }, index.h("ir-spinner", null), index.h("p", null, "Loading translation tables\u2026"))) : !activeTable && !this.isCrossTableMode ? (index.h("ir-empty-state", { message: "No translation tables yet \u2014 create one to start translating strings." }, index.h("ir-custom-button", { variant: "brand", appearance: "filled", onClickHandler: () => this.openCreateTable() }, "New table"))) : this.isCrossTableMode && !this.isLoadingCrossTable && this.allowedCrossTableEntries.length === 0 ? (index.h("ir-empty-state", { message: this.crossTableEmptyMessage })) : (index.h("ir-translations-entries-panel", { entries: this.displayedEntries, languages: this.displayedLanguages, sourceCode: sourceCode, isLoading: this.isLoadingEntries || this.isLoadingCrossTable, disableActions: this.isMutating, groupByTable: this.isCrossTableMode, tableNames: this.crossTableNames, disableCreate: this.isCrossTableMode, hasPendingOrder: this.orderDirty, changedEntryIds: this.changedEntryIds, duplicates: this.duplicates, showNotes: this.showNotesColumn, onCreateEntry: () => this.openCreateEntry(), onEditEntry: (e) => this.openEditEntry(e.detail),
             // onDuplicateEntry={(e: CustomEvent<TranslationEntry>) => this.handleDuplicateEntry(e.detail)}
-            onMoveEntry: (e) => this.openMoveEntry(e.detail), onDeleteEntry: (e) => this.requestDeleteEntry(e.detail), onEntryChange: (e) => this.handleEntryChange(e.detail), onToggleVisibility: (e) => this.handleToggleVisibility(e.detail), onReorderEntries: (e) => this.handleReorderEntries(e.detail), onSaveOrder: () => this.handleSaveOrder(), onDiscardOrder: () => this.handleDiscardOrder() }))), index.h("ir-translations-entry-drawer", { key: 'bd3f73415ef30ec51d246421dc8cdaaf3d983f11', open: this.entryDrawerOpen, languages: languages, entry: this.entryDrawerEntry, duplicateSiblings: this.entryDrawerEntry ? (this.duplicates.get(this.entryDrawerEntry.id)?.siblings ?? []) : [], existingKeys: this.displayedEntries.filter(entry => entry.tableName === drawerTableName).map(entry => entry.key), nextDisplayOrder: this.nextDisplayOrder, tableName: drawerTableName, ownerId: this.propertyid, entryUserId: this.userId, onEntrySaved: this.handleEntrySaved, onCloseDrawer: () => {
+            onMoveEntry: (e) => this.openMoveEntry(e.detail), onDeleteEntry: (e) => this.requestDeleteEntry(e.detail), onEntryChange: (e) => this.handleEntryChange(e.detail), onToggleVisibility: (e) => this.handleToggleVisibility(e.detail), onReorderEntries: (e) => this.handleReorderEntries(e.detail), onSaveOrder: () => this.handleSaveOrder(), onDiscardOrder: () => this.handleDiscardOrder() }))), index.h("ir-translations-entry-drawer", { key: '3be2c4cb486e6c6fa012403188e15de10ac423ee', open: this.entryDrawerOpen, languages: languages, entry: this.entryDrawerEntry, duplicateSiblings: this.entryDrawerEntry ? (this.duplicates.get(this.entryDrawerEntry.id)?.siblings ?? []) : [], existingKeys: this.displayedEntries.filter(entry => entry.tableName === drawerTableName).map(entry => entry.key), nextDisplayOrder: this.nextDisplayOrder, tableName: drawerTableName, ownerId: this.propertyid, entryUserId: this.userId, onEntrySaved: this.handleEntrySaved, onCloseDrawer: () => {
                 this.entryDrawerOpen = false;
                 this.entryDrawerEntry = null;
-            } }), index.h("ir-translations-move-dialog", { key: '5b00a09f42b42609c930dabad86dbe5d42ce5538', open: this.moveDialogOpen, entry: this.moveDialogEntry, tables: this.visibleTables, sourceCode: sourceCode, onEntryMoved: (e) => this.handleEntryMoved(e.detail), onCloseDialog: () => {
+            } }), index.h("ir-translations-move-dialog", { key: '03ed33b7225130b00fbe08895e4edd51e27eb18f', open: this.moveDialogOpen, entry: this.moveDialogEntry, tables: this.visibleTables, sourceCode: sourceCode, onEntryMoved: (e) => this.handleEntryMoved(e.detail), onCloseDialog: () => {
                 this.moveDialogOpen = false;
                 this.moveDialogEntry = null;
-            } }), index.h("ir-translations-settings-dialog", { key: '7a1060f1e83d3602f0f888b6ad5dc6191b3e7446', open: this.settingsDialogOpen, usedTablesOnly: this.usedTablesOnly, languages: this.languages, sourceCode: sourceCode, pinnedCodes: this.effectivePinnedLanguageCodes, showNotes: this.showNotesColumn, onSaveSettings: (e) => this.handleSaveSettings(e.detail), onCloseDialog: () => (this.settingsDialogOpen = false) }), index.h("ir-translations-table-dialog", { key: 'bcda434393a0f66d2bff5e66fcb742f53d80c4f7', open: this.tableDialogOpen, mode: this.tableDialogMode, table: this.tableDialogTable, existingNames: this.tables.map(table => table.name), ownerId: this.propertyid, entryUserId: this.userId, onTableSaved: (e) => this.handleTableSaved(e.detail), onTableSaveFailed: this.handleTableSaveFailed, onCloseDialog: () => (this.tableDialogOpen = false) }), index.h("ir-dialog", { key: '3a3b27aec2af5347fcf193c7cf72a043ed3e3371', label: this.deleteTarget?.type === 'table' ? 'Delete table' : 'Delete key', ref: el => (this.deleteDialogRef = el), onIrDialogAfterHide: () => (this.deleteTarget = null) }, index.h("p", { key: 'bb87789b0a5faddbe085fd96a081246013fb07c6', class: "tm__confirm-text" }, t.t('Lcz_Delete', { fallback: 'Delete' }), index.h("strong", { key: 'e9cd5279f878f369649eef41ecb927d37a61d026' }, this.deleteTarget?.label), "? ", this.deleteTarget?.detail, " This cannot be undone."), index.h("div", { key: 'e4700f8b6cd8b9644665820812c7042bb9a0104d', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: '30a148baef538b214d71f9da340a7cdfb9672ec3', size: "m", appearance: "outlined", variant: "neutral", onClickHandler: () => this.deleteDialogRef?.closeModal() }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: 'e3c73f2be3e899e2ed4bf07fd0e8653617490d52', size: "m", appearance: "accent", variant: "danger", loading: this.isMutating, onClickHandler: () => this.confirmDelete() }, t.t('Lcz_Delete', { fallback: 'Delete' })))), index.h("ir-translations-sync-dialog", { key: '3ebd6b99a57c540939e582dfa55311beffdc47a1', ref: el => (this.syncDialogRef = el) }), index.h("ir-dialog", { key: '86eccfa66ffe2ad246319ef6970d900b04590be6', label: "Unsaved order", ref: el => (this.unsavedOrderDialogRef = el), onIrDialogAfterHide: () => {
+            } }), index.h("ir-translations-settings-dialog", { key: 'f305aa269b7692bfeaae495739b6aa95842ef573', open: this.settingsDialogOpen, usedTablesOnly: this.usedTablesOnly, languages: this.languages, sourceCode: sourceCode, pinnedCodes: this.effectivePinnedLanguageCodes, showNotes: this.showNotesColumn, onSaveSettings: (e) => this.handleSaveSettings(e.detail), onCloseDialog: () => (this.settingsDialogOpen = false) }), index.h("ir-translations-table-dialog", { key: '302cc4363af7baa5bf927fb4b541cb31c0f31902', open: this.tableDialogOpen, mode: this.tableDialogMode, table: this.tableDialogTable, existingNames: this.tables.map(table => table.name), ownerId: this.propertyid, entryUserId: this.userId, onTableSaved: (e) => this.handleTableSaved(e.detail), onTableSaveFailed: this.handleTableSaveFailed, onCloseDialog: () => (this.tableDialogOpen = false) }), index.h("ir-dialog", { key: '36f8abb909d24b5cca5b48820b2823cb95a6b411', label: this.deleteTarget?.type === 'table' ? 'Delete table' : 'Delete key', ref: el => (this.deleteDialogRef = el), onIrDialogAfterHide: () => (this.deleteTarget = null) }, index.h("p", { key: 'e58bf2effe81bc784dba150264db4f30537a01aa', class: "tm__confirm-text" }, t.t('Lcz_Delete', { fallback: 'Delete' }), index.h("strong", { key: 'bdc3ee9f2c0766f59a46b04d9408e3593a3bdfcb' }, this.deleteTarget?.label), "? ", this.deleteTarget?.detail, " This cannot be undone."), index.h("div", { key: 'bc6508ef8735fe07bff83c6f3dbf8b113ebcbdca', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: '263f4f73ac6e9cb42f796aaadbcf70f01cc8cc7b', size: "m", appearance: "outlined", variant: "neutral", onClickHandler: () => this.deleteDialogRef?.closeModal() }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '09065b3809a8ed69b60d4ca5197be634b2e2d09f', size: "m", appearance: "accent", variant: "danger", loading: this.isMutating, onClickHandler: () => this.confirmDelete() }, t.t('Lcz_Delete', { fallback: 'Delete' })))), index.h("ir-translations-sync-dialog", { key: 'a7a5ac58df19be5ef292115bb11463298f978c60', ref: el => (this.syncDialogRef = el) }), index.h("ir-dialog", { key: 'cc6cee174bc7d45387ac8085c4d0129901008e25', label: "Unsaved order", ref: el => (this.unsavedOrderDialogRef = el), onIrDialogAfterHide: () => {
                 // Only true if neither Save nor Discard resolved it — i.e. the picker already
                 // optimistically wrote the newly-clicked option's label straight into its own
                 // input DOM node, bypassing our `value` prop. Since `tableQuery` itself never
@@ -821,7 +924,7 @@ const IrTranslationsManager = class {
                     requestAnimationFrame(() => (this.tableQuery = this.activeTable?.name ?? ''));
                 }
                 this.pendingTableSwitchId = null;
-            } }, index.h("p", { key: '8959f92fbc726fa757cb2ab21b37697459c4a9b0', class: "tm__confirm-text" }, "You reordered keys in this table but haven't saved it yet. Save the new order, or discard it and switch tables?"), index.h("div", { key: '1dc2e5efea98bc5f90ff0ebf97616e0218d875ea', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: 'a44a79224045f94783ba8ddd22b246d0a8ec6a9e', size: "m", appearance: "outlined", variant: "neutral", onClickHandler: () => this.unsavedOrderDialogRef?.closeModal() }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '963b05fb932604e68392eac15b2cf48d4f17b85c', size: "m", appearance: "outlined", variant: "danger", disabled: this.isMutating, onClickHandler: () => this.discardOrderAndSwitchTable() }, "Discard"), index.h("ir-custom-button", { key: 'd194e19f8a526d1f5936a05d40960f6287a95a37', size: "m", appearance: "accent", variant: "brand", loading: this.isMutating, onClickHandler: () => this.saveOrderAndSwitchTable() }, t.t('Lcz_Save', { fallback: 'Save' }))))));
+            } }, index.h("p", { key: '2e83413e1b6f3f419a920197fa313a0a2fc402ff', class: "tm__confirm-text" }, "You reordered keys in this table but haven't saved it yet. Save the new order, or discard it and switch tables?"), index.h("div", { key: '7651cddd6bf199eb0c2f45bdefcd3da1e1ab4b56', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: '26ee156fb185c0718606e31f38365e37dc3c89bb', size: "m", appearance: "outlined", variant: "neutral", onClickHandler: () => this.unsavedOrderDialogRef?.closeModal() }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: 'b429fac6d67e3bfdfebfa0f4942dc61238fc8511', size: "m", appearance: "outlined", variant: "danger", disabled: this.isMutating, onClickHandler: () => this.discardOrderAndSwitchTable() }, "Discard"), index.h("ir-custom-button", { key: '6071b999ccac43e39c32b25c9143157ad92576d3', size: "m", appearance: "accent", variant: "brand", loading: this.isMutating, onClickHandler: () => this.saveOrderAndSwitchTable() }, t.t('Lcz_Save', { fallback: 'Save' }))))));
     }
     static get watchers() { return {
         "ticket": [{

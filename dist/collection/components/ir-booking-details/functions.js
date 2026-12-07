@@ -35,6 +35,27 @@ export const getRegistrationCardUrl = ({ aname, bookingNumber, roomIdentifier, t
     }
     return url;
 };
+/**
+ * Full URL of the booking printing screen: `baseUrl` (from `getPrintingBaseUrl`) plus the print mode, every
+ * payload entry as a query param (e.g. `strip_prices=true`), the alpha flag and the short-living token.
+ */
+export const getPrintingUrl = ({ baseUrl, options, token }) => {
+    let url = `${baseUrl}&mode=${encodeURIComponent(options.mode)}`;
+    if ('payload' in options && options.payload) {
+        url +=
+            '&' +
+                Object.entries(options.payload)
+                    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
+                    .join('&');
+    }
+    if (isAlpha()) {
+        url += '&environment=alpha';
+    }
+    if (token) {
+        url += `&token=${encodeURIComponent(token)}`;
+    }
+    return url;
+};
 export const isAgentMode = (agent) => {
     return agent && agent.payment_mode.code !== '002';
 };

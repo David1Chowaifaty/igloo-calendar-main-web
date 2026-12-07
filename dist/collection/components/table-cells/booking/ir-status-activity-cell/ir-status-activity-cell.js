@@ -5,12 +5,15 @@ import { formatNumber } from "../../../../utils/number";
 export class IrStatusActivityCell {
     isRequestToCancel;
     status;
+    /** Pass `modified` from `isBookingModified()` — the single source of truth for this badge. */
     showModifiedBadge;
-    showManipulationBadge;
+    /** Pass `lastManipulation` from `isBookingModified()`; only used for the badge's tooltip. */
     lastManipulation;
     bookingNumber;
     render() {
-        return (h(Host, { key: 'eb55d45cd80f5ec0146159c72cd912a33f4f38fc' }, h("ir-booking-status-tag", { key: 'd72f118e141f6ad81ed1252cb845225738ddf316', status: this.status, isRequestToCancel: this.isRequestToCancel }), this.showModifiedBadge && h("p", { key: '696a83bf5b4ef9243486bd7cefbb59720d615312', class: "status-activity__modified" }, t('Lcz_Modified', { fallback: 'Modified' })), this.showManipulationBadge && (h(Fragment, { key: '2fe7ef3391f7e4b24a4d793f61d626a4d4d4b445' }, h("wa-tooltip", { key: '6456f40e928f8e48a4e2c4d907e9131ed2a836c4', for: `manipulation_badge_${this.bookingNumber}` }, t('Lcz_ModifiedByTooltip', {
+        const hasManipulation = !!this.lastManipulation;
+        const badgeId = `manipulation_badge_${this.bookingNumber}`;
+        return (h(Host, { key: 'd97580d0bd5a84413cd09eae5feb217a6ecb6f2f' }, h("ir-booking-status-tag", { key: '6071735cba53f7a61a3c6c45ef26bf3bacdb81a3', status: this.status, isRequestToCancel: this.isRequestToCancel }), this.showModifiedBadge && (h(Fragment, { key: '9b97991e633a7a4c2bfa0f7efa7697de4e2926f9' }, hasManipulation && (h("wa-tooltip", { key: 'c4dcb93b9772f9832b2165c5b6399b7268ba308d', for: badgeId }, t('Lcz_ModifiedByTooltip', {
             fallback: 'Modified by %1 at %2 %3:%4',
             params: [
                 this.lastManipulation.user,
@@ -18,7 +21,7 @@ export class IrStatusActivityCell {
                 formatNumber(Number(this.lastManipulation.hour), { minimumIntegerDigits: 2, useGrouping: false }),
                 formatNumber(Number(this.lastManipulation.minute), { minimumIntegerDigits: 2, useGrouping: false }),
             ],
-        })), h("p", { key: '597f4125d1bae53177fa65638bbf90ee96529aeb', class: "status-activity__manipulation", id: `manipulation_badge_${this.bookingNumber}` }, t('Lcz_Modified', { fallback: 'Modified' }))))));
+        }))), h("p", { key: '3392c0ee381b8fa3d1fbef96be1d13764627cb32', class: "status-activity__modified", id: hasManipulation ? badgeId : undefined }, t('Lcz_Modified', { fallback: 'Modified' }))))));
     }
     static get is() { return "ir-status-activity-cell"; }
     static get encapsulation() { return "scoped"; }
@@ -89,31 +92,12 @@ export class IrStatusActivityCell {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": ""
+                    "text": "Pass `modified` from `isBookingModified()` \u2014 the single source of truth for this badge."
                 },
                 "getter": false,
                 "setter": false,
                 "reflect": false,
                 "attribute": "show-modified-badge"
-            },
-            "showManipulationBadge": {
-                "type": "boolean",
-                "mutable": false,
-                "complexType": {
-                    "original": "boolean",
-                    "resolved": "boolean",
-                    "references": {}
-                },
-                "required": false,
-                "optional": false,
-                "docs": {
-                    "tags": [],
-                    "text": ""
-                },
-                "getter": false,
-                "setter": false,
-                "reflect": false,
-                "attribute": "show-manipulation-badge"
             },
             "lastManipulation": {
                 "type": "unknown",
@@ -134,7 +118,7 @@ export class IrStatusActivityCell {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": ""
+                    "text": "Pass `lastManipulation` from `isBookingModified()`; only used for the badge's tooltip."
                 },
                 "getter": false,
                 "setter": false

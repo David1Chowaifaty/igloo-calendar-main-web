@@ -24,7 +24,7 @@ export class IrMenuGroup {
         this.openChanged.emit(true);
     };
     render() {
-        return (h("wa-details", { key: '52517b4abe50d8dacfaf13017f50e7fd23f5a652', dir: getLocalDirection(this.el), class: "menu-group__details", open: this.open, appearance: "plain", name: this.groupName, "onwa-hide": this.handleHide, "onwa-show": this.handleShow }, h("slot", { key: 'f2bab9a12676f31287552f3d5f8387065bab8072', slot: "summary", name: "summary" }), h("slot", { key: '9dde6ac5514387afe13aae4e127e22463c0657a4' })));
+        return (h("wa-details", { key: '140e924893602c356b4b9ade24f01a3ee8d0672c', dir: getLocalDirection(this.el), class: "menu-group__details", open: this.open, appearance: "plain", name: this.groupName, "onwa-hide": this.handleHide, "onwa-show": this.handleShow }, h("slot", { key: '85ce5de08b7e4ba7eacc1b711d549e33c53ead7e', slot: "summary", name: "summary" }), h("slot", { key: '95e233712a018c5139a40522f4ba34f7155a3f6d' })));
     }
     static get is() { return "ir-menu-group"; }
     static get encapsulation() { return "shadow"; }

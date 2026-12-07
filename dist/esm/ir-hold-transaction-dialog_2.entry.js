@@ -1,18 +1,19 @@
 import { r as registerInstance, c as createEvent, h, H as Host, a as getElement } from './index-DKZeCK8T.js';
-import { C as CityLedgerService } from './index-21_9OEuk.js';
-import { t } from './t-Bvz1wS_D.js';
+import { C as CityLedgerService } from './index-TqUVqAxN.js';
+import { t } from './t-kZ3CEDjP.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './enums-CSCQSgBu.js';
+import './enums-BfeeD3iT.js';
 import './moment-Mki5YqAR.js';
-import './locale.controller-Bs0lwnpi.js';
+import './index-DeW5X45W.js';
+import './locale.controller-f2aHNeZI.js';
 import './locale-scope-Jre4lb6k.js';
+import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
-import './types-CB66a07H.js';
-import './utils-BBOkGbMg.js';
-import './calendar-data-DknGMMFc.js';
-import './booking.dto-DGwE7ON6.js';
-import './type-9FR4Ndkd.js';
+import './utils-D-dlFcfS.js';
+import './calendar-data-DWzivSW-.js';
+import './booking.dto-Ck0tMxK6.js';
+import './type-B558UoTO.js';
 import './ir-date-XXNYhmSL.js';
 import './calendar-dates-D3hVfsrC.js';
 
@@ -57,7 +58,7 @@ const IrHoldTransactionDialog = class {
     }
     render() {
         const isHeld = this.row?.status?.id === 'held';
-        return (h(Host, { key: '547225f1c35cb2afb94c6b9077b513da90a35769' }, h("ir-dialog", { key: 'ec92052dff8566b34ca323321938fac74857ae99', label: isHeld ? t('Lcz_RevertTransactionTitle', { fallback: 'Revert Transaction' }) : t('Lcz_HoldTransactionTitle', { fallback: 'Hold Transaction' }), ref: el => (this.dialogRef = el) }, h("div", { key: '67741a3129dc86c423460131ae2e46594f6b3203', class: "hold-dialog__body" }, isHeld ? (h("p", null, t('Lcz_RevertToUnbilledConfirmMessage', { fallback: 'Revert this transaction back to Unbilled status? It will re-enter the billing queue.' }))) : (h("p", null, t('Lcz_HoldConfirmMessage', { fallback: 'Place this transaction on Hold? It will be excluded from invoicing until released.' })))), h("div", { key: '785da097bc63bb782d54d21d27d356b64bc70cab', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '9b440a4414cee29d320896fa2c629c7bc61034f4', size: "m", appearance: "filled", variant: "neutral", "data-dialog": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'a37853ac03e3cbe328e0bd364f0970bf2196c74e', size: "m", loading: this.isLoading, onClickHandler: () => this.handleConfirm(), appearance: "accent", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
+        return (h(Host, { key: '28d6ed195d568d005c0844abb376a5eadc322908' }, h("ir-dialog", { key: '0ceae5d1038141de60cba3256767ef38c4db7331', label: isHeld ? t('Lcz_RevertTransactionTitle', { fallback: 'Revert Transaction' }) : t('Lcz_HoldTransactionTitle', { fallback: 'Hold Transaction' }), ref: el => (this.dialogRef = el) }, h("div", { key: '63e9c746361a52b955856360e8a2e51f30595d76', class: "hold-dialog__body" }, isHeld ? (h("p", null, t('Lcz_RevertToUnbilledConfirmMessage', { fallback: 'Revert this transaction back to Unbilled status? It will re-enter the billing queue.' }))) : (h("p", null, t('Lcz_HoldConfirmMessage', { fallback: 'Place this transaction on Hold? It will be excluded from invoicing until released.' })))), h("div", { key: '70fb3c6d90e356e79add7705b4c39a938b28437d', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '1437bbc704af8087f95c345a609b9712377fd380', size: "m", appearance: "filled", variant: "neutral", "data-dialog": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '7d01c10e94709c15fcfc51578ec74a7f4bce8eda', size: "m", loading: this.isLoading, onClickHandler: () => this.handleConfirm(), appearance: "accent", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
     }
 };
 IrHoldTransactionDialog.style = irHoldTransactionDialogCss();
@@ -128,7 +129,7 @@ const IrInputCell = class {
         this.slotState = newState;
     }
     render() {
-        return (h("div", { key: 'd30dc97125a2b85c58cb2d92d778cfbc88707e94', onDblClick: () => {
+        return (h("div", { key: '631f669a1272f790c9a54f02be484467d8232965', onDblClick: () => {
                 if (this.disabled) {
                     return;
                 }

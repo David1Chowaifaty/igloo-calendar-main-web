@@ -1,11 +1,12 @@
 import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import './locale.controller-Bs0lwnpi.js';
-import { t } from './t-Bvz1wS_D.js';
+import './locale.controller-f2aHNeZI.js';
+import { t } from './t-kZ3CEDjP.js';
 import './locale-scope-Jre4lb6k.js';
+import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './language-observer-CHgzsZkY.js';
-import './types-CB66a07H.js';
+import './index-DeW5X45W.js';
 
 const irCloneRatesDrawerCss = () => `.sc-ir-clone-rates-drawer-h{display:block;--ir-drawer-width:60rem}`;
 
@@ -27,11 +28,11 @@ const IrCloneRatesDrawer = class {
         this.cloneRatesDrawerClosed.emit();
     };
     render() {
-        return (h("ir-drawer", { key: '1aba3be6f0e19be1de12c2d0805118342798ff54', open: this.open, label: t('Lcz_CopyRatesToFutureDates'), onDrawerHide: this.handleDrawerHide }, this.open && (h("ir-clone-rates", { key: 'f9915e57013b9ebafb7ec078cabfeb5830859552', mode: "drawer", ticket: this.ticket, p: this.p, language: this.language, propertyid: this.propertyid, onRatesCloned: e => {
+        return (h("ir-drawer", { key: 'b6d3e2426c062c44721d82f00e0a08b2a0b53e27', open: this.open, label: t('Lcz_CopyRatesToFutureDates'), onDrawerHide: this.handleDrawerHide }, this.open && (h("ir-clone-rates", { key: 'f583b8b8a0656b0289cb67005905f3a29db2daab', mode: "drawer", ticket: this.ticket, p: this.p, language: this.language, propertyid: this.propertyid, onRatesCloned: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.cloneRatesDrawerClosed.emit();
-            } })), h("div", { key: '7fbc55e79e8bb6f45984b31794b454542ae8246f', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '4442b9169b39feb9282380657fbf7a895421cef1', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel')), h("ir-custom-button", { key: 'c4c32c4ffd0d3c79ae56834ae6ed7519299c9451', size: "m", variant: "brand", type: "submit", form: "clone-rates-form" }, t('Lcz_Review')))));
+            } })), h("div", { key: 'd6d4bc0e853f9872bc30b7f8ff1fd7fcd0195682', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '47db09f96613e69a3afb20d6a00e09c43ad32305', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel')), h("ir-custom-button", { key: '22c7d05e500d3fc2b9c5b33462227f7541538901', size: "m", variant: "brand", type: "submit", form: "clone-rates-form" }, t('Lcz_Review')))));
     }
 };
 IrCloneRatesDrawer.style = irCloneRatesDrawerCss();

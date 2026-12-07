@@ -232,7 +232,7 @@ export class IrTranslationsSettingsDialog {
                     "references": {
                         "TranslationsSettingsSaved": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-translations-manager/ir-translations-settings-dialog/ir-translations-settings-dialog.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-translations-manager/ir-translations-settings-dialog/ir-translations-settings-dialog.tsx",
                             "id": "src/components/ir-translations-manager/ir-translations-settings-dialog/ir-translations-settings-dialog.tsx::TranslationsSettingsSaved"
                         }
                     }

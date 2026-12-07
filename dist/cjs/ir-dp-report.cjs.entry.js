@@ -1,28 +1,29 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index$1 = require('./index-IDeZZwEK.js');
 var moment = require('./moment-CdViwxPQ.js');
-var ApiClient = require('./ApiClient-_fT8lvlJ.js');
-var room_service = require('./room.service-48-OJVIL.js');
+var ApiClient = require('./ApiClient-BcwoTbU8.js');
+var room_service = require('./room.service-Ddp5Izem.js');
 var axios = require('./axios-EresIryl.js');
-var commonSchemas = require('./commonSchemas-kIlurDum.js');
-var types = require('./types-BVJQZ50e.js');
+var index = require('./index-CLqkDPTC.js');
+var commonSchemas = require('./commonSchemas-C9ysfI69.js');
 var dp_report_store = require('./dp_report.store-B_XSKrYf.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
-var index$1 = require('./index-CIgXktVB.js');
-var locale_controller = require('./locale.controller-BE9t6L_N.js');
-var languageSync = require('./language-sync-BcZsAQty.js');
-var t = require('./t-CqJPQrfm.js');
+var index$2 = require('./index-mHK9qEEm.js');
+var locale_controller = require('./locale.controller-B7kOTUre.js');
+var languageSync = require('./language-sync-D7YjR-Sz.js');
+var t = require('./t-Bzpk4HGQ.js');
+require('./language-injector-BAyhgjk2.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
-require('./utils-BJ6tgqps.js');
-require('./booking.dto-CMx8s-oW.js');
-require('./type-DxODN41W.js');
+require('./utils-Cb9i1VIS.js');
+require('./booking.dto-CoE7ybFw.js');
+require('./type-CGs9vIqN.js');
 require('./ir-date-CbkOKs2C.js');
 require('./language-observer-DKp37LIu.js');
 require('./calendar-dates-BxDGM1ix.js');
 
-const GetDPBookingsReportParamsSchema = types.objectType({
+const GetDPBookingsReportParamsSchema = index.libExports.z.object({
     from_date: commonSchemas.DateSchema,
     to_date: commonSchemas.DateSchema,
     property_id: commonSchemas.PropertyIdSchema,
@@ -59,9 +60,9 @@ const irDpReportCss = () => `.sc-ir-dp-report-h{display:block}.dp-report__page.s
 
 const IrDpReport = class {
     constructor(hostRef) {
-        index.registerInstance(this, hostRef);
+        index$1.registerInstance(this, hostRef);
     }
-    get el() { return index.getElement(this); }
+    get el() { return index$1.getElement(this); }
     language = '';
     ticket = '';
     propertyid;
@@ -77,7 +78,7 @@ const IrDpReport = class {
     minAllowedDate;
     ApiClient = new ApiClient.ApiClient();
     roomService = new room_service.RoomService();
-    propertyService = new index$1.PropertyService();
+    propertyService = new index$2.PropertyService();
     dpReportService = new DpReportService();
     /** Re-runs init when the language changes so server-localized data follows. */
     languageSync = new languageSync.LanguageSync(locale_controller.SCREEN_TABLES.dpReport, () => this.initializeApp());
@@ -233,13 +234,13 @@ const IrDpReport = class {
     }
     render() {
         if (this.isPageLoading) {
-            return index.h("ir-loading-screen", null);
+            return index$1.h("ir-loading-screen", null);
         }
-        return (index.h("ir-page", { description: t.t('Lcz_DynamicPricingEffectTooltip', {
+        return (index$1.h("ir-page", { description: t.t('Lcz_DynamicPricingEffectTooltip', {
                 fallback: 'The dynamic pricing effect is calculated at the time the booking is created and remains fixed thereafter, serving as an indicator of the additional profit generated or of the incentive price reduction.',
-            }), label: t.t('Lcz_DynamicPricingEffect', { fallback: 'Dynamic Pricing Effect' }), class: "dp-report__page" }, this.allowedProperties && (index.h("ir-autocomplete", { slot: "page-header", placeholder: t.t('Lcz_ChangeProperty', { fallback: 'Change property' }), withExpandIcon: true, class: 'dp-report__property-select', value: this.allowedProperties.find(property => property.id === this.propertyId)?.name ?? '', "onCombobox-change": this.handlePropertyChange }, index.h("wa-icon", { slot: "start", name: "magnifying-glass" }), this.allowedProperties.map(property => (index.h("ir-autocomplete-option", { key: property.id, label: property.name, value: String(property.id) }, property.name))))), calendarData.isOptimReadOnly() && (index.h("wa-callout", { size: "s", variant: "danger", class: "dp-report__callout" }, index.h("wa-icon", { slot: "icon", name: "face-frown" }), index.h("div", { class: "dp-report__callout-header" }, index.h("b", null, t.t('Lcz_MissedProfit', { fallback: 'Missed Profit' })), index.h("wa-badge", { pill: true, variant: "danger" }, t.t('Lcz_Simulation', { fallback: 'SIMULATION' }))), index.h("p", { class: "dp-report__callout-text" }, t.t('Lcz_MissedProfitCalloutText', {
+            }), label: t.t('Lcz_DynamicPricingEffect', { fallback: 'Dynamic Pricing Effect' }), class: "dp-report__page" }, this.allowedProperties && (index$1.h("ir-autocomplete", { slot: "page-header", placeholder: t.t('Lcz_ChangeProperty', { fallback: 'Change property' }), withExpandIcon: true, class: 'dp-report__property-select', value: this.allowedProperties.find(property => property.id === this.propertyId)?.name ?? '', "onCombobox-change": this.handlePropertyChange }, index$1.h("wa-icon", { slot: "start", name: "magnifying-glass" }), this.allowedProperties.map(property => (index$1.h("ir-autocomplete-option", { key: property.id, label: property.name, value: String(property.id) }, property.name))))), calendarData.isOptimReadOnly() && (index$1.h("wa-callout", { size: "s", variant: "danger", class: "dp-report__callout" }, index$1.h("wa-icon", { slot: "icon", name: "face-frown" }), index$1.h("div", { class: "dp-report__callout-header" }, index$1.h("b", null, t.t('Lcz_MissedProfit', { fallback: 'Missed Profit' })), index$1.h("wa-badge", { pill: true, variant: "danger" }, t.t('Lcz_Simulation', { fallback: 'SIMULATION' }))), index$1.h("p", { class: "dp-report__callout-text" }, t.t('Lcz_MissedProfitCalloutText', {
             fallback: 'The figures below estimate the additional profit your hotel could have generated if Dynamic Pricing had been enabled during the selected period. Contact your account manager to subscribe.',
-        })))), index.h("ir-dp-report-summary", null), index.h("wa-tab-group", { active: this.activeTab, activation: "manual", "onwa-tab-show": this.handleTabShow }, index.h("wa-tab", { panel: "chart" }, t.t('Lcz_Chart', { fallback: 'Chart' })), index.h("wa-tab", { panel: "bookings" }, t.t('Lcz_Bookings', { fallback: 'Bookings' })), index.h("wa-tab-panel", { name: "chart" }, index.h("ir-dp-report-filters", { minDate: this.minAllowedDate }), index.h("ir-dp-report-chart", null)), index.h("wa-tab-panel", { name: "bookings" }, index.h("ir-dp-report-filters", { minDate: this.minAllowedDate }), index.h("ir-dp-report-table", null))), index.h("ir-booking-details-drawer", { open: !!this.activeBookingNbr, propertyId: this.propertyId, bookingNumber: this.activeBookingNbr, ticket: this.ticket, language: this.language, onBookingDetailsDrawerClosed: () => (this.activeBookingNbr = null) }), index.h("ir-guest-info-drawer", { open: !!this.activeGuestBookingNbr, booking_nbr: this.activeGuestBookingNbr, email: this.findRow(this.activeGuestBookingNbr)?.raw.guest.email, language: this.language, onGuestInfoDrawerClosed: () => (this.activeGuestBookingNbr = null) })));
+        })))), index$1.h("ir-dp-report-summary", null), index$1.h("wa-tab-group", { active: this.activeTab, activation: "manual", "onwa-tab-show": this.handleTabShow }, index$1.h("wa-tab", { panel: "chart" }, t.t('Lcz_Chart', { fallback: 'Chart' })), index$1.h("wa-tab", { panel: "bookings" }, t.t('Lcz_Bookings', { fallback: 'Bookings' })), index$1.h("wa-tab-panel", { name: "chart" }, index$1.h("ir-dp-report-filters", { minDate: this.minAllowedDate }), index$1.h("ir-dp-report-chart", null)), index$1.h("wa-tab-panel", { name: "bookings" }, index$1.h("ir-dp-report-filters", { minDate: this.minAllowedDate }), index$1.h("ir-dp-report-table", null))), index$1.h("ir-booking-details-drawer", { open: !!this.activeBookingNbr, propertyId: this.propertyId, bookingNumber: this.activeBookingNbr, ticket: this.ticket, language: this.language, onBookingDetailsDrawerClosed: () => (this.activeBookingNbr = null) }), index$1.h("ir-guest-info-drawer", { open: !!this.activeGuestBookingNbr, booking_nbr: this.activeGuestBookingNbr, email: this.findRow(this.activeGuestBookingNbr)?.raw.guest.email, language: this.language, onGuestInfoDrawerClosed: () => (this.activeGuestBookingNbr = null) })));
     }
     static get watchers() { return {
         "language": [{

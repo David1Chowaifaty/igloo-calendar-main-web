@@ -145,7 +145,7 @@ export class IrAgents {
     }
     async handleToggleAgentStatus(agent) {
         try {
-            await this.agentsService.handleExposedAgent({ agent });
+            await this.agentsService.handleExposedAgent({ agent }, { skipValidation: true });
             this.upsertAgent();
             showToast({
                 type: 'success',

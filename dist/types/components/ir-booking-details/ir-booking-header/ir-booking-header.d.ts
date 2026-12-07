@@ -1,6 +1,6 @@
 import { Booking } from "../../../models/booking.dto";
 import { EventEmitter } from '../../../stencil-public-runtime';
-import { BookingDetailsDialogEvents, OpenSidebarEvent } from '../types';
+import { BookingDetailsDialogEvents, OpenSidebarEvent, PrintScreenOptions } from '../types';
 import { Agent } from "../../../services/agents/type";
 import { FolioRow } from "../../ir-city-ledger/ir-city-ledger-folio/types";
 export declare class IrBookingHeader {
@@ -11,6 +11,7 @@ export declare class IrBookingHeader {
     private bookingSourceEditor;
     bookingStatus: string | null;
     currentDialogStatus: BookingDetailsDialogEvents;
+    isEventsLogOpen: boolean;
     booking: Booking;
     hasReceipt: boolean;
     agent: Agent;
@@ -24,6 +25,7 @@ export declare class IrBookingHeader {
     closeSidebar: EventEmitter<null>;
     resetBookingEvt: EventEmitter<null>;
     openSidebar: EventEmitter<OpenSidebarEvent<any>>;
+    openPrintScreen: EventEmitter<PrintScreenOptions>;
     handleSelectChange(e: CustomEvent<any>): void;
     private updateStatus;
     private openDialog;

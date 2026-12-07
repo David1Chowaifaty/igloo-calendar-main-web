@@ -1,6 +1,7 @@
 import { t } from "../../../services/locale/t";
 import { Fragment, h } from "@stencil/core";
 export class IrCountryPicker {
+    el;
     placeholder;
     /** The input's size. */
     size;
@@ -50,16 +51,24 @@ export class IrCountryPicker {
      */
     searching = false;
     /**
+     * Mirrors the host's `aria-invalid` attribute so it can be forwarded to the inner `ir-picker` (modern variant).
+     */
+    ariaInvalidValue = null;
+    /**
      * Event emitted when a country is selected.
      */
     countryChange;
     debounceTimeout;
     componentWillLoad() {
+        this.ariaInvalidValue = this.el.getAttribute('aria-invalid');
         this.filteredCountries = [...this.countries];
         if (this.country) {
             this.inputValue = this.country.name;
             this.selectedCountry = this.country;
         }
+    }
+    handleAriaInvalidChange(newValue) {
+        this.ariaInvalidValue = newValue;
     }
     handleCountryChange(newCountry, oldCountry) {
         if (newCountry?.id !== oldCountry?.id) {
@@ -107,7 +116,7 @@ export class IrCountryPicker {
     render() {
         const shouldShowPropertyCountry = this.filteredCountries.length > 0 && this.propertyCountry && (!this.searching || (this.searching && this.inputValue === ''));
         if (this.variant === 'modern') {
-            return (h("ir-picker", { size: this.size, label: this.label, mode: "select", placeholder: this.placeholder, value: this.selectedCountry?.id?.toString(), "onCombobox-select": e => {
+            return (h("ir-picker", { size: this.size, label: this.label, mode: "select", placeholder: this.placeholder, "aria-invalid": this.ariaInvalidValue ?? undefined, value: this.selectedCountry?.id?.toString(), "onCombobox-select": e => {
                     const country = this.filteredCountries.find(c => c.id.toString() === e.detail.item.value);
                     if (!country) {
                         console.warn(`country not found`, e.detail.item);
@@ -369,7 +378,8 @@ export class IrCountryPicker {
             "inputValue": {},
             "selectedCountry": {},
             "filteredCountries": {},
-            "searching": {}
+            "searching": {},
+            "ariaInvalidValue": {}
         };
     }
     static get events() {
@@ -397,8 +407,12 @@ export class IrCountryPicker {
                 }
             }];
     }
+    static get elementRef() { return "el"; }
     static get watchers() {
         return [{
+                "propName": "aria-invalid",
+                "methodName": "handleAriaInvalidChange"
+            }, {
                 "propName": "country",
                 "methodName": "handleCountryChange"
             }];

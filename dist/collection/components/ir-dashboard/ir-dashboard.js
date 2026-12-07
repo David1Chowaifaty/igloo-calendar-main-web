@@ -111,6 +111,9 @@ export class IrDashboard {
     setupService = new SetupService();
     dashboardService = new DashboardService();
     paymentFolioRef;
+    drawerRef;
+    /** Set when the booking open in the drawer was changed; closing the drawer then reloads the day. */
+    isBookingChanged = false;
     /** Guards against out-of-order responses when the day changes quickly. */
     loadSeq = 0;
     /** `loadSeq` each tab was last fetched under, so a tab is fetched at most once per load (background prefetch or show). */
@@ -233,10 +236,33 @@ export class IrDashboard {
     handleUpdateRoomGuests(e) {
         this.reloadAfterChange(e);
     }
+    handleResetBooking(e) {
+        // Booking details refreshes itself on this; the dashboard only notes the change for when the drawer closes.
+        if (this.isFromDrawer(e)) {
+            this.isBookingChanged = true;
+        }
+    }
     reloadAfterChange(e) {
         e.stopImmediatePropagation();
         e.stopPropagation();
+        // A change made in the booking drawer waits for it to close, so the day reloads once rather than under the user.
+        if (this.isFromDrawer(e)) {
+            this.isBookingChanged = true;
+            return;
+        }
         this.loadDay();
+    }
+    isFromDrawer(e) {
+        return !!this.drawerRef && e.composedPath().includes(this.drawerRef);
+    }
+    handleDrawerClosed() {
+        this.bookingNumber = null;
+        this.checkoutRoomIdentifier = null;
+        // Only a booking changed while the drawer was open can have moved the day's figures.
+        if (this.isBookingChanged) {
+            this.isBookingChanged = false;
+            this.loadDay();
+        }
     }
     scheduleFitToPage = () => {
         if (this.fitFrame !== null) {
@@ -657,7 +683,7 @@ export class IrDashboard {
     render() {
         const counts = this.counts;
         const isPms = this.isPms;
-        return (h(Host, { key: '580a898039ac1cc51f5dc27de24dc93fafea2c17' }, h("ir-page", { key: '4d9bc7f3beba9980758281d95bcb880b6d5eefa8', handledEndpoints: OVERLAY_ENDPOINTS }, h("div", { key: '9f6886ab6cf7bb18b2b9ea81ab238888ec1586b2', class: `dashboard-layout dashboard-layout--${this.railDensity}` }, h("aside", { key: '3f403c9e0873262bad7ea486293c0c0f7cd25df6', class: "dashboard-aside", ref: el => (this.asideRef = el) }, h("ir-dashboard-stats", { key: 'ae1c2f976c82e718a622a398a7fa582fb5fc2b03', date: this.selectedDate, isPms: isPms, density: this.railDensity, performance: this.performance, units: this.units, pendingUnits: this.pendingUnits, currencySymbol: calendar_data.currency?.symbol, performanceLoading: this.isPerformanceLoading, unitsLoading: this.isUnitsLoading, pendingLoading: this.isPendingLoading, onDateChange: e => this.handleDateChange(e) })), h("section", { key: '8bca6560002a2f7757d9b209790641ccc905b13b', class: "dashboard-main", "aria-busy": this.isPageLoading ? 'true' : null }, h("wa-tab-group", { key: 'b2871a39bec7827c7a63983cbeaf5b9bdace2a7a', class: "dashboard-tabs", ref: el => (this.tabGroupRef = el), activation: "manual", active: this.activeTab, withoutScrollControls: true, "onwa-tab-show": e => this.handleTabShow(e) }, this.renderTab('arrivals', t('Lcz_Arrivals', { fallback: 'Arrivals' }), counts.arrivals, {
+        return (h(Host, { key: '4c3715a11deaccdeeed8341af661eb6305f892b1' }, h("ir-page", { key: '2267b1aa36b0386d8d329a0f48009a7336ac291a', handledEndpoints: OVERLAY_ENDPOINTS }, h("div", { key: 'af7050166f94880af21892a2be36a0f22c818d9e', class: `dashboard-layout dashboard-layout--${this.railDensity}` }, h("aside", { key: '6a5c7d423fed6da0fdf6698d03d6abd2bb1fa613', class: "dashboard-aside", ref: el => (this.asideRef = el) }, h("ir-dashboard-stats", { key: 'ae602aa2ab3aae14addd18dabfd08332414ef626', date: this.selectedDate, isPms: isPms, density: this.railDensity, performance: this.performance, units: this.units, pendingUnits: this.pendingUnits, currencySymbol: calendar_data.currency?.symbol, performanceLoading: this.isPerformanceLoading, unitsLoading: this.isUnitsLoading, pendingLoading: this.isPendingLoading, onDateChange: e => this.handleDateChange(e) })), h("section", { key: '8f95a4bf2e17445d65212558e1c7f065f4dd1201', class: "dashboard-main", "aria-busy": this.isPageLoading ? 'true' : null }, h("wa-tab-group", { key: 'c2edbd1c7797608fcb4a7ba40df847d7adb8e472', class: "dashboard-tabs", ref: el => (this.tabGroupRef = el), activation: "manual", active: this.activeTab, withoutScrollControls: true, "onwa-tab-show": e => this.handleTabShow(e) }, this.renderTab('arrivals', t('Lcz_Arrivals', { fallback: 'Arrivals' }), counts.arrivals, {
             // Without the front desk nothing is checked in, so nothing is overdue.
             overdueNote: isPms && counts.overdueArrivals > 0
                 ? t('Lcz_OverdueCheckInsCount', { fallback: '%1 overdue check-ins', params: [formatCount(counts.overdueArrivals)] })
@@ -669,12 +695,8 @@ export class IrDashboard {
                 ? t('Lcz_OverdueCheckOutsCount', { fallback: '%1 overdue check-outs', params: [formatCount(counts.overdueDepartures)] })
                 : undefined,
         }), isPms && this.renderTab('inHouse', t('Lcz_InHouse', { fallback: 'In-house' }), counts.inHouse, { guests: counts.inHouseGuests }), this.renderTab('bookings', t('Lcz_Bookings', { fallback: 'Bookings' }), counts.bookings), this.renderTab('cancellations', t('Lcz_Cancellations', { fallback: 'Cancellations' }), counts.cancellations), this.tabs.map(tab => (h("wa-tab-panel", { key: tab, name: tab, class: "dashboard-tab-panel" }, this.renderPanel(tab)))))))), !this.isPageLoading && [
-            h("ir-booking-details-drawer", { key: '8094438b278fd3dcb1807f1f02756b368a8a8a47', open: !!this.bookingNumber, propertyId: this.propertyId, bookingNumber: this.bookingNumber?.toString(), checkoutRoomIdentifier: this.checkoutRoomIdentifier, ticket: this.ticket, language: this.language, onBookingDetailsDrawerClosed: () => {
-                    this.bookingNumber = null;
-                    this.checkoutRoomIdentifier = null;
-                    this.loadDay();
-                } }),
-            h("ir-payment-folio", { key: '71592827713c55320923483c27f4b49a3f0e97d3', style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
+            h("ir-booking-details-drawer", { key: '2912f46b9580f8f825d5863d996f666c11d6c7a8', open: !!this.bookingNumber, propertyId: this.propertyId, bookingNumber: this.bookingNumber?.toString(), checkoutRoomIdentifier: this.checkoutRoomIdentifier, ticket: this.ticket, language: this.language, ref: el => (this.drawerRef = el), onBookingDetailsDrawerClosed: () => this.handleDrawerClosed() }),
+            h("ir-payment-folio", { key: '2d5116ffe9fcf62a9ea761e952b3a511819b3abe', style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
                     this.booking = null;
                     this.payment = null;
                 } }),
@@ -870,6 +892,12 @@ export class IrDashboard {
             }, {
                 "name": "updateRoomGuests",
                 "method": "handleUpdateRoomGuests",
+                "target": undefined,
+                "capture": false,
+                "passive": false
+            }, {
+                "name": "resetBookingEvt",
+                "method": "handleResetBooking",
                 "target": undefined,
                 "capture": false,
                 "passive": false

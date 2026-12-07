@@ -4,7 +4,6 @@ import { EventEmitter } from '../../../stencil-public-runtime';
 export declare class IrBookingListingMobileCard {
     booking: Booking;
     totalPersons?: number;
-    lastManipulation?: Booking['ota_manipulations'] extends Array<infer T> ? T : never;
     extraServicesLabel?: string;
     irBookingCardAction: EventEmitter<{
         action: IrActionButton;

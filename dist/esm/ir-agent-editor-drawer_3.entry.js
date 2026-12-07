@@ -1,23 +1,24 @@
 import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
-import { c as AgentSchema } from './type-9FR4Ndkd.js';
-import { A as AgentsService } from './agents.service-Cp0qQi8I.js';
-import { p as getFormSubmitter } from './utils-BBOkGbMg.js';
-import { c as calendar_data } from './calendar-data-DknGMMFc.js';
-import { d as getSetupEntryLabel } from './utils-BYV2qc6i.js';
+import { c as AgentSchema } from './type-B558UoTO.js';
+import { A as AgentsService } from './agents.service-DVHgCH3d.js';
+import { r as getFormSubmitter } from './utils-D-dlFcfS.js';
+import { c as calendar_data } from './calendar-data-DWzivSW-.js';
+import { e as getSetupEntryLabel } from './utils-D0_Gqgyy.js';
 import './locale-scope-Jre4lb6k.js';
-import './types-CB66a07H.js';
+import './index-DeW5X45W.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './moment-Mki5YqAR.js';
-import './booking.dto-DGwE7ON6.js';
+import './booking.dto-Ck0tMxK6.js';
 import './ir-date-XXNYhmSL.js';
 import './language-observer-CHgzsZkY.js';
 import './calendar-dates-D3hVfsrC.js';
-import './IBooking-B4waZCSK.js';
-import './commonSchemas-Cxq3bLiY.js';
-import './locale.controller-Bs0lwnpi.js';
+import './IBooking-CTtD1rpE.js';
+import './commonSchemas-D5MFbfV4.js';
+import './locale.controller-f2aHNeZI.js';
+import './language-injector-CNdaG-6c.js';
 
 const irAgentEditorDrawerCss = () => `.sc-ir-agent-editor-drawer-h{display:block}.agent-form__tab-group.sc-ir-agent-editor-drawer::part(nav),.agent-form__tab-group.sc-ir-agent-editor-drawer [part~="nav"]{position:sticky;top:0;z-index:10;background-color:var(--wa-color-surface-default)}`;
 

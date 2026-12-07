@@ -162,7 +162,7 @@ export class IrTabs {
                     "references": {
                         "Tab": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ui/ir-tabs/ir-tabs.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ui/ir-tabs/ir-tabs.tsx",
                             "id": "src/components/ui/ir-tabs/ir-tabs.tsx::Tab"
                         }
                     }
@@ -289,7 +289,7 @@ export class IrTabs {
                     "references": {
                         "Tab": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ui/ir-tabs/ir-tabs.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ui/ir-tabs/ir-tabs.tsx",
                             "id": "src/components/ui/ir-tabs/ir-tabs.tsx::Tab"
                         }
                     }

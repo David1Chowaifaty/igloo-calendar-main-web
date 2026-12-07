@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
 import './locale-scope-Jre4lb6k.js';
 

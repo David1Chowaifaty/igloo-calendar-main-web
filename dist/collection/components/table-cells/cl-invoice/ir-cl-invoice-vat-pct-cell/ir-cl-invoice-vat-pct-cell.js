@@ -2,7 +2,7 @@ import { Host, h } from "@stencil/core";
 export class IrClInvoiceVatPctCell {
     vatPercent;
     render() {
-        return h(Host, { key: '32d740d79b82fe367b83cf7e5f0f2347927e91f9' }, this.vatPercent, "%");
+        return h(Host, { key: '59fc7511ed2963b9ecc864df2074212e7c0df756' }, this.vatPercent, "%");
     }
     static get is() { return "ir-cl-invoice-vat-pct-cell"; }
     static get encapsulation() { return "scoped"; }

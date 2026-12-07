@@ -6,7 +6,7 @@ export class IrPickerItem {
     active = false;
     selected = false;
     render() {
-        return (h(Host, { key: 'c3988da0871bd2def3075889f52a43900515e764', role: "option", "aria-selected": this.selected ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false' }, h("button", { key: 'c3ec4286a0a6c18c1bf45f1b703951dc9b64bd7d', class: `picker-item__container`, type: "button", tabindex: "-1", disabled: this.disabled, part: "base" }, h("wa-icon", { key: '622f55fec0e6c8fb3baee0e2c6d06886618539af', class: "picker-item__check", name: "check" }), h("div", { key: '3b9569d09c40e963560dd3047d0c5a26518134a4', class: "picker-item__content", part: "content" }, h("slot", { key: '8af809e9548a50274876258b71c53ece19419c58' })))));
+        return (h(Host, { key: '5ac1367ff28911803e9453bef8370ec68b12bc37', role: "option", "aria-selected": this.selected ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false' }, h("button", { key: 'bc72caddb34e4cf5d6385e3ff44d0ef25fd40e05', class: `picker-item__container`, type: "button", tabindex: "-1", disabled: this.disabled, part: "base" }, h("wa-icon", { key: '4a3224733d6c7118287a116444da308aff487724', class: "picker-item__check", name: "check" }), h("div", { key: 'fd547d244c70eee7583e42a50166d297e5059a1b', class: "picker-item__content", part: "content" }, h("slot", { key: 'ca8c6b83d54950b71983fa42c14ff31a73e9470d' })))));
     }
     static get is() { return "ir-picker-item"; }
     static get encapsulation() { return "shadow"; }

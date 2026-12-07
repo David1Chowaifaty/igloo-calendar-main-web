@@ -346,7 +346,7 @@ export class IrCheckoutDialog {
                     "references": {
                         "CheckoutDialogCloseEvent": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ir-checkout-dialog/ir-checkout-dialog.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-checkout-dialog/ir-checkout-dialog.tsx",
                             "id": "src/components/ir-checkout-dialog/ir-checkout-dialog.tsx::CheckoutDialogCloseEvent"
                         }
                     }

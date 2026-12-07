@@ -1,7 +1,7 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DKZeCK8T.js';
 import { a as axios } from './axios-B50ozOIF.js';
 import { D as Debounce } from './debounce-DF70NVXP.js';
-import { t } from './t-Bvz1wS_D.js';
+import { t } from './t-kZ3CEDjP.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './locale-scope-Jre4lb6k.js';
 
@@ -159,7 +159,7 @@ const IrPropertySwitcherDialogContent = class {
         return h("div", { class: "property-switcher__status" }, text);
     }
     render() {
-        return (h(Host, { key: 'ea4ebb5d74e34f17024c5c62aba6ad6babc99066' }, h("ir-input", { key: '9f8b62e55835bed7db23f0e68e08a6a5ec37ec7e', autofocus: true, ref: el => (this.inputRef = el), placeholder: t('Lcz_PropertyNameOrANumberPlaceholder', { fallback: 'Property name or A number' }), class: "property-switcher__search-input", value: this.searchTerm, "onText-change": this.handleSearchChange, onKeyDown: this.handleKeyDown, withClear: true }), h("div", { key: 'c99f7da60c88c14cb1326c6375c9f956beea4988', tabIndex: -1, class: "property-switcher__results" }, !this.searchTerm && this.properties?.length > 0 && (h("div", { key: '29f3348c246257f4203fa1c11c7b10de80873049' }, h("p", { key: '1dfbcbdb30a9e4c688d3dd37453f6646953c5ee4', style: { padding: '1rem', margin: '0', paddingTop: '0' } }, t('Lcz_LinkedProperties', { fallback: 'Linked Properties' })), this.properties.map(property => {
+        return (h(Host, { key: 'ad0ba4f7eef82e25f43b5745f0cdfa4c36630cbe' }, h("ir-input", { key: '3bd642627aaf150ca9f9f965406659c54f34e301', autofocus: true, ref: el => (this.inputRef = el), placeholder: t('Lcz_PropertyNameOrANumberPlaceholder', { fallback: 'Property name or A number' }), class: "property-switcher__search-input", value: this.searchTerm, "onText-change": this.handleSearchChange, onKeyDown: this.handleKeyDown, withClear: true }), h("div", { key: '87fc31814c4a9e0c5dc8eb168cd410e1892417b9', tabIndex: -1, class: "property-switcher__results" }, !this.searchTerm && this.properties?.length > 0 && (h("div", { key: 'a416af7e177f2323cd1eb0778837f729d35b3dbc' }, h("p", { key: '32fa23f1d61fec1cb9a19ec101304632adb4cf88', style: { padding: '1rem', margin: '0', paddingTop: '0' } }, t('Lcz_LinkedProperties', { fallback: 'Linked Properties' })), this.properties.map(property => {
             const label = `${property.name}`;
             return (h("wa-option", { onClick: () => {
                     // this.selectProperty(property as any);

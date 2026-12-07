@@ -98,10 +98,10 @@ export class IrHkUnassignedUnitsDrawerForm {
         });
     }
     render() {
-        return (h("form", { key: '8d05059d67118070b3e7a42da3896968b0ce906b', id: this.formId, onSubmit: e => {
+        return (h("form", { key: 'fe92f9cdf6a9988ac5de17dc0bf5a14d2606a427', id: this.formId, onSubmit: e => {
                 e.preventDefault();
                 this.assignUnits();
-            } }, h("table", { key: '0dcd344a1a0b76dd9463265987d203770ef849f1' }, h("thead", { key: 'f5b79ae793599c77002d7591ee78afafd44f6003' }, h("th", { key: '9abdf615e841d3b5409b0f7090406d8ff8cf4bed', class: "sr-only" }, t('Lcz_RoomName', { fallback: 'room name' })), h("th", { key: 'bb1bf28d50d3a8ca9ef8eafc33223d386fd954dc', class: "sr-only" }, t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), h("th", { key: '702a078d9da813428b77987491835bd9afce82db', class: "sr-only" }, t('Lcz_Actions', { fallback: 'Actions' }))), h("tbody", { key: 'b8c1c640a40a8da659ad705e9a4fc307f7b8fa97' }, this.renderRooms()))));
+            } }, h("table", { key: '4411f8af995ac72f7d1b598b5c55494e51bf15ab' }, h("thead", { key: 'db732c320c13a6e1ada9c8f6b67d789a2f040655' }, h("th", { key: '03428850d45bf1d4433fc95037ea3b1757a2da86', class: "sr-only" }, t('Lcz_RoomName', { fallback: 'room name' })), h("th", { key: 'a401266f0032ac008d38ba29bc5511259c0b2f91', class: "sr-only" }, t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), h("th", { key: 'fd846bff01ba03c47cfcc0d4c93b13e43528fb74', class: "sr-only" }, t('Lcz_Actions', { fallback: 'Actions' }))), h("tbody", { key: '98391e1f4eb8273a6b9a9b1ed6e5332d0bc46eab' }, this.renderRooms()))));
     }
     static get is() { return "ir-hk-unassigned-units-drawer-form"; }
     static get encapsulation() { return "scoped"; }

@@ -6,7 +6,7 @@
 
 (function applyUrlDirection() {
     try {
-        window.environment = 'alpha'
+        window.environment = 'production'
         const params = new URLSearchParams(window.location.search);
         const dir = (params.get('dir') || '').toLowerCase();
         const lang = params.get('lang');
@@ -61,7 +61,7 @@ async function getToken() {
 
         if (!token || isExpired) {
             console.log(`[${env}] token missing or expired. Fetching new one from ${_gatewayBaseUrl()}...`);
-            const newtoken = await authenticate("A35", "H@mburger9");
+            const newtoken = await authenticate("A35", "ZouzouEbbhah@2026");
 
             if (newtoken) {
                 localStorage.setItem(storageKey, newtoken);

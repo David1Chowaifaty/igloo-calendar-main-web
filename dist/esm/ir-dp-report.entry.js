@@ -1,26 +1,27 @@
 import { r as registerInstance, a as getElement, h } from './index-DKZeCK8T.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
-import { A as ApiClient } from './ApiClient-BHOzIdlE.js';
-import { R as RoomService } from './room.service-CsmUk4LB.js';
+import { A as ApiClient } from './ApiClient--oCAQ0mh.js';
+import { R as RoomService } from './room.service-4AUgqktm.js';
 import { a as axios } from './axios-B50ozOIF.js';
-import { P as PropertyIdSchema, D as DateSchema } from './commonSchemas-Cxq3bLiY.js';
-import { o as objectType } from './types-CB66a07H.js';
+import { l as libExports } from './index-DeW5X45W.js';
+import { P as PropertyIdSchema, D as DateSchema } from './commonSchemas-D5MFbfV4.js';
 import { u as updateDpReportFilters, d as dp_report } from './dp_report.store-BrtQLfKS.js';
-import { i as isOptimReadOnly } from './calendar-data-DknGMMFc.js';
-import { P as PropertyService } from './index-v7hMbKnQ.js';
-import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-Bs0lwnpi.js';
-import { L as LanguageSync } from './language-sync-C1yVnB7q.js';
-import { t } from './t-Bvz1wS_D.js';
+import { i as isOptimReadOnly } from './calendar-data-DWzivSW-.js';
+import { P as PropertyService } from './index-DVIQrtNA.js';
+import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-f2aHNeZI.js';
+import { L as LanguageSync } from './language-sync-C08U2F20.js';
+import { t } from './t-kZ3CEDjP.js';
+import './language-injector-CNdaG-6c.js';
 import './locale-scope-Jre4lb6k.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './utils-BBOkGbMg.js';
-import './booking.dto-DGwE7ON6.js';
-import './type-9FR4Ndkd.js';
+import './utils-D-dlFcfS.js';
+import './booking.dto-Ck0tMxK6.js';
+import './type-B558UoTO.js';
 import './ir-date-XXNYhmSL.js';
 import './language-observer-CHgzsZkY.js';
 import './calendar-dates-D3hVfsrC.js';
 
-const GetDPBookingsReportParamsSchema = objectType({
+const GetDPBookingsReportParamsSchema = libExports.z.object({
     from_date: DateSchema,
     to_date: DateSchema,
     property_id: PropertyIdSchema,

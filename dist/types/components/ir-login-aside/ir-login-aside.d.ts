@@ -7,7 +7,10 @@ export declare class IrLoginAside {
     imageSrc: string;
     /** Alternative text for the image. Empty means decorative. */
     imageAlt: string;
-    /** Server-provided `Lcz_*` translations, passed through to every view that shows copy. */
+    /**
+     * Host-provided `Lcz_*` translations, passed through to every view that shows copy. Each label
+     * comes from the `locales` store when it has the key, then from these entries, then English.
+     */
     localeEntries: TLocaleEntries | null;
     render(): any;
 }

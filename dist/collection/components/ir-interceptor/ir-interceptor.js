@@ -5,6 +5,12 @@ import { InterceptorError } from "./InterceptorError";
 import { t } from "../../services/locale/t";
 import { LocaleController } from "../../services/locale/locale.controller";
 import { installLanguageInjector } from "../../models/language-injector";
+/**
+ * Errors some interceptor has already handled. Every `ir-interceptor` on the page registers
+ * on the shared axios instance, so one failure passes through each instance's reject handler
+ * in turn; this keeps it to a single toast however many instances are mounted.
+ */
+const handledErrors = new WeakSet();
 export class IrInterceptor {
     /**
      * List of endpoint paths that should trigger loader logic and OTP handling.
@@ -144,7 +150,9 @@ export class IrInterceptor {
      */
     handleResponseExceptions({ response, extractedUrl }) {
         this.handleError(response.data.ExceptionMsg, extractedUrl, response.data.ExceptionCode);
-        throw new InterceptorError(response.data.ExceptionMsg, response.data.ExceptionCode);
+        const error = new InterceptorError(response.data.ExceptionMsg, response.data.ExceptionCode);
+        handledErrors.add(error);
+        throw error;
     }
     /**
      * Handles OTP-required API responses:
@@ -190,6 +198,13 @@ export class IrInterceptor {
      * their English `toString()`.
      */
     handleError(error, url, code) {
+        // Already toasted (or deliberately suppressed) by another ir-interceptor's handler.
+        if (typeof error === 'object' && error !== null) {
+            if (handledErrors.has(error)) {
+                return Promise.reject(error);
+            }
+            handledErrors.add(error);
+        }
         const shouldSuppressToast = this.suppressToastEndpoints.includes(url);
         if (!shouldSuppressToast || (shouldSuppressToast && !code)) {
             this.toast.emit({
@@ -251,7 +266,7 @@ export class IrInterceptor {
         this.baseOTPUrl = null;
     }
     render() {
-        return (h(Host, { key: '51702c975f7fe6cfe30e354992d3ec8b3f2b1fd2' }, this.isLoading && !this.isPageLoadingStopped && (h("div", { key: '58720a0373abe692d41076a253962be1d9520bac', class: "loadingScreenContainer" }, h("div", { key: '554d0e72039be7a514b8f23e89ecf1cf1d6ff228', class: "loaderContainer" }, h("wa-spinner", { key: '69d4b46e6ee24d47986c8db892b0ecad3004de88', style: { 'fontSize': '2.5rem', '--track-width': '3.5px' } })))), this.showModal && (h("ir-otp-modal", { key: 'a807a59678fedbe36f615d62b5bf68b264517233', email: this.email, baseOTPUrl: this.baseOTPUrl, requestUrl: this.requestUrl, ref: el => (this.otpModal = el), onOtpFinished: this.handleOtpFinished.bind(this) }))));
+        return (h(Host, { key: '972573d368ae9d148f4c87e57c4764b2f6bd1b18' }, this.isLoading && !this.isPageLoadingStopped && (h("div", { key: '3870f76f964ef16f67b45349145ab3e79555865a', class: "loadingScreenContainer" }, h("div", { key: 'c92bea2d6f2431f43ddd8f03b15b3f59c6ca0d40', class: "loaderContainer" }, h("wa-spinner", { key: '0235295023281bc03668e7ff6f50c07b3f89ac5d', style: { 'fontSize': '2.5rem', '--track-width': '3.5px' } })))), this.showModal && (h("ir-otp-modal", { key: '47ef62b94ef6097b3d35a0cb8e99a4625b294dee', email: this.email, baseOTPUrl: this.baseOTPUrl, requestUrl: this.requestUrl, ref: el => (this.otpModal = el), onOtpFinished: this.handleOtpFinished.bind(this) }))));
     }
     static get is() { return "ir-interceptor"; }
     static get encapsulation() { return "scoped"; }

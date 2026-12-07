@@ -74,7 +74,7 @@ export class AcPagesMenu {
                     "references": {
                         "ACPages": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/ac-pages-menu/ac-pages-menu.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ac-pages-menu/ac-pages-menu.tsx",
                             "id": "src/components/ac-pages-menu/ac-pages-menu.tsx::ACPages"
                         }
                     }

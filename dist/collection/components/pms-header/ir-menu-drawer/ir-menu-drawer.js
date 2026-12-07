@@ -22,11 +22,11 @@ export class IrMenuDrawer {
         this.menuOpenChanged.emit(this.open);
     }
     render() {
-        return (h("ir-drawer", { key: '51944e4638fa3ccb1b44b1527681107e299f27cb', class: "menu__drawer", open: this.open, onDrawerHide: e => {
+        return (h("ir-drawer", { key: 'a67672d84d81c3441e88c76cc29a3ce2eedb762a', class: "menu__drawer", open: this.open, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.open = false;
-            }, style: { '--ir-drawer-width': '25rem' }, placement: "start" }, h("slot", { key: 'e29800de49fdcb58cddc69c99256e9835fbbb361', name: "label", slot: "label" }), h("slot", { key: 'e0ffa44e773e3bd2c79dffaad0caf53ae1be73b8' }), h("slot", { key: 'dc1e7839a4b06d289da300e538296b6bea8c9bb0', name: "footer", slot: "footer" })));
+            }, style: { '--ir-drawer-width': '25rem' }, placement: "start" }, h("slot", { key: 'f70ebcbd6e45d6af913d7ecaccde2a6dabe62245', name: "label", slot: "label" }), h("slot", { key: 'fbb3d574560278059416a5bca00220074bbee89f' }), h("slot", { key: '6c120dc3b5055ad18f8a0496bda932d56f8bc6b2', name: "footer", slot: "footer" })));
     }
     static get is() { return "ir-menu-drawer"; }
     static get encapsulation() { return "shadow"; }

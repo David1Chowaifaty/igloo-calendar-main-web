@@ -80,7 +80,7 @@ export class IrActionsCell {
                     "references": {
                         "IrActionButton": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/table-cells/booking/ir-actions-cell/ir-actions-cell.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/table-cells/booking/ir-actions-cell/ir-actions-cell.tsx",
                             "id": "src/components/table-cells/booking/ir-actions-cell/ir-actions-cell.tsx::IrActionButton"
                         }
                     }
@@ -114,7 +114,7 @@ export class IrActionsCell {
                     "references": {
                         "IrActionButton": {
                             "location": "local",
-                            "path": "/Users/davidchowaifaty/code/igloorooms/modified-ir-webcmp/src/components/table-cells/booking/ir-actions-cell/ir-actions-cell.tsx",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/table-cells/booking/ir-actions-cell/ir-actions-cell.tsx",
                             "id": "src/components/table-cells/booking/ir-actions-cell/ir-actions-cell.tsx::IrActionButton"
                         }
                     }
