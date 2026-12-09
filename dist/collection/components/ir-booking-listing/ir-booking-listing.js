@@ -69,10 +69,13 @@ export class IrBookingListing {
         this.initializeApp();
     }
     async fetchBookings() {
+        const params = new URLSearchParams(window.location.search);
+        const is_combined_view = params.get('VIEW_MODE') === 'CV';
         await this.bookingListingService.getExposedBookings({
             ...booking_listing.userSelection,
             is_to_export: false,
             language: LocaleController.language,
+            is_combined_view,
         });
     }
     async initializeApp() {
@@ -435,7 +438,7 @@ export class IrBookingListing {
                 "getter": false,
                 "setter": false,
                 "reflect": false,
-                "attribute": "usertype"
+                "attribute": "user-type"
             }
         };
     }

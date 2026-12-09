@@ -1,0 +1,214 @@
+import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
+import { t } from './t-kZ3CEDjP.js';
+import { c as calendar_data } from './calendar-data-DWzivSW-.js';
+import { h as hooks } from './moment-Mki5YqAR.js';
+import './booking.dto-Ck0tMxK6.js';
+import './ir-date-XXNYhmSL.js';
+import './locale-scope-Jre4lb6k.js';
+import { f as formatAmount } from './number-B8waOzTO.js';
+import { P as PayTypes } from './enums-BfeeD3iT.js';
+import './index-DeW5X45W.js';
+import './type-B558UoTO.js';
+import './language-observer-CHgzsZkY.js';
+import './_commonjsHelpers-BFTU3MAI.js';
+
+const irActionsCellCss = () => `.sc-ir-actions-cell-h{box-sizing:border-box !important}.sc-ir-actions-cell-h *.sc-ir-actions-cell,.sc-ir-actions-cell-h *.sc-ir-actions-cell::before,.sc-ir-actions-cell-h *.sc-ir-actions-cell::after{box-sizing:inherit !important;padding:0;margin:0}[hidden].sc-ir-actions-cell{display:none !important}.sc-ir-actions-cell-h{display:flex;justify-content:flex-end}`;
+
+const IrActionsCell = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.irAction = createEvent(this, "irAction");
+    }
+    buttons = [];
+    irAction;
+    getLabel(type) {
+        switch (type) {
+            case 'check_in':
+                return t('Lcz_CheckIn', { fallback: 'Check in' });
+            case 'check_out':
+                return t('Lcz_CheckOut', { fallback: 'Check out' });
+            case 'overdue_check_in':
+                return t('Lcz_OverdueCheckIn', { fallback: 'Overdue check-in' });
+            case 'overdue_check_out':
+                return t('Lcz_OverdueCheckOut', { fallback: 'Overdue check-out' });
+            case 'edit':
+                return 'icon';
+            case 'delete':
+                return 'icon';
+            default:
+                return '';
+        }
+    }
+    getVariant(type) {
+        switch (type) {
+            case 'overdue_check_in':
+            case 'overdue_check_out':
+                return 'neutral';
+            case 'edit':
+                return 'neutral';
+            case 'delete':
+                return 'danger';
+            default:
+                return 'brand';
+        }
+    }
+    getAppearance(type) {
+        switch (type) {
+            case 'edit':
+            case 'delete':
+                return 'plain';
+            default:
+                return 'accent';
+        }
+    }
+    onClick(action) {
+        this.irAction.emit({ action });
+    }
+    renderButton(type) {
+        const label = this.getLabel(type);
+        const variant = this.getVariant(type);
+        const appearance = this.getAppearance(type);
+        if (!label)
+            return null;
+        return (h("ir-custom-button", { variant: variant, appearance: appearance, "data-action": type, onClick: () => this.onClick(type) }, label !== 'icon' && label, type === 'edit' && h("wa-icon", { name: "edit", style: { fontSize: '1.2rem' } }), type === 'delete' && h("wa-icon", { name: "trash-can", style: { fontSize: '1.2rem' } })));
+    }
+    render() {
+        return h(Host, { key: '024c70ac6e42a3cc62db315c39c3fbdc96bf3bb2' }, this.buttons.map(button => this.renderButton(button)));
+    }
+};
+IrActionsCell.style = irActionsCellCss();
+
+const irBalanceCellCss = () => `.sc-ir-balance-cell-h{box-sizing:border-box !important}.sc-ir-balance-cell-h *.sc-ir-balance-cell,.sc-ir-balance-cell-h *.sc-ir-balance-cell::before,.sc-ir-balance-cell-h *.sc-ir-balance-cell::after{box-sizing:inherit !important;padding:0;margin:0}[hidden].sc-ir-balance-cell{display:none !important}.sc-ir-balance-cell-h{display:flex;flex-direction:column;align-items:center;font-size:0.93rem}[display='inline'].sc-ir-balance-cell-h{display:flex;flex-direction:row;gap:0.5rem}.cell-label.sc-ir-balance-cell{font-weight:700}.balance_button-container.sc-ir-balance-cell{display:flex;align-items:center;justify-content:flex-end}.ir-price.sc-ir-balance-cell,.amount.sc-ir-balance-cell{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}`;
+
+/** Booking status codes for cancelled bookings, whose actionable balance is the cancellation penalty. */
+const CANCELLED_STATUS_CODES = ['003', '004'];
+const IrBalanceCell = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.payBookingBalance = createEvent(this, "payBookingBalance");
+    }
+    /** Optional caption rendered before the value as `"{label}:"` (used by the mobile card). */
+    label;
+    /** `block` stacks label, price and button; `inline` lays them out in one row. */
+    display = 'block';
+    /** Booking financials: drive the price line and, for cancelled direct bookings, the penalty button. */
+    financial;
+    /** Guest-side financials: `due_amount` drives the balance button for every other booking. */
+    guestFinancial;
+    /** Booking status code; `003`/`004` mean cancelled. */
+    statusCode;
+    /** Whether the booking was made direct (not through a channel). Only direct cancellations charge a penalty here. */
+    isDirect;
+    /** Booking number echoed back in `payBookingBalance`. */
+    bookingNumber;
+    /** Currency symbol used to format every amount. */
+    currencySymbol;
+    /**
+     * Hide the gross total (arrivals/departures). The price line then shows `0` while
+     * `financial.due_amount` is zero, and is hidden otherwise.
+     */
+    removeBalance;
+    /** Date (`YYYY-MM-DD`) the payment is recorded on, e.g. the dashboard's selected day. Defaults to today. */
+    paymentDate;
+    /**
+     * Emitted when the balance button is clicked. Bubbles and crosses shadow roots so the
+     * owning page (dashboard, arrivals, departures, booking listing) can open its payment folio.
+     * `payment.amount` is always positive; `payment.payment_type.code` is `001` (charge) or `010` (refund).
+     */
+    payBookingBalance;
+    /** A balance amount is actionable only when it is a non-zero, non-null number. */
+    hasAmount(value) {
+        return value !== null && value !== undefined && value !== 0;
+    }
+    get recordDate() {
+        return this.paymentDate || hooks().format('YYYY-MM-DD');
+    }
+    get isCancelledDirect() {
+        return CANCELLED_STATUS_CODES.includes(this.statusCode) && this.isDirect;
+    }
+    /** Decides which payment, if any, the button offers. */
+    get balanceAction() {
+        if (this.isCancelledDirect) {
+            const penalty = this.financial.cancelation_penality_as_if_today;
+            if (!this.hasAmount(penalty) || !this.hasAmount(this.financial.due_amount)) {
+                return null;
+            }
+            const isRefund = penalty < 0;
+            return {
+                amount: Math.abs(penalty),
+                displayAmount: Math.abs(penalty),
+                paymentTypeCode: isRefund ? PayTypes.Refund : PayTypes.Payment,
+                label: isRefund ? t('Lcz_Refund', { fallback: 'Refund' }) : t('Lcz_Charge', { fallback: 'Charge' }),
+            };
+        }
+        const guestDue = this.guestFinancial?.due_amount;
+        if (!this.hasAmount(guestDue)) {
+            return null;
+        }
+        return { amount: Math.abs(guestDue), displayAmount: guestDue, paymentTypeCode: PayTypes.Payment };
+    }
+    emitPayment(action) {
+        this.payBookingBalance.emit({
+            booking_nbr: this.bookingNumber,
+            payment: {
+                amount: action.amount,
+                currency: calendar_data.property.currency,
+                date: this.recordDate,
+                designation: null,
+                payment_method: null,
+                payment_type: { code: action.paymentTypeCode, description: null, operation: 'CR' },
+                id: -1,
+                reference: '',
+            },
+        });
+    }
+    renderPriceLine() {
+        if (this.removeBalance && this.financial.due_amount !== 0) {
+            return null;
+        }
+        return (h("p", { class: "ir-price", style: { fontWeight: '400' } }, formatAmount(this.currencySymbol, this.removeBalance ? 0 : this.financial.gross_total)));
+    }
+    renderBalanceButton() {
+        const action = this.balanceAction;
+        if (!action) {
+            return null;
+        }
+        return (h("ir-custom-button", { onClickHandler: () => this.emitPayment(action), style: { '--ir-c-btn-height': 'fit-content', '--ir-c-btn-padding': '0.25rem', '--ir-c-btn-font-size': '0.725rem' }, size: "s", variant: "danger", appearance: "outlined" }, action.label && h("span", null, action.label, " "), h("span", { class: "amount" }, formatAmount(this.currencySymbol, action.displayAmount))));
+    }
+    render() {
+        if (!this.financial) {
+            return h(Host, null);
+        }
+        return (h(Host, null, this.label && h("p", { class: "cell-label" }, this.label, ":"), this.renderPriceLine(), h("div", { class: "balance_button-container" }, this.renderBalanceButton())));
+    }
+};
+IrBalanceCell.style = irBalanceCellCss();
+
+const irGuestNameCellCss = () => `.sc-ir-guest-name-cell-h{box-sizing:border-box !important}.sc-ir-guest-name-cell-h *.sc-ir-guest-name-cell,.sc-ir-guest-name-cell-h *.sc-ir-guest-name-cell::before,.sc-ir-guest-name-cell-h *.sc-ir-guest-name-cell::after{box-sizing:inherit !important;padding:0;margin:0}[hidden].sc-ir-guest-name-cell{display:none !important}.sc-ir-guest-name-cell-h{display:block;font-size:0.93rem}`;
+
+const IrGuestNameCell = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+    }
+    name;
+    render() {
+        return (h(Host, { key: '6ea85d5b4a55783287ad5c402b33501a724fead7' }, this.name.first_name, " ", this.name.last_name));
+    }
+};
+IrGuestNameCell.style = irGuestNameCellCss();
+
+const irUnitCellCss = () => `.sc-ir-unit-cell-h{box-sizing:border-box !important}.sc-ir-unit-cell-h *.sc-ir-unit-cell,.sc-ir-unit-cell-h *.sc-ir-unit-cell::before,.sc-ir-unit-cell-h *.sc-ir-unit-cell::after{box-sizing:inherit !important;padding:0;margin:0}[hidden].sc-ir-unit-cell{display:none !important}.sc-ir-unit-cell-h{display:flex;align-items:center;gap:0.5rem;font-size:0.93rem}`;
+
+const IrUnitCell = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+    }
+    room;
+    showDeparture = false;
+    render() {
+        return (h(Host, { key: '1df2010a46f01e84420cc1a451bfae9171db828f' }, h("p", { key: 'f0a1842d8b5e6c7ed6d19d995b3fa5561c5e4ea2' }, this.room.roomtype.name), this.room.unit && h("ir-unit-tag", { key: 'd595abd57b066e62298c4fdd4d0bb53b670a9648', unit: this.room.unit.name }), this.showDeparture && this.room?.departure_time?.description && h("span", { key: 'cda25222f62ee6878fe42ca024bbdcda3a25212d' }, this.room?.departure_time?.description)));
+    }
+};
+IrUnitCell.style = irUnitCellCss();
+
+export { IrActionsCell as ir_actions_cell, IrBalanceCell as ir_balance_cell, IrGuestNameCell as ir_guest_name_cell, IrUnitCell as ir_unit_cell };

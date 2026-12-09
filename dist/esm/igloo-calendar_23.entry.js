@@ -1,34 +1,33 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment, H as Host } from './index-DKZeCK8T.js';
 import { R as RoomService } from './room.service-4AUgqktm.js';
-import { B as BookingService } from './booking.store-DshyGEDH.js';
+import { B as BookingService } from './booking.store-DR5f8_mv.js';
 import { S as SetupService } from './index-B8i3MY6Z.js';
-import { u as formatLegendColors, f as isBlockUnit, j as showToast, h as downloadFile } from './utils-D-dlFcfS.js';
+import { u as formatLegendColors, h as isBlockUnit, j as showToast, n as isPrivilegedUser, d as downloadFile } from './utils-B5HYw1ie.js';
 import { t, a as tRaw } from './t-kZ3CEDjP.js';
 import { t as todayISO, I as ISO_FORMAT, a as addDaysISO, b as addMonthsISO, n as nightsBetween } from './calendar-dates-D3hVfsrC.js';
 import { r as realtimeService } from './realtime.service-hNE7vbZc.js';
-import { E as EventsService } from './events.service-CjSawOaq.js';
+import { E as EventsService } from './events.service-BKHsB9ka.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
-import { U as UnassignedUnitsService } from './index-KHtbYskV.js';
-import { i as isEarlyCheckout, c as calendar_dates, e as addCleaningTasks, f as formatName, h as getRoomStatus, j as cleanRoom, k as addRoomForCleaning, t as transformNewBooking, l as transformNewBLockedRooms, m as bookingStatus, n as getPrivateNote, a as calculateDaysBetweenDates } from './booking-DWWi0kfr.js';
+import { U as UnassignedUnitsService } from './index-DQeLY8tM.js';
+import { i as isEarlyCheckout, c as calendar_dates, h as addCleaningTasks, f as formatName, j as getRoomStatus, k as cleanRoom, l as addRoomForCleaning, t as transformNewBooking, m as transformNewBLockedRooms, n as bookingStatus, e as getPrivateNote, a as calculateDaysBetweenDates } from './booking-BQUmxeCH.js';
 import { l as locales } from './locale-scope-Jre4lb6k.js';
 import { c as calendar_data, a as getDayUseBlockState, b as getBabyCotPricingModel, d as getExtraServiceDefaultPrice } from './calendar-data-DWzivSW-.js';
 import { o as onUnassignedUnitsChange, b as beginUnassignedUnitsFetch, r as replaceUnassignedUnitsRange, R as ROOM_HEADER_WIDTH } from './calendar-grid-BSelLXEi.js';
 import { A as ApiClient } from './ApiClient--oCAQ0mh.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
 import { H as HouseKeepingService, h as housekeeping_store, u as updateHKStore } from './index-DIZvZa0L.js';
-import { P as PropertyService, t as taxationModes } from './index-DVIQrtNA.js';
+import { P as PropertyService, t as taxationModes } from './index-DhGk7x-0.js';
 import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-f2aHNeZI.js';
 import { L as LanguageSync } from './language-sync-C08U2F20.js';
 import { c as isRtlDirection, i as isRtlLanguage } from './direction-CcpbVppy.js';
 import { A as AgentsService } from './agents.service-DVHgCH3d.js';
-import { g as groupEntryTablesResult, e as getSetupEntryLabel, f as getEntryValue } from './utils-D0_Gqgyy.js';
-import { d as setArrivalsPageSize, o as onArrivalsStoreChange, a as arrivalsStore, c as setArrivalsTotal, i as initializeArrivalsStore, e as setArrivalsPage, f as setArrivalsSortByTime } from './arrivals.store-ChLqmENe.js';
+import { g as groupEntryTablesResult, f as getEntryValue, e as getSetupEntryLabel } from './utils-D0_Gqgyy.js';
+import { d as setArrivalsPageSize, o as onArrivalsStoreChange, a as arrivalsStore, c as setArrivalsTotal, i as initializeArrivalsStore, e as setArrivalsPage, f as setArrivalsSortByTime } from './arrivals.store-DYrR3-C4.js';
 import { a as axios } from './axios-B50ozOIF.js';
+import { B as BookingListingService, u as updateUserSelection, b as booking_listing, s as setPaginationPageSize, o as onBookingListingChange, a as updatePaginationFromSelection, c as updateUserSelections, d as setPaginationPage } from './index-1iNSyOim.js';
 import { d as setChannelIdAndActiveState, u as updateChannelSettings, s as selectChannel, t as testConnection, C as ChannelService, r as resetStore, c as channels_data } from './channel.service-7dB8Idj2.js';
-import { S as SystemService } from './system.service-BqMFLSUd.js';
-import { B as BookingListingService } from './index-BATHWPgl.js';
-import { D as DashboardService, a as DATE_CHANGE_DEBOUNCE_MS, i as isCancellationOn, l as loadDepartures, b as loadArrivals, s as sumOccupancy, d as countRooms, e as countOverdueDepartures, f as countDepartingUnits, g as countOverdueArrivals, h as countUnassignedArrivals, j as countArrivingUnits, k as formatCardCount, m as DASHBOARD_PAGE_SIZE } from './dashboard.data-LPbezJaV.js';
-import { e as setDeparturesPageSize, f as setDeparturesSortByTime, d as departuresStore, o as onDeparturesStoreChange, c as setDepartureTotal, i as initializeDeparturesStore, b as setDeparturesPage } from './departures.store-C7xtoHmC.js';
+import { D as DashboardService, a as DATE_CHANGE_DEBOUNCE_MS, i as isCancellationOn, l as loadDepartures, b as loadArrivals, s as sumOccupancy, d as countRooms, e as countOverdueDepartures, f as countDepartingUnits, g as countOverdueArrivals, h as countUnassignedArrivals, j as countArrivingUnits, k as formatCardCount, m as DASHBOARD_PAGE_SIZE } from './dashboard.data-CN0WEIOU.js';
+import { e as setDeparturesPageSize, f as setDeparturesSortByTime, d as departuresStore, o as onDeparturesStoreChange, c as setDepartureTotal, i as initializeDeparturesStore, b as setDeparturesPage } from './departures.store-BuWiJAX1.js';
 import { b as formatCount, d as formatPercent, f as formatAmount, c as formatNumber } from './number-B8waOzTO.js';
 import { c as cjsExports } from './index-Bn8mRT4P.js';
 import { g as groupSvcCategoriesByParent, t as toAccChargeRule, f as findAccTax, a as getAccTaxPayloadFields, b as getTopLevelSvcCategories } from './svc-category.utils-b5OAQmV2.js';
@@ -39,12 +38,12 @@ import { g as calendarPreference, C as CalendarPreferenceController, h as toApiD
 import { P as PaymentOptionService, p as payment_option_store } from './payment-option.store-CANBUYn_.js';
 import { e as extraServicesCategories } from './index-Cd9rVDKR.js';
 import { a as uninvoiced_bookings, c as setUninvoicedBookingsCriteria } from './uninvoiced_bookings.store-D6bD5q1E.js';
-import { U as UserService } from './user.service-bQy95oay.js';
+import { U as UserService } from './user.service-1Id3kZLA.js';
 import './IBooking-CTtD1rpE.js';
 import './commonSchemas-D5MFbfV4.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
-import './functions-B3-8FRNh.js';
+import './functions-hoag9xwE.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
 import './room-movement-time-DWm_ef3q.js';
@@ -2226,6 +2225,314 @@ const IrBookingEmailLogs = class {
 };
 IrBookingEmailLogs.style = irBookingEmailLogsCss();
 
+// src/utils/browserHistory.ts
+// Common parsers/serializers
+/**
+ * Read all current search params into a Record<string, string>
+ */
+function getAllParams() {
+    const params = new URLSearchParams(window.location.search);
+    const out = {};
+    for (const [key, value] of params.entries()) {
+        out[key] = value;
+    }
+    return out;
+}
+
+const irBookingListingCss = () => `.sc-ir-booking-listing-h{display:block;height:100% !important;overflow-y:auto !important}`;
+
+const IrBookingListing = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+    }
+    get el() { return getElement(this); }
+    language = '';
+    ticket = '';
+    propertyid;
+    rowCount = 20;
+    p;
+    baseUrl;
+    userType;
+    isLoading = false;
+    editBookingItem = null;
+    showCost = false;
+    paymentEntries;
+    payment;
+    booking;
+    bookingListingService = new BookingListingService();
+    setupService = new SetupService();
+    roomService = new RoomService();
+    propertyService = new PropertyService();
+    ApiClient = new ApiClient();
+    listingModal;
+    listingModalTimeout;
+    allowedProperties;
+    havePrivilege;
+    paymentFolioRef;
+    /** Re-runs init when the language changes so server-localized data follows. */
+    languageSync = new LanguageSync(SCREEN_TABLES.bookingListing, () => this.initializeApp());
+    componentWillLoad() {
+        if (this.baseUrl) {
+            this.ApiClient.setBaseUrl(this.baseUrl);
+        }
+        updateUserSelection('end_row', this.rowCount);
+        booking_listing.rowCount = this.rowCount;
+        setPaginationPageSize(this.rowCount);
+        if (this.ticket !== '') {
+            booking_listing.ApiClient = this.ticket;
+            this.ApiClient.setApiClient(this.ticket);
+            this.initializeApp();
+        }
+        onBookingListingChange('userSelection', newValue => {
+            updatePaginationFromSelection(newValue);
+        });
+        onBookingListingChange('bookings', newValue => {
+            this.showCost = newValue.some(booking => booking.financial.gross_cost !== null && booking.financial.gross_cost > 0);
+        });
+    }
+    componentDidLoad() {
+        this.languageSync.connect();
+    }
+    ticketChanged(newValue, oldValue) {
+        if (newValue === oldValue) {
+            return;
+        }
+        this.ApiClient.setApiClient(this.ticket);
+        booking_listing.ApiClient = this.ticket;
+        this.initializeApp();
+    }
+    async fetchBookings() {
+        const params = new URLSearchParams(window.location.search);
+        const is_combined_view = params.get('VIEW_MODE') === 'CV';
+        await this.bookingListingService.getExposedBookings({
+            ...booking_listing.userSelection,
+            is_to_export: false,
+            language: LocaleController.language,
+            is_combined_view,
+        });
+    }
+    async initializeApp() {
+        try {
+            this.isLoading = true;
+            // Started first: it seeds `LocaleController.language` from the host prop synchronously,
+            // so the requests below are built with the right language on first mount.
+            const localeReady = LocaleController.load({ language: this.language, tables: SCREEN_TABLES.bookingListing });
+            this.havePrivilege = isPrivilegedUser(this.userType);
+            let propertyId = this.propertyid;
+            if (!this.havePrivilege) {
+                if (!this.propertyid && !this.p) {
+                    throw new Error('Property ID or username is required');
+                }
+                if (!propertyId) {
+                    const propertyData = await this.roomService.getExposedProperty({
+                        id: 0,
+                        aname: this.p,
+                        language: LocaleController.language,
+                        is_backend: true,
+                    });
+                    propertyId = propertyData.My_Result.id;
+                }
+            }
+            const parallelRequests = [
+                this.setupService.getPaymentEntries(),
+                this.bookingListingService.getExposedBookingsCriteria({ property_id: this.havePrivilege ? null : propertyId, language: LocaleController.language }),
+                localeReady,
+            ];
+            // let propertyDataIndex: number | null = null;
+            let allowedPropertiesIndex = null;
+            if (this.propertyid && !this.havePrivilege) {
+                // propertyDataIndex = parallelRequests.length;
+                parallelRequests.push(this.roomService.getExposedProperty({
+                    id: this.propertyid,
+                    language: LocaleController.language,
+                    is_backend: true,
+                }));
+            }
+            if (this.havePrivilege) {
+                allowedPropertiesIndex = parallelRequests.length;
+                parallelRequests.push(this.propertyService.getExposedAllowedProperties());
+            }
+            const results = await Promise.all(parallelRequests);
+            const [paymentEntries] = results;
+            this.paymentEntries = paymentEntries;
+            this.allowedProperties = allowedPropertiesIndex !== null ? results[allowedPropertiesIndex]?.map(p => p.id) : null;
+            updateUserSelection('property_id', propertyId);
+            updateUserSelections({
+                property_ids: this.allowedProperties,
+                userTypeCode: this.userType,
+            });
+            await this.fetchBookings();
+        }
+        catch (error) {
+            console.error('Error initializing app:', error);
+        }
+        finally {
+            this.isLoading = false;
+        }
+    }
+    handleSideBarToggle(e) {
+        if (e.detail) {
+            this.editBookingItem = null;
+        }
+    }
+    geSearchFiltersFromParams() {
+        //e=10&status=002&from=2025-04-15&to=2025-04-22&filter=2&c=Alitalia+Cabin+Crew
+        const params = getAllParams();
+        if (params) {
+            console.log('update params');
+            let obj = {};
+            if (params.e) {
+                obj['end_row'] = Number(params.e);
+            }
+            if (params.s) {
+                obj['start_row'] = Number(params.s);
+            }
+            if (params.status) {
+                obj['booking_status'] = params.status;
+            }
+            if (params.filter) {
+                obj['filter_type'] = params.filter;
+            }
+            if (params.from) {
+                obj['from'] = params.from;
+            }
+            if (params.to) {
+                obj['to'] = params.to;
+            }
+            updateUserSelections(obj);
+        }
+        console.log('params=>', params);
+    }
+    openModal() {
+        this.listingModalTimeout = setTimeout(() => {
+            this.listingModal = this.el.querySelector('ir-listing-modal');
+            this.listingModal.editBooking = this.editBookingItem;
+            this.listingModal.openModal();
+        }, 100);
+    }
+    disconnectedCallback() {
+        clearTimeout(this.listingModalTimeout);
+        this.languageSync.disconnect();
+    }
+    languageChanged(next, previous) {
+        this.languageSync.propChanged(next, previous);
+    }
+    async handlePaginationChange(event) {
+        event.stopImmediatePropagation();
+        event.stopPropagation();
+        if (!event.detail) {
+            return;
+        }
+        setPaginationPage(event.detail.currentPage);
+        await this.fetchBookings();
+    }
+    async handlePaginationPageSizeChange(event) {
+        if (!event.detail || !event.detail.pageSize) {
+            return;
+        }
+        event.stopImmediatePropagation();
+        event.stopPropagation();
+        setPaginationPageSize(event.detail.pageSize);
+        await this.fetchBookings();
+    }
+    async handleResetStoreData(e) {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        await this.fetchBookings();
+    }
+    handleBookingChanged(e) {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        booking_listing.bookings = [
+            ...booking_listing.bookings.map(b => {
+                if (b.booking_nbr === e.detail.booking_nbr) {
+                    return e.detail;
+                }
+                return b;
+            }),
+        ];
+    }
+    handleBookingPayment(e) {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        const { booking_nbr, payment } = e.detail;
+        this.booking = this.findBooking(booking_nbr);
+        const paymentType = this.paymentEntries.types.find(p => p.CODE_NAME === payment.payment_type.code);
+        this.payment = {
+            ...payment,
+            payment_type: {
+                code: paymentType.CODE_NAME,
+                description: paymentType.CODE_VALUE_EN,
+                operation: paymentType.NOTES,
+            },
+        };
+        this.paymentFolioRef.openFolio();
+    }
+    handleSelectGuestEvent(e) {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        const booking = this.findBooking(e.detail);
+        if (!booking) {
+            return;
+        }
+        this.editBookingItem = {
+            booking,
+            cause: 'guest',
+        };
+    }
+    handleOpen(e) {
+        e.stopImmediatePropagation();
+        const booking = this.findBooking(e.detail);
+        if (!booking) {
+            return;
+        }
+        this.editBookingItem = {
+            booking,
+            cause: 'edit',
+        };
+    }
+    async handleResetExposedCancellationDueAmount(e) {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        await this.fetchBookings();
+    }
+    handleGuestChanged(e) {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        booking_listing.bookings = booking_listing.bookings.map(b => {
+            const guest = { ...b.guest };
+            const newGuest = e.detail;
+            if (guest.id === newGuest.id) {
+                return { ...b, guest: { ...guest, ...newGuest } };
+            }
+            return b;
+        });
+    }
+    findBooking(bookingNumber) {
+        return booking_listing.bookings.find(b => b.booking_nbr === bookingNumber);
+    }
+    render() {
+        if (this.isLoading || this.ticket === '') {
+            return h("ir-loading-screen", null);
+        }
+        return (h("ir-page", { label: t('Lcz_Bookings', { fallback: 'Bookings' }) }, h("div", { class: "main-container" }, h("ir-listing-header", { propertyId: this.propertyid, p: this.p, language: this.language }), h("section", { class: "mt-2" }, h("ir-booking-listing-table", null))), h("ir-booking-details-drawer", { open: this.editBookingItem?.cause === 'edit', propertyId: this.editBookingItem?.booking?.property?.id, bookingNumber: this.editBookingItem?.booking?.booking_nbr.toString(), ticket: this.ticket, language: this.language, onBookingDetailsDrawerClosed: () => (this.editBookingItem = null) }), h("ir-guest-info-drawer", { onGuestInfoDrawerClosed: () => {
+                this.editBookingItem = null;
+            }, booking_nbr: this.editBookingItem?.booking?.booking_nbr, email: this.editBookingItem?.booking?.guest.email, language: this.language, open: this.editBookingItem?.cause === 'guest' }), h("ir-payment-folio", { style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
+                this.booking = null;
+                this.payment = null;
+            } })));
+    }
+    static get watchers() { return {
+        "ticket": [{
+                "ticketChanged": 0
+            }],
+        "language": [{
+                "languageChanged": 0
+            }]
+    }; }
+};
+IrBookingListing.style = irBookingListingCss();
+
 const actions = () => [
     {
         id: 'edit',
@@ -2497,202 +2804,6 @@ const IrChannel = class {
     }; }
 };
 IrChannel.style = irChannelCss();
-
-const irCityLedgerCss = () => `.sc-ir-city-ledger-h{display:block;height:100%}.city-ledger__agents-autocomplete.sc-ir-city-ledger{width:100%}@media (min-width: 768px){.city-ledger__agents-autocomplete.sc-ir-city-ledger{max-width:400px}}.city-ledger__content.sc-ir-city-ledger{display:flex;flex-direction:column;gap:var(--wa-space-m, 1rem)}.city-ledger__no-agent.sc-ir-city-ledger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.625rem;padding:5rem 2rem;height:100%;text-align:center;color:var(--wa-color-text-quiet, #6b7280)}.city-ledger__no-agent-icon-container.sc-ir-city-ledger{display:flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;border-radius:0.875rem;background:var(--wa-color-brand-fill-quiet, #eff6ff);color:var(--wa-color-brand-fill-loud, #2563eb);font-size:1.5rem;margin-bottom:0.5rem}.city-ledger__no-agent-title.sc-ir-city-ledger{margin:0;font-size:1rem;font-weight:600;color:var(--wa-color-text-normal, #111827)}.city-ledger__no-agent-sub.sc-ir-city-ledger{margin:0;font-size:0.875rem;max-width:400px;line-height:1.6}.statement-tab-panel.sc-ir-city-ledger{min-height:400px}.statement__empty-state.sc-ir-city-ledger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;padding:4rem 2rem;color:var(--wa-color-text-quiet, #6b7280);text-align:center}.statement__empty-title.sc-ir-city-ledger{margin:0;font-size:1rem;font-weight:600;color:var(--wa-color-text-normal, #111827)}.statement__empty-subtitle.sc-ir-city-ledger{margin:0;font-size:0.875rem;max-width:360px}.statement__content.sc-ir-city-ledger{display:flex;flex-direction:column;gap:1.25rem}.statement__controls.sc-ir-city-ledger{display:flex;align-items:flex-end;flex-wrap:wrap;gap:1rem}.statement__period-group.sc-ir-city-ledger{display:flex;flex-direction:column;gap:0.375rem}.statement__label.sc-ir-city-ledger{font-size:0.8125rem;font-weight:500;color:var(--wa-color-text-quiet, #6b7280)}.statement__dates.sc-ir-city-ledger{display:flex;align-items:center;gap:0.5rem}.statement__date-picker.sc-ir-city-ledger{width:160px}.statement__dates-sep.sc-ir-city-ledger{color:var(--wa-color-text-quiet, #9ca3af);font-weight:500}.statement__action-bar.sc-ir-city-ledger{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;padding:0.75rem 1rem;background:var(--wa-color-brand-fill-quiet, #eff6ff);border:1px solid var(--wa-color-brand-border-quiet, #bfdbfe);border-radius:0.625rem 0.625rem 0 0;font-size:0.875rem}.statement__action-bar-label.sc-ir-city-ledger{display:flex;align-items:center;font-weight:500;color:var(--wa-color-brand-on-quiet)}.statement__action-bar-buttons.sc-ir-city-ledger{display:flex;gap:0.5rem;flex-wrap:wrap}.statement__preview-wrapper.sc-ir-city-ledger{display:flex;flex-direction:column}.statement-doc.sc-ir-city-ledger{background:#fff;border:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);border-top:0;border-radius:0 0 0.75rem 0.75rem;padding:2rem;display:flex;flex-direction:column;gap:1.5rem;box-shadow:0 1px 3px 0 rgb(0 0 0 / 0.04)}.statement-doc__header.sc-ir-city-ledger{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem}.statement-doc__hotel.sc-ir-city-ledger{display:flex;align-items:center;gap:0.875rem}.statement-doc__hotel-logo.sc-ir-city-ledger{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;background:var(--wa-color-neutral-fill-quiet, #f3f4f6);border-radius:0.5rem;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__title.sc-ir-city-ledger{margin:0;font-size:1.375rem;font-weight:700;color:var(--wa-color-text-normal, #111827)}.statement-doc__subtitle.sc-ir-city-ledger{margin:0;font-size:0.8125rem;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__meta.sc-ir-city-ledger{display:flex;flex-direction:column;gap:0.25rem;text-align:end}.statement-doc__meta-row.sc-ir-city-ledger{display:flex;justify-content:flex-end;gap:0.5rem;font-size:0.8125rem}.statement-doc__meta-label.sc-ir-city-ledger{color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__meta-value.sc-ir-city-ledger{font-weight:500;color:var(--wa-color-text-normal, #111827)}.statement-doc__statement-number.sc-ir-city-ledger{font-family:ui-monospace, 'Cascadia Code', monospace;font-size:0.8125rem}.statement-doc__divider.sc-ir-city-ledger{border:0;border-top:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);margin:0}.statement-doc__parties.sc-ir-city-ledger{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.statement-doc__party-label.sc-ir-city-ledger{margin:0 0 0.375rem;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__party-name.sc-ir-city-ledger{margin:0;font-size:1rem;font-weight:600;color:var(--wa-color-text-normal, #111827)}.statement-doc__party-detail.sc-ir-city-ledger{margin:0.125rem 0 0;font-size:0.8125rem;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__summary.sc-ir-city-ledger{display:grid;grid-template-columns:repeat(2, 1fr);gap:0.75rem}@media (min-width: 768px){.statement-doc__summary.sc-ir-city-ledger{grid-template-columns:repeat(4, 1fr)}}.statement-doc__summary-card.sc-ir-city-ledger{padding:1rem;border-radius:0.5rem;border:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);display:flex;flex-direction:column;gap:0.25rem}.statement-doc__summary-card--opening.sc-ir-city-ledger{border-color:var(--wa-color-neutral-border-quiet, #e5e7eb)}.statement-doc__summary-card--charges.sc-ir-city-ledger{border-color:#fecaca;background:#fef2f2}.statement-doc__summary-card--payments.sc-ir-city-ledger{border-color:#bbf7d0;background:#f0fdf4}.statement-doc__summary-card--due.sc-ir-city-ledger{border-color:var(--wa-color-brand-border-quiet, #bfdbfe);background:var(--wa-color-brand-fill-quiet, #eff6ff)}.statement-doc__summary-card-label.sc-ir-city-ledger{font-size:0.75rem;font-weight:500;color:var(--wa-color-text-quiet, #6b7280);text-transform:uppercase;letter-spacing:0.03em}.statement-doc__summary-card-value.sc-ir-city-ledger{font-size:1.125rem;font-weight:700;color:var(--wa-color-text-normal, #111827);font-variant-numeric:tabular-nums}.statement-doc__balance-due.sc-ir-city-ledger{color:var(--wa-color-brand-fill-loud, #2563eb)}.statement-doc__table-wrapper.sc-ir-city-ledger{overflow-x:auto;border:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);border-radius:0.5rem}.statement-doc__table.sc-ir-city-ledger{width:100%;border-collapse:collapse;font-size:0.875rem}.statement-doc__table.sc-ir-city-ledger thead.sc-ir-city-ledger th.sc-ir-city-ledger{padding:0.625rem 0.875rem;background:var(--wa-color-neutral-fill-quiet, #f9fafb);font-weight:600;font-size:0.8125rem;color:var(--wa-color-text-quiet, #6b7280);text-align:start;border-bottom:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);white-space:nowrap}.statement-doc__table.sc-ir-city-ledger tbody.sc-ir-city-ledger td.sc-ir-city-ledger{padding:0.625rem 0.875rem;border-bottom:1px solid var(--wa-color-neutral-border-quiet, #f3f4f6);color:var(--wa-color-text-normal, #111827)}.statement-doc__table.sc-ir-city-ledger tfoot.sc-ir-city-ledger td.sc-ir-city-ledger{padding:0.75rem 0.875rem;background:var(--wa-color-neutral-fill-quiet, #f9fafb);border-top:2px solid var(--wa-color-neutral-border-quiet, #e5e7eb);font-weight:700}.statement-doc__col--right.sc-ir-city-ledger{text-align:end}.statement-doc__opening-row.sc-ir-city-ledger td.sc-ir-city-ledger{font-weight:500;background:var(--wa-color-neutral-fill-quiet, #fafafa);color:var(--wa-color-text-quiet, #6b7280);font-size:0.8125rem}.statement-doc__totals-row.sc-ir-city-ledger td.sc-ir-city-ledger{font-weight:700}.statement-doc__table-note.sc-ir-city-ledger{text-align:center;color:var(--wa-color-text-quiet, #9ca3af);font-size:0.8125rem;padding:1.5rem !important}.statement-doc__footer.sc-ir-city-ledger{background:var(--wa-color-neutral-fill-quiet, #f9fafb);border:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);border-radius:0.5rem;padding:0.875rem 1rem}.statement-doc__payment-notice.sc-ir-city-ledger{display:flex;align-items:flex-start;gap:0.5rem;font-size:0.8125rem;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__payment-notice.sc-ir-city-ledger p.sc-ir-city-ledger{margin:0;line-height:1.5}`;
-
-const IrCityLedger = class {
-    constructor(hostRef) {
-        registerInstance(this, hostRef);
-    }
-    get el() { return getElement(this); }
-    ticket;
-    p;
-    baseurl;
-    language = 'en';
-    propertyid;
-    agentId = null;
-    resolvedPropertyId = null;
-    currentTab = 'folio';
-    isLoading = true;
-    agents = [];
-    selectedAgent = null;
-    taxOptions = [];
-    svcCategories = [];
-    // Statement tab state
-    statementFrom = null;
-    statementTo = null;
-    showStatementPreview = false;
-    folioSummary = null;
-    agentSearch = '';
-    fiscalFilters = { fromDate: undefined, toDate: undefined, docNumber: '', taxableOnly: false, type: 'all', proformaOnly: false };
-    stmtFilters = { fromDate: null, toDate: null };
-    apiClientService = new ApiClient();
-    agentsService = new AgentsService();
-    propertyService = new PropertyService();
-    setupService = new SetupService();
-    systemService = new SystemService();
-    toolbarRef;
-    createInvoiceDialogRef;
-    currencies = [];
-    get filteredAgents() {
-        const q = this.agentSearch.trim().toLowerCase();
-        if (!q)
-            return this.agents;
-        return this.agents.filter(a => a.name.toLowerCase().includes(q));
-    }
-    /** Re-runs init when the language changes so server-localized data follows. */
-    languageSync = new LanguageSync(SCREEN_TABLES.cityLedger, () => this.init());
-    componentWillLoad() {
-        const agentId = this.getAgentIdFromSearchParams();
-        if (agentId && !this.agentId) {
-            this.agentId = agentId;
-        }
-        if (this.ticket) {
-            if (this.baseurl) {
-                this.apiClientService.setBaseUrl(this.baseurl);
-            }
-            this.apiClientService.setApiClient(this.ticket);
-            this.init();
-        }
-    }
-    componentDidLoad() {
-        this.languageSync.connect();
-    }
-    disconnectedCallback() {
-        this.languageSync.disconnect();
-    }
-    languageChanged(next, previous) {
-        this.languageSync.propChanged(next, previous);
-    }
-    handleTicketChange(newValue, oldValue) {
-        if (newValue === oldValue)
-            return;
-        if (this.baseurl)
-            this.apiClientService.setBaseUrl(this.baseurl);
-        this.apiClientService.setApiClient(this.ticket);
-        this.init();
-    }
-    handlePropertyIdChange(newValue, oldValue) {
-        if (newValue === oldValue)
-            return;
-        if (this.ticket)
-            this.init();
-    }
-    handleAgentIdChange(newId, oldId) {
-        if (newId === oldId || this.isLoading)
-            return;
-        this.applyAgentIdProp();
-    }
-    getAgentIdFromSearchParams() {
-        const agentId = new URLSearchParams(window.location.search).get('agentId');
-        return agentId ? Number(agentId) : null;
-    }
-    applyAgentIdProp() {
-        if (this.agentId == null)
-            return;
-        const agent = this.agents.find(a => a.id === this.agentId);
-        if (!agent)
-            return;
-        this.selectedAgent = agent;
-        this.showStatementPreview = false;
-        this.folioSummary = null;
-        requestAnimationFrame(() => {
-            const autocomplete = this.el.querySelector('ir-autocomplete');
-            if (autocomplete)
-                autocomplete.value = agent.name;
-        });
-    }
-    async init() {
-        try {
-            this.isLoading = true;
-            // Started first: it seeds `LocaleController.language` from the host prop synchronously,
-            // so the requests below are built with the right language on first mount.
-            const localeReady = LocaleController.load({ language: this.language, tables: SCREEN_TABLES.cityLedger });
-            // If a property name was supplied but no numeric id, resolve the id first.
-            let propertyId = this.propertyid;
-            if (!propertyId && this.p) {
-                await this.propertyService.getExposedProperty({ id: null, language: LocaleController.language, aname: this.p });
-                propertyId = calendar_data.id;
-            }
-            this.resolvedPropertyId = propertyId;
-            const resolvedByName = !this.propertyid && !!this.p;
-            const [, setupEntries, agents, currencies] = await Promise.all([
-                resolvedByName ? Promise.resolve() : this.propertyService.getExposedProperty({ id: propertyId, language: LocaleController.language }),
-                this.setupService.getSetupEntriesByTableNameMulti(['_SVC_CATEGORY']),
-                this.agentsService.getExposedAgents({ property_id: propertyId }),
-                this.systemService.getExposedCurrencies(),
-                localeReady,
-            ]);
-            this.currencies = currencies;
-            this.agents = agents ?? [];
-            this.applyAgentIdProp();
-            const { svc_category } = groupEntryTablesResult(setupEntries);
-            this.svcCategories = svc_category ?? [];
-        }
-        catch (error) {
-            console.error('Failed to initialize city ledger', error);
-        }
-        finally {
-            this.isLoading = false;
-        }
-    }
-    get serviceCategoryOptions() {
-        return this.svcCategories.map(entry => ({ id: entry.CODE_NAME, label: getSetupEntryLabel(entry) }));
-    }
-    render() {
-        if (this.isLoading) {
-            return h("ir-loading-screen", null);
-        }
-        return (h(Host, null, h("ir-page", { label: t('Lcz_CityLedgerPageLabel', { fallback: 'City Ledger' }), description: this.selectedAgent?.name }, h("i", { slot: "page-description", style: { marginInlineStart: '0.5rem' } }, this.selectedAgent?.code), h("ir-autocomplete", { slot: "page-header",
-            // size="m"
-            placeholder: t('Lcz_SelectAgentPlaceholder', { fallback: 'Select agent' }), class: "city-ledger__agents-autocomplete", "onText-change": (e) => {
-                this.agentSearch = e.detail ?? '';
-            }, "onCombobox-change": (e) => {
-                this.agentSearch = '';
-                const value = e.detail;
-                if (!value) {
-                    // Cleared — keep the previously selected agent and don't fetch anything.
-                    requestAnimationFrame(() => {
-                        const autocomplete = this.el.querySelector('ir-autocomplete');
-                        if (autocomplete && this.selectedAgent)
-                            autocomplete.value = this.selectedAgent.name;
-                    });
-                    return;
-                }
-                const newAgent = this.agents?.find(agent => agent.id === Number(value));
-                if (newAgent?.id === this.selectedAgent?.id)
-                    return;
-                this.selectedAgent = newAgent ?? null;
-                this.showStatementPreview = false;
-                this.folioSummary = null;
-                // Update URL search param
-                if (this.selectedAgent) {
-                    const url = new URL(window.location.href);
-                    url.searchParams.set('agentId', this.selectedAgent.id.toString());
-                    window.history.replaceState({}, '', url);
-                }
-            } }, this.filteredAgents.map(agent => (h("ir-autocomplete-option", { key: agent.id, label: agent.name, value: String(agent.id) }, agent.name)))), !this.selectedAgent ? (h("ir-empty-state", { message: t('Lcz_SelectAgentToGetStarted', { fallback: 'Select an agent to get started' }), class: "city-ledger__no-agent" }, h("div", { slot: "icon", class: 'city-ledger__no-agent-icon-container' }, h("wa-icon", { name: "building", class: "city-ledger__no-agent-icon" })), h("p", { class: "city-ledger__no-agent-sub" }, t('Lcz_SelectAgentSubtext', { fallback: 'Choose an agent from the selector above to view their city ledger folio, fiscal documents, and statements.' })))) : (h("div", { class: "city-ledger__content" }, h("ir-city-ledger-toolbar", { ref: el => (this.toolbarRef = el), agentId: this.selectedAgent?.id, onCreateInvoice: () => this.createInvoiceDialogRef.openModal() }), h("wa-tab-group", { activation: "manual", "onwa-tab-show": e => {
-                this.currentTab = e.detail.name.toString();
-            }, active: this.currentTab }, h("wa-tab", { panel: 'folio' }, t('Lcz_Folio', { fallback: 'Folio' })), h("wa-tab", { panel: 'fiscal-documents' }, t('Lcz_FiscalDocuments', { fallback: 'Fiscal Documents' })), h("wa-tab", { panel: 'create-statement' }, t('Lcz_CreateStatement', { fallback: 'Create Statement' })), h("wa-tab-panel", { name: "folio" }, h("ir-city-ledger-folio", { agent: this.selectedAgent, propertyId: this.resolvedPropertyId, ticket: this.ticket, language: this.language, serviceCategoryOptions: this.serviceCategoryOptions, currencies: this.currencies, onFolioSummaryUpdate: e => (this.folioSummary = e.detail), onFolioEntriesChanged: () => this.toolbarRef?.refresh() })), h("wa-tab-panel", { name: "fiscal-documents" }, h("ir-city-ledger-fiscal-documents", { agentId: this.selectedAgent?.id, currencySymbol: calendar_data.property?.currency?.symbol, currencies: this.currencies, ticket: this.ticket, propertyId: this.resolvedPropertyId, initialFilters: this.fiscalFilters, onClFiscalFiltersChange: e => (this.fiscalFilters = e.detail) })), h("wa-tab-panel", { name: "create-statement", class: "statement-tab-panel" }, h("ir-city-ledger-statements", { agentId: this.selectedAgent?.id, agentName: this.selectedAgent?.name ?? '', currencySymbol: calendar_data.property?.currency?.symbol, currencies: this.currencies, ticket: this.ticket, propertyId: this.resolvedPropertyId, initialFilters: this.stmtFilters, onClStmtFiltersChange: e => (this.stmtFilters = e.detail) })))))), h("ir-cl-invoice-dialog", { ref: el => (this.createInvoiceDialogRef = el), agentId: this.selectedAgent?.id, onInvoiceIssued: async () => {
-                await this.toolbarRef?.refresh();
-            } }), h("ir-cl-fiscal-document-preview", { ticket: this.ticket, propertyId: calendar_data?.property?.id, onDocumentConverted: () => this.toolbarRef?.refresh() })));
-    }
-    static get watchers() { return {
-        "language": [{
-                "languageChanged": 0
-            }],
-        "ticket": [{
-                "handleTicketChange": 0
-            }],
-        "propertyid": [{
-                "handlePropertyIdChange": 0
-            }],
-        "agentId": [{
-                "handleAgentIdChange": 0
-            }]
-    }; }
-};
-IrCityLedger.style = irCityLedgerCss();
 
 const irDailyRevenueCss = () => `.sc-ir-daily-revenue-h{display:block}.revenue-content-row.sc-ir-daily-revenue{display:flex;flex-direction:column;gap:1rem}.revenue-table-card.sc-ir-daily-revenue{flex:1 1 0%}@media (min-width: 992px){.revenue-content-row.sc-ir-daily-revenue{flex-direction:row}}`;
 
@@ -6973,4 +7084,4 @@ const IrUserManagement = class {
 };
 IrUserManagement.style = irUserManagementCss();
 
-export { IglooCalendar as igloo_calendar, IrAgents as ir_agents, IrArrivals as ir_arrivals, IrBookingEmailLogs as ir_booking_email_logs, IrChannel as ir_channel, IrCityLedger as ir_city_ledger, IrDailyRevenue as ir_daily_revenue, IrDashboard as ir_dashboard, IrDepartures as ir_departures, IrExtraServicesSettings as ir_extra_services_settings, IrFiscalDocuments as ir_fiscal_documents, IrGhsOnboarding as ir_ghs_onboarding, IrHkTasks as ir_hk_tasks, IrHousekeeping as ir_housekeeping, IrLocaleSwitcher as ir_locale_switcher, IrMealReport as ir_meal_report, IrMonthlyBookingsReport as ir_monthly_bookings_report, IrPaymentOption as ir_payment_option, IrSalesByChannel as ir_sales_by_channel, IrSalesByCountry as ir_sales_by_country, IrTaxServiceCategories as ir_tax_service_categories, IrUninvoicedBookings as ir_uninvoiced_bookings, IrUserManagement as ir_user_management };
+export { IglooCalendar as igloo_calendar, IrAgents as ir_agents, IrArrivals as ir_arrivals, IrBookingEmailLogs as ir_booking_email_logs, IrBookingListing as ir_booking_listing, IrChannel as ir_channel, IrDailyRevenue as ir_daily_revenue, IrDashboard as ir_dashboard, IrDepartures as ir_departures, IrExtraServicesSettings as ir_extra_services_settings, IrFiscalDocuments as ir_fiscal_documents, IrGhsOnboarding as ir_ghs_onboarding, IrHkTasks as ir_hk_tasks, IrHousekeeping as ir_housekeeping, IrLocaleSwitcher as ir_locale_switcher, IrMealReport as ir_meal_report, IrMonthlyBookingsReport as ir_monthly_bookings_report, IrPaymentOption as ir_payment_option, IrSalesByChannel as ir_sales_by_channel, IrSalesByCountry as ir_sales_by_country, IrTaxServiceCategories as ir_tax_service_categories, IrUninvoicedBookings as ir_uninvoiced_bookings, IrUserManagement as ir_user_management };
