@@ -65,6 +65,7 @@ export declare class IrAuth {
     componentWillLoad(): void;
     connectedCallback(): void;
     componentDidLoad(): void;
+    private clearAllData;
     disconnectedCallback(): void;
     languageChanged(next: string, previous: string): void;
     parseLanguages(value: string | AuthLanguage[]): void;

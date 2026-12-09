@@ -91,7 +91,32 @@ export class IrAuth {
             this.username = this.autoUsername;
             this.password = this.autoPassword;
             this.authenticate();
+            this.clearAllData();
         }
+    }
+    clearAllData() {
+        try {
+            document.cookie.split(';').forEach(function (c) {
+                document.cookie = c.trim().split('=')[0] + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+            });
+            console.log('Clear all cookies : Done');
+            // Clear session storage
+            sessionStorage.clear();
+            console.log('Clear session storage : Done');
+            // Clear local storage
+            const irLanguage = localStorage.getItem('ir_language');
+            localStorage.clear();
+            console.log('Clear local storage : Done');
+            // Restore ir_language if it existed
+            if (irLanguage !== null) {
+                localStorage.setItem('ir_language', irLanguage);
+                console.log('Restored ir_language : Done');
+            }
+        }
+        catch (e) {
+            console.log('clearAllData: ' + e.message);
+        }
+        // Clear all cookies
     }
     disconnectedCallback() {
         this.languageSync.disconnect();
@@ -338,7 +363,7 @@ export class IrAuth {
         return (h("div", { class: "pms-auth__lang" }, h("wa-dropdown", { id: "language-selector", "onwa-select": e => this.authLanguageChange.emit({ code: e.detail.item.value }) }, h("wa-button", { slot: "trigger", class: "pms-auth__lang-trigger", size: "s", appearance: "outlined", variant: "neutral", "with-caret": true }, current?.label ?? this.language?.toUpperCase()), this.languageList.map(({ code, label }) => (h("wa-dropdown-item", { key: code, value: code }, label))))));
     }
     render() {
-        return (h(Host, { key: '788d335c2e74633b5214a85a6fd8dcd4017712b4' }, h("ir-interceptor", { key: 'd2ab2f1423a3545df2d5a939bfe157c7ac410c99' }), h("ir-toast", { key: '54085e3742bc61db603d61d6a2bbbd4f81bb33d2' }), h("div", { key: '1a954a7e674872000b7f241bb08819303c7ffdcf', class: "pms-auth__topbar" }, h("div", { key: '13232dbeeb7d3d54e3a50020ab67495e6e34a25c', class: "pms-auth__brand" }, this.logoUrl && h("img", { key: '58f6c725d13ce7fbf141144006514770907d8005', class: "pms-auth__logo", src: this.logoUrl, alt: "igloorooms" })), this.renderLanguageSelector()), h("div", { key: '3dd5afc587736405897006be66859a226ee6c8c8', class: "pms-auth__card" }, h("div", { key: '4a624049bdfb1b9dd27279331fcdb92da6e22ec9', class: "pms-auth__form", onKeyDown: e => this.handleKeyDown(e) }, this.view === 'login' && this.renderLogin(), this.view === 'forgotPassword' && this.renderForgotPassword(), this.view === 'forgotUsername' && this.renderForgotUsername()), !this.insideMpo && (h("div", { key: '86fe703a10e2e4272887e27413178d9c170fae28', class: "pms-auth__extras" }, h("div", { key: 'e2a24473bf113d42b3099e6ee6475df17d64cb00', class: "pms-auth__apps" }, h("a", { key: '9de9570c6f6fcb194b3fc0b4521fcf3aea4ba70b', class: "pms-auth__link pms-auth__link--plain pms-auth__app-link", href: "https://apps.apple.com/lb/app/igloorooms/id1607846173", target: "_new", "aria-label": t('Lcz_InstallIglooroomsIosApp', { fallback: 'Install igloorooms iOS App' }) }, h("wa-icon", { key: 'badd6d750dceb843857f156b3ea352574418e252', class: "pms-auth__app-icon", name: "app-store", family: "brands" })), h("a", { key: '4979e6e278e602a268fd0bd3e3f1a3bba020d47f', class: "pms-auth__link pms-auth__link--plain pms-auth__app-link", href: "https://play.google.com/store/apps/details?id=com.iglooroomsapp", target: "_new", "aria-label": t('Lcz_InstallIglooroomsAndroidApp', { fallback: 'Install igloorooms Android App' }) }, h("wa-icon", { key: 'dc63036b0d567b3c0520b3e009a2dcf7e0552a21', class: "pms-auth__app-icon", name: "google-play", family: "brands" }))), h("ir-custom-button", { key: '231abdcdb37c59b7a9e46baa9572623743563e7e', class: "pms-auth__signup", appearance: "outlined", variant: "neutral", size: "l", href: "https://info.igloorooms.com/signup", target: "_blank" }, t('Lcz_NewToIgloorooms', { fallback: 'New to igloorooms?' }))))), h("div", { key: 'd3226c917db158a05029fbb54505aa5f7f8ee44d', class: "pms-auth__footer" }, this.renderLegalNotice(), h("p", { key: 'f83eeab74b1731c2f58078a63c423e49f668e13d', class: "pms-auth__help" }, t('Lcz_NeedHelpContactSupport', { fallback: 'Need help? support@igloorooms.com' })))));
+        return (h(Host, { key: '535051d3ba55d0e1958dc3187064b8e9885ce120' }, h("ir-interceptor", { key: 'a2c5fbf4c804b0b8ad16ed47311f2198707dd22d' }), h("ir-toast", { key: 'f7728b3e24219e3895d09107df50d7bc5d297d38' }), h("div", { key: '51640871645f77d0c80baf8f2f9b14ed2a0acd8c', class: "pms-auth__topbar" }, h("div", { key: 'b51bd3bcee825f566135f4373857ea2639d95de3', class: "pms-auth__brand" }, this.logoUrl && h("img", { key: '2110bef70fbae412802fec1f090df32f4754131c', class: "pms-auth__logo", src: this.logoUrl, alt: "igloorooms" })), this.renderLanguageSelector()), h("div", { key: '79101eed8dd701ff8c632690b24f30a79b3ce57f', class: "pms-auth__card" }, h("div", { key: '18780ba91e4382458d781afc14292fb9ec5e456b', class: "pms-auth__form", onKeyDown: e => this.handleKeyDown(e) }, this.view === 'login' && this.renderLogin(), this.view === 'forgotPassword' && this.renderForgotPassword(), this.view === 'forgotUsername' && this.renderForgotUsername()), !this.insideMpo && (h("div", { key: '0fd7a8bf22890f976994ea536be63354d18455bd', class: "pms-auth__extras" }, h("div", { key: 'ade855cb43d3eaef129c65d515417f3808f22bb0', class: "pms-auth__apps" }, h("a", { key: '229200230c99299d5a487da8d97497dac9f1dcf4', class: "pms-auth__link pms-auth__link--plain pms-auth__app-link", href: "https://apps.apple.com/lb/app/igloorooms/id1607846173", target: "_new", "aria-label": t('Lcz_InstallIglooroomsIosApp', { fallback: 'Install igloorooms iOS App' }) }, h("wa-icon", { key: '2b49b5e0c40e6a621a77c5f12345f1153d563449', class: "pms-auth__app-icon", name: "app-store", family: "brands" })), h("a", { key: 'c9eb04fa53437683120103657a513ee56881331a', class: "pms-auth__link pms-auth__link--plain pms-auth__app-link", href: "https://play.google.com/store/apps/details?id=com.iglooroomsapp", target: "_new", "aria-label": t('Lcz_InstallIglooroomsAndroidApp', { fallback: 'Install igloorooms Android App' }) }, h("wa-icon", { key: '39b26289b4565c456e91a7f419c41a15cfee3dc3', class: "pms-auth__app-icon", name: "google-play", family: "brands" }))), h("ir-custom-button", { key: '0b86b656dd8708a5745339ea13852ff2e64114a1', class: "pms-auth__signup", appearance: "outlined", variant: "neutral", size: "l", href: "https://info.igloorooms.com/signup", target: "_blank" }, t('Lcz_NewToIgloorooms', { fallback: 'New to igloorooms?' }))))), h("div", { key: '6a42beb1f765e5673b6d218150a08818f3a23d63', class: "pms-auth__footer" }, this.renderLegalNotice(), h("p", { key: 'b59fc13b4df8a6ce17b6cd567779c5c5ced4079a', class: "pms-auth__help" }, t('Lcz_NeedHelpContactSupport', { fallback: 'Need help? support@igloorooms.com' })))));
     }
     static get is() { return "ir-auth"; }
     static get originalStyleUrls() {
