@@ -1,27 +1,27 @@
 import { r as registerInstance, c as createEvent, h, a as getElement, H as Host, f as forceUpdate, F as Fragment } from './index-DKZeCK8T.js';
-import { B as BookingService, b as booking_store, r as resetBookingStore } from './booking.store-DRqbN8UP.js';
-import { g as getReleaseHoursString, h as isBlockUnit, j as showToast, w as checkMealPlan, x as isWeekend, o as getDaysArray, y as rateplanOptionLabel } from './utils-LpWrilOH.js';
+import { B as BookingService, b as booking_store, r as resetBookingStore } from './booking.store-Bh5B7D8r.js';
+import { g as getReleaseHoursString, f as isBlockUnit, j as showToast, w as checkMealPlan, x as isWeekend, o as getDaysArray, y as rateplanOptionLabel } from './utils-CReTU-Oq.js';
 import { t } from './t-kZ3CEDjP.js';
-import { a as calculateDaysBetweenDates, t as transformNewBooking, o as buildSplitIndex, p as getSplitRole, c as calendar_dates, b as compareTime, d as createDateWithOffsetAndHour } from './booking-BnKsLfoX.js';
+import { a as calculateDaysBetweenDates, t as transformNewBooking, o as buildSplitIndex, p as getSplitRole, c as calendar_dates, b as compareTime, d as createDateWithOffsetAndHour } from './booking-DEN1f62W.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { c as cjsExports } from './index-Bn8mRT4P.js';
 import { a as addDaysISO, n as nightsBetween, t as todayISO } from './calendar-dates-D3hVfsrC.js';
-import { E as EventsService } from './events.service-DL_LAp6f.js';
+import { E as EventsService } from './events.service-BqZLZEFQ.js';
 import { l as locales } from './locale-scope-Jre4lb6k.js';
 import { c as calendar_data } from './calendar-data-DWzivSW-.js';
 import { E as EVENT_SPACE, C as CELL_WIDTH, R as ROOM_HEADER_WIDTH, a as EVENT_HEIGHT, g as getEventTopWithinRow, c as computeEventHorizontalGeometry, t as toPhysicalLeft, s as snapEventLeft, d as getTotalGridWidth, e as getUnassignedUnitsCountForDate, i as isUnassignedUnitsDateLoading, f as getUnassignedUnitsDateKeys, r as replaceUnassignedUnitsRange, h as getUnassignedUnitsForDate, j as removeUnassignedRoom } from './calendar-grid-BSelLXEi.js';
 import { a as formatBookingNumber, f as formatAmount, c as formatNumber, b as formatCount, d as formatPercent } from './number-B8waOzTO.js';
 import { L as LocaleController } from './locale.controller-f2aHNeZI.js';
 import { c as isRtlDirection } from './direction-CcpbVppy.js';
-import { _ as _formatTime } from './functions-DoT_Kks1.js';
+import { _ as _formatTime } from './functions-CMrhYxmZ.js';
 import { f as formatDate } from './ir-date-XXNYhmSL.js';
 import { H as HouseKeepingService } from './index-DIZvZa0L.js';
-import { P as PropertyService, E as ExposedRectifierParamsSchema } from './index-CFFPT02r.js';
+import { P as PropertyService, E as ExposedRectifierParamsSchema } from './index-BELoi4Jc.js';
 import { l as libExports } from './index-DeW5X45W.js';
 import { i as isRequestPending } from './ir-interceptor.store-DjDNm9TC.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
-import { U as UnassignedUnitsService } from './index-BplZ1ibu.js';
-import { b as groupIntoCategories } from './utils-DNv26TFS.js';
+import { U as UnassignedUnitsService } from './index-BvwV9mMH.js';
+import { b as groupIntoCategories } from './utils-Df-rmWy-.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './IBooking-CTtD1rpE.js';
@@ -2397,7 +2397,7 @@ const IglCalFooter = class {
         this.optionEvent.emit({ key, data });
     }
     render() {
-        return (h(Host, { key: '7dcd668461968eadb66ee8a7e6967d6605573faf', class: "footerContainer" }, h("div", { key: '14e1e4f7944705f33f96f21aa42be22d14b15270', class: "footerCell bottomLeftCell align-items-center preventPageScroll", style: { paddingInlineStart: '10px' } }, h("button", { key: 'ace9a8fdb6cbf718855e3509034221a881fb5f1b', class: "m-0 p-0 btn btn-sm  legendBtn d-flex align-items-center", style: { gap: '0.25rem' }, onClick: () => this.handleOptionEvent('showLegend') }, this.isLegendOpen ? (h("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 640 640", height: 16, width: 16 }, h("path", { fill: "currentColor", d: "M105.4 297.4C92.9 309.9 92.9 330.2 105.4 342.7L265.4 502.7C277.9 515.2 298.2 515.2 310.7 502.7C323.2 490.2 323.2 469.9 310.7 457.4L173.3 320L310.6 182.6C323.1 170.1 323.1 149.8 310.6 137.3C298.1 124.8 277.8 124.8 265.3 137.3L105.3 297.3zM457.4 137.4L297.4 297.4C284.9 309.9 284.9 330.2 297.4 342.7L457.4 502.7C469.9 515.2 490.2 515.2 502.7 502.7C515.2 490.2 515.2 469.9 502.7 457.4L365.3 320L502.6 182.6C515.1 170.1 515.1 149.8 502.6 137.3C490.1 124.8 469.8 124.8 457.3 137.3z" }))) : (h("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 640 640", height: 16, width: 16 }, h("path", { fill: "currentColor", d: "M535.1 342.6C547.6 330.1 547.6 309.8 535.1 297.3L375.1 137.3C362.6 124.8 342.3 124.8 329.8 137.3C317.3 149.8 317.3 170.1 329.8 182.6L467.2 320L329.9 457.4C317.4 469.9 317.4 490.2 329.9 502.7C342.4 515.2 362.7 515.2 375.2 502.7L535.2 342.7zM183.1 502.6L343.1 342.6C355.6 330.1 355.6 309.8 343.1 297.3L183.1 137.3C170.6 124.8 150.3 124.8 137.8 137.3C125.3 149.8 125.3 170.1 137.8 182.6L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7z" }))), h("span", { key: 'bea72e9ad7ed73511ef238b11de36232b87c448b' }, t('Lcz_Legend')), h("span", { key: 'e7605a0623f14f2d6082dbc042e902d126012549' }, "v1.76"))), this.calendarData.days.map(dayInfo => (h("div", { class: "footerCell align-items-center" }, h("div", { class: {
+        return (h(Host, { key: '7dcd668461968eadb66ee8a7e6967d6605573faf', class: "footerContainer" }, h("div", { key: '14e1e4f7944705f33f96f21aa42be22d14b15270', class: "footerCell bottomLeftCell align-items-center preventPageScroll", style: { paddingInlineStart: '10px' } }, h("button", { key: 'ace9a8fdb6cbf718855e3509034221a881fb5f1b', class: "m-0 p-0 btn btn-sm  legendBtn d-flex align-items-center", style: { gap: '0.25rem' }, onClick: () => this.handleOptionEvent('showLegend') }, this.isLegendOpen ? (h("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 640 640", height: 16, width: 16 }, h("path", { fill: "currentColor", d: "M105.4 297.4C92.9 309.9 92.9 330.2 105.4 342.7L265.4 502.7C277.9 515.2 298.2 515.2 310.7 502.7C323.2 490.2 323.2 469.9 310.7 457.4L173.3 320L310.6 182.6C323.1 170.1 323.1 149.8 310.6 137.3C298.1 124.8 277.8 124.8 265.3 137.3L105.3 297.3zM457.4 137.4L297.4 297.4C284.9 309.9 284.9 330.2 297.4 342.7L457.4 502.7C469.9 515.2 490.2 515.2 502.7 502.7C515.2 490.2 515.2 469.9 502.7 457.4L365.3 320L502.6 182.6C515.1 170.1 515.1 149.8 502.6 137.3C490.1 124.8 469.8 124.8 457.3 137.3z" }))) : (h("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 640 640", height: 16, width: 16 }, h("path", { fill: "currentColor", d: "M535.1 342.6C547.6 330.1 547.6 309.8 535.1 297.3L375.1 137.3C362.6 124.8 342.3 124.8 329.8 137.3C317.3 149.8 317.3 170.1 329.8 182.6L467.2 320L329.9 457.4C317.4 469.9 317.4 490.2 329.9 502.7C342.4 515.2 362.7 515.2 375.2 502.7L535.2 342.7zM183.1 502.6L343.1 342.6C355.6 330.1 355.6 309.8 343.1 297.3L183.1 137.3C170.6 124.8 150.3 124.8 137.8 137.3C125.3 149.8 125.3 170.1 137.8 182.6L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7z" }))), h("span", { key: 'bea72e9ad7ed73511ef238b11de36232b87c448b' }, t('Lcz_Legend')), h("span", { key: 'e7605a0623f14f2d6082dbc042e902d126012549' }, "v1.77"))), this.calendarData.days.map(dayInfo => (h("div", { class: "footerCell align-items-center" }, h("div", { class: {
                 'dayTitle full-height align-items-center': true,
                 'weekend': isWeekend(dayInfo.value),
                 'currentDay': dayInfo.value === this._today || this.highlightedDate === dayInfo.value,

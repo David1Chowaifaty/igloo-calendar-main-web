@@ -281,7 +281,7 @@ const PRIVILEGE_USERS_SET = new Set(['1', '4']); // 4 = MPO, 1 = Super Admin
  */
 export const isPrivilegedUser = (userTypeCode) => {
     // User type codes that have global or elevated access
-    return PRIVILEGE_USERS_SET.has(userTypeCode.toString());
+    return PRIVILEGE_USERS_SET.has(userTypeCode?.toString());
 };
 export const extras = [
     {

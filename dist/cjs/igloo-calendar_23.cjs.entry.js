@@ -2,189 +2,54 @@
 
 var index = require('./index-IDeZZwEK.js');
 var room_service = require('./room.service-Ddp5Izem.js');
-var booking_store = require('./booking.store-BFvOKvyF.js');
+var booking_store = require('./booking.store-BI5WMavg.js');
 var index$1 = require('./index-Cax__db3.js');
-var utils = require('./utils-rlC-4-Fr.js');
+var utils = require('./utils-DqjhN8E4.js');
 var t = require('./t-Bzpk4HGQ.js');
 var calendarDates = require('./calendar-dates-BxDGM1ix.js');
 var realtime_service = require('./realtime.service-DI4fhdsC.js');
-var events_service = require('./events.service-Cv275Y1I.js');
+var events_service = require('./events.service-BIdGhZSZ.js');
 var moment = require('./moment-CdViwxPQ.js');
-var index$3 = require('./index-C5HeRxOT.js');
-var booking = require('./booking-Bx4G4VPH.js');
+var index$3 = require('./index-zLHWFwMu.js');
+var booking = require('./booking-LwKwgT1o.js');
 var localeScope = require('./locale-scope-Cch-vf1R.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
 var calendarGrid = require('./calendar-grid-DAmH4dWB.js');
 var ApiClient = require('./ApiClient-BcwoTbU8.js');
-var v4 = require('./v4-_2BfiRUa.js');
+var svcCategory_utils = require('./svc-category.utils-C2NIE__s.js');
 var index$4 = require('./index-BP8L-27U.js');
-var index$2 = require('./index-CUu35Xcs.js');
+var index$2 = require('./index-DVWpLO0C.js');
 var locale_controller = require('./locale.controller-B7kOTUre.js');
 var languageSync = require('./language-sync-D7YjR-Sz.js');
 var direction = require('./direction-CuBM8Z-h.js');
 var agents_service = require('./agents.service-B1f3P6RS.js');
 var utils$1 = require('./utils-CUpSolTL.js');
-var arrivals_store = require('./arrivals.store-BywczX0W.js');
+var arrivals_store = require('./arrivals.store-C1zjG7q1.js');
 var axios = require('./axios-EresIryl.js');
-var index$5 = require('./index-BH6ydTne.js');
+var index$5 = require('./index-BoeJCqxq.js');
 var channel_service = require('./channel.service-CDtqKrpG.js');
-var dashboard_data = require('./dashboard.data-ZUU5FTJe.js');
-var departures_store = require('./departures.store-Bzef7qtG.js');
-var number = require('./number-xBpNWk3H.js');
-var index$6 = require('./index-Dssn3hdS.js');
-var svcCategory_utils = require('./svc-category.utils-_G_zB7Za.js');
+var system_service = require('./system.service-DV3cNEQi.js');
+var v4 = require('./v4-_2BfiRUa.js');
+var departures_store = require('./departures.store-Vz3EDLsi.js');
 var enums = require('./enums-DY210yp9.js');
-var index$7 = require('./index-CLqkDPTC.js');
+var index$6 = require('./index-CLqkDPTC.js');
 var hkTasks_store = require('./hk-tasks.store-D2zoiWNo.js');
 var irDate = require('./ir-date-CbkOKs2C.js');
+var number = require('./number-xBpNWk3H.js');
 var paymentOption_store = require('./payment-option.store-CHv49nRu.js');
-var index$8 = require('./index-CrDBmUNa.js');
+var index$7 = require('./index-CrDBmUNa.js');
 var uninvoiced_bookings_store = require('./uninvoiced_bookings.store-Cy0-clAI.js');
-var user_service = require('./user.service-DKyakqqr.js');
+var user_service = require('./user.service-C8CA4quz.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./commonSchemas-C9ysfI69.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./functions-BlWebdX_.js');
+require('./functions-B7aS3dLZ.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./room-movement-time-CCE_KSaI.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./types-CbdqFdEP.js');
-
-class BatchingQueue {
-    queue = [];
-    isProcessing = false;
-    flushTimer = null;
-    options;
-    processor;
-    constructor(processor, options) {
-        this.processor = processor;
-        this.options = {
-            maxQueueSize: 10000,
-            onError: error => console.error('Queue processing error:', error),
-            onBatchProcessed: () => { },
-            ...options,
-        };
-    }
-    /**
-     * Add a single item to the queue
-     */
-    offer(data) {
-        if (this.queue.length >= this.options.maxQueueSize) {
-            return false; // Queue is full
-        }
-        const item = {
-            data,
-            timestamp: Date.now(),
-            id: this.generateId(),
-        };
-        this.queue.push(item);
-        this.scheduleFlush();
-        return true;
-    }
-    /**
-     * Add multiple items to the queue
-     */
-    offerAll(items) {
-        let added = 0;
-        for (const item of items) {
-            if (this.offer(item)) {
-                added++;
-            }
-            else {
-                break; // Queue is full
-            }
-        }
-        return added;
-    }
-    /**
-     * Get current queue size
-     */
-    size() {
-        return this.queue.length;
-    }
-    /**
-     * Check if queue is empty
-     */
-    isEmpty() {
-        return this.queue.length === 0;
-    }
-    /**
-     * Force flush the current queue
-     */
-    async flush() {
-        if (this.flushTimer) {
-            clearTimeout(this.flushTimer);
-            this.flushTimer = null;
-        }
-        await this.processBatch();
-    }
-    /**
-     * Clear all items from the queue
-     */
-    clear() {
-        this.queue = [];
-        if (this.flushTimer) {
-            clearTimeout(this.flushTimer);
-            this.flushTimer = null;
-        }
-    }
-    /**
-     * Shutdown the queue and process remaining items
-     */
-    async shutdown() {
-        await this.flush();
-    }
-    scheduleFlush() {
-        // If we've reached batch size, process immediately
-        if (this.queue.length >= this.options.batchSize) {
-            this.processBatch();
-            return;
-        }
-        // If no timer is set, schedule one
-        if (!this.flushTimer) {
-            this.flushTimer = setTimeout(() => {
-                this.processBatch();
-            }, this.options.flushInterval);
-        }
-    }
-    async processBatch() {
-        if (this.isProcessing || this.queue.length === 0) {
-            return;
-        }
-        this.isProcessing = true;
-        try {
-            // Extract batch to process
-            const batchSize = Math.min(this.options.batchSize, this.queue.length);
-            const batch = this.queue.splice(0, batchSize);
-            const data = batch.map(item => item.data);
-            const startTime = Date.now();
-            // Process the batch
-            await this.processor(data);
-            const processingTime = Date.now() - startTime;
-            this.options.onBatchProcessed(batchSize, processingTime);
-            // Clear the timer since we've processed
-            if (this.flushTimer) {
-                clearTimeout(this.flushTimer);
-                this.flushTimer = null;
-            }
-            // If there are more items, schedule next batch
-            if (this.queue.length > 0) {
-                this.scheduleFlush();
-            }
-        }
-        catch (error) {
-            this.options.onError(error);
-        }
-        finally {
-            this.isProcessing = false;
-        }
-    }
-    generateId() {
-        return v4.v4();
-    }
-}
 
 const iglooCalendarCss = () => `.sc-igloo-calendar-h{display:block;position:relative;background:var(--wa-color-surface-default, white);height:100%;text-align:center}.igl-calendar.sc-igloo-calendar{display:grid;grid-template-columns:1fr;height:100%}.calendarScrollContainer.sc-igloo-calendar{width:100%;height:100%;overflow:auto;position:relative;white-space:nowrap}.showToBeAssigned.sc-igloo-calendar,.showLegend.sc-igloo-calendar,.showDayUseBookings.sc-igloo-calendar{grid-template-columns:350px 1fr}.showLegend.sc-igloo-calendar{grid-template-columns:auto 1fr}#calendarContainer.sc-igloo-calendar{position:absolute}.legendContainer.sc-igloo-calendar,.tobeAssignedContainer.sc-igloo-calendar,.dayUseBookingsContainer.sc-igloo-calendar{display:none;height:100%;overflow-y:auto;padding-inline-start:0.5em !important;padding-inline-end:0.5em !important}.tobeAssignedContainer.sc-igloo-calendar,.legendContainer.sc-igloo-calendar,.dayUseBookingsContainer.sc-igloo-calendar{padding-inline-start:0em !important;padding-inline-end:0em !important}.showToBeAssigned.sc-igloo-calendar .tobeAssignedContainer.sc-igloo-calendar{display:block}.showLegend.sc-igloo-calendar .legendContainer.sc-igloo-calendar{display:block}.showDayUseBookings.sc-igloo-calendar .dayUseBookingsContainer.sc-igloo-calendar{display:block}.tobeBooked.sc-igloo-calendar{padding-top:8px;padding-bottom:8px;text-align:start}`;
 
@@ -318,13 +183,13 @@ const IglooCalendar = class {
     unsubscribeRealtime = null;
     ApiClient = new ApiClient.ApiClient();
     calendarModalEl;
-    salesQueue = new BatchingQueue(this.processSalesBatch.bind(this), {
+    salesQueue = new svcCategory_utils.BatchingQueue(this.processSalesBatch.bind(this), {
         batchSize: 50,
         flushInterval: 1000,
         maxQueueSize: 5000,
         onError: e => console.error('Batch Sales Update Error:', e),
     });
-    availabilityQueue = new BatchingQueue(this.processAvailabilityBatch.bind(this), {
+    availabilityQueue = new svcCategory_utils.BatchingQueue(this.processAvailabilityBatch.bind(this), {
         batchSize: 50,
         flushInterval: 1000,
         maxQueueSize: 5000,
@@ -2813,6 +2678,202 @@ const IrChannel = class {
 };
 IrChannel.style = irChannelCss();
 
+const irCityLedgerCss = () => `.sc-ir-city-ledger-h{display:block;height:100%}.city-ledger__agents-autocomplete.sc-ir-city-ledger{width:100%}@media (min-width: 768px){.city-ledger__agents-autocomplete.sc-ir-city-ledger{max-width:400px}}.city-ledger__content.sc-ir-city-ledger{display:flex;flex-direction:column;gap:var(--wa-space-m, 1rem)}.city-ledger__no-agent.sc-ir-city-ledger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.625rem;padding:5rem 2rem;height:100%;text-align:center;color:var(--wa-color-text-quiet, #6b7280)}.city-ledger__no-agent-icon-container.sc-ir-city-ledger{display:flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;border-radius:0.875rem;background:var(--wa-color-brand-fill-quiet, #eff6ff);color:var(--wa-color-brand-fill-loud, #2563eb);font-size:1.5rem;margin-bottom:0.5rem}.city-ledger__no-agent-title.sc-ir-city-ledger{margin:0;font-size:1rem;font-weight:600;color:var(--wa-color-text-normal, #111827)}.city-ledger__no-agent-sub.sc-ir-city-ledger{margin:0;font-size:0.875rem;max-width:400px;line-height:1.6}.statement-tab-panel.sc-ir-city-ledger{min-height:400px}.statement__empty-state.sc-ir-city-ledger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;padding:4rem 2rem;color:var(--wa-color-text-quiet, #6b7280);text-align:center}.statement__empty-title.sc-ir-city-ledger{margin:0;font-size:1rem;font-weight:600;color:var(--wa-color-text-normal, #111827)}.statement__empty-subtitle.sc-ir-city-ledger{margin:0;font-size:0.875rem;max-width:360px}.statement__content.sc-ir-city-ledger{display:flex;flex-direction:column;gap:1.25rem}.statement__controls.sc-ir-city-ledger{display:flex;align-items:flex-end;flex-wrap:wrap;gap:1rem}.statement__period-group.sc-ir-city-ledger{display:flex;flex-direction:column;gap:0.375rem}.statement__label.sc-ir-city-ledger{font-size:0.8125rem;font-weight:500;color:var(--wa-color-text-quiet, #6b7280)}.statement__dates.sc-ir-city-ledger{display:flex;align-items:center;gap:0.5rem}.statement__date-picker.sc-ir-city-ledger{width:160px}.statement__dates-sep.sc-ir-city-ledger{color:var(--wa-color-text-quiet, #9ca3af);font-weight:500}.statement__action-bar.sc-ir-city-ledger{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;padding:0.75rem 1rem;background:var(--wa-color-brand-fill-quiet, #eff6ff);border:1px solid var(--wa-color-brand-border-quiet, #bfdbfe);border-radius:0.625rem 0.625rem 0 0;font-size:0.875rem}.statement__action-bar-label.sc-ir-city-ledger{display:flex;align-items:center;font-weight:500;color:var(--wa-color-brand-on-quiet)}.statement__action-bar-buttons.sc-ir-city-ledger{display:flex;gap:0.5rem;flex-wrap:wrap}.statement__preview-wrapper.sc-ir-city-ledger{display:flex;flex-direction:column}.statement-doc.sc-ir-city-ledger{background:#fff;border:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);border-top:0;border-radius:0 0 0.75rem 0.75rem;padding:2rem;display:flex;flex-direction:column;gap:1.5rem;box-shadow:0 1px 3px 0 rgb(0 0 0 / 0.04)}.statement-doc__header.sc-ir-city-ledger{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem}.statement-doc__hotel.sc-ir-city-ledger{display:flex;align-items:center;gap:0.875rem}.statement-doc__hotel-logo.sc-ir-city-ledger{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;background:var(--wa-color-neutral-fill-quiet, #f3f4f6);border-radius:0.5rem;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__title.sc-ir-city-ledger{margin:0;font-size:1.375rem;font-weight:700;color:var(--wa-color-text-normal, #111827)}.statement-doc__subtitle.sc-ir-city-ledger{margin:0;font-size:0.8125rem;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__meta.sc-ir-city-ledger{display:flex;flex-direction:column;gap:0.25rem;text-align:end}.statement-doc__meta-row.sc-ir-city-ledger{display:flex;justify-content:flex-end;gap:0.5rem;font-size:0.8125rem}.statement-doc__meta-label.sc-ir-city-ledger{color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__meta-value.sc-ir-city-ledger{font-weight:500;color:var(--wa-color-text-normal, #111827)}.statement-doc__statement-number.sc-ir-city-ledger{font-family:ui-monospace, 'Cascadia Code', monospace;font-size:0.8125rem}.statement-doc__divider.sc-ir-city-ledger{border:0;border-top:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);margin:0}.statement-doc__parties.sc-ir-city-ledger{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.statement-doc__party-label.sc-ir-city-ledger{margin:0 0 0.375rem;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__party-name.sc-ir-city-ledger{margin:0;font-size:1rem;font-weight:600;color:var(--wa-color-text-normal, #111827)}.statement-doc__party-detail.sc-ir-city-ledger{margin:0.125rem 0 0;font-size:0.8125rem;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__summary.sc-ir-city-ledger{display:grid;grid-template-columns:repeat(2, 1fr);gap:0.75rem}@media (min-width: 768px){.statement-doc__summary.sc-ir-city-ledger{grid-template-columns:repeat(4, 1fr)}}.statement-doc__summary-card.sc-ir-city-ledger{padding:1rem;border-radius:0.5rem;border:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);display:flex;flex-direction:column;gap:0.25rem}.statement-doc__summary-card--opening.sc-ir-city-ledger{border-color:var(--wa-color-neutral-border-quiet, #e5e7eb)}.statement-doc__summary-card--charges.sc-ir-city-ledger{border-color:#fecaca;background:#fef2f2}.statement-doc__summary-card--payments.sc-ir-city-ledger{border-color:#bbf7d0;background:#f0fdf4}.statement-doc__summary-card--due.sc-ir-city-ledger{border-color:var(--wa-color-brand-border-quiet, #bfdbfe);background:var(--wa-color-brand-fill-quiet, #eff6ff)}.statement-doc__summary-card-label.sc-ir-city-ledger{font-size:0.75rem;font-weight:500;color:var(--wa-color-text-quiet, #6b7280);text-transform:uppercase;letter-spacing:0.03em}.statement-doc__summary-card-value.sc-ir-city-ledger{font-size:1.125rem;font-weight:700;color:var(--wa-color-text-normal, #111827);font-variant-numeric:tabular-nums}.statement-doc__balance-due.sc-ir-city-ledger{color:var(--wa-color-brand-fill-loud, #2563eb)}.statement-doc__table-wrapper.sc-ir-city-ledger{overflow-x:auto;border:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);border-radius:0.5rem}.statement-doc__table.sc-ir-city-ledger{width:100%;border-collapse:collapse;font-size:0.875rem}.statement-doc__table.sc-ir-city-ledger thead.sc-ir-city-ledger th.sc-ir-city-ledger{padding:0.625rem 0.875rem;background:var(--wa-color-neutral-fill-quiet, #f9fafb);font-weight:600;font-size:0.8125rem;color:var(--wa-color-text-quiet, #6b7280);text-align:start;border-bottom:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);white-space:nowrap}.statement-doc__table.sc-ir-city-ledger tbody.sc-ir-city-ledger td.sc-ir-city-ledger{padding:0.625rem 0.875rem;border-bottom:1px solid var(--wa-color-neutral-border-quiet, #f3f4f6);color:var(--wa-color-text-normal, #111827)}.statement-doc__table.sc-ir-city-ledger tfoot.sc-ir-city-ledger td.sc-ir-city-ledger{padding:0.75rem 0.875rem;background:var(--wa-color-neutral-fill-quiet, #f9fafb);border-top:2px solid var(--wa-color-neutral-border-quiet, #e5e7eb);font-weight:700}.statement-doc__col--right.sc-ir-city-ledger{text-align:end}.statement-doc__opening-row.sc-ir-city-ledger td.sc-ir-city-ledger{font-weight:500;background:var(--wa-color-neutral-fill-quiet, #fafafa);color:var(--wa-color-text-quiet, #6b7280);font-size:0.8125rem}.statement-doc__totals-row.sc-ir-city-ledger td.sc-ir-city-ledger{font-weight:700}.statement-doc__table-note.sc-ir-city-ledger{text-align:center;color:var(--wa-color-text-quiet, #9ca3af);font-size:0.8125rem;padding:1.5rem !important}.statement-doc__footer.sc-ir-city-ledger{background:var(--wa-color-neutral-fill-quiet, #f9fafb);border:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);border-radius:0.5rem;padding:0.875rem 1rem}.statement-doc__payment-notice.sc-ir-city-ledger{display:flex;align-items:flex-start;gap:0.5rem;font-size:0.8125rem;color:var(--wa-color-text-quiet, #6b7280)}.statement-doc__payment-notice.sc-ir-city-ledger p.sc-ir-city-ledger{margin:0;line-height:1.5}`;
+
+const IrCityLedger = class {
+    constructor(hostRef) {
+        index.registerInstance(this, hostRef);
+    }
+    get el() { return index.getElement(this); }
+    ticket;
+    p;
+    baseurl;
+    language = 'en';
+    propertyid;
+    agentId = null;
+    resolvedPropertyId = null;
+    currentTab = 'folio';
+    isLoading = true;
+    agents = [];
+    selectedAgent = null;
+    taxOptions = [];
+    svcCategories = [];
+    // Statement tab state
+    statementFrom = null;
+    statementTo = null;
+    showStatementPreview = false;
+    folioSummary = null;
+    agentSearch = '';
+    fiscalFilters = { fromDate: undefined, toDate: undefined, docNumber: '', taxableOnly: false, type: 'all', proformaOnly: false };
+    stmtFilters = { fromDate: null, toDate: null };
+    apiClientService = new ApiClient.ApiClient();
+    agentsService = new agents_service.AgentsService();
+    propertyService = new index$2.PropertyService();
+    setupService = new index$1.SetupService();
+    systemService = new system_service.SystemService();
+    toolbarRef;
+    createInvoiceDialogRef;
+    currencies = [];
+    get filteredAgents() {
+        const q = this.agentSearch.trim().toLowerCase();
+        if (!q)
+            return this.agents;
+        return this.agents.filter(a => a.name.toLowerCase().includes(q));
+    }
+    /** Re-runs init when the language changes so server-localized data follows. */
+    languageSync = new languageSync.LanguageSync(locale_controller.SCREEN_TABLES.cityLedger, () => this.init());
+    componentWillLoad() {
+        const agentId = this.getAgentIdFromSearchParams();
+        if (agentId && !this.agentId) {
+            this.agentId = agentId;
+        }
+        if (this.ticket) {
+            if (this.baseurl) {
+                this.apiClientService.setBaseUrl(this.baseurl);
+            }
+            this.apiClientService.setApiClient(this.ticket);
+            this.init();
+        }
+    }
+    componentDidLoad() {
+        this.languageSync.connect();
+    }
+    disconnectedCallback() {
+        this.languageSync.disconnect();
+    }
+    languageChanged(next, previous) {
+        this.languageSync.propChanged(next, previous);
+    }
+    handleTicketChange(newValue, oldValue) {
+        if (newValue === oldValue)
+            return;
+        if (this.baseurl)
+            this.apiClientService.setBaseUrl(this.baseurl);
+        this.apiClientService.setApiClient(this.ticket);
+        this.init();
+    }
+    handlePropertyIdChange(newValue, oldValue) {
+        if (newValue === oldValue)
+            return;
+        if (this.ticket)
+            this.init();
+    }
+    handleAgentIdChange(newId, oldId) {
+        if (newId === oldId || this.isLoading)
+            return;
+        this.applyAgentIdProp();
+    }
+    getAgentIdFromSearchParams() {
+        const agentId = new URLSearchParams(window.location.search).get('agentId');
+        return agentId ? Number(agentId) : null;
+    }
+    applyAgentIdProp() {
+        if (this.agentId == null)
+            return;
+        const agent = this.agents.find(a => a.id === this.agentId);
+        if (!agent)
+            return;
+        this.selectedAgent = agent;
+        this.showStatementPreview = false;
+        this.folioSummary = null;
+        requestAnimationFrame(() => {
+            const autocomplete = this.el.querySelector('ir-autocomplete');
+            if (autocomplete)
+                autocomplete.value = agent.name;
+        });
+    }
+    async init() {
+        try {
+            this.isLoading = true;
+            // Started first: it seeds `LocaleController.language` from the host prop synchronously,
+            // so the requests below are built with the right language on first mount.
+            const localeReady = locale_controller.LocaleController.load({ language: this.language, tables: locale_controller.SCREEN_TABLES.cityLedger });
+            // If a property name was supplied but no numeric id, resolve the id first.
+            let propertyId = this.propertyid;
+            if (!propertyId && this.p) {
+                await this.propertyService.getExposedProperty({ id: null, language: locale_controller.LocaleController.language, aname: this.p });
+                propertyId = calendarData.calendar_data.id;
+            }
+            this.resolvedPropertyId = propertyId;
+            const resolvedByName = !this.propertyid && !!this.p;
+            const [, setupEntries, agents, currencies] = await Promise.all([
+                resolvedByName ? Promise.resolve() : this.propertyService.getExposedProperty({ id: propertyId, language: locale_controller.LocaleController.language }),
+                this.setupService.getSetupEntriesByTableNameMulti(['_SVC_CATEGORY']),
+                this.agentsService.getExposedAgents({ property_id: propertyId }),
+                this.systemService.getExposedCurrencies(),
+                localeReady,
+            ]);
+            this.currencies = currencies;
+            this.agents = agents ?? [];
+            this.applyAgentIdProp();
+            const { svc_category } = utils$1.groupEntryTablesResult(setupEntries);
+            this.svcCategories = svc_category ?? [];
+        }
+        catch (error) {
+            console.error('Failed to initialize city ledger', error);
+        }
+        finally {
+            this.isLoading = false;
+        }
+    }
+    get serviceCategoryOptions() {
+        return this.svcCategories.map(entry => ({ id: entry.CODE_NAME, label: utils$1.getSetupEntryLabel(entry) }));
+    }
+    render() {
+        if (this.isLoading) {
+            return index.h("ir-loading-screen", null);
+        }
+        return (index.h(index.Host, null, index.h("ir-page", { label: t.t('Lcz_CityLedgerPageLabel', { fallback: 'City Ledger' }), description: this.selectedAgent?.name }, index.h("i", { slot: "page-description", style: { marginInlineStart: '0.5rem' } }, this.selectedAgent?.code), index.h("ir-autocomplete", { slot: "page-header",
+            // size="m"
+            placeholder: t.t('Lcz_SelectAgentPlaceholder', { fallback: 'Select agent' }), class: "city-ledger__agents-autocomplete", "onText-change": (e) => {
+                this.agentSearch = e.detail ?? '';
+            }, "onCombobox-change": (e) => {
+                this.agentSearch = '';
+                const value = e.detail;
+                if (!value) {
+                    // Cleared — keep the previously selected agent and don't fetch anything.
+                    requestAnimationFrame(() => {
+                        const autocomplete = this.el.querySelector('ir-autocomplete');
+                        if (autocomplete && this.selectedAgent)
+                            autocomplete.value = this.selectedAgent.name;
+                    });
+                    return;
+                }
+                const newAgent = this.agents?.find(agent => agent.id === Number(value));
+                if (newAgent?.id === this.selectedAgent?.id)
+                    return;
+                this.selectedAgent = newAgent ?? null;
+                this.showStatementPreview = false;
+                this.folioSummary = null;
+                // Update URL search param
+                if (this.selectedAgent) {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set('agentId', this.selectedAgent.id.toString());
+                    window.history.replaceState({}, '', url);
+                }
+            } }, this.filteredAgents.map(agent => (index.h("ir-autocomplete-option", { key: agent.id, label: agent.name, value: String(agent.id) }, agent.name)))), !this.selectedAgent ? (index.h("ir-empty-state", { message: t.t('Lcz_SelectAgentToGetStarted', { fallback: 'Select an agent to get started' }), class: "city-ledger__no-agent" }, index.h("div", { slot: "icon", class: 'city-ledger__no-agent-icon-container' }, index.h("wa-icon", { name: "building", class: "city-ledger__no-agent-icon" })), index.h("p", { class: "city-ledger__no-agent-sub" }, t.t('Lcz_SelectAgentSubtext', { fallback: 'Choose an agent from the selector above to view their city ledger folio, fiscal documents, and statements.' })))) : (index.h("div", { class: "city-ledger__content" }, index.h("ir-city-ledger-toolbar", { ref: el => (this.toolbarRef = el), agentId: this.selectedAgent?.id, onCreateInvoice: () => this.createInvoiceDialogRef.openModal() }), index.h("wa-tab-group", { activation: "manual", "onwa-tab-show": e => {
+                this.currentTab = e.detail.name.toString();
+            }, active: this.currentTab }, index.h("wa-tab", { panel: 'folio' }, t.t('Lcz_Folio', { fallback: 'Folio' })), index.h("wa-tab", { panel: 'fiscal-documents' }, t.t('Lcz_FiscalDocuments', { fallback: 'Fiscal Documents' })), index.h("wa-tab", { panel: 'create-statement' }, t.t('Lcz_CreateStatement', { fallback: 'Create Statement' })), index.h("wa-tab-panel", { name: "folio" }, index.h("ir-city-ledger-folio", { agent: this.selectedAgent, propertyId: this.resolvedPropertyId, ticket: this.ticket, language: this.language, serviceCategoryOptions: this.serviceCategoryOptions, currencies: this.currencies, onFolioSummaryUpdate: e => (this.folioSummary = e.detail), onFolioEntriesChanged: () => this.toolbarRef?.refresh() })), index.h("wa-tab-panel", { name: "fiscal-documents" }, index.h("ir-city-ledger-fiscal-documents", { agentId: this.selectedAgent?.id, currencySymbol: calendarData.calendar_data.property?.currency?.symbol, currencies: this.currencies, ticket: this.ticket, propertyId: this.resolvedPropertyId, initialFilters: this.fiscalFilters, onClFiscalFiltersChange: e => (this.fiscalFilters = e.detail) })), index.h("wa-tab-panel", { name: "create-statement", class: "statement-tab-panel" }, index.h("ir-city-ledger-statements", { agentId: this.selectedAgent?.id, agentName: this.selectedAgent?.name ?? '', currencySymbol: calendarData.calendar_data.property?.currency?.symbol, currencies: this.currencies, ticket: this.ticket, propertyId: this.resolvedPropertyId, initialFilters: this.stmtFilters, onClStmtFiltersChange: e => (this.stmtFilters = e.detail) })))))), index.h("ir-cl-invoice-dialog", { ref: el => (this.createInvoiceDialogRef = el), agentId: this.selectedAgent?.id, onInvoiceIssued: async () => {
+                await this.toolbarRef?.refresh();
+            } }), index.h("ir-cl-fiscal-document-preview", { ticket: this.ticket, propertyId: calendarData.calendar_data?.property?.id, onDocumentConverted: () => this.toolbarRef?.refresh() })));
+    }
+    static get watchers() { return {
+        "language": [{
+                "languageChanged": 0
+            }],
+        "ticket": [{
+                "handleTicketChange": 0
+            }],
+        "propertyid": [{
+                "handlePropertyIdChange": 0
+            }],
+        "agentId": [{
+                "handleAgentIdChange": 0
+            }]
+    }; }
+};
+IrCityLedger.style = irCityLedgerCss();
+
 const irDailyRevenueCss = () => `.sc-ir-daily-revenue-h{display:block}.revenue-content-row.sc-ir-daily-revenue{display:flex;flex-direction:column;gap:1rem}.revenue-table-card.sc-ir-daily-revenue{flex:1 1 0%}@media (min-width: 992px){.revenue-content-row.sc-ir-daily-revenue{flex-direction:row}}`;
 
 const IrDailyRevenue = class {
@@ -3045,720 +3106,6 @@ const IrDailyRevenue = class {
     }; }
 };
 IrDailyRevenue.style = irDailyRevenueCss();
-
-/*
- * Placeholders for the dashboard parts that load after first paint. They render inside
- * ir-dashboard's scope, so their styles live in `ir-dashboard.css`.
- */
-/** Stand-in for a summary card's count. */
-const CountSkeleton = () => index.h("wa-skeleton", { effect: "pulse", class: "dashboard-skeleton dashboard-skeleton--count", "aria-hidden": "true" });
-/** Mirrors the booking tables' shared columns: Booking#, Booked by / Guest, Unit, Dates, Balance. */
-const COLUMN_SHAPES = ['stacked', 'stacked', 'text', 'stacked', 'pill'];
-/** Bar widths (%) cycled across cells so the rows read as text, not as a grid of identical blocks. */
-const WIDTHS = [72, 54, 88, 63, 80, 47, 69, 92, 58];
-const width = (row, column, line = 0) => `${WIDTHS[(row * 3 + column * 2 + line) % WIDTHS.length]}%`;
-const Cell = ({ shape, row, column }) => {
-    switch (shape) {
-        case 'stacked':
-            return (index.h("div", { class: "dashboard-table-skeleton__cell" }, index.h("wa-skeleton", { effect: "pulse", class: "dashboard-skeleton", style: { inlineSize: width(row, column) } }), index.h("wa-skeleton", { effect: "pulse", class: "dashboard-skeleton dashboard-skeleton--meta", style: { inlineSize: width(row, column, 1) } })));
-        case 'pill':
-            return (index.h("div", { class: "dashboard-table-skeleton__cell dashboard-table-skeleton__cell--center" }, index.h("wa-skeleton", { effect: "pulse", class: "dashboard-skeleton dashboard-skeleton--pill" })));
-        case 'action':
-            return (index.h("div", { class: "dashboard-table-skeleton__cell dashboard-table-skeleton__cell--end" }, index.h("wa-skeleton", { effect: "pulse", class: "dashboard-skeleton dashboard-skeleton--action" })));
-        default:
-            return (index.h("div", { class: "dashboard-table-skeleton__cell" }, index.h("wa-skeleton", { effect: "pulse", class: "dashboard-skeleton", style: { inlineSize: width(row, column) } })));
-    }
-};
-/**
- * Stand-in for a panel's booking table, laid out like the real one: a header row of short labels over
- * rows whose cells match the real columns' shapes. Renders more rows than fit; they fade out towards the bottom instead of ending on a hard edge.
- */
-const TableSkeleton = ({ rows = 16, extraColumn, withoutBalance }) => {
-    const baseShapes = withoutBalance ? COLUMN_SHAPES.slice(0, -1) : COLUMN_SHAPES;
-    const shapes = extraColumn ? [...baseShapes, extraColumn] : baseShapes;
-    return (index.h("div", { class: "dashboard-table-skeleton", "aria-busy": "true", "aria-hidden": "true", "data-extra-column": extraColumn, "data-without-balance": withoutBalance ? '' : undefined }, index.h("div", { class: "dashboard-table-skeleton__head" }, shapes.map(shape => (index.h("div", { class: { 'dashboard-table-skeleton__cell': true, 'dashboard-table-skeleton__cell--center': shape === 'pill' } }, shape !== 'action' && index.h("wa-skeleton", { effect: "pulse", class: "dashboard-skeleton dashboard-skeleton--label" }))))), index.h("div", { class: "dashboard-table-skeleton__body" }, Array.from({ length: rows }, (_, row) => (index.h("div", { class: "dashboard-table-skeleton__row" }, shapes.map((shape, column) => (index.h(Cell, { shape: shape, row: row, column: column })))))))));
-};
-
-const irDashboardCss = () => `.sc-ir-dashboard-h{--ease-out:cubic-bezier(0.23, 1, 0.32, 1);display:block}ir-page.sc-ir-dashboard::part(header),ir-page.sc-ir-dashboard [part~="header"]{display:none}.dashboard-layout.sc-ir-dashboard{display:flex;flex-direction:column;gap:var(--wa-space-l)}.dashboard-aside.sc-ir-dashboard{display:flex;flex-direction:column;gap:var(--wa-space-m)}.dashboard-main.sc-ir-dashboard{display:flex;flex-direction:column;flex:1 1 auto;min-inline-size:0}@media (min-width: 992px){.sc-ir-dashboard-h{--dashboard-table-min-block-size:20rem}ir-page.sc-ir-dashboard{block-size:calc(100dvh - var(--dashboard-reserved-block-size, 0px))}ir-page.sc-ir-dashboard::part(body){flex:1 1 auto;min-block-size:0}.dashboard-layout.sc-ir-dashboard{flex:1 1 auto;flex-direction:row;min-block-size:0}.dashboard-aside.sc-ir-dashboard{flex:0 0 clamp(17rem, 20vw, 23rem);min-block-size:0;overflow-y:auto;scrollbar-width:thin}ir-dashboard-stats.sc-ir-dashboard{flex:1 1 auto}.dashboard-main.sc-ir-dashboard{min-block-size:0}.dashboard-tabs.sc-ir-dashboard{flex:1 1 auto;min-block-size:0}.dashboard-tabs.sc-ir-dashboard::part(base){block-size:100%}.dashboard-tabs.sc-ir-dashboard::part(body),.dashboard-tab-panel[active].sc-ir-dashboard,.dashboard-tab-panel.sc-ir-dashboard::part(base){display:flex;flex:1 1 auto;flex-direction:column;min-block-size:0}.dashboard-tab-panel.sc-ir-dashboard>*.sc-ir-dashboard{flex:1 1 auto;min-block-size:var(--dashboard-table-min-block-size)}}.dashboard-tabs.sc-ir-dashboard{--indicator-color:transparent;--track-color:transparent;--track-width:0}.dashboard-tabs.sc-ir-dashboard::part(tabs),.dashboard-tabs.sc-ir-dashboard [part~="tabs"]{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:var(--wa-space-s);border:0}.dashboard-tab.sc-ir-dashboard:last-of-type:nth-of-type(odd){grid-column:1 / -1}@media (min-width: 768px){.dashboard-tabs.sc-ir-dashboard::part(tabs){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0, 1fr);gap:var(--wa-space-m)}.dashboard-tab.sc-ir-dashboard:last-of-type:nth-of-type(odd){grid-column:auto}}.dashboard-tab.sc-ir-dashboard{--tab-icon-space:calc(2.75rem + var(--wa-space-s));display:block;color:var(--wa-color-text-normal);container-type:inline-size}.dashboard-tab[active].sc-ir-dashboard{border-block-end:0;margin-block-end:0}.dashboard-tab.sc-ir-dashboard::part(base),.dashboard-tab.sc-ir-dashboard [part~="base"]{display:grid;grid-template-columns:minmax(0, 1fr) auto;grid-template-rows:auto auto 1fr;grid-template-areas:'count icon'     'label label'     'notes notes';align-items:start;gap:var(--wa-space-2xs) var(--wa-space-s);block-size:100%;padding:var(--wa-space-m);border:var(--wa-border-width-s) var(--wa-border-style) transparent;border-radius:var(--wa-border-radius-l);background-color:var(--wa-color-surface-default);white-space:normal;transition:border-color 150ms ease,     background-color 150ms ease,     transform 160ms var(--ease-out)}.dashboard-layout--compact.sc-ir-dashboard .dashboard-tab.sc-ir-dashboard::part(base),.dashboard-layout--compact.sc-ir-dashboard .dashboard-tab.sc-ir-dashboard [part~="base"],.dashboard-layout--tight.sc-ir-dashboard .dashboard-tab.sc-ir-dashboard::part(base),.dashboard-layout--tight.sc-ir-dashboard .dashboard-tab.sc-ir-dashboard [part~="base"]{padding:var(--wa-space-s) var(--wa-space-m)}.dashboard-layout--spacious.sc-ir-dashboard .dashboard-tab__count.sc-ir-dashboard{--count-max-size:var(--wa-font-size-3xl)}.dashboard-layout--compact.sc-ir-dashboard .dashboard-tab__count.sc-ir-dashboard{--count-max-size:var(--wa-font-size-xl)}.dashboard-layout--tight.sc-ir-dashboard .dashboard-tab__count.sc-ir-dashboard{--count-max-size:var(--wa-font-size-l)}.dashboard-layout--tight.sc-ir-dashboard .dashboard-tab.sc-ir-dashboard{--tab-icon-space:0px}.dashboard-layout--tight.sc-ir-dashboard .dashboard-tab.sc-ir-dashboard::part(base),.dashboard-layout--tight.sc-ir-dashboard .dashboard-tab.sc-ir-dashboard [part~="base"]{grid-template-columns:minmax(0, 1fr);grid-template-areas:'count'     'label'     'notes'}.dashboard-layout--tight.sc-ir-dashboard .dashboard-tab__icon.sc-ir-dashboard{display:none}.dashboard-tab.sc-ir-dashboard:not([disabled]):active::part(base),.dashboard-tab.sc-ir-dashboard:not([disabled]):active [part~="base"]{transform:scale(0.98)}.dashboard-tab[active].sc-ir-dashboard::part(base),.dashboard-tab[active].sc-ir-dashboard [part~="base"]{border-color:var(--wa-color-brand-border-loud);background-color:var(--wa-color-brand-fill-quiet)}@media (hover: hover) and (pointer: fine){.dashboard-tab.sc-ir-dashboard:not([active],[disabled]).sc-ir-dashboard:hover::part(base){border-color:var(--wa-color-brand-border-normal)}}.dashboard-tab__icon.sc-ir-dashboard{grid-area:icon;display:inline-flex;align-items:center;justify-content:center;inline-size:2.75rem;block-size:2.75rem;border-radius:var(--wa-border-radius-l);background-color:var(--wa-color-brand-fill-quiet);color:var(--wa-color-brand-on-quiet);font-size:1.25rem;transition:background-color 150ms ease}.dashboard-tab[active].sc-ir-dashboard .dashboard-tab__icon.sc-ir-dashboard{background-color:var(--wa-color-surface-default)}.dashboard-tab__label.sc-ir-dashboard{grid-area:label;min-inline-size:0;overflow:hidden;font-size:var(--wa-font-size-m);font-weight:var(--wa-font-weight-normal);color:var(--wa-color-text-quiet);text-overflow:ellipsis;white-space:nowrap;transition:color 150ms ease}.dashboard-tab[active].sc-ir-dashboard .dashboard-tab__label.sc-ir-dashboard{color:var(--wa-color-text-normal)}.dashboard-tab[active].sc-ir-dashboard .dashboard-tab__count.sc-ir-dashboard{color:var(--wa-color-brand-on-quiet)}.dashboard-tab__count.sc-ir-dashboard{--count-max-size:var(--wa-font-size-2xl);grid-area:count;align-self:center;min-inline-size:0;font-size:clamp(     var(--wa-font-size-m),     calc((100cqi - 2 * var(--wa-space-m) - 2 * var(--wa-border-width-s) - var(--tab-icon-space)) / (var(--count-chars, 1) * 0.62)),     var(--count-max-size)   );font-weight:var(--wa-font-weight-bold);line-height:1.1;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--wa-color-text-normal);transition:color 150ms ease}.dashboard-tab__notes.sc-ir-dashboard{grid-area:notes;display:flex;flex-wrap:wrap;align-self:end;gap:var(--wa-space-2xs);min-block-size:1.5rem;margin-block-start:var(--wa-space-xs);min-inline-size:0}.dashboard-tab__note.sc-ir-dashboard{padding:0 var(--wa-space-s);border:var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-warning-border-normal);color:var(--wa-color-warning-on-quiet);font-size:var(--wa-font-size-s);font-weight:var(--wa-font-weight-normal);line-height:1.5rem;font-variant-numeric:tabular-nums;max-inline-size:100%;border-radius:0.75rem;overflow-wrap:anywhere;text-wrap:balance}.dashboard-tab__note--overdue.sc-ir-dashboard{border-color:var(--wa-color-danger-border-quiet);color:var(--wa-color-danger-on-quiet)}.dashboard-tab__note--unassigned.sc-ir-dashboard{border-color:var(--wa-color-brand-fill-loud);background-color:var(--wa-color-brand-fill-loud);color:var(--wa-color-brand-on-loud)}.dashboard-tab__guests.sc-ir-dashboard{display:flex;flex-wrap:wrap;gap:var(--wa-space-2xs)}.dashboard-tab__guest.sc-ir-dashboard{display:inline-flex;align-items:center;gap:0.3125rem;padding:0 var(--wa-space-xs);border-radius:var(--wa-border-radius-pill);background-color:var(--wa-color-neutral-fill-quiet);color:var(--wa-color-text-normal);font-size:var(--wa-font-size-xs);line-height:1.5rem;white-space:nowrap;transition:background-color 150ms ease}.dashboard-tab[active].sc-ir-dashboard .dashboard-tab__guest.sc-ir-dashboard{background-color:var(--wa-color-surface-default)}.dashboard-tab__guest-icon.sc-ir-dashboard{flex:none;color:var(--wa-color-brand-on-quiet);font-size:0.6875rem}.dashboard-tab__guest-value.sc-ir-dashboard{font-weight:var(--wa-font-weight-semibold);font-variant-numeric:tabular-nums}.dashboard-tab__guest-label.sc-ir-dashboard,.dashboard-tab__sr-only.sc-ir-dashboard{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dashboard-tab__guest--none.sc-ir-dashboard{color:var(--wa-color-text-quiet)}.dashboard-tab__guest--none.sc-ir-dashboard .dashboard-tab__guest-icon.sc-ir-dashboard{color:var(--wa-color-text-quiet)}.dashboard-tab-panel.sc-ir-dashboard{--padding:var(--wa-space-m) 0 0}.dashboard-tab-panel.sc-ir-dashboard>*.sc-ir-dashboard{box-sizing:border-box;overflow:hidden;padding:var(--wa-space-s) var(--wa-space-m);border-radius:var(--wa-border-radius-l);background-color:var(--wa-color-surface-default)}.dashboard-skeleton.sc-ir-dashboard{--color:color-mix(in oklab, var(--wa-color-neutral-fill-normal) 65%, var(--wa-color-surface-default));block-size:0.75rem;min-block-size:0}.dashboard-skeleton.sc-ir-dashboard::part(indicator),.dashboard-skeleton.sc-ir-dashboard [part~="indicator"]{border-radius:var(--wa-border-radius-s)}.dashboard-skeleton--count.sc-ir-dashboard{inline-size:1.75em;block-size:0.8em;margin-block:0.15em}.dashboard-skeleton--label.sc-ir-dashboard{inline-size:3.5rem;block-size:0.625rem}.dashboard-skeleton--meta.sc-ir-dashboard{--color:color-mix(in oklab, var(--wa-color-neutral-fill-normal) 40%, var(--wa-color-surface-default));block-size:0.5rem}.dashboard-skeleton--pill.sc-ir-dashboard{inline-size:4.5rem;block-size:1.25rem}.dashboard-skeleton--action.sc-ir-dashboard{inline-size:7.5rem;block-size:2rem}.dashboard-skeleton--action.sc-ir-dashboard::part(indicator),.dashboard-skeleton--action.sc-ir-dashboard [part~="indicator"]{border-radius:var(--wa-border-radius-m)}.dashboard-table-skeleton.sc-ir-dashboard{display:flex;flex-direction:column;min-block-size:var(--dashboard-table-min-block-size, 60vh);overflow:hidden;background-color:var(--wa-color-surface-default)}.dashboard-table-skeleton__head.sc-ir-dashboard,.dashboard-table-skeleton__row.sc-ir-dashboard{display:grid;grid-template-columns:minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 0.9fr);align-items:center;column-gap:var(--wa-space-l);min-inline-size:40rem;padding-inline:1rem}.dashboard-table-skeleton[data-extra-column].sc-ir-dashboard .dashboard-table-skeleton__head.sc-ir-dashboard,.dashboard-table-skeleton[data-extra-column].sc-ir-dashboard .dashboard-table-skeleton__row.sc-ir-dashboard{grid-template-columns:minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr)}.dashboard-table-skeleton[data-without-balance].sc-ir-dashboard .dashboard-table-skeleton__head.sc-ir-dashboard,.dashboard-table-skeleton[data-without-balance].sc-ir-dashboard .dashboard-table-skeleton__row.sc-ir-dashboard{grid-template-columns:minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1fr)}.dashboard-table-skeleton__head.sc-ir-dashboard{flex:none;min-block-size:3.625rem;border-block-end:var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-neutral-border-normal)}.dashboard-table-skeleton__body.sc-ir-dashboard{flex:1 1 auto;min-block-size:0;overflow:hidden;mask-image:linear-gradient(to bottom, #000 35%, transparent)}.dashboard-table-skeleton__row.sc-ir-dashboard{min-block-size:3.3rem;border-block-end:var(--wa-border-width-s) var(--wa-border-style) var(--wa-color-neutral-border-quiet)}.dashboard-table-skeleton__cell.sc-ir-dashboard{display:flex;flex-direction:column;align-items:flex-start;gap:0.375rem;min-inline-size:0}.dashboard-table-skeleton__cell--center.sc-ir-dashboard{align-items:center}.dashboard-table-skeleton__cell--end.sc-ir-dashboard{align-items:flex-end}@media (prefers-reduced-motion: reduce){.dashboard-tab.sc-ir-dashboard::part(base){transition:border-color 150ms ease,       background-color 150ms ease}.dashboard-skeleton.sc-ir-dashboard::part(indicator){animation:none}.dashboard-tab.sc-ir-dashboard:active::part(base){transform:none}}`;
-
-const TABS = ['arrivals', 'departures', 'inHouse', 'bookings', 'cancellations'];
-/** Shape of each tab's last table column in its skeleton: the check-in / check-out button or the status; in-house has none. */
-const SKELETON_EXTRA_COLUMN = {
-    arrivals: 'action',
-    departures: 'action',
-    bookings: 'pill',
-    cancellations: 'pill',
-};
-/** Icon in each summary card's tile. */
-const TAB_ICONS = {
-    arrivals: 'plane-arrival',
-    departures: 'plane-departure',
-    inHouse: 'house',
-    bookings: 'calendar-days',
-    cancellations: 'ban',
-};
-/**
- * Endpoints that show ir-page's full-page loader: the interceptor's defaults minus the calendar and
- * bookings reads, which the dashboard covers with skeletons instead.
- */
-const OVERLAY_ENDPOINTS = ['/ReAllocate_Exposed_Room', '/UnBlock_Exposed_Unit'];
-/** Desktop breakpoint where the rail sits beside the table and shares its height (matches ir-dashboard.css). */
-const DESKTOP_QUERY = '(min-width: 992px)';
-/** Rail heights (px) where each density still leaves the ring room (11rem spacious, 9rem regular, 7.5rem compact); tight lets it shrink. */
-const RAIL_SPACIOUS_MIN_HEIGHT = 720;
-const RAIL_REGULAR_MIN_HEIGHT = 650;
-const RAIL_COMPACT_MIN_HEIGHT = 570;
-const IrDashboard = class {
-    constructor(hostRef) {
-        index.registerInstance(this, hostRef);
-    }
-    get el() { return index.getElement(this); }
-    /** Authentication token issued by the PMS backend. */
-    ticket;
-    /** ID of the property (hotel). */
-    propertyid;
-    /** Two-letter language code used for translations and API locale. */
-    language = 'en';
-    /** Property alias (aname), used when `propertyid` is missing. */
-    p;
-    /** API base URL override. */
-    baseurl;
-    baseUrl;
-    isPageLoading = true;
-    isPerformanceLoading = false;
-    isUnitsLoading = false;
-    isPendingLoading = false;
-    selectedDate = calendarDates.todayISO();
-    activeTab = 'arrivals';
-    /** How tightly the rail's cards are drawn, so they fit the height the host page leaves on desktop. */
-    railDensity = 'regular';
-    asOf;
-    performance;
-    units;
-    pendingUnits = null;
-    /** Whether the property's booking criteria include the pending status (001); without it there's nothing to fetch and Pending shows 0. */
-    hasPendingStatus = true;
-    inHouse = [];
-    newBookings = [];
-    cancellations = [];
-    /** Day each tab's data was loaded for. A tab whose entry isn't `selectedDate` shows a spinner instead of its panel and count. */
-    tabDates = {};
-    /** Tabs with a fetch in flight for the current `loadSeq`. A tab still loading its day's data is disabled. */
-    loadingTabs = {};
-    countries;
-    paymentEntries;
-    bookingNumber;
-    checkoutRoomIdentifier = null;
-    booking;
-    payment;
-    apiClientService = new ApiClient.ApiClient();
-    roomService = new room_service.RoomService();
-    bookingService = new booking_store.BookingService();
-    bookingListingService = new index$5.BookingListingService();
-    setupService = new index$1.SetupService();
-    dashboardService = new dashboard_data.DashboardService();
-    paymentFolioRef;
-    drawerRef;
-    /** Set when the booking open in the drawer was changed; closing the drawer then reloads the day. */
-    isBookingChanged = false;
-    /** Guards against out-of-order responses when the day changes quickly. */
-    loadSeq = 0;
-    /** `loadSeq` each tab was last fetched under, so a tab is fetched at most once per load (background prefetch or show). */
-    tabSeqs = {};
-    /** Settles once `calendar_data.property` is loaded; the arrivals / departures stores wait on it. */
-    propertyReady = Promise.resolve();
-    tabGroupRef;
-    /** Set when a new day's arrivals land; the next render selects the arrivals tab in the tab group. */
-    selectArrivalsAfterRender = false;
-    unsubscribeRealtime = null;
-    /** Day changes, debounced into a single day load. */
-    dayChange$ = new index$6.cjsExports.Subject();
-    dayChangeSubscription = null;
-    /** Set while a day change's debounced load is waiting; clearing it drops that load. */
-    isDayLoadPending = false;
-    /** Collects realtime notifications so a burst triggers one refresh, at most every 3s. */
-    /** Re-runs init when the language changes so server-localized data follows. */
-    languageSync = new languageSync.LanguageSync(locale_controller.SCREEN_TABLES.dashboard, () => this.init());
-    realtimeQueue = new BatchingQueue(messages => this.processRealtimeBatch(messages), {
-        batchSize: 1000,
-        flushInterval: 3000,
-        onError: e => console.error('Dashboard realtime refresh error:', e),
-    });
-    /** Watches the host page so a header or footer that resizes or mounts late re-fits the dashboard. */
-    pageResizeObserver = null;
-    fitFrame = null;
-    /** Last height (px) the host page renders above and below the dashboard. */
-    reservedBlockSize = null;
-    asideRef;
-    async componentDidRender() {
-        if (!this.selectArrivalsAfterRender || !this.tabGroupRef) {
-            return;
-        }
-        this.selectArrivalsAfterRender = false;
-        // wa-tab-group refuses to select a disabled tab, and the arrivals tab is disabled until its data lands. Its `active`
-        // may already read "arrivals" (first load), so re-run the selection now that the tab is enabled.
-        await this.tabGroupRef.updateComplete;
-        this.tabGroupRef.updateActiveTab();
-    }
-    connectedCallback() {
-        this.dayChangeSubscription = this.dayChange$
-            .pipe(index$6.cjsExports.debounceTime(dashboard_data.DATE_CHANGE_DEBOUNCE_MS), 
-        // A direct `loadDay` while the debounce was running already loaded the day.
-        index$6.cjsExports.filter(() => this.isDayLoadPending))
-            .subscribe(() => this.loadDay());
-    }
-    componentWillLoad() {
-        if (this.baseurl) {
-            this.apiClientService.setBaseUrl(this.baseurl);
-        }
-        if (this.baseUrl) {
-            this.apiClientService.setBaseUrl(this.baseUrl);
-        }
-        arrivals_store.setArrivalsPageSize(dashboard_data.DASHBOARD_PAGE_SIZE);
-        departures_store.setDeparturesPageSize(dashboard_data.DASHBOARD_PAGE_SIZE);
-        arrivals_store.setArrivalsSortByTime(true);
-        departures_store.setDeparturesSortByTime(true);
-        if (this.ticket) {
-            this.apiClientService.setApiClient(this.ticket);
-            this.init();
-        }
-    }
-    componentDidLoad() {
-        this.languageSync.connect();
-        // The density is read from the laid-out rail, so it can't be set in componentWillLoad; measuring on the next frame
-        // keeps the state change out of componentDidLoad (which Stencil warns about as an extra re-render).
-        this.scheduleFitToPage();
-        window.addEventListener('resize', this.scheduleFitToPage);
-        this.pageResizeObserver = new ResizeObserver(this.scheduleFitToPage);
-        this.pageResizeObserver.observe(document.body);
-        this.pageResizeObserver.observe(this.asideRef);
-    }
-    disconnectedCallback() {
-        window.removeEventListener('resize', this.scheduleFitToPage);
-        this.pageResizeObserver?.disconnect();
-        this.pageResizeObserver = null;
-        if (this.fitFrame !== null) {
-            cancelAnimationFrame(this.fitFrame);
-            this.fitFrame = null;
-        }
-        this.languageSync.disconnect();
-        this.unsubscribeRealtime?.();
-        this.unsubscribeRealtime = null;
-        this.realtimeQueue.clear();
-        this.dayChangeSubscription?.unsubscribe();
-        this.dayChangeSubscription = null;
-        this.isDayLoadPending = false;
-    }
-    handleTicketChange(newValue, oldValue) {
-        if (newValue && newValue !== oldValue) {
-            this.apiClientService.setApiClient(newValue);
-            this.init();
-        }
-    }
-    languageChanged(next, previous) {
-        this.languageSync.propChanged(next, previous);
-    }
-    handleOpenBookingDetails(e) {
-        this.bookingNumber = e.detail;
-    }
-    handlePayBookingBalance(e) {
-        e.stopImmediatePropagation();
-        e.stopPropagation();
-        const { booking_nbr, payment } = e.detail;
-        this.booking = this.findBooking(booking_nbr);
-        const paymentType = this.paymentEntries?.types.find(p => p.CODE_NAME === payment.payment_type.code);
-        this.payment = {
-            ...payment,
-            payment_type: {
-                code: paymentType?.CODE_NAME,
-                description: paymentType?.CODE_VALUE_EN,
-                operation: paymentType?.NOTES,
-            },
-        };
-        this.paymentFolioRef?.openFolio();
-    }
-    handleResetCancellationDueAmount(e) {
-        this.reloadAfterChange(e);
-    }
-    handleUpdateRoomGuests(e) {
-        this.reloadAfterChange(e);
-    }
-    handleResetBooking(e) {
-        // Booking details refreshes itself on this; the dashboard only notes the change for when the drawer closes.
-        if (this.isFromDrawer(e)) {
-            this.isBookingChanged = true;
-        }
-    }
-    reloadAfterChange(e) {
-        e.stopImmediatePropagation();
-        e.stopPropagation();
-        // A change made in the booking drawer waits for it to close, so the day reloads once rather than under the user.
-        if (this.isFromDrawer(e)) {
-            this.isBookingChanged = true;
-            return;
-        }
-        this.loadDay();
-    }
-    isFromDrawer(e) {
-        return !!this.drawerRef && e.composedPath().includes(this.drawerRef);
-    }
-    handleDrawerClosed() {
-        this.bookingNumber = null;
-        this.checkoutRoomIdentifier = null;
-        // Only a booking changed while the drawer was open can have moved the day's figures.
-        if (this.isBookingChanged) {
-            this.isBookingChanged = false;
-            this.loadDay();
-        }
-    }
-    scheduleFitToPage = () => {
-        if (this.fitFrame !== null) {
-            return;
-        }
-        this.fitFrame = requestAnimationFrame(() => {
-            this.fitFrame = null;
-            this.fitToPage();
-        });
-    };
-    fitToPage() {
-        this.measureReserved();
-        this.updateRailDensity();
-    }
-    /**
-     * Height of what the page renders under the dashboard: every in-flow element after it (or after one of its ancestors)
-     * that sits below it, plus the ancestors' bottom padding and borders and the body's bottom margin. Summing those
-     * rather than reading the document's height keeps the dashboard's own overflow (a short screen under the tables'
-     * height floor) from counting as footer and shrinking the dashboard further.
-     */
-    measureBelow() {
-        let below = 0;
-        let node = this.el;
-        while (node.parentElement && node !== document.body) {
-            const bottom = node.getBoundingClientRect().bottom;
-            for (let sibling = node.nextElementSibling; sibling; sibling = sibling.nextElementSibling) {
-                const style = getComputedStyle(sibling);
-                const rect = sibling.getBoundingClientRect();
-                // Skips hidden and out-of-flow elements, and ones beside the dashboard rather than under it.
-                if (style.display === 'none' || style.position === 'absolute' || style.position === 'fixed' || rect.top < bottom - 1) {
-                    continue;
-                }
-                below += rect.height + parseFloat(style.marginBlockStart) + parseFloat(style.marginBlockEnd);
-            }
-            const parent = node.parentElement;
-            const parentStyle = getComputedStyle(parent);
-            below += parseFloat(parentStyle.paddingBlockEnd) + parseFloat(parentStyle.borderBlockEndWidth);
-            if (parent === document.body) {
-                below += parseFloat(parentStyle.marginBlockEnd);
-            }
-            node = parent;
-        }
-        return below;
-    }
-    /**
-     * Picks the rail density from the rail's height, which the layout sets (not its content), so a density change never
-     * re-triggers itself. Below the desktop breakpoint the rail is content-sized and stays regular.
-     */
-    updateRailDensity() {
-        const height = this.asideRef?.clientHeight ?? 0;
-        let density = 'regular';
-        if (window.matchMedia(DESKTOP_QUERY).matches && height > 0) {
-            if (height >= RAIL_SPACIOUS_MIN_HEIGHT) {
-                density = 'spacious';
-            }
-            else if (height >= RAIL_REGULAR_MIN_HEIGHT) {
-                density = 'regular';
-            }
-            else {
-                density = height >= RAIL_COMPACT_MIN_HEIGHT ? 'compact' : 'tight';
-            }
-        }
-        if (density !== this.railDensity) {
-            this.railDensity = density;
-        }
-    }
-    /**
-     * Measures what the host page renders above (header, body padding) and below (footer) the dashboard, so the desktop
-     * layout's height is the viewport minus that and the page never scrolls. Writing only on change keeps the body
-     * observer from looping: our own resize re-measures to the same value.
-     */
-    measureReserved() {
-        const above = this.el.getBoundingClientRect().top + window.scrollY;
-        const reserved = Math.max(0, Math.round(above + this.measureBelow()));
-        if (reserved === this.reservedBlockSize) {
-            return;
-        }
-        this.reservedBlockSize = reserved;
-        this.el.style.setProperty('--dashboard-reserved-block-size', `${reserved}px`);
-    }
-    get propertyId() {
-        return calendarData.calendar_data.property?.id ?? this.propertyid;
-    }
-    /** Whether the property uses the front desk (check-in / check-out). Until the property loads, assume it does. */
-    get isPms() {
-        return calendarData.calendar_data.property ? !!calendarData.calendar_data.property.is_frontdesk_enabled : true;
-    }
-    /** Tabs the property gets: no in-house without the front desk, since nobody is checked in. */
-    get tabs() {
-        return this.isPms ? TABS : TABS.filter(tab => tab !== 'inHouse');
-    }
-    async init() {
-        try {
-            this.isPageLoading = true;
-            // Started first: it seeds `LocaleController.language` from the host prop synchronously,
-            // so the requests below are built with the right language on first mount.
-            const localeReady = locale_controller.LocaleController.load({ language: this.language, tables: locale_controller.SCREEN_TABLES.dashboard });
-            if (!this.propertyid && !this.p) {
-                throw new Error('Missing credentials');
-            }
-            ++this.loadSeq;
-            const propertyReady = calendarData.calendar_data?.property
-                ? Promise.resolve(null)
-                : this.roomService.getExposedProperty({ id: this.propertyid || 0, aname: this.p, language: locale_controller.LocaleController.language, is_backend: true });
-            this.propertyReady = propertyReady;
-            // With a known id these go out alongside the property; with only an alias they need its id first.
-            const withPropertyId = (fn) => (this.propertyId ? fn() : propertyReady.then(fn));
-            const [, , criteria, countries, paymentEntries] = await Promise.all([
-                propertyReady,
-                localeReady,
-                withPropertyId(() => this.bookingListingService.getExposedBookingsCriteria({ property_id: this.propertyId, language: locale_controller.LocaleController.language })),
-                this.bookingService.getCountries(locale_controller.LocaleController.language),
-                this.setupService.getPaymentEntries(),
-                withPropertyId(() => this.loadTab('arrivals')),
-            ]);
-            this.hasPendingStatus = !!criteria?.statuses?.some(status => status.code === '001');
-            this.countries = countries;
-            this.paymentEntries = paymentEntries;
-            this.subscribeRealtime();
-        }
-        catch (error) {
-            console.error(error);
-            return;
-        }
-        finally {
-            this.isPageLoading = false;
-        }
-        this.loadRest();
-    }
-    subscribeRealtime() {
-        this.unsubscribeRealtime?.();
-        this.unsubscribeRealtime = realtime_service.realtimeService.subscribe(this.propertyId, msg => {
-            if (msg.reason === 'UPDATE_CALENDAR_AVAILABILITY' || msg.reason === 'ROOM_STATUS_CHANGED' || msg.reason === 'CHANGE_IN_BOOK_STATUS') {
-                this.realtimeQueue.offer(msg);
-            }
-        });
-    }
-    /** Runs one refresh for every notification queued in the last 3s. */
-    async processRealtimeBatch(messages) {
-        // Init is already loading fresh data.
-        if (this.isPageLoading) {
-            return;
-        }
-        if (messages.some(msg => msg.reason === 'UPDATE_CALENDAR_AVAILABILITY')) {
-            await this.loadDay();
-            return;
-        }
-        const tabs = new Set();
-        for (const msg of messages) {
-            if (msg.reason === 'ROOM_STATUS_CHANGED') {
-                // Checking a guest in or out also changes who's in-house.
-                if (this.isPms) {
-                    tabs.add('inHouse');
-                }
-                tabs.add(this.tabForRoomStatus(msg.payload));
-            }
-            else if (msg.reason === 'CHANGE_IN_BOOK_STATUS' && dashboard_data.isCancellationOn(msg.payload, this.selectedDate)) {
-                tabs.add('cancellations');
-            }
-        }
-        // The batch held only status changes outside the selected day.
-        if (!tabs.size) {
-            return;
-        }
-        const seq = this.loadSeq;
-        await Promise.all([...this.loadStats(), ...[...tabs].map(tab => this.reloadTab(tab))]);
-        if (seq === this.loadSeq) {
-            this.asOf = moment.hooks().format('HH:mm');
-        }
-    }
-    /** The tab a room's status change belongs to: the one already listing the room, else the one its new status points to. */
-    tabForRoomStatus({ room_identifier, status }) {
-        const listsRoom = (bookings) => bookings?.some(b => b.rooms?.some(r => r.identifier === room_identifier));
-        if (listsRoom(departures_store.departuresStore.bookings)) {
-            return 'departures';
-        }
-        if (listsRoom(arrivals_store.arrivalsStore.bookings)) {
-            return 'arrivals';
-        }
-        return status === '002' ? 'departures' : 'arrivals';
-    }
-    /** Re-fetches one tab for the current day without marking the other tabs stale. */
-    reloadTab(tab) {
-        delete this.tabSeqs[tab];
-        return this.loadTab(tab);
-    }
-    /**
-     * (Re)loads the selected day. Bumping `loadSeq` drops in-flight responses for the previous day
-     * and marks every tab stale.
-     */
-    loadDay() {
-        this.isDayLoadPending = false;
-        ++this.loadSeq;
-        return this.loadRest();
-    }
-    /** Phases 2 and 3: the visible tab and the stats first, then the other tabs in the background. */
-    async loadRest() {
-        const seq = this.loadSeq;
-        await Promise.all([this.loadTab(this.activeTab), ...this.loadStats()]);
-        // A newer day took over and runs its own background pass.
-        if (seq !== this.loadSeq) {
-            return;
-        }
-        this.asOf = moment.hooks().format('HH:mm');
-        await Promise.all(this.tabs.map(tab => this.loadTab(tab)));
-    }
-    loadStats() {
-        const params = { property_id: this.propertyId, date: this.selectedDate, language: locale_controller.LocaleController.language };
-        const loads = [
-            this.loadStat(() => this.dashboardService.getDayPerformance(params), performance => (this.performance = performance), loading => (this.isPerformanceLoading = loading)),
-        ];
-        // The calendar only feeds the front-desk figures (available, out of service, blocked), which properties without it don't show.
-        if (this.isPms) {
-            loads.push(this.loadStat(() => this.dashboardService.getUnitsSummary(params), units => (this.units = units), loading => (this.isUnitsLoading = loading)));
-        }
-        if (this.hasPendingStatus) {
-            loads.push(this.loadStat(() => this.dashboardService.getPendingUnits(params), pendingUnits => (this.pendingUnits = pendingUnits), loading => (this.isPendingLoading = loading)));
-        }
-        else {
-            this.pendingUnits = 0;
-        }
-        return loads;
-    }
-    /** Fetches one stats source for the current day, dropping the result if a newer day was requested meanwhile. */
-    async loadStat(fetch, apply, setLoading) {
-        const seq = this.loadSeq;
-        setLoading(true);
-        try {
-            const value = await fetch();
-            if (seq === this.loadSeq) {
-                apply(value);
-            }
-        }
-        catch (error) {
-            console.error(error);
-        }
-        finally {
-            if (seq === this.loadSeq) {
-                setLoading(false);
-            }
-        }
-    }
-    /** Fetches a tab's data unless it was already fetched (or is in flight) for the current `loadSeq`. */
-    async loadTab(tab) {
-        if (this.tabSeqs[tab] === this.loadSeq) {
-            return;
-        }
-        const seq = this.loadSeq;
-        const date = this.selectedDate;
-        this.tabSeqs[tab] = seq;
-        // A same-day refresh (after an action in a drawer or dialog) keeps the user on their tab.
-        const isNewDay = this.tabDates[tab] !== date;
-        this.loadingTabs = { ...this.loadingTabs, [tab]: true };
-        try {
-            await this.fetchTab(tab, date, seq);
-            if (seq === this.loadSeq) {
-                this.tabDates = { ...this.tabDates, [tab]: date };
-                // Every new day's arrivals open the arrivals tab.
-                if (tab === 'arrivals' && isNewDay) {
-                    this.activeTab = 'arrivals';
-                    this.selectArrivalsAfterRender = true;
-                }
-            }
-        }
-        catch (error) {
-            console.error(error);
-            // Let the next show retry.
-            if (this.tabSeqs[tab] === seq) {
-                delete this.tabSeqs[tab];
-            }
-        }
-        finally {
-            // A stale load leaves the flag to the current day's load of this tab, which always follows.
-            if (seq === this.loadSeq) {
-                this.loadingTabs = { ...this.loadingTabs, [tab]: false };
-            }
-        }
-    }
-    async fetchTab(tab, date, seq) {
-        const params = { property_id: this.propertyId, date, language: locale_controller.LocaleController.language };
-        switch (tab) {
-            case 'arrivals':
-                return dashboard_data.loadArrivals(this.propertyId, date, this.propertyReady);
-            case 'departures':
-                return dashboard_data.loadDepartures(this.propertyId, date, this.propertyReady);
-            case 'inHouse': {
-                const inHouse = await this.dashboardService.getInHouse(params);
-                if (seq === this.loadSeq) {
-                    this.inHouse = inHouse;
-                }
-                return;
-            }
-            case 'bookings': {
-                const newBookings = await this.dashboardService.getNewBookings(params);
-                if (seq === this.loadSeq) {
-                    this.newBookings = newBookings;
-                }
-                return;
-            }
-            case 'cancellations': {
-                const cancellations = await this.dashboardService.getCancellations(params);
-                if (seq === this.loadSeq) {
-                    this.cancellations = cancellations;
-                }
-                return;
-            }
-        }
-    }
-    isTabLoaded(tab) {
-        return this.tabDates[tab] === this.selectedDate;
-    }
-    findBooking(bookingNumber) {
-        const pools = [arrivals_store.arrivalsStore.bookings, departures_store.departuresStore.bookings, this.inHouse, this.newBookings, this.cancellations];
-        for (const pool of pools) {
-            const match = pool?.find(b => b.booking_nbr === bookingNumber);
-            if (match) {
-                return match;
-            }
-        }
-        return undefined;
-    }
-    handleDateChange(e) {
-        e.stopPropagation();
-        this.selectedDate = e.detail;
-        // Drop the previous day's in-flight responses now, rather than when the debounced load starts.
-        ++this.loadSeq;
-        // While init is running the day isn't loadable yet (no property): init's `loadRest` loads `selectedDate` once it finishes.
-        if (this.isPageLoading) {
-            return;
-        }
-        // Dim the previous day's figures straight away; the debounced load clears the flags when the new day's land.
-        this.isPerformanceLoading = true;
-        this.isUnitsLoading = this.isPms;
-        this.isPendingLoading = this.hasPendingStatus;
-        this.isDayLoadPending = true;
-        this.dayChange$.next();
-    }
-    handleTabShow(e) {
-        // Ignore wa-tab-show bubbling up from tab groups nested inside the panels.
-        if (e.target !== e.currentTarget) {
-            return;
-        }
-        this.activeTab = e.detail.name;
-        // During init the property may not be loaded yet, and during a day change's debounce the day isn't settled;
-        // either way the coming `loadRest` loads the active tab first.
-        if (this.isPageLoading || this.isDayLoadPending) {
-            return;
-        }
-        this.loadTab(this.activeTab);
-    }
-    handleCheckoutRedirect(e) {
-        e.stopPropagation();
-        this.checkoutRoomIdentifier = e.detail.identifier;
-        this.bookingNumber = e.detail.bookingNumber;
-    }
-    get counts() {
-        return {
-            // Arrivals and departures count the rows their table renders (one per room), overdue ones included: the overdue
-            // note only flags them. Without the front desk the tables list only the rooms arriving / departing that day.
-            arrivals: this.isPms
-                ? dashboard_data.countRooms([...arrivals_store.arrivalsStore.futureBookings, ...arrivals_store.arrivalsStore.needsCheckInBookings, ...arrivals_store.arrivalsStore.inHouseBookings])
-                : dashboard_data.countArrivingUnits(arrivals_store.arrivalsStore.filteredBookings, this.selectedDate),
-            unassignedArrivals: dashboard_data.countUnassignedArrivals(arrivals_store.arrivalsStore.bookings, this.selectedDate),
-            overdueArrivals: dashboard_data.countOverdueArrivals(arrivals_store.arrivalsStore.bookings, this.selectedDate),
-            departures: this.isPms
-                ? dashboard_data.countRooms([...departures_store.departuresStore.futureRooms, ...departures_store.departuresStore.needsCheckOutBookings, ...departures_store.departuresStore.outBookings])
-                : dashboard_data.countDepartingUnits(departures_store.departuresStore.filteredBookings, this.selectedDate),
-            overdueDepartures: dashboard_data.countOverdueDepartures(departures_store.departuresStore.bookings, this.selectedDate),
-            inHouse: dashboard_data.countRooms(this.inHouse),
-            inHouseGuests: dashboard_data.sumOccupancy(this.inHouse),
-            bookings: this.newBookings.length,
-            cancellations: this.cancellations.length,
-        };
-    }
-    renderTab(tab, label, count, { overdueNote, unassigned, guests } = {}) {
-        // Counts come from the tab's own data, so they're unknown until the tab has been opened for this day.
-        const loaded = this.isTabLoaded(tab);
-        // Disabled only while its data is on the way (or the page itself is loading); a failed load stays clickable so showing it retries.
-        // Same-day refreshes keep the loaded data on screen, so the tab stays enabled.
-        const disabled = !loaded && (this.isPageLoading || !!this.loadingTabs[tab]);
-        const fullCount = loaded ? number.formatCount(count) : '';
-        const shownCount = loaded ? dashboard_data.formatCardCount(count) : '';
-        // A compact count ("1.2M") shows the exact figure on hover and reads it to screen readers.
-        const isCompact = shownCount !== fullCount;
-        return (index.h("wa-tab", { slot: "nav", panel: tab, class: "dashboard-tab", "data-tab": tab, disabled: disabled }, index.h("span", { class: "dashboard-tab__count", style: loaded ? { '--count-chars': String(shownCount.length) } : undefined, title: isCompact ? fullCount : undefined }, !loaded ? index.h(CountSkeleton, null) : isCompact ? [index.h("span", { "aria-hidden": "true" }, shownCount), index.h("span", { class: "dashboard-tab__sr-only" }, fullCount)] : shownCount), index.h("span", { class: "dashboard-tab__label" }, label), index.h("span", { class: "dashboard-tab__icon", "aria-hidden": "true" }, index.h("wa-icon", { name: TAB_ICONS[tab] })), index.h("span", { class: "dashboard-tab__notes" }, loaded && unassigned > 0 && (index.h("span", { class: "dashboard-tab__note dashboard-tab__note--unassigned" }, t.t('Lcz_UnassignedCount', { fallback: '%1 unassigned', params: [number.formatCount(unassigned)] }))), loaded && overdueNote && index.h("span", { class: "dashboard-tab__note dashboard-tab__note--overdue" }, overdueNote), loaded && guests && this.renderGuests(guests))));
-    }
-    /** In-house guests as three chips (adults, children, infants), each with its own icon and value. */
-    renderGuests({ adults, children, infants }) {
-        const kinds = [
-            { icon: 'user', value: adults, label: t.t('Lcz_Adults', { fallback: 'Adults' }) },
-            { icon: 'child', value: children, label: t.t('Lcz_Children', { fallback: 'Children' }) },
-            { icon: 'baby', value: infants, label: t.t('Lcz_Infants', { fallback: 'Infants' }) },
-        ];
-        return (index.h("span", { class: "dashboard-tab__guests", role: "list", "aria-label": t.t('Lcz_GuestsInHouse', { fallback: 'Guests in-house' }) }, kinds.map(({ icon, value, label }) => (index.h("span", { class: { 'dashboard-tab__guest': true, 'dashboard-tab__guest--none': value === 0 }, role: "listitem", title: `${label}: ${number.formatCount(value)}` }, index.h("wa-icon", { class: "dashboard-tab__guest-icon", name: icon, "aria-hidden": "true" }), index.h("span", { class: "dashboard-tab__guest-value" }, number.formatCount(value)), index.h("span", { class: "dashboard-tab__guest-label" }, label))))));
-    }
-    renderPanel(tab) {
-        // Only the visible panel is mounted, so hidden panels don't keep their dialogs and tables alive.
-        if (tab !== this.activeTab) {
-            return null;
-        }
-        // Skeleton only while the tab has no data for this day yet; same-day refreshes keep the panel (and its open dialogs) mounted.
-        if (!this.isTabLoaded(tab)) {
-            return index.h(TableSkeleton, { extraColumn: SKELETON_EXTRA_COLUMN[tab], withoutBalance: tab === 'inHouse' });
-        }
-        switch (tab) {
-            case 'arrivals':
-                return index.h("ir-dashboard-arrivals", { language: this.language, countries: this.countries, pmsDisabled: !this.isPms });
-            case 'departures':
-                return (index.h("ir-dashboard-departures", { propertyId: this.propertyId, date: this.selectedDate, pmsDisabled: !this.isPms, onCheckoutRedirect: e => this.handleCheckoutRedirect(e) }));
-            case 'inHouse':
-                return (index.h("ir-dashboard-bookings-table", { variant: "inHouse", bookings: this.inHouse, emptyMessage: t.t('Lcz_NoGuestsInHouse', { fallback: 'No guests in-house.' }) }));
-            case 'bookings':
-                return (index.h("ir-dashboard-bookings-table", { variant: "newBookings", date: this.selectedDate, bookings: this.newBookings, emptyMessage: t.t('Lcz_NoBookingsMadeOnThisDay', { fallback: 'No bookings made on this day.' }) }));
-            case 'cancellations':
-                return (index.h("ir-dashboard-bookings-table", { variant: "cancellations", date: this.selectedDate, bookings: this.cancellations, emptyMessage: t.t('Lcz_NoCancellationsOnThisDay', { fallback: 'No cancellations on this day.' }) }));
-        }
-    }
-    render() {
-        const counts = this.counts;
-        const isPms = this.isPms;
-        return (index.h(index.Host, { key: '4c3715a11deaccdeeed8341af661eb6305f892b1' }, index.h("ir-page", { key: '2267b1aa36b0386d8d329a0f48009a7336ac291a', handledEndpoints: OVERLAY_ENDPOINTS }, index.h("div", { key: 'af7050166f94880af21892a2be36a0f22c818d9e', class: `dashboard-layout dashboard-layout--${this.railDensity}` }, index.h("aside", { key: '6a5c7d423fed6da0fdf6698d03d6abd2bb1fa613', class: "dashboard-aside", ref: el => (this.asideRef = el) }, index.h("ir-dashboard-stats", { key: 'ae602aa2ab3aae14addd18dabfd08332414ef626', date: this.selectedDate, isPms: isPms, density: this.railDensity, performance: this.performance, units: this.units, pendingUnits: this.pendingUnits, currencySymbol: calendarData.calendar_data.currency?.symbol, performanceLoading: this.isPerformanceLoading, unitsLoading: this.isUnitsLoading, pendingLoading: this.isPendingLoading, onDateChange: e => this.handleDateChange(e) })), index.h("section", { key: '8f95a4bf2e17445d65212558e1c7f065f4dd1201', class: "dashboard-main", "aria-busy": this.isPageLoading ? 'true' : null }, index.h("wa-tab-group", { key: 'c2edbd1c7797608fcb4a7ba40df847d7adb8e472', class: "dashboard-tabs", ref: el => (this.tabGroupRef = el), activation: "manual", active: this.activeTab, withoutScrollControls: true, "onwa-tab-show": e => this.handleTabShow(e) }, this.renderTab('arrivals', t.t('Lcz_Arrivals', { fallback: 'Arrivals' }), counts.arrivals, {
-            // Without the front desk nothing is checked in, so nothing is overdue.
-            overdueNote: isPms && counts.overdueArrivals > 0
-                ? t.t('Lcz_OverdueCheckInsCount', { fallback: '%1 overdue check-ins', params: [number.formatCount(counts.overdueArrivals)] })
-                : undefined,
-            // Units are assigned at check-in, so without the front desk "unassigned" means nothing.
-            unassigned: isPms ? counts.unassignedArrivals : undefined,
-        }), this.renderTab('departures', t.t('Lcz_Departures', { fallback: 'Departures' }), counts.departures, {
-            overdueNote: isPms && counts.overdueDepartures > 0
-                ? t.t('Lcz_OverdueCheckOutsCount', { fallback: '%1 overdue check-outs', params: [number.formatCount(counts.overdueDepartures)] })
-                : undefined,
-        }), isPms && this.renderTab('inHouse', t.t('Lcz_InHouse', { fallback: 'In-house' }), counts.inHouse, { guests: counts.inHouseGuests }), this.renderTab('bookings', t.t('Lcz_Bookings', { fallback: 'Bookings' }), counts.bookings), this.renderTab('cancellations', t.t('Lcz_Cancellations', { fallback: 'Cancellations' }), counts.cancellations), this.tabs.map(tab => (index.h("wa-tab-panel", { key: tab, name: tab, class: "dashboard-tab-panel" }, this.renderPanel(tab)))))))), !this.isPageLoading && [
-            index.h("ir-booking-details-drawer", { key: '2912f46b9580f8f825d5863d996f666c11d6c7a8', open: !!this.bookingNumber, propertyId: this.propertyId, bookingNumber: this.bookingNumber?.toString(), checkoutRoomIdentifier: this.checkoutRoomIdentifier, ticket: this.ticket, language: this.language, ref: el => (this.drawerRef = el), onBookingDetailsDrawerClosed: () => this.handleDrawerClosed() }),
-            index.h("ir-payment-folio", { key: '2d5116ffe9fcf62a9ea761e952b3a511819b3abe', style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
-                    this.booking = null;
-                    this.payment = null;
-                } }),
-        ]));
-    }
-    static get watchers() { return {
-        "ticket": [{
-                "handleTicketChange": 0
-            }],
-        "language": [{
-                "languageChanged": 0
-            }]
-    }; }
-};
-IrDashboard.style = irDashboardCss();
 
 const irDeparturesCss = () => `.page-title.sc-ir-departures{font-family:var(--wa-font-family-heading);font-weight:var(--wa-font-weight-heading);line-height:var(--wa-line-height-condensed);text-wrap:balance;font-size:var(--wa-font-size-xl)}.sc-ir-departures-h{height:100% !important;overflow-y:auto !important}`;
 
@@ -4354,22 +3701,22 @@ const IrFiscalDocuments = class {
 };
 IrFiscalDocuments.style = irFiscalDocumentsCss();
 
-index$7.libExports.z.object({
-    AC_ID: index$7.libExports.z.number(),
-    NAME: index$7.libExports.z.string(),
-    aname: index$7.libExports.z.string(),
-    level2: index$7.libExports.z.string().nullable().optional(),
-    COUNTRY_ID: index$7.libExports.z.number(),
+index$6.libExports.z.object({
+    AC_ID: index$6.libExports.z.number(),
+    NAME: index$6.libExports.z.string(),
+    aname: index$6.libExports.z.string(),
+    level2: index$6.libExports.z.string().nullable().optional(),
+    COUNTRY_ID: index$6.libExports.z.number(),
 });
-const Params_Get_GHS_Candidate_Properties_Schema = index$7.libExports.z.object({
-    COUNTRY_ID: index$7.libExports.z.number().nullable().optional(),
+const Params_Get_GHS_Candidate_Properties_Schema = index$6.libExports.z.object({
+    COUNTRY_ID: index$6.libExports.z.number().nullable().optional(),
 });
-const Params_Generate_GHS_Listing_For_Selection_Schema = index$7.libExports.z.object({
-    Selected_AC_IDs: index$7.libExports.z.array(index$7.libExports.z.number()),
+const Params_Generate_GHS_Listing_For_Selection_Schema = index$6.libExports.z.object({
+    Selected_AC_IDs: index$6.libExports.z.array(index$6.libExports.z.number()),
 });
-const Params_Update_GHS_Enablement_Schema = index$7.libExports.z.object({
-    AC_ID: index$7.libExports.z.number(),
-    IS_ENABLED: index$7.libExports.z.boolean(),
+const Params_Update_GHS_Enablement_Schema = index$6.libExports.z.object({
+    AC_ID: index$6.libExports.z.number(),
+    IS_ENABLED: index$6.libExports.z.boolean(),
 });
 
 class GHSService {
@@ -5453,18 +4800,18 @@ const IrLocaleSwitcher = class {
 };
 IrLocaleSwitcher.style = irLocaleSwitcherCss();
 
-const ParamsGetMealReportSchema = index$7.libExports.object({
-    property_id: index$7.libExports.number(),
-    report_type: index$7.libExports.enum(['GUEST_LIST', 'MEAL_COUNT']),
-    from: index$7.libExports.string(),
-    to: index$7.libExports.string(),
-    meal_type_code: index$7.libExports.string().optional().nullable(),
-    is_export_to_excel: index$7.libExports.boolean().optional().default(false),
+const ParamsGetMealReportSchema = index$6.libExports.object({
+    property_id: index$6.libExports.number(),
+    report_type: index$6.libExports.enum(['GUEST_LIST', 'MEAL_COUNT']),
+    from: index$6.libExports.string(),
+    to: index$6.libExports.string(),
+    meal_type_code: index$6.libExports.string().optional().nullable(),
+    is_export_to_excel: index$6.libExports.boolean().optional().default(false),
 });
-const ParamsSetHBPreferenceSchema = index$7.libExports.object({
-    property_id: index$7.libExports.number(),
-    room_identifier: index$7.libExports.string(),
-    code: index$7.libExports.string(),
+const ParamsSetHBPreferenceSchema = index$6.libExports.object({
+    property_id: index$6.libExports.number(),
+    room_identifier: index$6.libExports.string(),
+    code: index$6.libExports.string(),
 });
 
 class MealReportService {
@@ -6487,18 +5834,18 @@ var TaxationStrategy;
 /**
  * Charge rule (VAT, City Tax, Service Charge)
  */
-const ChargeRuleSchema = index$7.libExports.z.object({
-    value: index$7.libExports.z.number().nullable(),
-    mode: index$7.libExports.z.string().min(1),
+const ChargeRuleSchema = index$6.libExports.z.object({
+    value: index$6.libExports.z.number().nullable(),
+    mode: index$6.libExports.z.string().min(1),
 });
 /**
  * Main setup schema
  */
-index$7.libExports.z.object({
+index$6.libExports.z.object({
     vat: ChargeRuleSchema,
     cityTax: ChargeRuleSchema.nullable(),
     serviceCharge: ChargeRuleSchema.nullable(),
-    taxationStrategy: index$7.libExports.z.nativeEnum(TaxationStrategy).nullable(),
+    taxationStrategy: index$6.libExports.z.nativeEnum(TaxationStrategy).nullable(),
 });
 
 const irTaxServiceCategoriesCss = () => `.sc-ir-tax-service-categories-h{display:block}.tax-page.sc-ir-tax-service-categories{display:flex;flex-direction:column;gap:var(--wa-space-xl)}.tax-page__header.sc-ir-tax-service-categories{display:flex;align-items:center;justify-content:space-between;gap:var(--wa-space-m)}.tax-service-categories__card.sc-ir-tax-service-categories{background-color:var(--wa-color-surface-default, white)}.tax-page__heading.sc-ir-tax-service-categories{display:flex;flex-direction:column;gap:var(--wa-space-2xs)}.page-title.sc-ir-tax-service-categories{margin:0}.tax-page__subtitle.sc-ir-tax-service-categories{margin:0;color:var(--wa-color-text-quiet);font-size:var(--wa-font-size-s)}.tax-grid__header.sc-ir-tax-service-categories{display:none}.tax-grid__col-label.sc-ir-tax-service-categories{font-size:var(--wa-font-size-xs);font-weight:600;color:var(--wa-color-text-quiet);text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap}.tax-grid__row.sc-ir-tax-service-categories{display:flex;flex-direction:column;gap:var(--wa-space-m);padding:var(--wa-space-m) 0}.tax-grid__name.sc-ir-tax-service-categories{display:flex;flex-direction:column;gap:var(--wa-space-3xs)}.tax-grid__title.sc-ir-tax-service-categories{font-size:var(--wa-font-size-m);margin:0;padding:0}.tax-grid__hint.sc-ir-tax-service-categories{margin:0;padding:0;font-size:var(--wa-font-size-xs);color:var(--wa-color-text-quiet)}.tax-grid__cell[data-label].sc-ir-tax-service-categories::before{content:attr(data-label);display:block;font-size:var(--wa-font-size-xs);font-weight:600;color:var(--wa-color-text-quiet);margin-bottom:var(--wa-space-2xs)}.tax-grid__cell.sc-ir-tax-service-categories:empty{display:none}ir-tax-input.sc-ir-tax-service-categories::part(input),ir-tax-input.sc-ir-tax-service-categories [part~="input"]{width:8ch}@media (min-width: 768px){.tax-grid.sc-ir-tax-service-categories{display:grid;grid-template-columns:minmax(auto, 320px) repeat(3, auto) auto;column-gap:var(--wa-space-m);align-items:center}.tax-grid__header.sc-ir-tax-service-categories,.tax-grid__row.sc-ir-tax-service-categories{display:contents}.tax-grid__divider.sc-ir-tax-service-categories{grid-column:1 / -1}.tax-grid__col-label.sc-ir-tax-service-categories{padding-bottom:0}.tax-grid__name.sc-ir-tax-service-categories,.tax-grid__cell.sc-ir-tax-service-categories{padding-bottom:var(--wa-space-s);align-self:center}.tax-grid__cell.sc-ir-tax-service-categories:empty{display:block}.tax-grid__cell[data-label].sc-ir-tax-service-categories::before{display:none}.ir-tax-input.sc-ir-tax-service-categories,.tax-grid__cell.sc-ir-tax-service-categories{width:fit-content}}`;
@@ -6638,7 +5985,7 @@ const IrTaxServiceCategories = class {
     get categories() {
         const svcCategories = this.setupEntries?.svc_category ?? [];
         const realCodes = new Set(svcCategories.map(s => s.CODE_NAME));
-        return svcCategory_utils.getTopLevelSvcCategories(svcCategories).filter(s => realCodes.has(s.CODE_NAME) && !index$8.extraServicesCategories.has(s.CODE_NAME));
+        return svcCategory_utils.getTopLevelSvcCategories(svcCategories).filter(s => realCodes.has(s.CODE_NAME) && !index$7.extraServicesCategories.has(s.CODE_NAME));
     }
     /** Assembles the API payload from the current charge rules state. */
     buildPayload() {
@@ -7098,8 +6445,8 @@ exports.ir_arrivals = IrArrivals;
 exports.ir_booking_email_logs = IrBookingEmailLogs;
 exports.ir_booking_listing = IrBookingListing;
 exports.ir_channel = IrChannel;
+exports.ir_city_ledger = IrCityLedger;
 exports.ir_daily_revenue = IrDailyRevenue;
-exports.ir_dashboard = IrDashboard;
 exports.ir_departures = IrDepartures;
 exports.ir_extra_services_settings = IrExtraServicesSettings;
 exports.ir_fiscal_documents = IrFiscalDocuments;

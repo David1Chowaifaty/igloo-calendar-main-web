@@ -4,7 +4,7 @@ import { f as formatDate } from './ir-date-XXNYhmSL.js';
 import { t } from './t-kZ3CEDjP.js';
 import { b as formatCount, f as formatAmount } from './number-B8waOzTO.js';
 import { c as calendar_data } from './calendar-data-DWzivSW-.js';
-import { t as calculateTrend } from './utils-LpWrilOH.js';
+import { t as calculateTrend } from './utils-CReTU-Oq.js';
 import { P as PAYMENT_TYPES_WITH_METHOD } from './global.variables-34GsmACS.js';
 import './booking.dto-Ck0tMxK6.js';
 import './locale-scope-Jre4lb6k.js';

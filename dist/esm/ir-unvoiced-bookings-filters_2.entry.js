@@ -4,7 +4,7 @@ import { u as updateUninvoicedBookingsFilters, a as uninvoiced_bookings, s as se
 import { t } from './t-kZ3CEDjP.js';
 import { b as formatCount, f as formatAmount } from './number-B8waOzTO.js';
 import { c as createColumnHelper, u as useTable, f as flexRender, g as getCoreRowModel } from './useTable-CXkYMQoa.js';
-import { q as isBookingModified } from './utils-LpWrilOH.js';
+import { q as isBookingModified } from './utils-CReTU-Oq.js';
 import './locale-scope-Jre4lb6k.js';
 import './ir-date-XXNYhmSL.js';
 import './language-observer-CHgzsZkY.js';

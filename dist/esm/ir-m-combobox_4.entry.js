@@ -3,7 +3,7 @@ import { t } from './t-kZ3CEDjP.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { b as formatCount, f as formatAmount, d as formatPercent } from './number-B8waOzTO.js';
-import { t as calculateTrend } from './utils-LpWrilOH.js';
+import { t as calculateTrend } from './utils-CReTU-Oq.js';
 import './calendar-data-DWzivSW-.js';
 import './booking.dto-Ck0tMxK6.js';
 import './ir-date-XXNYhmSL.js';
