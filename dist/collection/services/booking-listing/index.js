@@ -26,13 +26,13 @@ export class BookingListingService {
     async getExposedBookings(params, options) {
         const { property_id, userTypeCode, channel, property_ids, ...rest } = ExposedBookingsParamsSchema.parse(params);
         const havePrivilege = isPrivilegedUser(userTypeCode);
-        // The combined view spans properties, so the request is not scoped to one property.
-        const isPropertyScoped = !havePrivilege && !rest.is_combined_view;
+        // Only a privileged user in the combined view spans properties; every other request is scoped to one property.
+        const spansProperties = havePrivilege && rest.is_combined_view;
         const { data } = await axios.post(`/Get_Exposed_Bookings`, {
             ...rest,
             extras,
-            property_id: isPropertyScoped ? property_id : undefined,
-            property_ids: havePrivilege ? property_ids : null,
+            property_id: spansProperties ? undefined : property_id,
+            property_ids: spansProperties ? property_ids : null,
             channel: havePrivilege ? '' : channel,
         });
         const result = data.My_Result;

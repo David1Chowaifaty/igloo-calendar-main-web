@@ -87,8 +87,9 @@ export class IrBookingListing {
             const localeReady = LocaleController.load({ language: this.language, tables: SCREEN_TABLES.bookingListing });
             this.havePrivilege = isPrivilegedUser(this.userType);
             const isCombinedView = this.isCombinedView;
-            // The combined view spans properties, so like a privileged user it has no property id.
-            const isPropertyScoped = !this.havePrivilege && !isCombinedView;
+            // Only a privileged user in the combined view spans properties; everyone else is scoped to one property.
+            const spansProperties = this.havePrivilege && isCombinedView;
+            const isPropertyScoped = !spansProperties;
             let propertyId = isPropertyScoped ? this.propertyid : null;
             if (isPropertyScoped) {
                 if (!this.propertyid && !this.p) {
@@ -119,7 +120,7 @@ export class IrBookingListing {
                     is_backend: true,
                 }));
             }
-            if (this.havePrivilege) {
+            if (spansProperties) {
                 allowedPropertiesIndex = parallelRequests.length;
                 parallelRequests.push(this.propertyService.getExposedAllowedProperties());
             }

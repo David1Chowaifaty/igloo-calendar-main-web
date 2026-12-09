@@ -178,7 +178,7 @@ export declare const ExposedBookingsCriteriaSchema: z.ZodObject<{
 export type IExposedBookingsCriteria = z.infer<typeof ExposedBookingsCriteriaSchema>;
 /**
  * Request params / user selection for `Get_Exposed_Bookings`.
- * `property_id` is required unless the request spans properties: a privileged user, or the combined view.
+ * `property_id` is required unless the request spans properties: a privileged user in the combined view.
  */
 export declare const ExposedBookingsParamsSchema: z.ZodEffects<z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;

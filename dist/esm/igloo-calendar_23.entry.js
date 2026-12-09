@@ -24,7 +24,7 @@ import { A as AgentsService } from './agents.service-DVHgCH3d.js';
 import { g as groupEntryTablesResult, e as getSetupEntryLabel, f as getEntryValue } from './utils-D0_Gqgyy.js';
 import { c as setArrivalsPageSize, o as onArrivalsStoreChange, a as arrivalsStore, d as setArrivalsTotal, i as initializeArrivalsStore, e as setArrivalsPage } from './arrivals.store-UgJOz_XR.js';
 import { a as axios } from './axios-B50ozOIF.js';
-import { B as BookingListingService, u as updateUserSelection, b as booking_listing, s as setPaginationPageSize, o as onBookingListingChange, a as updatePaginationFromSelection, c as updateUserSelections, d as setPaginationPage } from './index-Dt9Xfzpw.js';
+import { B as BookingListingService, u as updateUserSelection, b as booking_listing, s as setPaginationPageSize, o as onBookingListingChange, a as updatePaginationFromSelection, c as updateUserSelections, d as setPaginationPage } from './index-DsmFYN0Z.js';
 import { d as setChannelIdAndActiveState, u as updateChannelSettings, s as selectChannel, t as testConnection, C as ChannelService, r as resetStore, c as channels_data } from './channel.service-7dB8Idj2.js';
 import { S as SystemService } from './system.service-BqMFLSUd.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
@@ -2185,8 +2185,9 @@ const IrBookingListing = class {
             const localeReady = LocaleController.load({ language: this.language, tables: SCREEN_TABLES.bookingListing });
             this.havePrivilege = isPrivilegedUser(this.userType);
             const isCombinedView = this.isCombinedView;
-            // The combined view spans properties, so like a privileged user it has no property id.
-            const isPropertyScoped = !this.havePrivilege && !isCombinedView;
+            // Only a privileged user in the combined view spans properties; everyone else is scoped to one property.
+            const spansProperties = this.havePrivilege && isCombinedView;
+            const isPropertyScoped = !spansProperties;
             let propertyId = isPropertyScoped ? this.propertyid : null;
             if (isPropertyScoped) {
                 if (!this.propertyid && !this.p) {
@@ -2217,7 +2218,7 @@ const IrBookingListing = class {
                     is_backend: true,
                 }));
             }
-            if (this.havePrivilege) {
+            if (spansProperties) {
                 allowedPropertiesIndex = parallelRequests.length;
                 parallelRequests.push(this.propertyService.getExposedAllowedProperties());
             }

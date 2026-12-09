@@ -64,17 +64,17 @@ const ExposedBookingsParamsBaseSchema = LanguageSchema.extend({
 });
 /**
  * Request params / user selection for `Get_Exposed_Bookings`.
- * `property_id` is required unless the request spans properties: a privileged user, or the combined view.
+ * `property_id` is required unless the request spans properties: a privileged user in the combined view.
  */
 export const ExposedBookingsParamsSchema = ExposedBookingsParamsBaseSchema.superRefine((params, ctx) => {
-    if (isPrivilegedUser(params.userTypeCode) || params.is_combined_view) {
+    if (isPrivilegedUser(params.userTypeCode) && params.is_combined_view) {
         return;
     }
     if (params.property_id === null || params.property_id === undefined) {
         ctx.addIssue({
             code: z.ZodIssueCode.custom,
             path: ['property_id'],
-            message: 'property_id is required unless the user is privileged or the combined view is on',
+            message: 'property_id is required unless a privileged user is in the combined view',
         });
     }
 });

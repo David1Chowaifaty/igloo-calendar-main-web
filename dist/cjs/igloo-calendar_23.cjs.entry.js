@@ -26,7 +26,7 @@ var agents_service = require('./agents.service-B1f3P6RS.js');
 var utils$1 = require('./utils-CUpSolTL.js');
 var arrivals_store = require('./arrivals.store-C1zjG7q1.js');
 var axios = require('./axios-EresIryl.js');
-var index$5 = require('./index-BoeJCqxq.js');
+var index$5 = require('./index-C0TNvE-7.js');
 var channel_service = require('./channel.service-CDtqKrpG.js');
 var system_service = require('./system.service-DV3cNEQi.js');
 var v4 = require('./v4-_2BfiRUa.js');
@@ -2187,8 +2187,9 @@ const IrBookingListing = class {
             const localeReady = locale_controller.LocaleController.load({ language: this.language, tables: locale_controller.SCREEN_TABLES.bookingListing });
             this.havePrivilege = utils.isPrivilegedUser(this.userType);
             const isCombinedView = this.isCombinedView;
-            // The combined view spans properties, so like a privileged user it has no property id.
-            const isPropertyScoped = !this.havePrivilege && !isCombinedView;
+            // Only a privileged user in the combined view spans properties; everyone else is scoped to one property.
+            const spansProperties = this.havePrivilege && isCombinedView;
+            const isPropertyScoped = !spansProperties;
             let propertyId = isPropertyScoped ? this.propertyid : null;
             if (isPropertyScoped) {
                 if (!this.propertyid && !this.p) {
@@ -2219,7 +2220,7 @@ const IrBookingListing = class {
                     is_backend: true,
                 }));
             }
-            if (this.havePrivilege) {
+            if (spansProperties) {
                 allowedPropertiesIndex = parallelRequests.length;
                 parallelRequests.push(this.propertyService.getExposedAllowedProperties());
             }
