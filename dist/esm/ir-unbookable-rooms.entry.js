@@ -1,6 +1,6 @@
 import { r as registerInstance, h } from './index-DKZeCK8T.js';
 import { A as ApiClient } from './ApiClient--oCAQ0mh.js';
-import { P as PropertyService } from './index-DhGk7x-0.js';
+import { P as PropertyService } from './index-CFFPT02r.js';
 import { t } from './t-kZ3CEDjP.js';
 import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-f2aHNeZI.js';
 import { L as LanguageSync } from './language-sync-C08U2F20.js';
@@ -10,7 +10,7 @@ import './language-injector-CNdaG-6c.js';
 import './index-DeW5X45W.js';
 import './calendar-data-DWzivSW-.js';
 import './locale-scope-Jre4lb6k.js';
-import './utils-B5HYw1ie.js';
+import './utils-LpWrilOH.js';
 import './moment-Mki5YqAR.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
