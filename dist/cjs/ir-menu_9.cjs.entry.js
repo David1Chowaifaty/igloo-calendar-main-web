@@ -6,7 +6,7 @@ var index$1 = require('./index-CUu35Xcs.js');
 var ApiClient = require('./ApiClient-BcwoTbU8.js');
 var t = require('./t-Bzpk4HGQ.js');
 var number = require('./number-xBpNWk3H.js');
-var index$2 = require('./index-hn1wOSSW.js');
+var index$2 = require('./index-BH6ydTne.js');
 var index$3 = require('./index-Dssn3hdS.js');
 var irDate = require('./ir-date-CbkOKs2C.js');
 require('./locale-scope-Cch-vf1R.js');

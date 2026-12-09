@@ -24,9 +24,9 @@ import { A as AgentsService } from './agents.service-DVHgCH3d.js';
 import { g as groupEntryTablesResult, f as getEntryValue, e as getSetupEntryLabel } from './utils-D0_Gqgyy.js';
 import { d as setArrivalsPageSize, o as onArrivalsStoreChange, a as arrivalsStore, c as setArrivalsTotal, i as initializeArrivalsStore, e as setArrivalsPage, f as setArrivalsSortByTime } from './arrivals.store-NaQZr8GZ.js';
 import { a as axios } from './axios-B50ozOIF.js';
-import { B as BookingListingService, u as updateUserSelection, b as booking_listing, s as setPaginationPageSize, o as onBookingListingChange, a as updatePaginationFromSelection, c as updateUserSelections, d as setPaginationPage } from './index-Cgmmfu4F.js';
+import { B as BookingListingService, u as updateUserSelection, b as booking_listing, s as setPaginationPageSize, o as onBookingListingChange, a as updatePaginationFromSelection, c as updateUserSelections, d as setPaginationPage } from './index-BnatPBia.js';
 import { d as setChannelIdAndActiveState, u as updateChannelSettings, s as selectChannel, t as testConnection, C as ChannelService, r as resetStore, c as channels_data } from './channel.service-7dB8Idj2.js';
-import { D as DashboardService, a as DATE_CHANGE_DEBOUNCE_MS, i as isCancellationOn, l as loadDepartures, b as loadArrivals, s as sumOccupancy, d as countRooms, e as countOverdueDepartures, f as countDepartingUnits, g as countOverdueArrivals, h as countUnassignedArrivals, j as countArrivingUnits, k as formatCardCount, m as DASHBOARD_PAGE_SIZE } from './dashboard.data-D90fTmya.js';
+import { D as DashboardService, a as DATE_CHANGE_DEBOUNCE_MS, i as isCancellationOn, l as loadDepartures, b as loadArrivals, s as sumOccupancy, d as countRooms, e as countOverdueDepartures, f as countDepartingUnits, g as countOverdueArrivals, h as countUnassignedArrivals, j as countArrivingUnits, k as formatCardCount, m as DASHBOARD_PAGE_SIZE } from './dashboard.data-Dt2s-ugo.js';
 import { e as setDeparturesPageSize, f as setDeparturesSortByTime, d as departuresStore, o as onDeparturesStoreChange, c as setDepartureTotal, i as initializeDeparturesStore, b as setDeparturesPage } from './departures.store-DeLkStym.js';
 import { b as formatCount, d as formatPercent, f as formatAmount, c as formatNumber } from './number-B8waOzTO.js';
 import { c as cjsExports } from './index-Bn8mRT4P.js';
@@ -2302,14 +2302,15 @@ const IrBookingListing = class {
         this.initializeApp();
     }
     async fetchBookings() {
-        const params = new URLSearchParams(window.location.search);
-        const is_combined_view = params.get('VIEW_MODE') === 'CV';
         await this.bookingListingService.getExposedBookings({
             ...booking_listing.userSelection,
             is_to_export: false,
             language: LocaleController.language,
-            is_combined_view,
         });
+    }
+    get isCombinedView() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('VIEW_MODE') === 'CV';
     }
     async initializeApp() {
         try {
@@ -2318,8 +2319,11 @@ const IrBookingListing = class {
             // so the requests below are built with the right language on first mount.
             const localeReady = LocaleController.load({ language: this.language, tables: SCREEN_TABLES.bookingListing });
             this.havePrivilege = isPrivilegedUser(this.userType);
-            let propertyId = this.propertyid;
-            if (!this.havePrivilege) {
+            const isCombinedView = this.isCombinedView;
+            // The combined view spans properties, so like a privileged user it has no property id.
+            const isPropertyScoped = !this.havePrivilege && !isCombinedView;
+            let propertyId = isPropertyScoped ? this.propertyid : null;
+            if (isPropertyScoped) {
                 if (!this.propertyid && !this.p) {
                     throw new Error('Property ID or username is required');
                 }
@@ -2335,12 +2339,12 @@ const IrBookingListing = class {
             }
             const parallelRequests = [
                 this.setupService.getPaymentEntries(),
-                this.bookingListingService.getExposedBookingsCriteria({ property_id: this.havePrivilege ? null : propertyId, language: LocaleController.language }),
+                this.bookingListingService.getExposedBookingsCriteria({ property_id: propertyId, language: LocaleController.language }),
                 localeReady,
             ];
             // let propertyDataIndex: number | null = null;
             let allowedPropertiesIndex = null;
-            if (this.propertyid && !this.havePrivilege) {
+            if (this.propertyid && isPropertyScoped) {
                 // propertyDataIndex = parallelRequests.length;
                 parallelRequests.push(this.roomService.getExposedProperty({
                     id: this.propertyid,
@@ -2357,9 +2361,11 @@ const IrBookingListing = class {
             this.paymentEntries = paymentEntries;
             this.allowedProperties = allowedPropertiesIndex !== null ? results[allowedPropertiesIndex]?.map(p => p.id) : null;
             updateUserSelection('property_id', propertyId);
+            // Kept in the store so every listing request (header search/export, load more, pagination) carries it.
             updateUserSelections({
                 property_ids: this.allowedProperties,
                 userTypeCode: this.userType,
+                is_combined_view: isCombinedView,
             });
             await this.fetchBookings();
         }

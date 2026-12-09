@@ -1,19 +1,17 @@
-'use strict';
-
-var booking_store = require('./booking.store-BFvOKvyF.js');
-var booking_dto = require('./booking.dto-CoE7ybFw.js');
-var number = require('./number-xBpNWk3H.js');
-var utils = require('./utils-rlC-4-Fr.js');
-var index = require('./index-hn1wOSSW.js');
-var index$1 = require('./index-CUu35Xcs.js');
-var calendarData = require('./calendar-data-ShS6b-Ns.js');
-var locale_controller = require('./locale.controller-B7kOTUre.js');
-var arrivals_store = require('./arrivals.store-BywczX0W.js');
-var departures_store = require('./departures.store-Bzef7qtG.js');
-require('./ir-date-CbkOKs2C.js');
-require('./locale-scope-Cch-vf1R.js');
-require('./index-IDeZZwEK.js');
-require('./moment-CdViwxPQ.js');
+import { B as BookingService } from './booking.store-DRqbN8UP.js';
+import { R as ROOM_IN_OUT } from './booking.dto-Ck0tMxK6.js';
+import { b as formatCount } from './number-B8waOzTO.js';
+import { h as isBlockUnit } from './utils-LpWrilOH.js';
+import { B as BookingListingService } from './index-BnatPBia.js';
+import { P as PropertyService } from './index-CFFPT02r.js';
+import { c as calendar_data } from './calendar-data-DWzivSW-.js';
+import { L as LocaleController } from './locale.controller-f2aHNeZI.js';
+import { a as arrivalsStore, b as setArrivalsReferenceDate, c as setArrivalsTotal, i as initializeArrivalsStore } from './arrivals.store-NaQZr8GZ.js';
+import { d as departuresStore, a as setDeparturesReferenceDate, b as setDeparturesPage, c as setDepartureTotal, i as initializeDeparturesStore } from './departures.store-DeLkStym.js';
+import './ir-date-XXNYhmSL.js';
+import './locale-scope-Jre4lb6k.js';
+import './index-DKZeCK8T.js';
+import './moment-Mki5YqAR.js';
 
 /** How many days either side of today the dashboard's day picker reaches. */
 const MAX_DAY_OFFSET = 7;
@@ -34,18 +32,18 @@ const roomsOf = (bookings) => (bookings ?? []).flatMap(b => b.rooms ?? []);
  * that have no unit assigned yet — counted per room, not per booking.
  */
 function countUnassignedArrivals(bookings, date) {
-    return roomsOf(bookings).filter(room => !room.unit && room.from_date <= date && (room.in_out?.code ?? booking_dto.ROOM_IN_OUT.IDLE) === booking_dto.ROOM_IN_OUT.IDLE).length;
+    return roomsOf(bookings).filter(room => !room.unit && room.from_date <= date && (room.in_out?.code ?? ROOM_IN_OUT.IDLE) === ROOM_IN_OUT.IDLE).length;
 }
 /**
  * Rooms whose arrival day is before `date` and that still aren't checked in — the rows the arrivals table marks overdue.
  * `date` is the dashboard's selected day, which the table also measures overdue against (the store's day), so the card agrees with it.
  */
 function countOverdueArrivals(bookings, date) {
-    return roomsOf(bookings).filter(room => room.from_date < date && (room.in_out?.code ?? booking_dto.ROOM_IN_OUT.IDLE) === booking_dto.ROOM_IN_OUT.IDLE).length;
+    return roomsOf(bookings).filter(room => room.from_date < date && (room.in_out?.code ?? ROOM_IN_OUT.IDLE) === ROOM_IN_OUT.IDLE).length;
 }
 /** Rooms whose departure day is before `date` (the selected day) and that are still checked in — the rows the departures table marks overdue. */
 function countOverdueDepartures(bookings, date) {
-    return roomsOf(bookings).filter(room => room.to_date < date && room.in_out?.code === booking_dto.ROOM_IN_OUT.CHECKIN).length;
+    return roomsOf(bookings).filter(room => room.to_date < date && room.in_out?.code === ROOM_IN_OUT.CHECKIN).length;
 }
 /** Units arriving on `date` — counted per room, not per booking. Non-PMS properties count these instead of the rooms to check in. */
 function countArrivingUnits(bookings, date) {
@@ -77,7 +75,7 @@ function sumOccupancy(bookings) {
  */
 function filterInHouse(bookings, date) {
     return (bookings ?? []).flatMap(booking => {
-        const rooms = (booking.rooms ?? []).filter(room => room.in_out?.code === booking_dto.ROOM_IN_OUT.CHECKIN && room.from_date <= date && date <= room.to_date);
+        const rooms = (booking.rooms ?? []).filter(room => room.in_out?.code === ROOM_IN_OUT.CHECKIN && room.from_date <= date && date <= room.to_date);
         return rooms.length ? [{ ...booking, rooms }] : [];
     });
 }
@@ -94,7 +92,7 @@ const activeUnits = (roomType, { inactiveUnitIds } = {}) => (roomType.physicalro
  */
 function blockOn(cell, date) {
     return [cell?.right_cell, cell?.left_cell].find(half => {
-        if (half?.Is_Available !== false || !utils.isBlockUnit(half.STAY_STATUS_CODE)) {
+        if (half?.Is_Available !== false || !isBlockUnit(half.STAY_STATUS_CODE)) {
             return false;
         }
         const { from_date, to_date } = half.My_Block_Info ?? {};
@@ -129,7 +127,7 @@ function countBlockedUnits(roomTypes, date, flags) {
  */
 function isBooked(cell) {
     const night = cell?.right_cell;
-    return night?.Is_Available === false && !utils.isBlockUnit(night.STAY_STATUS_CODE);
+    return night?.Is_Available === false && !isBlockUnit(night.STAY_STATUS_CODE);
 }
 /**
  * A room type's booked and total units. The total is its active units — never `exposed_inventory.total`, which counts
@@ -201,19 +199,19 @@ function formatCardCount(value) {
     if (value === null || value === undefined || Number.isNaN(value))
         return '';
     if (Math.abs(value) <= CARD_COUNT_FULL_MAX)
-        return number.formatCount(value);
-    return number.formatCount(value, { notation: 'compact', maximumFractionDigits: 1 });
+        return formatCount(value);
+    return formatCount(value, { notation: 'compact', maximumFractionDigits: 1 });
 }
 
 /** The property's virtual room types' ids, for data that leaves the `is_virtual` flag out. */
-const virtualRoomTypeIds = () => new Set((calendarData.calendar_data.property?.roomtypes ?? []).filter(rt => rt.is_virtual).map(rt => rt.id));
+const virtualRoomTypeIds = () => new Set((calendar_data.property?.roomtypes ?? []).filter(rt => rt.is_virtual).map(rt => rt.id));
 /**
  * Data source for the dashboard widgets. Each method covers one day (`params.date`).
  */
 class DashboardService {
-    bookingService = new booking_store.BookingService();
-    bookingListingService = new index.BookingListingService();
-    propertyService = new index$1.PropertyService();
+    bookingService = new BookingService();
+    bookingListingService = new BookingListingService();
+    propertyService = new PropertyService();
     async getDayPerformance({ property_id, date }) {
         const { DailyStats } = await this.propertyService.getMonthlyStats({ property_id, from_date: date, to_date: date });
         const day = DailyStats?.[0];
@@ -228,7 +226,7 @@ class DashboardService {
         const days = await this.bookingService.fetchExposedCalendarDays({ propertyid: property_id, from_date: date, to_date: date, language });
         const day = days.find(d => d.value === date) ?? days[0];
         // The property's room types flag the virtual ones and the inactive units too, in case the calendar leaves the flags out.
-        const roomTypes = calendarData.calendar_data.property?.roomtypes ?? [];
+        const roomTypes = calendar_data.property?.roomtypes ?? [];
         const virtualIds = virtualRoomTypeIds();
         const inactiveUnitIds = new Set(roomTypes
             .flatMap(rt => rt.physicalrooms ?? [])
@@ -301,30 +299,30 @@ class DashboardService {
  * `ready` lets the request go out before `calendar_data.property` has loaded: the store initialisers
  * (canCheckIn / canCheckout) read it, so the response is only stored once `ready` settles.
  */
-const bookingService = new booking_store.BookingService();
+const bookingService = new BookingService();
 const dashboardService = new DashboardService();
 /**
  * Whether the property uses the front desk. Known only once the property has loaded, so the first load
  * of a property waits on `ready` before choosing an endpoint; later loads decide straight away.
  */
 async function isFrontDesk(ready) {
-    if (!calendarData.calendar_data.property) {
+    if (!calendar_data.property) {
         await ready;
     }
-    return calendarData.calendar_data.property ? !!calendarData.calendar_data.property.is_frontdesk_enabled : true;
+    return calendar_data.property ? !!calendar_data.property.is_frontdesk_enabled : true;
 }
 async function fetchArrivals(propertyId, date, ready) {
     if (await isFrontDesk(ready)) {
         return bookingService.getRoomsToCheckIn({
             property_id: propertyId?.toString(),
             check_in_date: date,
-            page_index: arrivals_store.arrivalsStore.pagination.currentPage,
-            page_size: arrivals_store.arrivalsStore.pagination.pageSize,
-            language: locale_controller.LocaleController.language,
+            page_index: arrivalsStore.pagination.currentPage,
+            page_size: arrivalsStore.pagination.pageSize,
+            language: LocaleController.language,
         });
     }
     // The dashboard hides pagination, so the loaded page is the total.
-    const bookings = await dashboardService.getArrivals({ property_id: propertyId, date, language: locale_controller.LocaleController.language });
+    const bookings = await dashboardService.getArrivals({ property_id: propertyId, date, language: LocaleController.language });
     return { bookings, total_count: bookings.length };
 }
 async function fetchDepartures(propertyId, date, ready) {
@@ -332,55 +330,40 @@ async function fetchDepartures(propertyId, date, ready) {
         return bookingService.getRoomsToCheckout({
             property_id: propertyId?.toString(),
             check_out_date: date,
-            page_index: departures_store.departuresStore.pagination.currentPage,
-            page_size: departures_store.departuresStore.pagination.pageSize,
-            language: locale_controller.LocaleController.language,
+            page_index: departuresStore.pagination.currentPage,
+            page_size: departuresStore.pagination.pageSize,
+            language: LocaleController.language,
         });
     }
-    const bookings = await dashboardService.getDepartures({ property_id: propertyId, date, language: locale_controller.LocaleController.language });
+    const bookings = await dashboardService.getDepartures({ property_id: propertyId, date, language: LocaleController.language });
     return { bookings, total_count: bookings.length };
 }
 async function loadArrivals(propertyId, date, ready) {
-    if (arrivals_store.arrivalsStore.today !== date) {
-        arrivals_store.setArrivalsReferenceDate(date);
+    if (arrivalsStore.today !== date) {
+        setArrivalsReferenceDate(date);
     }
     const { bookings, total_count } = await fetchArrivals(propertyId, date, ready);
     await ready;
     // A newer day was requested while this one was in flight.
-    if (arrivals_store.arrivalsStore.today !== date) {
+    if (arrivalsStore.today !== date) {
         return;
     }
-    arrivals_store.setArrivalsTotal(total_count ?? 0);
-    arrivals_store.initializeArrivalsStore(bookings);
+    setArrivalsTotal(total_count ?? 0);
+    initializeArrivalsStore(bookings);
 }
 async function loadDepartures(propertyId, date, ready) {
-    if (departures_store.departuresStore.today !== date) {
+    if (departuresStore.today !== date) {
         // Unlike the arrivals setter, the departures one keeps the current page.
-        departures_store.setDeparturesReferenceDate(date);
-        departures_store.setDeparturesPage(1);
+        setDeparturesReferenceDate(date);
+        setDeparturesPage(1);
     }
     const { bookings, total_count } = await fetchDepartures(propertyId, date, ready);
     await ready;
-    if (departures_store.departuresStore.today !== date) {
+    if (departuresStore.today !== date) {
         return;
     }
-    departures_store.setDepartureTotal(total_count ?? 0);
-    departures_store.initializeDeparturesStore(bookings);
+    setDepartureTotal(total_count ?? 0);
+    initializeDeparturesStore(bookings);
 }
 
-exports.DASHBOARD_PAGE_SIZE = DASHBOARD_PAGE_SIZE;
-exports.DATE_CHANGE_DEBOUNCE_MS = DATE_CHANGE_DEBOUNCE_MS;
-exports.DashboardService = DashboardService;
-exports.MAX_DAY_OFFSET = MAX_DAY_OFFSET;
-exports.computeRevPar = computeRevPar;
-exports.countArrivingUnits = countArrivingUnits;
-exports.countDepartingUnits = countDepartingUnits;
-exports.countOverdueArrivals = countOverdueArrivals;
-exports.countOverdueDepartures = countOverdueDepartures;
-exports.countRooms = countRooms;
-exports.countUnassignedArrivals = countUnassignedArrivals;
-exports.formatCardCount = formatCardCount;
-exports.isCancellationOn = isCancellationOn;
-exports.loadArrivals = loadArrivals;
-exports.loadDepartures = loadDepartures;
-exports.sumOccupancy = sumOccupancy;
+export { DashboardService as D, MAX_DAY_OFFSET as M, DATE_CHANGE_DEBOUNCE_MS as a, loadArrivals as b, computeRevPar as c, countRooms as d, countOverdueDepartures as e, countDepartingUnits as f, countOverdueArrivals as g, countUnassignedArrivals as h, isCancellationOn as i, countArrivingUnits as j, formatCardCount as k, loadDepartures as l, DASHBOARD_PAGE_SIZE as m, sumOccupancy as s };

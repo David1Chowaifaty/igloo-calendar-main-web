@@ -1,8 +1,8 @@
 import { c as createStore } from './locale-scope-Jre4lb6k.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { L as LanguageSchema, P as PropertyIdSchema, B as BookingNumberSchema, D as DateSchema } from './commonSchemas-D5MFbfV4.js';
-import { l as libExports } from './index-DeW5X45W.js';
 import { n as isPrivilegedUser, e as extras } from './utils-LpWrilOH.js';
+import { l as libExports } from './index-DeW5X45W.js';
 import { a as axios } from './axios-B50ozOIF.js';
 
 // ---------------------------------------------------------------------------
@@ -41,7 +41,7 @@ libExports.object({
 // ---------------------------------------------------------------------------
 // Exposed bookings (Get_Exposed_Bookings)
 // ---------------------------------------------------------------------------
-const ExposedBookingsParamsSchema = LanguageSchema.extend({
+const ExposedBookingsParamsBaseSchema = LanguageSchema.extend({
     channel: libExports.string(),
     // These are null in your initialState, so allow nulls
     property_id: PropertyIdSchema.nullable(),
@@ -65,6 +65,22 @@ const ExposedBookingsParamsSchema = LanguageSchema.extend({
     total_count: libExports.number().int(),
     is_to_export: libExports.boolean(),
     property_ids: libExports.array(PropertyIdSchema).nullable().optional(),
+});
+/**
+ * Request params / user selection for `Get_Exposed_Bookings`.
+ * `property_id` is required unless the request spans properties: a privileged user, or the combined view.
+ */
+const ExposedBookingsParamsSchema = ExposedBookingsParamsBaseSchema.superRefine((params, ctx) => {
+    if (isPrivilegedUser(params.userTypeCode) || params.is_combined_view) {
+        return;
+    }
+    if (params.property_id === null || params.property_id === undefined) {
+        ctx.addIssue({
+            code: libExports.ZodIssueCode.custom,
+            path: ['property_id'],
+            message: 'property_id is required unless the user is privileged or the combined view is on',
+        });
+    }
 });
 libExports.object({
     /** Append results to the stored bookings instead of replacing them (infinite scroll). */
@@ -255,10 +271,12 @@ class BookingListingService {
     async getExposedBookings(params, options) {
         const { property_id, userTypeCode, channel, property_ids, ...rest } = ExposedBookingsParamsSchema.parse(params);
         const havePrivilege = isPrivilegedUser(userTypeCode);
+        // The combined view spans properties, so the request is not scoped to one property.
+        const isPropertyScoped = !havePrivilege && !rest.is_combined_view;
         const { data } = await axios.post(`/Get_Exposed_Bookings`, {
             ...rest,
             extras,
-            property_id: havePrivilege ? undefined : property_id,
+            property_id: isPropertyScoped ? property_id : undefined,
             property_ids: havePrivilege ? property_ids : null,
             channel: havePrivilege ? '' : channel,
         });

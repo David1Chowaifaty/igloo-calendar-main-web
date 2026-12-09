@@ -36,6 +36,7 @@ export declare class IrBookingListing {
     componentDidLoad(): void;
     ticketChanged(newValue: string, oldValue: string): void;
     private fetchBookings;
+    private get isCombinedView();
     private initializeApp;
     handleSideBarToggle(e: CustomEvent<boolean>): void;
     geSearchFiltersFromParams(): void;

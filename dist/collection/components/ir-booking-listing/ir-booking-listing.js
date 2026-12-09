@@ -69,14 +69,15 @@ export class IrBookingListing {
         this.initializeApp();
     }
     async fetchBookings() {
-        const params = new URLSearchParams(window.location.search);
-        const is_combined_view = params.get('VIEW_MODE') === 'CV';
         await this.bookingListingService.getExposedBookings({
             ...booking_listing.userSelection,
             is_to_export: false,
             language: LocaleController.language,
-            is_combined_view,
         });
+    }
+    get isCombinedView() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('VIEW_MODE') === 'CV';
     }
     async initializeApp() {
         try {
@@ -85,8 +86,11 @@ export class IrBookingListing {
             // so the requests below are built with the right language on first mount.
             const localeReady = LocaleController.load({ language: this.language, tables: SCREEN_TABLES.bookingListing });
             this.havePrivilege = isPrivilegedUser(this.userType);
-            let propertyId = this.propertyid;
-            if (!this.havePrivilege) {
+            const isCombinedView = this.isCombinedView;
+            // The combined view spans properties, so like a privileged user it has no property id.
+            const isPropertyScoped = !this.havePrivilege && !isCombinedView;
+            let propertyId = isPropertyScoped ? this.propertyid : null;
+            if (isPropertyScoped) {
                 if (!this.propertyid && !this.p) {
                     throw new Error('Property ID or username is required');
                 }
@@ -102,12 +106,12 @@ export class IrBookingListing {
             }
             const parallelRequests = [
                 this.setupService.getPaymentEntries(),
-                this.bookingListingService.getExposedBookingsCriteria({ property_id: this.havePrivilege ? null : propertyId, language: LocaleController.language }),
+                this.bookingListingService.getExposedBookingsCriteria({ property_id: propertyId, language: LocaleController.language }),
                 localeReady,
             ];
             // let propertyDataIndex: number | null = null;
             let allowedPropertiesIndex = null;
-            if (this.propertyid && !this.havePrivilege) {
+            if (this.propertyid && isPropertyScoped) {
                 // propertyDataIndex = parallelRequests.length;
                 parallelRequests.push(this.roomService.getExposedProperty({
                     id: this.propertyid,
@@ -124,9 +128,11 @@ export class IrBookingListing {
             this.paymentEntries = paymentEntries;
             this.allowedProperties = allowedPropertiesIndex !== null ? results[allowedPropertiesIndex]?.map(p => p.id) : null;
             updateUserSelection('property_id', propertyId);
+            // Kept in the store so every listing request (header search/export, load more, pagination) carries it.
             updateUserSelections({
                 property_ids: this.allowedProperties,
                 userTypeCode: this.userType,
+                is_combined_view: isCombinedView,
             });
             await this.fetchBookings();
         }

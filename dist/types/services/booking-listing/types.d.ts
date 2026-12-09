@@ -176,7 +176,11 @@ export declare const ExposedBookingsCriteriaSchema: z.ZodObject<{
 }>;
 /** Filter criteria returned by `Get_Exposed_Bookings_Criteria`. */
 export type IExposedBookingsCriteria = z.infer<typeof ExposedBookingsCriteriaSchema>;
-export declare const ExposedBookingsParamsSchema: z.ZodObject<z.objectUtil.extendShape<{
+/**
+ * Request params / user selection for `Get_Exposed_Bookings`.
+ * `property_id` is required unless the request spans properties: a privileged user, or the combined view.
+ */
+export declare const ExposedBookingsParamsSchema: z.ZodEffects<z.ZodObject<z.objectUtil.extendShape<{
     language: z.ZodDefault<z.ZodOptional<z.ZodString>>;
 }, {
     channel: z.ZodString;
@@ -200,6 +204,50 @@ export declare const ExposedBookingsParamsSchema: z.ZodObject<z.objectUtil.exten
     is_to_export: z.ZodBoolean;
     property_ids: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodNumber, "many">>>;
 }>, "strip", z.ZodTypeAny, {
+    name?: string;
+    language?: string;
+    channel?: string;
+    property_id?: number;
+    book_nbr?: string;
+    from?: string;
+    to?: string;
+    property_ids?: number[];
+    start_row?: number;
+    end_row?: number;
+    total_count?: number;
+    balance_filter?: string;
+    filter_type?: string | number;
+    booking_status?: string;
+    userTypeCode?: number;
+    affiliate_id?: number;
+    is_mpo_managed?: boolean;
+    is_mpo_used?: boolean;
+    is_for_mobile?: boolean;
+    is_combined_view?: boolean;
+    is_to_export?: boolean;
+}, {
+    name?: string;
+    language?: string;
+    channel?: string;
+    property_id?: number;
+    book_nbr?: string;
+    from?: string;
+    to?: string;
+    property_ids?: number[];
+    start_row?: number;
+    end_row?: number;
+    total_count?: number;
+    balance_filter?: string;
+    filter_type?: string | number;
+    booking_status?: string;
+    userTypeCode?: number;
+    affiliate_id?: number;
+    is_mpo_managed?: boolean;
+    is_mpo_used?: boolean;
+    is_for_mobile?: boolean;
+    is_combined_view?: boolean;
+    is_to_export?: boolean;
+}>, {
     name?: string;
     language?: string;
     channel?: string;

@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
-import { b as booking_listing, B as BookingListingService, u as updateUserSelection, i as initializeUserSelection } from './index-Cgmmfu4F.js';
+import { b as booking_listing, B as BookingListingService, u as updateUserSelection, i as initializeUserSelection } from './index-BnatPBia.js';
 import { e as getPrivateNote } from './booking-BnKsLfoX.js';
 import { q as isBookingModified, n as isPrivilegedUser, d as downloadFile } from './utils-LpWrilOH.js';
 import { t } from './t-kZ3CEDjP.js';
