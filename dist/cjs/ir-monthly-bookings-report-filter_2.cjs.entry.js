@@ -2,11 +2,11 @@
 
 var index = require('./index-IDeZZwEK.js');
 var moment = require('./moment-CdViwxPQ.js');
-var irDate = require('./ir-date-CbkOKs2C.js');
+var irDate = require('./ir-date-XPmSP1S5.js');
 var t = require('./t-Bzpk4HGQ.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
 require('./booking.dto-CoE7ybFw.js');
-var number = require('./number-xBpNWk3H.js');
+var number = require('./number-C9q3F6tl.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');

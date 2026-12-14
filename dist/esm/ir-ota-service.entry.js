@@ -1,8 +1,8 @@
 import { r as registerInstance, h } from './index-DKZeCK8T.js';
 import { t } from './t-kZ3CEDjP.js';
-import { b as formatCount, c as formatNumber } from './number-B8waOzTO.js';
+import { b as formatCount, c as formatNumber } from './number-CexvpHUP.js';
 import './locale-scope-Jre4lb6k.js';
-import './ir-date-XXNYhmSL.js';
+import './ir-date-BqdFh9QL.js';
 import './language-observer-CHgzsZkY.js';
 import './moment-Mki5YqAR.js';
 import './_commonjsHelpers-BFTU3MAI.js';

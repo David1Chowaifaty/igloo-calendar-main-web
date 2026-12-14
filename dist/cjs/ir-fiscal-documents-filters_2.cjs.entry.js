@@ -5,26 +5,26 @@ var enums = require('./enums-DY210yp9.js');
 var moment = require('./moment-CdViwxPQ.js');
 var index$1 = require('./index-CLqkDPTC.js');
 var agents_service = require('./agents.service-B1f3P6RS.js');
-var booking_store = require('./booking.store-BI5WMavg.js');
+var booking_service = require('./booking.service-C11XEdem.js');
 var irInterceptor_store = require('./ir-interceptor.store-GIfc0Pi9.js');
 var t = require('./t-Bzpk4HGQ.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
 require('./booking.dto-CoE7ybFw.js');
-var irDate = require('./ir-date-CbkOKs2C.js');
-var number = require('./number-xBpNWk3H.js');
-var utils = require('./utils-CUpSolTL.js');
+var irDate = require('./ir-date-XPmSP1S5.js');
+var number = require('./number-C9q3F6tl.js');
+var utils = require('./utils-DIs-iP2K.js');
 var useTable = require('./useTable-BN32DOaV.js');
-var functions = require('./functions-B7aS3dLZ.js');
-var locale_controller = require('./locale.controller-B7kOTUre.js');
+var functions = require('./functions-CszxqBYn.js');
+var locale_controller = require('./locale.controller-BWSfR0Mh.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./type-CGs9vIqN.js');
 require('./IBooking-BT0vyd3Z.js');
-require('./utils-DqjhN8E4.js');
+require('./utils-Dizt-AFr.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./booking-LwKwgT1o.js');
+require('./booking-C4Rh9ZpG.js');
 require('./locale-scope-Cch-vf1R.js');
-require('./commonSchemas-C9ysfI69.js');
+require('./commonSchemas-BV7_m6Rw.js');
 require('./language-observer-DKp37LIu.js');
 require('./language-injector-BAyhgjk2.js');
 
@@ -64,7 +64,7 @@ const IrFiscalDocumentsFilters = class {
     applyFilters;
     filterChanged;
     agentsService = new agents_service.AgentsService();
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     componentWillLoad() {
         this.draft = { ...DEFAULT_FILTERS, ...this.filters };
         if (this.propertyId) {

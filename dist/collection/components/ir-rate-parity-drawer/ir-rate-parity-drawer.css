@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.rate-parity {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rate-parity__rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.rate-parity__rates p,
+.rate-parity__note {
+  margin: 0;
+  padding: 0;
+}
+
+.rate-parity__note {
+  color: var(--wa-color-text-quiet);
+}
+
+/* From ir-sales-by-channel-table */
+.cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Occupancy / percentage bar rows (from ir-sales-by-channel-table) */
+.occ-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.occ-label {
+  width: 12ch;
+  flex-shrink: 0;
+}
+
+.occ-bar {
+  flex: 1 1 0%;
+}
+
+.occ-bar--official {
+  --indicator-color: var(--wa-color-danger-fill-loud);
+}

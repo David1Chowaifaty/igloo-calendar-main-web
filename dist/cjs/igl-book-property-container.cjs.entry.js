@@ -2,10 +2,10 @@
 
 var index = require('./index-IDeZZwEK.js');
 var ApiClient = require('./ApiClient-BcwoTbU8.js');
-var booking_store = require('./booking.store-BI5WMavg.js');
-var room_service = require('./room.service-Ddp5Izem.js');
-var locale_controller = require('./locale.controller-B7kOTUre.js');
-var languageSync = require('./language-sync-D7YjR-Sz.js');
+var booking_service = require('./booking.service-C11XEdem.js');
+var room_service = require('./room.service-BXW8dU39.js');
+var locale_controller = require('./locale.controller-BWSfR0Mh.js');
+var languageSync = require('./language-sync-Bj0g4l-p.js');
 var t = require('./t-Bzpk4HGQ.js');
 var calendarDates = require('./calendar-dates-BxDGM1ix.js');
 require('./axios-EresIryl.js');
@@ -13,17 +13,17 @@ require('./_commonjsHelpers-BJu3ubxk.js');
 require('./language-injector-BAyhgjk2.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./index-CLqkDPTC.js');
-require('./utils-DqjhN8E4.js');
+require('./utils-Dizt-AFr.js');
 require('./moment-CdViwxPQ.js');
 require('./calendar-data-ShS6b-Ns.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./ir-date-CbkOKs2C.js');
+require('./ir-date-XPmSP1S5.js');
 require('./language-observer-DKp37LIu.js');
-require('./booking-LwKwgT1o.js');
-require('./functions-B7aS3dLZ.js');
-require('./commonSchemas-C9ysfI69.js');
+require('./booking-C4Rh9ZpG.js');
+require('./functions-CszxqBYn.js');
+require('./commonSchemas-BV7_m6Rw.js');
 
 const iglBookPropertyContainerCss = () => `.sc-igl-book-property-container-h{display:block;margin:0;padding:0;letter-spacing:0px !important;font-family:'Open Sans',     -apple-system,     BlinkMacSystemFont,     'Segoe UI',     Roboto,     'Helvetica Neue',     Arial,     sans-serif !important;font-size:1rem !important;font-weight:400 !important;line-height:1.45 !important;color:#6b6f82 !important;text-align:start !important}.book-container.sc-igl-book-property-container{width:min-content;margin:0;padding:0}h3.sc-igl-book-property-container{font-size:1rem}`;
 
@@ -44,7 +44,7 @@ const IglBookPropertyContainer = class {
     countries;
     calendarData = {};
     resetBookingData;
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     roomService = new room_service.RoomService();
     ApiClient = new ApiClient.ApiClient();
     setRoomsData(roomServiceResp) {

@@ -103,12 +103,12 @@ export class IrSidebar {
             className = '';
         }
         return [
-            h("div", { key: 'c9e79398856ed44aa05b684efd4314a16fa3dba3', class: `backdrop ${className}`, onClick: () => {
+            h("div", { key: 'f8707bf9b0df02d735615938454bf4f3e66b6e47', class: `backdrop ${className}`, onClick: () => {
                     this.toggleSidebar();
                 } }),
-            h("div", { key: '861df530d6abbc3e1f5cfee642c46cd5df35eff9', ref: el => (this.sidebarRef = el), class: `sidebar-${this.side} ${className}` }, this.showCloseButton && (h("div", { key: 'bbbdfade97f836778bb9eac7d5a88e2e9e120c00', class: 'sidebar-title' }, h("p", { key: 'f70c1b7e3573e879804f85ff29a5333b769debb2', class: 'p-0 m-0' }, this.label), h("div", { key: '4b94c901c1505c3077594670331ac472e1e6f436', class: 'p-0 m-0 sidebar-icon-container' }, h("ir-icon", { key: '98df7e5f4ad7463e56ee730e34737e646bcb31d1', class: "", onIconClickHandler: () => {
+            h("div", { key: '94a9b656e12e4082dcb6abc1ff643f34cd3b4cc0', ref: el => (this.sidebarRef = el), class: `sidebar-${this.side} ${className}` }, this.showCloseButton && (h("div", { key: '44d898b4a44564661cf2eba2f653d44d8b25155e', class: 'sidebar-title' }, h("p", { key: '3416538afa4b8623f695833b611620b8df4cb0e1', class: 'p-0 m-0' }, this.label), h("div", { key: 'ba3e5088365ead509cbcdfeaae447715eef896fa', class: 'p-0 m-0 sidebar-icon-container' }, h("ir-icon", { key: '55559b4ee4e575d8225487eafa25ff5eec33f181', class: "", onIconClickHandler: () => {
                     this.toggleSidebar();
-                } }, h("svg", { key: '26a61faf0d8096e9eee71426fb817e458a478007', slot: "icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 384 512", height: 20, width: 20 }, h("path", { key: 'd0a0ff3cc9d4bd96d323f49567d2b53de640e889', fill: "#6b6f82", d: "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" })))))), h("slot", { key: 'f2c7d1239b497e9e02ed4e4d2f8d188a657abced', name: "sidebar-body" })),
+                } }, h("svg", { key: '588c042dce428912e42f96fc7c39b409d38b1414', slot: "icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 384 512", height: 20, width: 20 }, h("path", { key: '595f8394a3b2fb07819db9ed27fc725c2b7cc134', fill: "#6b6f82", d: "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" })))))), h("slot", { key: 'c7efda51249d9707e92e559688de164ecb6bd0af', name: "sidebar-body" })),
         ];
     }
     static get is() { return "ir-sidebar"; }

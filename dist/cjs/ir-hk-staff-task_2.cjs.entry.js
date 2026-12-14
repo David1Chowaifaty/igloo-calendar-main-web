@@ -1,9 +1,9 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var number = require('./number-xBpNWk3H.js');
+var number = require('./number-C9q3F6tl.js');
 var t = require('./t-Bzpk4HGQ.js');
-require('./ir-date-CbkOKs2C.js');
+require('./ir-date-XPmSP1S5.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');

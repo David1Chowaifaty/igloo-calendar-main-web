@@ -2,11 +2,11 @@
 
 var index = require('./index-IDeZZwEK.js');
 var index$1 = require('./index-DtKMs5Q4.js');
-var masks = require('./masks-DJsCZmbG.js');
+var masks = require('./masks-BB3xWi7L.js');
 var v4 = require('./v4-_2BfiRUa.js');
 require('./moment-CdViwxPQ.js');
-require('./number-xBpNWk3H.js');
-require('./ir-date-CbkOKs2C.js');
+require('./number-C9q3F6tl.js');
+require('./ir-date-XPmSP1S5.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
@@ -171,13 +171,13 @@ const IrPriceInput = class {
         this.inputFocus.emit();
     };
     render() {
-        return (index.h("fieldset", { key: 'c6bbab3c4304ebc2507ad7b8a801fa9641f777e0', class: `${this.containerClassname} input-group price-input-group m-0 p-0 ` }, this.label && (index.h("div", { key: '1259809a11eb2998f6a13f646171ad64c58a0849', class: `input-group-prepend ${this.labelContainerClassname}` }, index.h("span", { key: '5bc051459b2c0a9fa179439bc5022fc351f468e9', class: `input-group-text 
+        return (index.h("fieldset", { key: '8df7b48aab5537b131fdb27b16e5451a15058453', class: `${this.containerClassname} input-group price-input-group m-0 p-0 ` }, this.label && (index.h("div", { key: '6810a7422e6ff4e1706f4612fe45b6808703285e', class: `input-group-prepend ${this.labelContainerClassname}` }, index.h("span", { key: '027ba1d9cc21a2dc96acc82ad943025f57b783c2', class: `input-group-text 
                 ${this.labelStyle}
               ${this.hasSpecialClass('ir-bl-lbl-none') ? 'ir-bl-lbl-none' : ''}
               ${this.hasSpecialClass('ir-br-lbl-none') ? 'ir-br-lbl-none' : ''}
               ${this.hasSpecialClass('ir-br-none') ? 'ir-br-none' : ''} 
               ${this.hasSpecialClass('ir-bl-none') ? 'ir-bl-none' : ''} 
-              ` }, index.h("label", { key: '5e381fba3e86e63d23c2ab6d9755d86c4071b4ea', class: 'p-0 m-0 ', htmlFor: this.id }, this.label)))), index.h("div", { key: '7b1b6ba7d457d46d4ce3f37ad7378bf08158509a', class: "position-relative has-icon-left rate-input-container" }, this.currency && (index.h("div", { key: '417010e7872dcfcd84154d88e05c253f24cefccf' }, index.h("span", { key: '48d79ea286a32e13c1c28b2734294e38a346145f', class: `input-group-text ${this.disabled ? 'disabled' : ''} currency-label ${this.error ? 'error' : ''} ${this.label ? 'with-label' : ''}` }, this.currency))), index.h("input", { key: '76eea22f66d420cb5274a07ca69307e69606b89d', ref: el => (this.inputRef = el), "data-testid": this.testId, disabled: this.disabled, id: this.id, class: `form-control input-sm rate-input 
+              ` }, index.h("label", { key: '2e6c363116f3cbc811ff2d02b8dd215d6ff04e0b', class: 'p-0 m-0 ', htmlFor: this.id }, this.label)))), index.h("div", { key: 'be236cab85106d00dd22d6322dd01d193bfcccfe', class: "position-relative has-icon-left rate-input-container" }, this.currency && (index.h("div", { key: '5018755cb55a654338ee06d3ec8b8cb7a44d47aa' }, index.h("span", { key: 'd9f4561c65efbc2da9ea07e13518d4bcf10ae359', class: `input-group-text ${this.disabled ? 'disabled' : ''} currency-label ${this.error ? 'error' : ''} ${this.label ? 'with-label' : ''}` }, this.currency))), index.h("input", { key: '385349ec5328a34a51acbcb3b5a9265ec5675da3', ref: el => (this.inputRef = el), "data-testid": this.testId, disabled: this.disabled, id: this.id, class: `form-control input-sm rate-input 
               ${this.inputStyle}
               ${this.hasSpecialClass('ir-br-input-none') ? 'ir-br-input-none' : ''} 
               ${this.hasSpecialClass('ir-bl-input-none') ? 'ir-bl-input-none' : ''} 

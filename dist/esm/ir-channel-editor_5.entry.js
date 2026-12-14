@@ -1,8 +1,8 @@
 import { r as registerInstance, c as createEvent, h, H as Host, a as getElement, F as Fragment } from './index-DKZeCK8T.js';
-import { C as ChannelService, o as onChannelChange, c as channels_data, t as testConnection, u as updateChannelSettings, s as selectChannel, a as addMapping, b as setMappedChannel } from './channel.service-7dB8Idj2.js';
+import { C as ChannelService, o as onChannelChange, c as channels_data, t as testConnection, u as updateChannelSettings, s as selectChannel, a as addMapping, b as setMappedChannel } from './channel.service-_h8QXTCx.js';
 import { t } from './t-kZ3CEDjP.js';
 import { b as inlineOffset, a as inlineSign } from './direction-CcpbVppy.js';
-import { c as calendar_data } from './calendar-data-DWzivSW-.js';
+import { c as calendar_data } from './calendar-data-D4DbXAhg.js';
 import './locale-scope-Jre4lb6k.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
@@ -444,7 +444,7 @@ const IrSwitch = class {
         this.checkChange.emit(this.checked);
     }
     render() {
-        return (h(Host, { key: 'f9a9e21443a91a33322e70cdf63c49cced8d500a' }, h("button", { key: '47a25398029063e9a74aea38f6243aeea523eb97', disabled: this.disabled, ref: el => (this.switchRoot = el), type: "button", id: this.switchId || this._id, onClick: this.handleCheckChange.bind(this), role: "switch", "data-state": this.checked ? 'checked' : 'unchecked', value: 'on', class: "SwitchRoot" }, h("span", { key: '7a33e6d70476059c7ca59e2b05d2f5b63867c5a7', class: "SwitchThumb", "data-state": this.checked ? 'checked' : 'unchecked' })), h("input", { key: '82d69ed74c4c41a64f446310e021b822312d180c', type: "checkbox", checked: this.checked, "aria-hidden": "true", tabIndex: -1, value: 'on', class: "hidden-input" })));
+        return (h(Host, { key: 'a6daa54b2ea3f0c7c7a4fa83dd4cb679c41f3d36' }, h("button", { key: 'c62de88db1845eed3fbb2e0a06bd7bcd624f7a25', disabled: this.disabled, ref: el => (this.switchRoot = el), type: "button", id: this.switchId || this._id, onClick: this.handleCheckChange.bind(this), role: "switch", "data-state": this.checked ? 'checked' : 'unchecked', value: 'on', class: "SwitchRoot" }, h("span", { key: 'c68c3ce49cff367f5a22b4dead42f662d3606dd6', class: "SwitchThumb", "data-state": this.checked ? 'checked' : 'unchecked' })), h("input", { key: 'f450e1188d2084644baf6029688d940fb5ca9e53', type: "checkbox", checked: this.checked, "aria-hidden": "true", tabIndex: -1, value: 'on', class: "hidden-input" })));
     }
 };
 IrSwitch.style = irSwitchCss();

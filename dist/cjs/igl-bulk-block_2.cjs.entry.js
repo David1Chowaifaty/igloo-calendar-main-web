@@ -1,26 +1,26 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var booking_store = require('./booking.store-BI5WMavg.js');
+var booking_service = require('./booking.service-C11XEdem.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
 var moment = require('./moment-CdViwxPQ.js');
 var index$1 = require('./index-CLqkDPTC.js');
 var t = require('./t-Bzpk4HGQ.js');
-var utils = require('./utils-DqjhN8E4.js');
-var booking = require('./booking-LwKwgT1o.js');
+var utils = require('./utils-Dizt-AFr.js');
+var booking = require('./booking-C4Rh9ZpG.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./calendar-dates-BxDGM1ix.js');
+require('./commonSchemas-BV7_m6Rw.js');
+require('./locale.controller-BWSfR0Mh.js');
 require('./locale-scope-Cch-vf1R.js');
-require('./commonSchemas-C9ysfI69.js');
-require('./locale.controller-B7kOTUre.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./ir-date-CbkOKs2C.js');
-require('./functions-B7aS3dLZ.js');
+require('./ir-date-XPmSP1S5.js');
+require('./functions-CszxqBYn.js');
 
 class ReloadInterceptor {
     isActive = false;
@@ -81,7 +81,7 @@ const IglBulkBlock = class {
     dateRefs = [];
     reloadInterceptor;
     minDate = moment.hooks().format('YYYY-MM-DD');
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     datesSchema = index$1.libExports.z.array(index$1.libExports.z.object({
         from: index$1.libExports.z
             .any()
@@ -301,7 +301,7 @@ const IglBulkStopSale = class {
     // private allRoomTypes: SelectedRooms[] = [];
     reloadInterceptor;
     minDate = moment.hooks().format('YYYY-MM-DD');
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     getDayIndex(dateStr) {
         return moment.hooks(dateStr, 'YYYY-MM-DD').day();
     }

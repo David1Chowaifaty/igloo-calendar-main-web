@@ -1,16 +1,16 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var number = require('./number-xBpNWk3H.js');
-var irDate = require('./ir-date-CbkOKs2C.js');
+var number = require('./number-C9q3F6tl.js');
+var irDate = require('./ir-date-XPmSP1S5.js');
 require('./moment-CdViwxPQ.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
-var functions = require('./functions-B7aS3dLZ.js');
+var functions = require('./functions-CszxqBYn.js');
 var t = require('./t-Bzpk4HGQ.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
-require('./utils-DqjhN8E4.js');
+require('./utils-Dizt-AFr.js');
 require('./index-CLqkDPTC.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
@@ -200,7 +200,7 @@ const IrAccordion = class {
     };
     render() {
         const isOpen = this._expanded;
-        return (index.h(index.Host, { key: 'd891604f9f8180b86693fdd264ee448c6b5325c7' }, index.h("div", { key: '6d72d5ec03d12d7726a896926ccdaf3c9f0dcc18', part: "base", class: "ir-accordion", "data-open": isOpen ? 'true' : 'false' }, index.h("button", { key: '60f70f9c0ff25a8d92288cf6fe74666b8c2d2f1c', type: "button", class: "ir-accordion__trigger", "aria-expanded": isOpen ? 'true' : 'false', "aria-controls": this.contentId, "aria-busy": this.isAnimating ? 'true' : 'false', onClick: this.onTriggerClick, onKeyDown: this.onTriggerKeyDown, disabled: this.isAnimating, part: "trigger" }, this.caret && index.h("ir-icons", { key: 'd087c40ba55961786371a652b2f099f83e3dec7a', name: 'angle-down', class: `ir-accordion__caret ${isOpen ? 'is-open' : ''}`, "aria-hidden": "true" }), index.h("div", { key: '312085c1c42862112c9bbfcd13b51b1fb5dd74d0', class: "ir-accordion__trigger-content" }, index.h("slot", { key: '895f7c7206a74654d532ef287dd87f9b97e2ba0b', name: "trigger" }))), index.h("div", { key: '85aab47ff69c69c956ab29a789eb9b600fd27873', class: "ir-accordion__content", id: this.contentId, ref: el => (this.detailsEl = el), "data-expanded": isOpen ? 'true' : null, role: "region", "aria-hidden": isOpen ? 'false' : 'true' }, index.h("div", { key: 'a3e9561e7cf64c98aa5c6e0ff3e28b514bce92b1', class: "ir-accordion__content-inner", part: "content", ref: el => (this.contentEl = el) }, index.h("slot", { key: '2c2855cf18dd14b54d8399efd6a3ae8b43373263' }))))));
+        return (index.h(index.Host, { key: '8c815db59f13147375691df93b1efc3d674ad115' }, index.h("div", { key: '47b61f014aa0f6862e3ce22a6ceeb0f10892c593', part: "base", class: "ir-accordion", "data-open": isOpen ? 'true' : 'false' }, index.h("button", { key: 'a6b94385e229811676dab2222655424b13079b01', type: "button", class: "ir-accordion__trigger", "aria-expanded": isOpen ? 'true' : 'false', "aria-controls": this.contentId, "aria-busy": this.isAnimating ? 'true' : 'false', onClick: this.onTriggerClick, onKeyDown: this.onTriggerKeyDown, disabled: this.isAnimating, part: "trigger" }, this.caret && index.h("ir-icons", { key: 'd12a999eab024efe8dce7ea9778ec596eb798a93', name: 'angle-down', class: `ir-accordion__caret ${isOpen ? 'is-open' : ''}`, "aria-hidden": "true" }), index.h("div", { key: '2ef12a63f9550d9ba34bd185bc813a2bf95035e2', class: "ir-accordion__trigger-content" }, index.h("slot", { key: '1a0b55a9e29591b80bf3fdb69e5fa9aeb3f5d95d', name: "trigger" }))), index.h("div", { key: '3054ae0f3d3b1ae8a997818114825c847c2ab9d6', class: "ir-accordion__content", id: this.contentId, ref: el => (this.detailsEl = el), "data-expanded": isOpen ? 'true' : null, role: "region", "aria-hidden": isOpen ? 'false' : 'true' }, index.h("div", { key: '08972823e1177774c34dd8bbf3ad12e78ffef2cd', class: "ir-accordion__content-inner", part: "content", ref: el => (this.contentEl = el) }, index.h("slot", { key: '91ab1b929c7a0244fbf5a3a9bb47bf159119b76e' }))))));
     }
     static get watchers() { return {
         "expanded": [{

@@ -97,12 +97,12 @@ export class IrRectifier {
         const validRoomTypeIds = this.getValidRoomTypeIds();
         const allSelected = validRoomTypeIds.length > 0 && validRoomTypeIds.every(id => this.form.room_type_ids.includes(id));
         const someSelected = validRoomTypeIds.some(id => this.form.room_type_ids.includes(id));
-        return (h(Host, { key: 'f69537f7034df5d746bc33c667d6252bcedd97c4' }, h("form", { key: 'aabb7cb50ca6f670e55dfaf0767babaa0df644c2', onSubmit: e => {
+        return (h(Host, { key: '242f57f4d6a2861440fdcecb378a0684c2b4cca0' }, h("form", { key: 'a791f2d1e6f4443159bc71a2953ba2be748bc425', onSubmit: e => {
                 e.preventDefault();
                 this.handleSubmit();
-            }, class: "ir-rectifier__form", id: this.formId }, h("wa-callout", { key: '57ce72cb737e2507bd429a3720800f669e4e601d', size: "s", appearance: "filled", variant: "warning" }, h("wa-icon", { key: 'e574a97f93e28a70dd8abef872be4937e0761557', slot: "icon", name: "triangle-exclamation" }), t('Lcz_RectifierCalloutExplanation', {
+            }, class: "ir-rectifier__form", id: this.formId }, h("wa-callout", { key: '4dd2cd8c84141b6aa063cfa014d41675774fc1fd', size: "s", appearance: "filled", variant: "warning" }, h("wa-icon", { key: '751bfdadbb4e487dae741ff08547c7c6b37f9d73', slot: "icon", name: "triangle-exclamation" }), t('Lcz_RectifierCalloutExplanation', {
             fallback: 'This will update the total availability of the selected room types by calculating: No. of physical rooms - Booked - Blocked - Pending',
-        })), h("div", { key: 'c33d39aab39ab18c96b24f205c46e43de8159772', class: "ir-rectifier__roomtypes" }, validRoomTypeIds.length > 0 && (h("wa-checkbox", { key: '643e0da9a8a250a90713fdf28ae5b9337abb4ddf', class: "ir-rectifier__roomtype-checkbox ir-rectifier__roomtype-checkbox--all", checked: allSelected, indeterminate: !allSelected && someSelected, onchange: e => {
+        })), h("div", { key: '1e643e503a2f7bd7147251bd49e5ce098627970b', class: "ir-rectifier__roomtypes" }, validRoomTypeIds.length > 0 && (h("wa-checkbox", { key: '4ce1c1f5a547dd80dc5390edb4ac5a5e0ddaff19', class: "ir-rectifier__roomtype-checkbox ir-rectifier__roomtype-checkbox--all", checked: allSelected, indeterminate: !allSelected && someSelected, onchange: e => {
                 const checked = e.target.checked;
                 this.toggleSelectAllRoomTypes(checked);
             } }, t('Lcz_SelectAll', { fallback: 'Select all' }))), roomTypes.map(roomtype => {
@@ -115,11 +115,11 @@ export class IrRectifier {
                     const checked = e.target.checked;
                     this.updateRoomTypeSelection(roomTypeId, checked);
                 } }, roomtype.name));
-        })), this.showRoomTypeError && h("p", { key: '33c029f977570c6df1ace51c4b43c671b760e7d8', class: "text-danger m-0" }, t('Lcz_PleaseSelectAtLeastOneRoomType', { fallback: 'Please select at least one room type.' })), h("div", { key: '9765f21eea7637f4232f0ef643357289b2deec84', class: "ir-rectifier__date-range" }, h("ir-validator", { key: '56cf195073ab545c896aa1306a03e6f1b1379dfc', value: this.form.from ?? null, schema: ExposedRectifierParamsSchema.shape.from, autovalidate: this.autoValidate }, h("ir-date-select", { key: 'bbd529a59be0eb9a06f5b36a7f67c9d9a8d80d3d', class: "ir-rectifier__date-picker ir-rectifier__date-picker--from", label: t('Lcz_DateFrom', { fallback: 'Date from' }), emitEmptyDate: true, date: this.form.from, onDateChanged: e => {
+        })), this.showRoomTypeError && h("p", { key: 'b78e7db854c53744b7599e38c866cf55cd1b0c2f', class: "text-danger m-0" }, t('Lcz_PleaseSelectAtLeastOneRoomType', { fallback: 'Please select at least one room type.' })), h("div", { key: '95975aa257afbc6712153a0a1a7b82d63b43e0c5', class: "ir-rectifier__date-range" }, h("ir-validator", { key: '63187b0461c3ff4e3dd8d1c46d46da8f7bc3bcf3', value: this.form.from ?? null, schema: ExposedRectifierParamsSchema.shape.from, autovalidate: this.autoValidate }, h("ir-date-select", { key: '236500925ff629dfb6d86a1fda8f8fb74d0d033a', class: "ir-rectifier__date-picker ir-rectifier__date-picker--from", label: t('Lcz_DateFrom', { fallback: 'Date from' }), emitEmptyDate: true, date: this.form.from, onDateChanged: e => {
                 const from = e.detail.start?.format('YYYY-MM-DD') ?? null;
                 this.updateForm(this.normalizeDateRange({ from }));
                 requestAnimationFrame(() => this.toDateRef?.show());
-            } })), h("ir-validator", { key: '62eaf1b8aa152fd73229d55b6c890a033f4abf69', value: this.form.to ?? null, schema: ExposedRectifierParamsSchema.shape.to, autovalidate: this.autoValidate }, h("ir-date-select", { key: 'f5cb5030b5a4e11ba4441024f154deac67986828', class: "ir-rectifier__date-picker ir-rectifier__date-picker--to", label: t('Lcz_ToInclusive', { fallback: 'To (inclusive)' }), emitEmptyDate: true, disabled: !this.form.from, ref: el => (this.toDateRef = el), date: this.form.to, minDate: this.form.from, onDateChanged: e => {
+            } })), h("ir-validator", { key: 'fb74632d8f4a3877fa9c6e4d6cf3a741371c054e', value: this.form.to ?? null, schema: ExposedRectifierParamsSchema.shape.to, autovalidate: this.autoValidate }, h("ir-date-select", { key: '0ff69d27070b189028c334f2706422e4f6185ccd', class: "ir-rectifier__date-picker ir-rectifier__date-picker--to", label: t('Lcz_ToInclusive', { fallback: 'To (inclusive)' }), emitEmptyDate: true, disabled: !this.form.from, ref: el => (this.toDateRef = el), date: this.form.to, minDate: this.form.from, onDateChanged: e => {
                 const to = e.detail.start?.format('YYYY-MM-DD') ?? null;
                 this.updateForm(this.normalizeDateRange({ to }));
             } }))))));

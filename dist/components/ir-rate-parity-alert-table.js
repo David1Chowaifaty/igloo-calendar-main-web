@@ -1,0 +1,1 @@
+import{I as r,d as t}from"./ir-rate-parity-alert-table2.js";const a=r,e=t;export{a as IrRateParityAlertTable,e as defineCustomElement}

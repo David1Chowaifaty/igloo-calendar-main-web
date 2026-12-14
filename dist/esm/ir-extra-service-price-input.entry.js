@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
 import { l as libExports } from './index-DeW5X45W.js';
-import { c as calendar_data } from './calendar-data-DWzivSW-.js';
+import { c as calendar_data } from './calendar-data-D4DbXAhg.js';
 import { t } from './t-kZ3CEDjP.js';
 import './locale-scope-Jre4lb6k.js';
 

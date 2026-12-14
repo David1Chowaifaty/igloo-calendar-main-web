@@ -1,12 +1,12 @@
 import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
-import { H as HouseKeepingService, h as housekeeping_store } from './index-DIZvZa0L.js';
+import { H as HouseKeepingService, h as housekeeping_store } from './index-D5RELSVY.js';
 import { t } from './t-kZ3CEDjP.js';
 import './index-DeW5X45W.js';
 import './locale-scope-Jre4lb6k.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './commonSchemas-D5MFbfV4.js';
-import './locale.controller-f2aHNeZI.js';
+import './commonSchemas-JtxeSEbO.js';
+import './locale.controller-BFWRg6HL.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
 

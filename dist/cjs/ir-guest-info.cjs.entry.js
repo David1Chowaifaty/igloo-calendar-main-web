@@ -1,12 +1,12 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var booking_store = require('./booking.store-BI5WMavg.js');
+var booking_service = require('./booking.service-C11XEdem.js');
 var ApiClient = require('./ApiClient-BcwoTbU8.js');
 var irInterceptor_store = require('./ir-interceptor.store-GIfc0Pi9.js');
-var utils = require('./utils-DqjhN8E4.js');
-var locale_controller = require('./locale.controller-B7kOTUre.js');
-var languageSync = require('./language-sync-D7YjR-Sz.js');
+var utils = require('./utils-Dizt-AFr.js');
+var locale_controller = require('./locale.controller-BWSfR0Mh.js');
+var languageSync = require('./language-sync-Bj0g4l-p.js');
 var t = require('./t-Bzpk4HGQ.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
@@ -14,13 +14,13 @@ require('./IBooking-BT0vyd3Z.js');
 require('./index-CLqkDPTC.js');
 require('./calendar-dates-BxDGM1ix.js');
 require('./moment-CdViwxPQ.js');
-require('./booking-LwKwgT1o.js');
+require('./booking-C4Rh9ZpG.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./calendar-data-ShS6b-Ns.js');
-require('./functions-B7aS3dLZ.js');
-require('./ir-date-CbkOKs2C.js');
+require('./functions-CszxqBYn.js');
+require('./ir-date-XPmSP1S5.js');
 require('./language-observer-DKp37LIu.js');
-require('./commonSchemas-C9ysfI69.js');
+require('./commonSchemas-BV7_m6Rw.js');
 require('./language-injector-BAyhgjk2.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
@@ -48,7 +48,7 @@ const GuestInfo = class {
     autoValidate = false;
     closeSideBar;
     resetBookingEvt;
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     ApiClient = new ApiClient.ApiClient();
     /** Re-runs init when the language changes so server-localized data follows. */
     languageSync = new languageSync.LanguageSync(locale_controller.SCREEN_TABLES.guestInfo, () => this.init());

@@ -1,7 +1,7 @@
 import { Host, h } from "@stencil/core";
 export class IrUnvoicedBookingsSummary {
     render() {
-        return (h(Host, { key: '44a829d319df72eea8beec980babf659086f4232' }, h("slot", { key: '63ba4e59e779c12500077d3bcd3c574484f70786' })));
+        return (h(Host, { key: 'e29248153728766fee9bdd688c2a62f044d5feaa' }, h("slot", { key: 'fafcbf1478b47338d26c21aa89e988e8f989a327' })));
     }
     static get is() { return "ir-unvoiced-bookings-summary"; }
     static get encapsulation() { return "shadow"; }

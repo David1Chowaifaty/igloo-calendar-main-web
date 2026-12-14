@@ -59,7 +59,7 @@ export class IrInputCell {
         this.slotState = newState;
     }
     render() {
-        return (h("div", { key: '631f669a1272f790c9a54f02be484467d8232965', onDblClick: () => {
+        return (h("div", { key: '357f017e6e7bd3c05efccff3fa903b84d010e3cb', onDblClick: () => {
                 if (this.disabled) {
                     return;
                 }

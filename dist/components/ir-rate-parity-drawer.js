@@ -1,0 +1,1 @@
+import{I as r,d as a}from"./ir-rate-parity-drawer2.js";const t=r,o=a;export{t as IrRateParityDrawer,o as defineCustomElement}

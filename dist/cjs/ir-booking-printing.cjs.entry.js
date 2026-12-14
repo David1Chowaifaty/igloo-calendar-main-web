@@ -2,16 +2,16 @@
 
 var index = require('./index-IDeZZwEK.js');
 var moment = require('./moment-CdViwxPQ.js');
-var functions = require('./functions-B7aS3dLZ.js');
-var booking = require('./booking-LwKwgT1o.js');
-var booking_store = require('./booking.store-BI5WMavg.js');
-var room_service = require('./room.service-Ddp5Izem.js');
-var irDate = require('./ir-date-CbkOKs2C.js');
-var number = require('./number-xBpNWk3H.js');
-var locale_controller = require('./locale.controller-B7kOTUre.js');
-var languageSync = require('./language-sync-D7YjR-Sz.js');
+var functions = require('./functions-CszxqBYn.js');
+var booking = require('./booking-C4Rh9ZpG.js');
+var booking_service = require('./booking.service-C11XEdem.js');
+var room_service = require('./room.service-BXW8dU39.js');
+var irDate = require('./ir-date-XPmSP1S5.js');
+var number = require('./number-C9q3F6tl.js');
+var locale_controller = require('./locale.controller-BWSfR0Mh.js');
+var languageSync = require('./language-sync-Bj0g4l-p.js');
 var t = require('./t-Bzpk4HGQ.js');
-require('./utils-DqjhN8E4.js');
+require('./utils-Dizt-AFr.js');
 require('./index-CLqkDPTC.js');
 require('./calendar-data-ShS6b-Ns.js');
 require('./locale-scope-Cch-vf1R.js');
@@ -21,7 +21,7 @@ require('./calendar-dates-BxDGM1ix.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./IBooking-BT0vyd3Z.js');
-require('./commonSchemas-C9ysfI69.js');
+require('./commonSchemas-BV7_m6Rw.js');
 require('./language-observer-DKp37LIu.js');
 require('./language-injector-BAyhgjk2.js');
 
@@ -46,7 +46,7 @@ const IrBookingPrinting = class {
     guestCountryName;
     isLoading;
     // @State() ApiClient: string;
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     roomService = new room_service.RoomService();
     currency;
     totalNights;
