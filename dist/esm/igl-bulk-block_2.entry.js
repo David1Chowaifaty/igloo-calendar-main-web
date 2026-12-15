@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h, F as Fragment } from './index-DKZeCK8T.js';
-import { B as BookingService } from './booking.service-CdQyN_Wx.js';
+import { B as BookingService } from './booking.service-BCr699nz.js';
 import { c as calendar_data } from './calendar-data-D4DbXAhg.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { l as libExports } from './index-DeW5X45W.js';
@@ -10,8 +10,8 @@ import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './IBooking-CTtD1rpE.js';
 import './calendar-dates-D3hVfsrC.js';
-import './commonSchemas-JtxeSEbO.js';
-import './locale.controller-BFWRg6HL.js';
+import './commonSchemas-CPImcE2L.js';
+import './locale.controller-oLlE9o6Q.js';
 import './locale-scope-Jre4lb6k.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';

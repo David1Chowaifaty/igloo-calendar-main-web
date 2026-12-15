@@ -20,6 +20,7 @@ export type GetExposedOtaRateParityAlertParams = z.input<typeof GetExposedOtaRat
 export interface RateParityChannel {
     channel_name: string;
     nightly_price: number;
+    channel_icon: string;
     is_official_site: boolean;
     currency_iso: string;
     /** Null when Google Hotels returned no room-level offer for this OTA (non-featured organic listing). */

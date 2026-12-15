@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import { S as SetupService } from './index-DrBn4FQk.js';
+import { S as SetupService } from './index-trJx8DOh.js';
 import { j as showToast } from './utils-DcaWk9Kx.js';
 import { p as planDuplicateSync } from './duplicate-sync-DQw5ZTwR.js';
 import { b as buildEditSetupParams } from './setup-mapping-CkK5DDbX.js';
@@ -8,10 +8,10 @@ import { t } from './t-kZ3CEDjP.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './index-DeW5X45W.js';
-import './utils-B3s4XdSp.js';
+import './utils-DCGNnfo2.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-JtxeSEbO.js';
-import './locale.controller-BFWRg6HL.js';
+import './commonSchemas-CPImcE2L.js';
+import './locale.controller-oLlE9o6Q.js';
 import './locale-scope-Jre4lb6k.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
@@ -308,7 +308,7 @@ const IrTranslationsEntryForm = class {
     render() {
         const total = this.languages.length;
         const translated = this.translatedCount;
-        return (h("form", { key: '9a8977f83f971d68484639e2d41292edb30a21d5', id: this.formId, class: "entry-form__body", onSubmit: this.handleSubmit, novalidate: true }, h("ir-input", { key: 'cc85f0ca467b96f0ce9fd09cb89793204b7b74e5', label: "Key", readonly: this.isEditing, autocomplete: "off", mask: {
+        return (h("form", { key: 'ef23316cb9ed5a71d05720451f274654800b0697', id: this.formId, class: "entry-form__body", onSubmit: this.handleSubmit, novalidate: true }, h("ir-input", { key: 'b94be163977361774ad09d92f11dd6572417eaca', label: "Key", readonly: this.isEditing, autocomplete: "off", mask: {
                 mask: `{${KEY_PREFIX}}TEXT`,
                 eager: true,
                 blocks: {
@@ -317,7 +317,7 @@ const IrTranslationsEntryForm = class {
                         repeat: Infinity, // Unlimited characters
                     },
                 },
-            }, spellcheck: false, class: "entry-form__key-input", value: this.key, placeholder: "e.g. Lcz_BookingConfirmed", "onText-change": e => this.handleKeyChange(e.detail), ref: el => (this.keyInputRef = el) }, h("wa-copy-button", { key: 'd73373592149bc049bba0314a7925ffdcd006fba', value: this.key ?? '', slot: "end" })), this.isDuplicateKey && (h("p", { key: 'b9edb0b3cf0067237aa001529404244c9ba3e4be', class: "entry-form__error", role: "alert" }, "This key already exists in this table.")), h("div", { key: 'd47e8e58e6ffe3044ed6e97e8e20689b01499bac', class: "entry-form__section" }, h("div", { key: '4fe12a1062bedbe4d58bf6d9858ba4ffd1269481', class: "entry-form__section-header" }, h("h3", { key: '86547053e44d22df95595b2aa8c44004bc779538', class: "entry-form__section-title" }, "Translations"), h("span", { key: '2ed3b344e337fc6508c908bf78e25c7c15134625', class: "entry-form__section-meta" }, translated, " of ", total, " filled")), this.targetLanguages.length > 0 && (h("div", { key: 'a6d8f5d83f278ee2a0d2da2eb1dda3208a184747', class: "entry-form__ai-actions" }, h("ir-custom-button", { key: '1f32a834eb46ec93e498074a952e1ab2a8862e4d', size: "s", appearance: "outlined", variant: "neutral", disabled: !this.canCopyPrompt, onClickHandler: this.handleCopyPrompt }, h("wa-icon", { key: '57038f33f32cb8f5e144981f99aec468fe296fea', name: "copy", slot: "start", "aria-hidden": "true" }), "Copy AI prompt"), h("ir-custom-button", { key: 'adb686d07b3ff3c8f21d618814e4f2748cfb53ba', size: "s", appearance: "outlined", variant: "neutral", disabled: !this.canPasteTranslations, onClickHandler: this.handlePasteTranslations }, h("wa-icon", { key: 'f685eb65598e2c22eae9b9a8508556914846f408', name: "clipboard", slot: "start", "aria-hidden": "true" }), "Paste AI translations"))), total === 0 ? (h("ir-empty-state", { message: "No languages configured yet. Add one from Manage languages first." })) : (h("div", { class: "entry-form__fields" }, this.languages.map(language => (h("div", { class: "entry-form__field", key: language.code, dir: language.code === 'ar' ? 'rtl' : 'ltr' }, h("wa-textarea", { class: "entry-form__value-input", id: language.code, size: "s", rows: 2, resize: "auto", value: this.values[language.code] ?? '', placeholder: "Enter translation\u2026", oninput: (e) => (this.values = { ...this.values, [language.code]: e.target.value }) }, h("span", { slot: "label", class: "entry-form__field-label" }, language.name, h("span", { class: "entry-form__field-code" }, language.code.toUpperCase()), language.isSource && h("span", { class: "entry-form__field-source" }, t('Lcz_Source', { fallback: 'Source' })))), h("wa-copy-button", { class: "entry-form__value-copy", value: this.values[language.code] ?? '' }))))))), h("ir-translations-sync-dialog", { key: '216192143fddf122741868a54c006027edefbb92', ref: el => (this.syncDialogRef = el) })));
+            }, spellcheck: false, class: "entry-form__key-input", value: this.key, placeholder: "e.g. Lcz_BookingConfirmed", "onText-change": e => this.handleKeyChange(e.detail), ref: el => (this.keyInputRef = el) }, h("wa-copy-button", { key: '8cd7342700b00183525538b36696594e42025aa2', value: this.key ?? '', slot: "end" })), this.isDuplicateKey && (h("p", { key: 'f1c8110e2d12ba90ccedd39be4c03fc0213c1072', class: "entry-form__error", role: "alert" }, "This key already exists in this table.")), h("div", { key: '9c59a7d140b7ab0c96f7a0d4323bab9b4d33feec', class: "entry-form__section" }, h("div", { key: '6a6e6aec8e5cce7d9d58bfe8ba0651c4084a5af8', class: "entry-form__section-header" }, h("h3", { key: 'b0d833a97034f28145dcf1048c9fea9c7255af21', class: "entry-form__section-title" }, "Translations"), h("span", { key: 'e66a610d1eb5f436cfa52c30c5bd624227e344f7', class: "entry-form__section-meta" }, translated, " of ", total, " filled")), this.targetLanguages.length > 0 && (h("div", { key: '7f2608cca79823970a28b1e7db7ef5fea17b052c', class: "entry-form__ai-actions" }, h("ir-custom-button", { key: '0b5c3e1091314864bbe5092495d5383f1c1f934d', size: "s", appearance: "outlined", variant: "neutral", disabled: !this.canCopyPrompt, onClickHandler: this.handleCopyPrompt }, h("wa-icon", { key: '714df4362376df9253981a3937ef49b0ac0da225', name: "copy", slot: "start", "aria-hidden": "true" }), "Copy AI prompt"), h("ir-custom-button", { key: '47287baa72feb72e28b128773bc691d6602e16ca', size: "s", appearance: "outlined", variant: "neutral", disabled: !this.canPasteTranslations, onClickHandler: this.handlePasteTranslations }, h("wa-icon", { key: '05638f4603a6481915ad3725c61879f3a36f5842', name: "clipboard", slot: "start", "aria-hidden": "true" }), "Paste AI translations"))), total === 0 ? (h("ir-empty-state", { message: "No languages configured yet. Add one from Manage languages first." })) : (h("div", { class: "entry-form__fields" }, this.languages.map(language => (h("div", { class: "entry-form__field", key: language.code, dir: language.code === 'ar' ? 'rtl' : 'ltr' }, h("wa-textarea", { class: "entry-form__value-input", id: language.code, size: "s", rows: 2, resize: "auto", value: this.values[language.code] ?? '', placeholder: "Enter translation\u2026", oninput: (e) => (this.values = { ...this.values, [language.code]: e.target.value }) }, h("span", { slot: "label", class: "entry-form__field-label" }, language.name, h("span", { class: "entry-form__field-code" }, language.code.toUpperCase()), language.isSource && h("span", { class: "entry-form__field-source" }, t('Lcz_Source', { fallback: 'Source' })))), h("wa-copy-button", { class: "entry-form__value-copy", value: this.values[language.code] ?? '' }))))))), h("ir-translations-sync-dialog", { key: '7554755ecc1a3217a7866cc8f5f397aa8dfc766e', ref: el => (this.syncDialogRef = el) })));
     }
 };
 IrTranslationsEntryForm.style = irTranslationsEntryFormCss();
@@ -376,11 +376,11 @@ const IrTranslationsSyncDialog = class {
         ];
     }
     render() {
-        return (h("ir-dialog", { key: 'f4a8fc6fe41972ed64692d30d3962affe6f0f8b0', label: "Sync duplicates", ref: el => (this.dialogRef = el), onIrDialogAfterHide: (e) => {
+        return (h("ir-dialog", { key: '67eb97a593efd7461ce06aacb4c56bb87092d9b8', label: "Sync duplicates", ref: el => (this.dialogRef = el), onIrDialogAfterHide: (e) => {
                 e.stopPropagation();
                 this.settle(null);
                 this.prompt = null;
-            } }, this.renderBody(), h("div", { key: '1198246f373ca78b31212d80cec5247edd559d75', slot: "footer", class: "ir-dialog__footer" }, this.renderFooter())));
+            } }, this.renderBody(), h("div", { key: '9490086f870013e80e6507fa78914daead7c812b', slot: "footer", class: "ir-dialog__footer" }, this.renderFooter())));
     }
 };
 IrTranslationsSyncDialog.style = irTranslationsSyncDialogCss();

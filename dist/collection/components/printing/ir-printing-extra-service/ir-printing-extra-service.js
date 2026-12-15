@@ -9,7 +9,7 @@ export class IrPrintingExtraService {
     currency;
     invocableKeys;
     render() {
-        return (h("section", { key: '8dabd42e8ee61a7cb05d236bdb98ffcd7c6217a2', class: "ir-print-extra-services" }, h("h3", { key: '6bbb970fd17dd645090fc6fc9dddab9e7b08642c', class: "ir-print-extra-services__title" }, t('Lcz_ExtraServicesTitle', { fallback: 'Extra Services' })), h("div", { key: 'bb3f41e4ad74771b703045b23d48b0df0583ac0f', class: "ir-print-extra-services__list" }, this.extraServices?.map(service => {
+        return (h("section", { key: '5ff9a4c101193f35283ea0dbd90fd54709f4013b', class: "ir-print-extra-services" }, h("h3", { key: '74a3d283e0ea24605ba8373a272edef5dce1f62d', class: "ir-print-extra-services__title" }, t('Lcz_ExtraServicesTitle', { fallback: 'Extra Services' })), h("div", { key: 'c923682f091a6c3e36f63c6481e5a0580f4a942c', class: "ir-print-extra-services__list" }, this.extraServices?.map(service => {
             if (!this.invocableKeys.has(service.system_id)) {
                 return null;
             }

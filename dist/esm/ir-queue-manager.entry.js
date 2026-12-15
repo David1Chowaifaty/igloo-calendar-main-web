@@ -1,8 +1,8 @@
 import { r as registerInstance, a as getElement, h, H as Host } from './index-DKZeCK8T.js';
-import { A as ApiClient } from './ApiClient--oCAQ0mh.js';
+import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
 import { i as isRequestPending } from './ir-interceptor.store-DjDNm9TC.js';
 import { a as axios } from './axios-B50ozOIF.js';
-import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-BFWRg6HL.js';
+import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-oLlE9o6Q.js';
 import { t } from './t-kZ3CEDjP.js';
 import './language-injector-CNdaG-6c.js';
 import './locale-scope-Jre4lb6k.js';

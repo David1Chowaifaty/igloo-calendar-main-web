@@ -2,17 +2,17 @@
 
 var index = require('./index-IDeZZwEK.js');
 var direction = require('./direction-CuBM8Z-h.js');
-var index$1 = require('./index-DpY8bXA9.js');
-var ApiClient = require('./ApiClient-BcwoTbU8.js');
+var index$1 = require('./index-BzXUzsqu.js');
+var ApiClient = require('./ApiClient-C1DB9gUb.js');
 var t = require('./t-Bzpk4HGQ.js');
 var number = require('./number-C9q3F6tl.js');
-var index$2 = require('./index-DYvKWCBK.js');
+var index$2 = require('./index-CZz9rPJr.js');
 var index$3 = require('./index-Dssn3hdS.js');
 var irDate = require('./ir-date-XPmSP1S5.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./moment-CdViwxPQ.js');
-var locale_controller = require('./locale.controller-BWSfR0Mh.js');
-var languageSync = require('./language-sync-Bj0g4l-p.js');
+var locale_controller = require('./locale.controller-Mo17G5B6.js');
+var languageSync = require('./language-sync-B_gzTgh5.js');
 var axios = require('./axios-EresIryl.js');
 var utils = require('./utils-DfCzEAC7.js');
 require('./index-CLqkDPTC.js');
@@ -21,7 +21,7 @@ require('./utils-Dizt-AFr.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./commonSchemas-BV7_m6Rw.js');
+require('./commonSchemas-CDZuG_z5.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
@@ -144,7 +144,7 @@ const IrMenu = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'd91840719d19a224ccea66ac06220596c69b160a' }, index.h("slot", { key: 'c79ce77c1fd3f11bbc2daaa09a0908f4c1bb845e', onSlotchange: this.handleSlotChange })));
+        return (index.h(index.Host, { key: '7101ac453f1d31efdb8e5e85248b930e27b92002' }, index.h("slot", { key: '740285e420037595198cfae6942fee25d22d39ee', onSlotchange: this.handleSlotChange })));
     }
     static get watchers() { return {
         "selectedHref": [{
@@ -183,11 +183,11 @@ const IrMenuDrawer = class {
         this.menuOpenChanged.emit(this.open);
     }
     render() {
-        return (index.h("ir-drawer", { key: '13f04d6bde26edf578ddc7e34affddb1dcfa4086', class: "menu__drawer", open: this.open, onDrawerHide: e => {
+        return (index.h("ir-drawer", { key: '759e842ddd08b48620be8bb05ee72e82bfe8d6de', class: "menu__drawer", open: this.open, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.open = false;
-            }, style: { '--ir-drawer-width': '25rem' }, placement: "start" }, index.h("slot", { key: '1ea7712e0b6ec10a796a473c6f3da222daac7abc', name: "label", slot: "label" }), index.h("slot", { key: 'b0434ba70d4635937e7ee79ff96331e8985f3de3' }), index.h("slot", { key: '09f42daee28164b6b0e8b7965ea963a124574b70', name: "footer", slot: "footer" })));
+            }, style: { '--ir-drawer-width': '25rem' }, placement: "start" }, index.h("slot", { key: '28fbd1cb867b30c49cf6ab3207085c1897828c79', name: "label", slot: "label" }), index.h("slot", { key: '0f7c034f05faa8afe545943e820791291913f99f' }), index.h("slot", { key: '7d9c6e0b39be191ebdf6834ccffa8bdef52b7a0a', name: "footer", slot: "footer" })));
     }
     static get watchers() { return {
         "open": [{
@@ -227,7 +227,7 @@ const IrMenuGroup = class {
         this.openChanged.emit(true);
     };
     render() {
-        return (index.h("wa-details", { key: '58377dbba46204a1a854d40ed00e9416bbff7a8f', dir: direction.getLocalDirection(this.el), class: "menu-group__details", open: this.open, appearance: "plain", name: this.groupName, "onwa-hide": this.handleHide, "onwa-show": this.handleShow }, index.h("slot", { key: '3f1c646e538388da9ed13094c90161fc80b45df2', slot: "summary", name: "summary" }), index.h("slot", { key: 'e8517bab1d9db36981c864b1ece523068e6dbc03' })));
+        return (index.h("wa-details", { key: '35c112e3a212dcb2b1a70f80acd01331ee33ba60', dir: direction.getLocalDirection(this.el), class: "menu-group__details", open: this.open, appearance: "plain", name: this.groupName, "onwa-hide": this.handleHide, "onwa-show": this.handleShow }, index.h("slot", { key: 'ee2e08c8dd3964a40e2ecb0b55fa4656e3603f12', slot: "summary", name: "summary" }), index.h("slot", { key: '1a92f96201df5db9016db6756f795121854f577e' })));
     }
 };
 IrMenuGroup.style = irMenuGroupCss();
@@ -247,8 +247,8 @@ const IrMenuItem = class {
             'menu-item__link--selected': !!this.selected,
             'menu-item__link--clickable': !!this.href,
         };
-        const content = (index.h(index.Fragment, { key: 'd6b9eef1aeba4717403600e018be1b76e1be3335' }, index.h("span", { key: 'eaa06537a0c3c2ed6dcc0a763a255b37633b243f', class: "menu-item__icon" }, index.h("slot", { key: 'cf13efe74bfa281af9dd5be915effa56b02cfb0a', name: "icon" })), index.h("span", { key: 'b4a9b34e83d6e30e9f83ff74cdef4e6a978dfc7e', class: "menu-item__label" }, index.h("slot", { key: 'db5c91ea010f47349149f48517e49cfa448e0c4c' })), this.badge ? (index.h("wa-badge", { variant: "danger", class: "menu-item__badge", appearance: "accent" }, this.badge)) : null));
-        return (index.h(index.Host, { key: 'f5d317741d4f67d4210b208df6e3a7abec46bac4' }, this.href ? (index.h("a", { class: contentClass, href: this.href, "aria-current": this.selected ? 'page' : undefined }, content)) : (index.h("div", { class: contentClass }, content))));
+        const content = (index.h(index.Fragment, { key: '9e8e58506c74157383ee12e71d82929d2e2bb96a' }, index.h("span", { key: 'a9bfd63dc03384db8b826c6de50c37ac58770977', class: "menu-item__icon" }, index.h("slot", { key: 'a6cc17202bd94924593bc079ebcb80782a85cbb7', name: "icon" })), index.h("span", { key: '6753e4ca0c374fafbc10fb7ba38a8813a767fee0', class: "menu-item__label" }, index.h("slot", { key: 'e7f4b24279f86650f0056b1ec02786a06e23b80c' })), this.badge ? (index.h("wa-badge", { variant: "danger", class: "menu-item__badge", appearance: "accent" }, this.badge)) : null));
+        return (index.h(index.Host, { key: 'cd4bd8eed1b2c85a76c5d2304512b90178c97dda' }, this.href ? (index.h("a", { class: contentClass, href: this.href, "aria-current": this.selected ? 'page' : undefined }, content)) : (index.h("div", { class: contentClass }, content))));
     }
 };
 IrMenuItem.style = irMenuItemCss();
@@ -567,7 +567,7 @@ const IrPmsSearch = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '61a6628dd8137504c1720f89e458ac6d3d5bcd9e' }, index.h("ir-autocomplete", { key: '524c8f2cdc78e8a79547cf3473b816f8881700e1', class: "pms-search__autocomplete", placeholder: t.t('Lcz_BookingOrGuestNamePlaceholder', { fallback: 'Booking# or guest name' }), ref: el => (this.autoCompleteRef = el), "onCombobox-change": event => this.handleComboboxSelect(event), "onText-change": event => this.fetchBookings(event), pill: true, appearance: "filled" }, index.h("wa-icon", { key: 'a06d8cf97cce80d148af218a3e9c3284668b4588', name: "magnifying-glass", slot: "start" }), index.h("div", { key: '528b978eca3539304a5fdd5165cc372587d9c9cb', slot: "end", class: "pms-autocomplete__end-slot" }, this.isLoading && index.h("wa-spinner", { key: '72aa9c7bf5ffcd7dc258a3d5ab8adc9191d14c23' }), this.shortcutHint && index.h("span", { key: '66d58bc785e05d059d8ed4d52550faadca7fffd4' }, this.shortcutHint)), (this.bookings ?? [])?.length === 0 && !this.isLoading && (index.h("div", { key: '1b278437a8c9b2e8c4af14f6324780d4ca1a0d59', class: "pms-search__empty", role: "status", "aria-live": "polite" }, index.h("wa-icon", { key: '0927ce3722f9c247ba6b7f917a428f3f2871ca9c', name: "circle-info", "aria-hidden": "true" }), index.h("div", { key: '981d7aff4d1eb4fbf0456d3f34ef271ddce3651b', class: "pms-search__empty-content" }, index.h("div", { key: '0976a566d187ca9f3936a3808f84050fd73192a2', class: "pms-search__empty-title" }, t.t('Lcz_NoResultsFound', { fallback: 'No results found' }))))), (this.bookings ?? [])?.map(b => {
+        return (index.h(index.Host, { key: 'abf543689abe72a1bb4dff8dc1cea5f33c3e1f16' }, index.h("ir-autocomplete", { key: 'b5b8a874dd2746f8fc5583b7ee9eb0acf32efaf9', class: "pms-search__autocomplete", placeholder: t.t('Lcz_BookingOrGuestNamePlaceholder', { fallback: 'Booking# or guest name' }), ref: el => (this.autoCompleteRef = el), "onCombobox-change": event => this.handleComboboxSelect(event), "onText-change": event => this.fetchBookings(event), pill: true, appearance: "filled" }, index.h("wa-icon", { key: 'ad7d77c63a64de61ba4a4025d08a8f4bf9b30045', name: "magnifying-glass", slot: "start" }), index.h("div", { key: 'cfe140b13ac624a590bfa105a06311b64b658627', slot: "end", class: "pms-autocomplete__end-slot" }, this.isLoading && index.h("wa-spinner", { key: '139d2b207b21d2b97a1d76e8c1af8de1a7f951a4' }), this.shortcutHint && index.h("span", { key: '38fd6d2d125258af9136c7374fefafdd143963ff' }, this.shortcutHint)), (this.bookings ?? [])?.length === 0 && !this.isLoading && (index.h("div", { key: 'fa833f72a21dd215cd3c57d7052ed37f9ebf8cdf', class: "pms-search__empty", role: "status", "aria-live": "polite" }, index.h("wa-icon", { key: 'acd04ffa80b7904d94a937c832422a41f866cce7', name: "circle-info", "aria-hidden": "true" }), index.h("div", { key: 'e698c76b993ddc15d6a50d6bd233679b14497064', class: "pms-search__empty-content" }, index.h("div", { key: '4ee909efe93658fd16870b80a9e52a4476a809b8', class: "pms-search__empty-title" }, t.t('Lcz_NoResultsFound', { fallback: 'No results found' }))))), (this.bookings ?? [])?.map(b => {
             if (!b) {
                 return null;
             }
@@ -849,7 +849,7 @@ const IrPropertySwitcher = class {
             } }, index.h("p", { class: "property-switcher__trigger" }, this.propertyState.selected?.PROPERTY_NAME ?? t.t('Lcz_SelectProperty', { fallback: 'Select property' }))));
     }
     render() {
-        return (index.h(index.Host, { key: '9b7c281934b31f07755472c34a7f4906f383552d' }, this.displayMode === 'read-only' && this.renderReadOnly(), this.displayMode === 'dropdown' && (index.h("wa-dropdown", { key: '5322444fc08c9fbb5689540bef48fe020856e6a2', "onwa-show": () => {
+        return (index.h(index.Host, { key: 'f1ff6c15bab6c38936c716724e415e1162587a89' }, this.displayMode === 'read-only' && this.renderReadOnly(), this.displayMode === 'dropdown' && (index.h("wa-dropdown", { key: '601f8c329e623e249cdbc9634284864381cca08e', "onwa-show": () => {
                 this.ensureLinkedPropertiesLoaded();
             }, "onwa-hide": e => {
                 e.stopPropagation();
@@ -858,7 +858,7 @@ const IrPropertySwitcher = class {
                 e.stopPropagation();
                 e.stopImmediatePropagation();
                 this.handleDropdownSelect(Number(e.detail.item.value));
-            } }, index.h("wa-button", { key: 'e1b41a085d3fc386fa1069f53b762e0a6f3ab557', size: "s", class: "property-switcher__trigger-btn", slot: "trigger", withCaret: true, variant: "neutral", appearance: "outlined" }, index.h("p", { key: '108b945d8c044bf51b5d918cb653a33ddd2836d7', class: "property-switcher__trigger" }, this.propertyState.selected?.PROPERTY_NAME)), this.isLinkedLoading && (index.h("wa-dropdown-item", { key: 'a4b5e060072554920f4880694673a5c2faed4287', disabled: true, class: "property-switcher__dropdown-loader" }, index.h("wa-spinner", { key: 'ee95aacf5ee1359dab0cf6cf9f193fb8efdba2ec' }))), this.propertyState.linked?.map(property => (index.h("wa-dropdown-item", { value: property.property_id?.toString(), key: `dropdown-item-${property.property_id}` }, property.name))))), this.displayMode === 'dialog' && (index.h("div", { key: '295bfd2c032c9475c60c4c0108833347758971b4' }, this.trigger(), index.h("ir-dialog", { key: '3b373cb6b18be0221f0ab3bfc3943c01a7084f03',
+            } }, index.h("wa-button", { key: '512f9a7c4a15d62f111a52331f7dcb456138e0da', size: "s", class: "property-switcher__trigger-btn", slot: "trigger", withCaret: true, variant: "neutral", appearance: "outlined" }, index.h("p", { key: 'ea9b3766d227662bd749bdb638e43bfa0e6bafdd', class: "property-switcher__trigger" }, this.propertyState.selected?.PROPERTY_NAME)), this.isLinkedLoading && (index.h("wa-dropdown-item", { key: '046ab1db402c125eeb282f72c66410c9e4888db6', disabled: true, class: "property-switcher__dropdown-loader" }, index.h("wa-spinner", { key: '1b1c8afce7dec55c4475916eb9a3a7f4d6d80510' }))), this.propertyState.linked?.map(property => (index.h("wa-dropdown-item", { value: property.property_id?.toString(), key: `dropdown-item-${property.property_id}` }, property.name))))), this.displayMode === 'dialog' && (index.h("div", { key: '519632be932c91ab652da32f7b4b0074b7756f32' }, this.trigger(), index.h("ir-dialog", { key: '64702bae3cf067d139d2ed28b26bab1ca1442d3a',
             // withoutHeader
             open: this.open, label: t.t('Lcz_Search', { fallback: 'Search' }), class: "property-switcher__dialog", style: { '--ir-dialog-width': '40rem' }, onIrDialogAfterHide: e => {
                 e.stopImmediatePropagation();
@@ -1098,7 +1098,7 @@ const IrTranslatableTextarea = class {
     render() {
         const defaultName = this.languageName(this.defaultLanguage);
         const errorMessage = this.showError ? utils.format(this.text.required, { language: defaultName }) : null;
-        return (index.h(index.Host, { key: '314d0a57bf94a9412b2d56dafc91a27130335032' }, index.h("div", { key: '896e75a7d0493e6d9d2eb3aec4223ca33356bb4b', class: { 'field': true, 'field--invalid': this.showError } }, index.h("div", { key: 'bdcb8b1eb4d7a7195f212bdcc8b86a4427d7d0b9', class: "field__header" }, index.h("span", { key: 'b8c4a6c31096c0d8d3452bad73cfb34504615688', id: "field-label", class: "field__label", part: "label" }, this.label, index.h("span", { key: '8874d106fb6453e90f2f0c3d8f355f9e38aad1ad', class: "field__required", "aria-hidden": "true" }, "*")), this.targets.length > 0 && (index.h("wa-button", { key: 'ae688f7be66be029e5794056840d3b9dcc36e7e4', class: "translate-trigger", size: "s", appearance: "plain", variant: "neutral", disabled: this.disabled, onClick: () => this.openEditor() }, index.h("wa-icon", { key: '90f616e3c90bb99f1ff2c42e0881dbeeb5fc598b', slot: "start", name: "language" }), this.text.translate))), index.h("wa-textarea", { key: '903d0ac7752ad50d8a3c20abd147979751f6942c', ref: el => {
+        return (index.h(index.Host, { key: '26dde4e5a456469be4d96e9e1a9af4bf7c30c97c' }, index.h("div", { key: '99b1fd482d8da0d19a8e8cfd2a23ea3122b3decf', class: { 'field': true, 'field--invalid': this.showError } }, index.h("div", { key: '16adca1cf3cea07deac7bdc593644e77e5c9444a', class: "field__header" }, index.h("span", { key: 'a8cf27e867211241bf96fc260fe6e5f3498211e3', id: "field-label", class: "field__label", part: "label" }, this.label, index.h("span", { key: '53b394524ddf8ee2d126b4880d519b0e8cad8260', class: "field__required", "aria-hidden": "true" }, "*")), this.targets.length > 0 && (index.h("wa-button", { key: '1b17125ed8b3f6697dbed533b15891b7c1015b25', class: "translate-trigger", size: "s", appearance: "plain", variant: "neutral", disabled: this.disabled, onClick: () => this.openEditor() }, index.h("wa-icon", { key: '3f73c80737daaea3c0f102a7658837350406b163', slot: "start", name: "language" }), this.text.translate))), index.h("wa-textarea", { key: '5603d0d3e35431823e75263bb0ddf40ce4803362', ref: el => {
                 this.sourceTextareaEl = el;
                 utils.applyLanguageAttributes(el, this.defaultLanguage, utils.resolveDir(this.defaultLanguage, utils.findLanguage(this.languages, this.defaultLanguage).dir));
             }, class: errorMessage ? 'textarea textarea--source textarea--invalid' : 'textarea textarea--source', label: this.label || defaultName, hint: errorMessage ?? this.hint ?? '', value: this.value?.[this.defaultLanguage] ?? '', placeholder: this.placeholder, rows: this.rows, maxlength: this.maxlength, withCount: this.withCount, resize: this.resize, size: this.size, appearance: this.appearance, disabled: this.disabled, readonly: this.readonly, onInput: this.handleSourceInput, onBlur: this.handleSourceBlur })), this.renderEditor()));

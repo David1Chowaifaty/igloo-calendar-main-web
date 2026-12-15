@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var booking_service = require('./booking.service-C11XEdem.js');
+var booking_service = require('./booking.service-BBSmAGwJ.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
 var moment = require('./moment-CdViwxPQ.js');
 var index$1 = require('./index-CLqkDPTC.js');
@@ -11,7 +11,7 @@ require('./locale-scope-Cch-vf1R.js');
 var t = require('./t-Bzpk4HGQ.js');
 var number = require('./number-C9q3F6tl.js');
 var types = require('./types-Dk658sk0.js');
-var utils = require('./utils-DIs-iP2K.js');
+var utils = require('./utils-D9wwytHI.js');
 var v4 = require('./v4-_2BfiRUa.js');
 var ClickOutside = require('./ClickOutside-BkC5Uhki.js');
 var booking = require('./booking-C4Rh9ZpG.js');
@@ -22,8 +22,8 @@ require('./_commonjsHelpers-BJu3ubxk.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./utils-Dizt-AFr.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./commonSchemas-BV7_m6Rw.js');
-require('./locale.controller-BWSfR0Mh.js');
+require('./commonSchemas-CDZuG_z5.js');
+require('./locale.controller-Mo17G5B6.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./type-CGs9vIqN.js');
@@ -430,7 +430,7 @@ const IrBookingStatusTag = class {
         '004': 'danger',
     };
     render() {
-        return (index.h("wa-badge", { key: 'c599465e4469d95eac40e18c789781a69de5eb3d', style: { padding: '0.375em 0.625em', letterSpacing: '0.03rem' }, variant: this.badgeVariant[this.isRequestToCancel ? '003' : this.status.code] }, this.status.description.toUpperCase()));
+        return (index.h("wa-badge", { key: '16faae73446e2db9db61bc9eebff8a2a84c0a7ee', style: { padding: '0.375em 0.625em', letterSpacing: '0.03rem' }, variant: this.badgeVariant[this.isRequestToCancel ? '003' : this.status.code] }, this.status.description.toUpperCase()));
     }
 };
 IrBookingStatusTag.style = irBookingStatusTagCss();
@@ -787,7 +787,7 @@ const IrCustomDateRange = class {
     }
     render() {
         const maxSpanDays = this.selectedDates.start ? this.selectedDates.start.clone().add(this.maxSpanDays, 'days') : null;
-        return (index.h("div", { key: '6ee3d1f85e44d0a5258e4c7ca13b89fd13546731', part: "base", class: "date-picker" }, this.displayedDaysArr.map((month, index$1) => (index.h("table", { part: "calendar", class: "calendar", role: "grid" }, index.h("thead", null, index.h("tr", { part: "calendar-header", class: "calendar-header" }, index.h("th", { colSpan: 7 }, index.h("div", { part: "month-navigation", class: "month-navigation" }, index$1 === 0 && this.displayedDaysArr[0].month.clone().startOf('month').isAfter(this.minDate) && (index.h("button", { part: "nav-prev", name: "previous month", class: "navigation-buttons previous-month", type: "button", onClick: this.goToPreviousMonth.bind(this) }, index.h("p", { class: "sr-only" }, t.t('Lcz_PreviousMonth', { fallback: 'previous month' })), index.h("svg", { xmlns: "http://www.w3.org/2000/svg", height: "16", width: "25.6", viewBox: "0 0 320 512" }, index.h("path", { fill: "currentColor", d: "M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" })))), index.h("span", { part: "month-label", class: "month-year-label" }, irDate.getMonthLabel(month.month.toDate(), { locale: this.locale })), index$1 === 0 && (index.h("button", { part: "nav-next", name: "next month", class: "navigation-buttons button-next", type: "button", onClick: this.goToNextMonth.bind(this) }, index.h("p", { class: "sr-only" }, t.t('Lcz_NextMonth', { fallback: 'next month' })), index.h("svg", { xmlns: "http://www.w3.org/2000/svg", height: "16", width: "25.6", viewBox: "0 0 320 512" }, index.h("path", { d: "M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z" })))), index$1 === 1 && this.displayedDaysArr[1].month.clone().endOf('month').isBefore(this.maxDate) && (index.h("button", { part: "nav-next", name: "next month", class: "navigation-buttons button-next-main", type: "button", onClick: this.goToNextMonth.bind(this) }, index.h("p", { class: "sr-only" }, t.t('Lcz_NextMonth', { fallback: 'next month' })), index.h("svg", { xmlns: "http://www.w3.org/2000/svg", height: "16", width: "25.6", viewBox: "0 0 320 512" }, index.h("path", { fill: "currentColor", d: "M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z" }))))))), index.h("tr", { part: "weekday-row", class: "weekday-header", role: "row" }, irDate.getWeekdayLabels({ locale: this.locale }).map(weekday => (index.h("th", { part: "weekday", class: "weekday-name", key: weekday }, weekday.replace('.', '')))))), index.h("tbody", { part: "days-grid", class: "days-grid" }, month.days
+        return (index.h("div", { key: '761ab2845351d5a1f1515ebe9268da8d44c1e74c', part: "base", class: "date-picker" }, this.displayedDaysArr.map((month, index$1) => (index.h("table", { part: "calendar", class: "calendar", role: "grid" }, index.h("thead", null, index.h("tr", { part: "calendar-header", class: "calendar-header" }, index.h("th", { colSpan: 7 }, index.h("div", { part: "month-navigation", class: "month-navigation" }, index$1 === 0 && this.displayedDaysArr[0].month.clone().startOf('month').isAfter(this.minDate) && (index.h("button", { part: "nav-prev", name: "previous month", class: "navigation-buttons previous-month", type: "button", onClick: this.goToPreviousMonth.bind(this) }, index.h("p", { class: "sr-only" }, t.t('Lcz_PreviousMonth', { fallback: 'previous month' })), index.h("svg", { xmlns: "http://www.w3.org/2000/svg", height: "16", width: "25.6", viewBox: "0 0 320 512" }, index.h("path", { fill: "currentColor", d: "M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" })))), index.h("span", { part: "month-label", class: "month-year-label" }, irDate.getMonthLabel(month.month.toDate(), { locale: this.locale })), index$1 === 0 && (index.h("button", { part: "nav-next", name: "next month", class: "navigation-buttons button-next", type: "button", onClick: this.goToNextMonth.bind(this) }, index.h("p", { class: "sr-only" }, t.t('Lcz_NextMonth', { fallback: 'next month' })), index.h("svg", { xmlns: "http://www.w3.org/2000/svg", height: "16", width: "25.6", viewBox: "0 0 320 512" }, index.h("path", { d: "M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z" })))), index$1 === 1 && this.displayedDaysArr[1].month.clone().endOf('month').isBefore(this.maxDate) && (index.h("button", { part: "nav-next", name: "next month", class: "navigation-buttons button-next-main", type: "button", onClick: this.goToNextMonth.bind(this) }, index.h("p", { class: "sr-only" }, t.t('Lcz_NextMonth', { fallback: 'next month' })), index.h("svg", { xmlns: "http://www.w3.org/2000/svg", height: "16", width: "25.6", viewBox: "0 0 320 512" }, index.h("path", { fill: "currentColor", d: "M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z" }))))))), index.h("tr", { part: "weekday-row", class: "weekday-header", role: "row" }, irDate.getWeekdayLabels({ locale: this.locale }).map(weekday => (index.h("th", { part: "weekday", class: "weekday-name", key: weekday }, weekday.replace('.', '')))))), index.h("tbody", { part: "days-grid", class: "days-grid" }, month.days
             .reduce((acc, day, i) => {
             const weekIndex = Math.floor(i / 7);
             if (!acc[weekIndex]) {

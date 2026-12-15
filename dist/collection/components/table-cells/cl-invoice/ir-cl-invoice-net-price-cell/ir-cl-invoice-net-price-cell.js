@@ -4,7 +4,7 @@ export class IrClInvoiceNetPriceCell {
     currencySymbol;
     amount;
     render() {
-        return h(Host, { key: 'c63b0ed503a2a26c8e250fc5f501de7fdac8f19a' }, formatAmount(this.currencySymbol, this.amount));
+        return h(Host, { key: 'a810313f11cead64c20de5aa3343079f36523cbf' }, formatAmount(this.currencySymbol, this.amount));
     }
     static get is() { return "ir-cl-invoice-net-price-cell"; }
     static get encapsulation() { return "scoped"; }

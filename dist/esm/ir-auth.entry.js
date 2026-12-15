@@ -1,8 +1,8 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DKZeCK8T.js';
 import { l as libExports } from './index-DeW5X45W.js';
 import { a as axios } from './axios-B50ozOIF.js';
-import { L as LanguageSync } from './language-sync-D2tsgiwC.js';
-import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-BFWRg6HL.js';
+import { L as LanguageSync } from './language-sync-e_ZPpByG.js';
+import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-oLlE9o6Q.js';
 import { t } from './t-kZ3CEDjP.js';
 import { j as showToast } from './utils-DcaWk9Kx.js';
 import './_commonjsHelpers-BFTU3MAI.js';

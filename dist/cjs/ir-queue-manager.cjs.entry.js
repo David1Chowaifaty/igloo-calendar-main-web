@@ -1,10 +1,10 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var ApiClient = require('./ApiClient-BcwoTbU8.js');
+var ApiClient = require('./ApiClient-C1DB9gUb.js');
 var irInterceptor_store = require('./ir-interceptor.store-GIfc0Pi9.js');
 var axios = require('./axios-EresIryl.js');
-var locale_controller = require('./locale.controller-BWSfR0Mh.js');
+var locale_controller = require('./locale.controller-Mo17G5B6.js');
 var t = require('./t-Bzpk4HGQ.js');
 require('./language-injector-BAyhgjk2.js');
 require('./locale-scope-Cch-vf1R.js');

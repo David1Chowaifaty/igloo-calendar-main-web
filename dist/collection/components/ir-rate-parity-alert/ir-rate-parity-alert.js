@@ -1,20 +1,24 @@
 import { Host, h } from "@stencil/core";
+import moment from "moment";
 import ApiClient from "../../models/ApiClient";
 import { SystemService } from "../../services/system/index";
 import { LocaleController } from "../../services/locale/locale.controller";
 import { SCREEN_TABLES } from "../../services/locale/screen-tables";
 import { t } from "../../services/locale/t";
-import { RATE_PARITY_FALLBACK_DATA } from "./fallback-data";
 import { DEFAULT_RATE_PARITY_FILTERS, filterRateParityItems, getRateParityCountries } from "./utils";
+const SUPER_ADMIN_USER_TYPE = '1';
 /** Google Hotels rate parity alert: properties whose direct rate is undercut by an OTA. Superadmin / MPO only. */
 export class IrRateParityAlert {
     language = '';
     ticket = '';
     baseUrl;
+    /** The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab. */
+    userTypeCode;
     isPageLoading = true;
     errorMessage = '';
     alert = null;
     filters = DEFAULT_RATE_PARITY_FILTERS;
+    activeTab = 'table';
     selectedItem = null;
     apiClient = new ApiClient();
     systemService = new SystemService();
@@ -24,7 +28,8 @@ export class IrRateParityAlert {
         }
         if (this.ticket) {
             this.apiClient.setApiClient(this.ticket);
-            return this.initializeApp();
+            // Not returned: Stencil would hold the first render (and the loading screen) until the request settles.
+            this.initializeApp();
         }
     }
     ticketChanged(newValue, oldValue) {
@@ -39,18 +44,14 @@ export class IrRateParityAlert {
         this.errorMessage = '';
         try {
             const [alert] = await Promise.all([
-                this.systemService.getExposedOtaRateParityAlert(),
+                this.systemService.getExposedOtaRateParityAlert({ run_date: moment().format('YYYY-MM-DD') }),
                 LocaleController.load({ language: this.language, tables: SCREEN_TABLES.rateParityAlert }),
             ]);
-            // TEMPORARY: show the spec's sample data until the endpoint returns real results.
-            this.alert = alert?.items?.length ? alert : RATE_PARITY_FALLBACK_DATA;
+            this.alert = alert;
         }
         catch (error) {
             console.error('Failed to load rate parity alert', error);
-            // TEMPORARY: fall back to the spec's sample data instead of the error message while the endpoint is not live.
-            console.warn('[ir-rate-parity-alert] Showing temporary fallback data.');
-            this.alert = RATE_PARITY_FALLBACK_DATA;
-            // this.errorMessage = t('Lcz_UnableToLoadRateParityAlert', { fallback: 'Unable to load the rate parity alert right now. Please try again.' });
+            this.errorMessage = t('Lcz_UnableToLoadRateParityAlert', { fallback: 'Unable to load the rate parity alert right now. Please try again.' });
         }
         finally {
             this.isPageLoading = false;
@@ -59,7 +60,10 @@ export class IrRateParityAlert {
     handleApplyFilters = (e) => {
         e.stopImmediatePropagation();
         e.stopPropagation();
-        this.filters = { ...e.detail };
+        this.filters = e.detail;
+    };
+    handleTabShow = (e) => {
+        this.activeTab = e.detail.name;
     };
     handleOpenDetails = (e) => {
         e.stopPropagation();
@@ -71,7 +75,9 @@ export class IrRateParityAlert {
         }
         const items = this.alert?.items ?? [];
         const visibleItems = filterRateParityItems(items, this.filters);
-        return (h(Host, null, h("ir-page", { label: t('Lcz_RateParityAlert', { fallback: 'Rate Parity Alert' }) }, this.errorMessage && (h("wa-callout", { size: "s", appearance: "filled-outlined", variant: "danger" }, this.errorMessage)), h("div", { class: "rate-parity-content-row" }, h("ir-rate-parity-alert-filters", { baseFilters: DEFAULT_RATE_PARITY_FILTERS, properties: items.map(item => ({ id: item.ac_id, name: item.property_name })), countries: getRateParityCountries(items), onApplyFilters: this.handleApplyFilters }), h("ir-rate-parity-alert-table", { class: "rate-parity-table-card", items: visibleItems, onOpenRateParityDetails: this.handleOpenDetails })), h("ir-rate-parity-drawer", { open: !!this.selectedItem, item: this.selectedItem, onRateParityDrawerClosed: () => (this.selectedItem = null) }))));
+        const isSuperAdmin = this.userTypeCode?.toString() === SUPER_ADMIN_USER_TYPE;
+        const filterableTable = (h("div", { class: "rate-parity-content" }, h("ir-rate-parity-alert-filters", { filters: this.filters, countries: getRateParityCountries(items), properties: items, onApplyFilters: this.handleApplyFilters }), h("ir-rate-parity-alert-table", { items: visibleItems, onOpenRateParityDetails: this.handleOpenDetails })));
+        return (h(Host, null, h("ir-page", { label: t('Lcz_RateParityAlert', { fallback: 'Rate Parity Alert' }) }, this.errorMessage && (h("wa-callout", { size: "s", appearance: "filled-outlined", variant: "danger" }, this.errorMessage)), isSuperAdmin ? (h("wa-tab-group", { active: this.activeTab, activation: "manual", "onwa-tab-show": this.handleTabShow }, h("wa-tab", { panel: "table" }, t('Lcz_Table', { fallback: 'Table' })), h("wa-tab", { panel: "chart" }, t('Lcz_Chart', { fallback: 'Chart' })), h("wa-tab-panel", { name: "table" }, filterableTable), h("wa-tab-panel", { name: "chart" }, h("ir-rate-parity-alert-chart", { items: items })))) : (filterableTable), h("ir-rate-parity-drawer", { open: !!this.selectedItem, item: this.selectedItem, onRateParityDrawerClosed: () => (this.selectedItem = null) }))));
     }
     static get is() { return "ir-rate-parity-alert"; }
     static get encapsulation() { return "scoped"; }
@@ -145,6 +151,25 @@ export class IrRateParityAlert {
                 "setter": false,
                 "reflect": false,
                 "attribute": "base-url"
+            },
+            "userTypeCode": {
+                "type": "any",
+                "mutable": false,
+                "complexType": {
+                    "original": "string | number",
+                    "resolved": "number | string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "user-type-code"
             }
         };
     }
@@ -154,6 +179,7 @@ export class IrRateParityAlert {
             "errorMessage": {},
             "alert": {},
             "filters": {},
+            "activeTab": {},
             "selectedItem": {}
         };
     }

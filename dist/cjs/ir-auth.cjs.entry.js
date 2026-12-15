@@ -3,8 +3,8 @@
 var index = require('./index-IDeZZwEK.js');
 var index$1 = require('./index-CLqkDPTC.js');
 var axios = require('./axios-EresIryl.js');
-var languageSync = require('./language-sync-Bj0g4l-p.js');
-var locale_controller = require('./locale.controller-BWSfR0Mh.js');
+var languageSync = require('./language-sync-B_gzTgh5.js');
+var locale_controller = require('./locale.controller-Mo17G5B6.js');
 var t = require('./t-Bzpk4HGQ.js');
 var utils = require('./utils-Dizt-AFr.js');
 require('./_commonjsHelpers-BJu3ubxk.js');

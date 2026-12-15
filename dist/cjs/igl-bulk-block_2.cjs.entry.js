@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var booking_service = require('./booking.service-C11XEdem.js');
+var booking_service = require('./booking.service-BBSmAGwJ.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
 var moment = require('./moment-CdViwxPQ.js');
 var index$1 = require('./index-CLqkDPTC.js');
@@ -12,8 +12,8 @@ require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./commonSchemas-BV7_m6Rw.js');
-require('./locale.controller-BWSfR0Mh.js');
+require('./commonSchemas-CDZuG_z5.js');
+require('./locale.controller-Mo17G5B6.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');

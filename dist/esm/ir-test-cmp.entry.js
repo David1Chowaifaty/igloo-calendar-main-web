@@ -77,20 +77,20 @@ const IrTestCmp = class {
             }) }, "Persistent")));
     }
     render() {
-        return (h("ir-page", { key: 'd6689e5f89caa84aa285eedcede102830cf86d5b', label: "Component Playground", description: "Test drawers, dialogs, OTP modals, and toast notifications." }, h("wa-card", { key: '7c08c7d6edfb64ddefa090959af17a1e46ba7071', appearance: "plain", style: { background: 'var(--wa-color-surface-default)' } }, h("div", { key: 'c510ede8cba9b59afe3ae029f64b37b205577c59', style: {
+        return (h("ir-page", { key: '21ac6a8950e90f9543cd26eabbdba7ac639482fd', label: "Component Playground", description: "Test drawers, dialogs, OTP modals, and toast notifications." }, h("wa-card", { key: '4f2b5b5ec74ce24bc34ef239fe258a1102e76abf', appearance: "plain", style: { background: 'var(--wa-color-surface-default)' } }, h("div", { key: '6e64df90b9252890643f07b551116612c0716577', style: {
                 display: 'flex',
                 alignItems: 'center',
                 flexWrap: 'wrap',
                 gap: '12px',
-            } }, h("wa-button", { key: '29df87e77101b8154232d1a881ac7f4d938ec839', style: {
+            } }, h("wa-button", { key: '2d6ecc143078d63249ef30107a72bb90b00cd656', style: {
                 minWidth: '120px',
-            }, onClick: () => (this.open = true) }, "Open drawer"), h("wa-button", { key: 'f96c388bda812f57946b9082a5e7e52c28715faa', style: {
+            }, onClick: () => (this.open = true) }, "Open drawer"), h("wa-button", { key: 'dbca43ea37cea9e067dd1d19b714c3c54628aace', style: {
                 minWidth: '120px',
-            }, onClick: () => (this.openDialog = true) }, "Open dialog"), h("wa-button", { key: '00c71e783c275394b8b732052fbbe59b5490813a', style: {
+            }, onClick: () => (this.openDialog = true) }, "Open dialog"), h("wa-button", { key: '0636448e83eb914fde2e4730872fc9e83cf38104', style: {
                 minWidth: '120px',
-            }, onClick: () => this.ela?.openModal() }, "Open OTP")), h("wa-divider", { key: '9ecae580b44ee21955a3a4f138b25a095f1447dd' }), this.renderToastOptions()), h("ir-drawer", { key: '2517f73670b0595ea394b654d57fccb7f9b789bd', label: "Toast examples", open: this.open, style: {
+            }, onClick: () => this.ela?.openModal() }, "Open OTP")), h("wa-divider", { key: 'b5348098d43e577ea7d8a75958d96ed5849dc7bc' }), this.renderToastOptions()), h("ir-drawer", { key: '985b14f0394488d10da71a071c1b2731d0590b6a', label: "Toast examples", open: this.open, style: {
                 color: '#1f2937',
-            }, onDrawerHide: () => (this.open = false) }, this.renderToastOptions()), h("ir-dialog", { key: '44a39e5ac295daa3f4e5989aaa7057d3a4cf3dea', label: "Notification center", open: this.openDialog, onIrDialogAfterHide: () => (this.openDialog = false) }, this.renderToastOptions()), h("ir-otp-modal", { key: '51ffbc9008aacf1ac44270c918733314b3cd8a35', ref: element => (this.ela = element), style: {
+            }, onDrawerHide: () => (this.open = false) }, this.renderToastOptions()), h("ir-dialog", { key: '52cabc9c308b882f8b101e975baeb74ea3ee1a5b', label: "Notification center", open: this.openDialog, onIrDialogAfterHide: () => (this.openDialog = false) }, this.renderToastOptions()), h("ir-otp-modal", { key: '336140f0b9b79a84a3f8dacd3048a26880e82b15', ref: element => (this.ela = element), style: {
                 position: 'relative',
                 zIndex: '1000',
             } })));

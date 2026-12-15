@@ -25,7 +25,7 @@ const IrStatusActivityCell = class {
     render() {
         const hasManipulation = !!this.lastManipulation;
         const badgeId = `manipulation_badge_${this.bookingNumber}`;
-        return (index.h(index.Host, { key: 'ef28c87c1f930a95754f68be9fef00ecfc70560f' }, index.h("ir-booking-status-tag", { key: '12b6e70bcd6581fe47a3a67fe27f0c3bd76ae0c4', status: this.status, isRequestToCancel: this.isRequestToCancel }), this.showModifiedBadge && (index.h(index.Fragment, { key: '7622d9af84f3988a3b4b6677c1633e3143afe796' }, hasManipulation && (index.h("wa-tooltip", { key: '07c09614335d17f20683b79c7a0444b90c495e12', for: badgeId }, t.t('Lcz_ModifiedByTooltip', {
+        return (index.h(index.Host, { key: '83d1e9ca813fc8338fdf43a212ffd814c5fb2026' }, index.h("ir-booking-status-tag", { key: 'a7880d52e8e45b5e38165cf80559cbdf218df8ed', status: this.status, isRequestToCancel: this.isRequestToCancel }), this.showModifiedBadge && (index.h(index.Fragment, { key: 'a3eede9dc117bbec07d8e8ab068b74cda1cdf434' }, hasManipulation && (index.h("wa-tooltip", { key: '311829877a199c2fb967c1fcf6a6b80857d72daf', for: badgeId }, t.t('Lcz_ModifiedByTooltip', {
             fallback: 'Modified by %1 at %2 %3:%4',
             params: [
                 this.lastManipulation.user,
@@ -33,7 +33,7 @@ const IrStatusActivityCell = class {
                 number.formatNumber(Number(this.lastManipulation.hour), { minimumIntegerDigits: 2, useGrouping: false }),
                 number.formatNumber(Number(this.lastManipulation.minute), { minimumIntegerDigits: 2, useGrouping: false }),
             ],
-        }))), index.h("p", { key: '339f8ccaa516bb427f43fad154bcbbc9e191278d', class: "status-activity__modified", id: hasManipulation ? badgeId : undefined }, t.t('Lcz_Modified', { fallback: 'Modified' }))))));
+        }))), index.h("p", { key: 'd589b7745cf1dbbfaaee019628c6d2ca6418d9d6', class: "status-activity__modified", id: hasManipulation ? badgeId : undefined }, t.t('Lcz_Modified', { fallback: 'Modified' }))))));
     }
 };
 IrStatusActivityCell.style = irStatusActivityCellCss();

@@ -103,8 +103,8 @@ import { Notification } from "./components/ir-notifications/types";
 import { PaymentOption } from "./models/payment-options";
 import { IrComboboxSelectEventDetail } from "./components/ui/ir-picker/ir-picker";
 import { GetACByACID } from "./components/pms-header/ir-property-switcher/legacy.types";
-import { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
 import { RateParityAlertItem } from "./services/system/types";
+import { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
 import { SidebarOpenEvent as SidebarOpenEvent1 } from "./components/ir-daily-revenue/types";
 import { IrRoomHeaderAction } from "./components/ir-booking-details/ir-room/ir-room-header/ir-room-header";
 import { ChannelReportResult, ChannelSaleFilter, SalesByChannelMode } from "./components/ir-sales-by-channel/types";
@@ -226,8 +226,8 @@ export { Notification } from "./components/ir-notifications/types";
 export { PaymentOption } from "./models/payment-options";
 export { IrComboboxSelectEventDetail } from "./components/ui/ir-picker/ir-picker";
 export { GetACByACID } from "./components/pms-header/ir-property-switcher/legacy.types";
-export { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
 export { RateParityAlertItem } from "./services/system/types";
+export { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
 export { SidebarOpenEvent as SidebarOpenEvent1 } from "./components/ir-daily-revenue/types";
 export { IrRoomHeaderAction } from "./components/ir-booking-details/ir-room/ir-room-header/ir-room-header";
 export { ChannelReportResult, ChannelSaleFilter, SalesByChannelMode } from "./components/ir-sales-by-channel/types";
@@ -6344,25 +6344,40 @@ export namespace Components {
           * @default ''
          */
         "ticket": string;
+        /**
+          * The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab.
+         */
+        "userTypeCode": string | number;
     }
     /**
-     * Same structure as ir-sales-by-channel-filters: edit locally, emit on Apply / Reset.
+     * Ranks the given properties by how far their direct rate is above the lowest OTA.
+     */
+    interface IrRateParityAlertChart {
+        /**
+          * Properties to rank.
+          * @default []
+         */
+        "items": RateParityAlertItem[];
+    }
+    /**
+     * Filter bar above the table, same structure as ir-city-ledger-folio-filters: edit locally, emit on Search or when a property is picked.
      */
     interface IrRateParityAlertFilters {
-        /**
-          * @default { property: 'all', country: 'all' }
-         */
-        "baseFilters": RateParityFilters;
         /**
           * Countries to offer, already sorted.
           * @default []
          */
         "countries": string[];
         /**
-          * Properties to offer, as `{ id: ac_id, name }`.
+          * The filters currently applied to the table.
+          * @default { search: '', country: 'all' }
+         */
+        "filters": RateParityFilters;
+        /**
+          * Properties to suggest in the search box.
           * @default []
          */
-        "properties": { id: number; name: string }[];
+        "properties": RateParityAlertItem[];
     }
     interface IrRateParityAlertTable {
         /**
@@ -13804,11 +13819,20 @@ declare global {
         prototype: HTMLIrRateParityAlertElement;
         new (): HTMLIrRateParityAlertElement;
     };
+    /**
+     * Ranks the given properties by how far their direct rate is above the lowest OTA.
+     */
+    interface HTMLIrRateParityAlertChartElement extends Components.IrRateParityAlertChart, HTMLStencilElement {
+    }
+    var HTMLIrRateParityAlertChartElement: {
+        prototype: HTMLIrRateParityAlertChartElement;
+        new (): HTMLIrRateParityAlertChartElement;
+    };
     interface HTMLIrRateParityAlertFiltersElementEventMap {
         "applyFilters": RateParityFilters;
     }
     /**
-     * Same structure as ir-sales-by-channel-filters: edit locally, emit on Apply / Reset.
+     * Filter bar above the table, same structure as ir-city-ledger-folio-filters: edit locally, emit on Search or when a property is picked.
      */
     interface HTMLIrRateParityAlertFiltersElement extends Components.IrRateParityAlertFilters, HTMLStencilElement {
         addEventListener<K extends keyof HTMLIrRateParityAlertFiltersElementEventMap>(type: K, listener: (this: HTMLIrRateParityAlertFiltersElement, ev: IrRateParityAlertFiltersCustomEvent<HTMLIrRateParityAlertFiltersElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -15414,6 +15438,7 @@ declare global {
         "ir-radio": HTMLIrRadioElement;
         "ir-range-picker": HTMLIrRangePickerElement;
         "ir-rate-parity-alert": HTMLIrRateParityAlertElement;
+        "ir-rate-parity-alert-chart": HTMLIrRateParityAlertChartElement;
         "ir-rate-parity-alert-filters": HTMLIrRateParityAlertFiltersElement;
         "ir-rate-parity-alert-table": HTMLIrRateParityAlertTableElement;
         "ir-rate-parity-drawer": HTMLIrRateParityDrawerElement;
@@ -22198,26 +22223,44 @@ declare namespace LocalJSX {
           * @default ''
          */
         "ticket"?: string;
+        /**
+          * The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab.
+         */
+        "userTypeCode"?: string | number;
     }
     /**
-     * Same structure as ir-sales-by-channel-filters: edit locally, emit on Apply / Reset.
+     * Ranks the given properties by how far their direct rate is above the lowest OTA.
+     */
+    interface IrRateParityAlertChart {
+        /**
+          * Properties to rank.
+          * @default []
+         */
+        "items"?: RateParityAlertItem[];
+    }
+    /**
+     * Filter bar above the table, same structure as ir-city-ledger-folio-filters: edit locally, emit on Search or when a property is picked.
      */
     interface IrRateParityAlertFilters {
-        /**
-          * @default { property: 'all', country: 'all' }
-         */
-        "baseFilters"?: RateParityFilters;
         /**
           * Countries to offer, already sorted.
           * @default []
          */
         "countries"?: string[];
+        /**
+          * The filters currently applied to the table.
+          * @default { search: '', country: 'all' }
+         */
+        "filters"?: RateParityFilters;
+        /**
+          * Emitted when the user presses Search or Enter, picks a suggested property, or clears the search box.
+         */
         "onApplyFilters"?: (event: IrRateParityAlertFiltersCustomEvent<RateParityFilters>) => void;
         /**
-          * Properties to offer, as `{ id: ac_id, name }`.
+          * Properties to suggest in the search box.
           * @default []
          */
-        "properties"?: { id: number; name: string }[];
+        "properties"?: RateParityAlertItem[];
     }
     interface IrRateParityAlertTable {
         /**
@@ -25854,6 +25897,7 @@ declare namespace LocalJSX {
         "language": string;
         "ticket": string;
         "baseUrl": string;
+        "userTypeCode": string;
     }
     interface IrRateParityDrawerAttributes {
         "open": boolean;
@@ -26650,6 +26694,7 @@ declare namespace LocalJSX {
         "ir-radio": Omit<IrRadio, keyof IrRadioAttributes> & { [K in keyof IrRadio & keyof IrRadioAttributes]?: IrRadio[K] } & { [K in keyof IrRadio & keyof IrRadioAttributes as `attr:${K}`]?: IrRadioAttributes[K] } & { [K in keyof IrRadio & keyof IrRadioAttributes as `prop:${K}`]?: IrRadio[K] };
         "ir-range-picker": Omit<IrRangePicker, keyof IrRangePickerAttributes> & { [K in keyof IrRangePicker & keyof IrRangePickerAttributes]?: IrRangePicker[K] } & { [K in keyof IrRangePicker & keyof IrRangePickerAttributes as `attr:${K}`]?: IrRangePickerAttributes[K] } & { [K in keyof IrRangePicker & keyof IrRangePickerAttributes as `prop:${K}`]?: IrRangePicker[K] };
         "ir-rate-parity-alert": Omit<IrRateParityAlert, keyof IrRateParityAlertAttributes> & { [K in keyof IrRateParityAlert & keyof IrRateParityAlertAttributes]?: IrRateParityAlert[K] } & { [K in keyof IrRateParityAlert & keyof IrRateParityAlertAttributes as `attr:${K}`]?: IrRateParityAlertAttributes[K] } & { [K in keyof IrRateParityAlert & keyof IrRateParityAlertAttributes as `prop:${K}`]?: IrRateParityAlert[K] };
+        "ir-rate-parity-alert-chart": IrRateParityAlertChart;
         "ir-rate-parity-alert-filters": IrRateParityAlertFilters;
         "ir-rate-parity-alert-table": IrRateParityAlertTable;
         "ir-rate-parity-drawer": Omit<IrRateParityDrawer, keyof IrRateParityDrawerAttributes> & { [K in keyof IrRateParityDrawer & keyof IrRateParityDrawerAttributes]?: IrRateParityDrawer[K] } & { [K in keyof IrRateParityDrawer & keyof IrRateParityDrawerAttributes as `attr:${K}`]?: IrRateParityDrawerAttributes[K] } & { [K in keyof IrRateParityDrawer & keyof IrRateParityDrawerAttributes as `prop:${K}`]?: IrRateParityDrawer[K] };
@@ -27311,7 +27356,11 @@ declare module "@stencil/core" {
              */
             "ir-rate-parity-alert": LocalJSX.IntrinsicElements["ir-rate-parity-alert"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertElement>;
             /**
-             * Same structure as ir-sales-by-channel-filters: edit locally, emit on Apply / Reset.
+             * Ranks the given properties by how far their direct rate is above the lowest OTA.
+             */
+            "ir-rate-parity-alert-chart": LocalJSX.IntrinsicElements["ir-rate-parity-alert-chart"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertChartElement>;
+            /**
+             * Filter bar above the table, same structure as ir-city-ledger-folio-filters: edit locally, emit on Search or when a property is picked.
              */
             "ir-rate-parity-alert-filters": LocalJSX.IntrinsicElements["ir-rate-parity-alert-filters"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertFiltersElement>;
             "ir-rate-parity-alert-table": LocalJSX.IntrinsicElements["ir-rate-parity-alert-table"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertTableElement>;

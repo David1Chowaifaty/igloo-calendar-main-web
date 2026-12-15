@@ -1,6 +1,14 @@
+/** Placeholder icon URLs. "Your website" has none, which also covers the missing-icon case. */
+const channelIcons = {
+    'Agoda': 'https://testing.example/icons/agoda.png',
+    'Booking.com': 'https://testing.example/icons/booking.png',
+    'Expedia.com': 'https://testing.example/icons/expedia.png',
+    'Hotels.com': 'https://testing.example/icons/hotels.png',
+};
 const channel = (channel_name, nightly_price, currency_iso, overrides = {}) => ({
     channel_name,
     nightly_price,
+    channel_icon: channelIcons[channel_name] ?? '',
     is_official_site: false,
     currency_iso,
     lowest_room_name: null,

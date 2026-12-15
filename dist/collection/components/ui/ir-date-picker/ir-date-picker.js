@@ -281,7 +281,7 @@ export class IrDatePicker {
         this.datePicker?.destroy?.();
     }
     render() {
-        return (h("div", { key: 'f499abff9e5bcb6dfbf73a661171a421cba11e26', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && h("slot", { key: '29a88906fb03d31ebcde4f1b04008bffc3263e34', name: "trigger" }), h("input", { key: '4c7350c5609459946c579d569bef1ecc78579536', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
+        return (h("div", { key: '1f00831755f4e9c1ca9838af3db297ca3104a1ec', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && h("slot", { key: '89fd4e011b3e061262fa9838a319e1cfe9d54c62', name: "trigger" }), h("input", { key: '2e7105c1aa24f5208a1db96df255ae3382b1ef60', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
     }
     static get is() { return "ir-date-picker"; }
     static get originalStyleUrls() {

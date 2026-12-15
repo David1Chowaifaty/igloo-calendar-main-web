@@ -1,9 +1,9 @@
 import { r as registerInstance, h } from './index-DKZeCK8T.js';
-import { A as ApiClient } from './ApiClient--oCAQ0mh.js';
-import { P as PropertyService } from './index-BTWEgnCS.js';
+import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
+import { P as PropertyService } from './index-Cn6sG3qM.js';
 import { t } from './t-kZ3CEDjP.js';
-import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-BFWRg6HL.js';
-import { L as LanguageSync } from './language-sync-D2tsgiwC.js';
+import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-oLlE9o6Q.js';
+import { L as LanguageSync } from './language-sync-e_ZPpByG.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './language-injector-CNdaG-6c.js';
@@ -17,7 +17,7 @@ import './type-B558UoTO.js';
 import './ir-date-BqdFh9QL.js';
 import './language-observer-CHgzsZkY.js';
 import './calendar-dates-D3hVfsrC.js';
-import './commonSchemas-JtxeSEbO.js';
+import './commonSchemas-CPImcE2L.js';
 
 const irUnbookableRoomsCss = () => `.sc-ir-unbookable-rooms-h{height:100% !important;overflow-y:auto !important}.ir-page__container.sc-ir-unbookable-rooms{height:100%;overflow-y:auto}.unbookable-rooms__content.sc-ir-unbookable-rooms{display:flex;flex-direction:column;gap:1rem}.summary.sc-ir-unbookable-rooms{display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:12px}.summary__value.sc-ir-unbookable-rooms{display:block;font-size:1.3rem;font-weight:600}.summary__label.sc-ir-unbookable-rooms{font-size:0.82rem;color:#6a6256}@media (min-width: 1024px){.unbookable-rooms__content.sc-ir-unbookable-rooms{flex-direction:row;align-items:flex-start}}`;
 

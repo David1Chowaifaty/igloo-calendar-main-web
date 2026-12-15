@@ -4,7 +4,7 @@ export class IrIcon {
     type = 'button';
     iconClickHandler;
     render() {
-        return (h("button", { key: '9a7fa342c89d0b38c18846c0274e1b65c06f923c', type: this.type, class: "icon-button", onClick: () => this.iconClickHandler.emit() }, h("slot", { key: 'ddbf8672a624295305b8a0418dcae711b124bc5b', name: "icon" })));
+        return (h("button", { key: '9a8d62972de733dfaaf41a45b0eb2b2f9fdb8fdc', type: this.type, class: "icon-button", onClick: () => this.iconClickHandler.emit() }, h("slot", { key: '057636b792ea2ad7f767ee5ac9fb4f98cdf62632', name: "icon" })));
     }
     static get is() { return "ir-icon"; }
     static get encapsulation() { return "scoped"; }

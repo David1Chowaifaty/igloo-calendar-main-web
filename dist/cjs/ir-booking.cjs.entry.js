@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var ApiClient = require('./ApiClient-BcwoTbU8.js');
+var ApiClient = require('./ApiClient-C1DB9gUb.js');
 var utils = require('./utils-Dizt-AFr.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');

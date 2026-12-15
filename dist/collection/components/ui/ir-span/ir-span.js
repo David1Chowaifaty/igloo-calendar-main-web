@@ -4,7 +4,7 @@ export class IrSpan {
     connectedCallback() { }
     disconnectedCallback() { }
     render() {
-        return (h("span", { key: 'df27cfa34235c347397b889c7b63dce0ca9b978e' }, this.text));
+        return (h("span", { key: '2145dba019f11952e63ec4cefbaabc001250f10d' }, this.text));
     }
     static get is() { return "ir-span"; }
     static get properties() {

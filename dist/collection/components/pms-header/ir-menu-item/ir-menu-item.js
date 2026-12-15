@@ -9,8 +9,8 @@ export class IrMenuItem {
             'menu-item__link--selected': !!this.selected,
             'menu-item__link--clickable': !!this.href,
         };
-        const content = (h(Fragment, { key: 'd6b9eef1aeba4717403600e018be1b76e1be3335' }, h("span", { key: 'eaa06537a0c3c2ed6dcc0a763a255b37633b243f', class: "menu-item__icon" }, h("slot", { key: 'cf13efe74bfa281af9dd5be915effa56b02cfb0a', name: "icon" })), h("span", { key: 'b4a9b34e83d6e30e9f83ff74cdef4e6a978dfc7e', class: "menu-item__label" }, h("slot", { key: 'db5c91ea010f47349149f48517e49cfa448e0c4c' })), this.badge ? (h("wa-badge", { variant: "danger", class: "menu-item__badge", appearance: "accent" }, this.badge)) : null));
-        return (h(Host, { key: 'f5d317741d4f67d4210b208df6e3a7abec46bac4' }, this.href ? (h("a", { class: contentClass, href: this.href, "aria-current": this.selected ? 'page' : undefined }, content)) : (h("div", { class: contentClass }, content))));
+        const content = (h(Fragment, { key: '9e8e58506c74157383ee12e71d82929d2e2bb96a' }, h("span", { key: 'a9bfd63dc03384db8b826c6de50c37ac58770977', class: "menu-item__icon" }, h("slot", { key: 'a6cc17202bd94924593bc079ebcb80782a85cbb7', name: "icon" })), h("span", { key: '6753e4ca0c374fafbc10fb7ba38a8813a767fee0', class: "menu-item__label" }, h("slot", { key: 'e7f4b24279f86650f0056b1ec02786a06e23b80c' })), this.badge ? (h("wa-badge", { variant: "danger", class: "menu-item__badge", appearance: "accent" }, this.badge)) : null));
+        return (h(Host, { key: 'cd4bd8eed1b2c85a76c5d2304512b90178c97dda' }, this.href ? (h("a", { class: contentClass, href: this.href, "aria-current": this.selected ? 'page' : undefined }, content)) : (h("div", { class: contentClass }, content))));
     }
     static get is() { return "ir-menu-item"; }
     static get encapsulation() { return "shadow"; }
