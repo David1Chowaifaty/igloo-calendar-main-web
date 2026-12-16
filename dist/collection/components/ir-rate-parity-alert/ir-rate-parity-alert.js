@@ -7,19 +7,28 @@ import { SCREEN_TABLES } from "../../services/locale/screen-tables";
 import { t } from "../../services/locale/t";
 import { DEFAULT_RATE_PARITY_FILTERS, filterRateParityItems, getRateParityCountries } from "./utils";
 const SUPER_ADMIN_USER_TYPE = '1';
+/** Whether the signed-in user, which login leaves in local storage, is a Super Admin. Missing or unreadable means no. */
+function isStoredUserSuperAdmin() {
+    try {
+        return JSON.parse(localStorage.getItem('UserInfo_b'))?.USER_TYPE_CODE?.toString() === SUPER_ADMIN_USER_TYPE;
+    }
+    catch {
+        return false;
+    }
+}
 /** Google Hotels rate parity alert: properties whose direct rate is undercut by an OTA. Superadmin / MPO only. */
 export class IrRateParityAlert {
     language = '';
     ticket = '';
     baseUrl;
-    /** The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab. */
-    userTypeCode;
     isPageLoading = true;
     errorMessage = '';
     alert = null;
     filters = DEFAULT_RATE_PARITY_FILTERS;
     activeTab = 'table';
     selectedItem = null;
+    /** Only a Super Admin gets the chart tab. */
+    isSuperAdmin = false;
     apiClient = new ApiClient();
     systemService = new SystemService();
     componentWillLoad() {
@@ -42,6 +51,7 @@ export class IrRateParityAlert {
     async initializeApp() {
         this.isPageLoading = true;
         this.errorMessage = '';
+        this.isSuperAdmin = isStoredUserSuperAdmin();
         try {
             const [alert] = await Promise.all([
                 this.systemService.getExposedOtaRateParityAlert({ run_date: moment().format('YYYY-MM-DD') }),
@@ -75,9 +85,8 @@ export class IrRateParityAlert {
         }
         const items = this.alert?.items ?? [];
         const visibleItems = filterRateParityItems(items, this.filters);
-        const isSuperAdmin = this.userTypeCode?.toString() === SUPER_ADMIN_USER_TYPE;
         const filterableTable = (h("div", { class: "rate-parity-content" }, h("ir-rate-parity-alert-filters", { filters: this.filters, countries: getRateParityCountries(items), properties: items, onApplyFilters: this.handleApplyFilters }), h("ir-rate-parity-alert-table", { items: visibleItems, onOpenRateParityDetails: this.handleOpenDetails })));
-        return (h(Host, null, h("ir-page", { label: t('Lcz_RateParityAlert', { fallback: 'Rate Parity Alert' }) }, this.errorMessage && (h("wa-callout", { size: "s", appearance: "filled-outlined", variant: "danger" }, this.errorMessage)), isSuperAdmin ? (h("wa-tab-group", { active: this.activeTab, activation: "manual", "onwa-tab-show": this.handleTabShow }, h("wa-tab", { panel: "table" }, t('Lcz_Table', { fallback: 'Table' })), h("wa-tab", { panel: "chart" }, t('Lcz_Chart', { fallback: 'Chart' })), h("wa-tab-panel", { name: "table" }, filterableTable), h("wa-tab-panel", { name: "chart" }, h("ir-rate-parity-alert-chart", { items: items })))) : (filterableTable), h("ir-rate-parity-drawer", { open: !!this.selectedItem, item: this.selectedItem, onRateParityDrawerClosed: () => (this.selectedItem = null) }))));
+        return (h(Host, null, h("ir-page", { label: t('Lcz_RateParityAlert', { fallback: 'Rate Parity Alert' }) }, this.errorMessage && (h("wa-callout", { size: "s", appearance: "filled-outlined", variant: "danger" }, this.errorMessage)), this.isSuperAdmin ? (h("wa-tab-group", { active: this.activeTab, activation: "manual", "onwa-tab-show": this.handleTabShow }, h("wa-tab", { panel: "table" }, t('Lcz_Table', { fallback: 'Table' })), h("wa-tab", { panel: "chart" }, t('Lcz_Chart', { fallback: 'Chart' })), h("wa-tab-panel", { name: "table" }, filterableTable), h("wa-tab-panel", { name: "chart" }, h("ir-rate-parity-alert-chart", { items: items })))) : (filterableTable), h("ir-rate-parity-drawer", { open: !!this.selectedItem, item: this.selectedItem, onRateParityDrawerClosed: () => (this.selectedItem = null) }))));
     }
     static get is() { return "ir-rate-parity-alert"; }
     static get encapsulation() { return "scoped"; }
@@ -151,25 +160,6 @@ export class IrRateParityAlert {
                 "setter": false,
                 "reflect": false,
                 "attribute": "base-url"
-            },
-            "userTypeCode": {
-                "type": "any",
-                "mutable": false,
-                "complexType": {
-                    "original": "string | number",
-                    "resolved": "number | string",
-                    "references": {}
-                },
-                "required": false,
-                "optional": false,
-                "docs": {
-                    "tags": [],
-                    "text": "The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab."
-                },
-                "getter": false,
-                "setter": false,
-                "reflect": false,
-                "attribute": "user-type-code"
             }
         };
     }
@@ -180,7 +170,8 @@ export class IrRateParityAlert {
             "alert": {},
             "filters": {},
             "activeTab": {},
-            "selectedItem": {}
+            "selectedItem": {},
+            "isSuperAdmin": {}
         };
     }
     static get watchers() {

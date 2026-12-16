@@ -6,14 +6,14 @@ export declare class IrRateParityAlert {
     language: string;
     ticket: string;
     baseUrl: string;
-    /** The signed-in user's type: `1` is Super Admin, `4` is MPO. Only a Super Admin gets the chart tab. */
-    userTypeCode: string | number;
     isPageLoading: boolean;
     errorMessage: string;
     alert: RateParityAlert | null;
     filters: RateParityFilters;
     activeTab: RateParityTab;
     selectedItem: RateParityAlertItem | null;
+    /** Only a Super Admin gets the chart tab. */
+    isSuperAdmin: boolean;
     private apiClient;
     private systemService;
     componentWillLoad(): void;
