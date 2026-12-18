@@ -4,7 +4,7 @@ export class IrEmptyState {
     message;
     showIcon = true;
     render() {
-        return (h(Host, { key: '0295611aacd1f0093a4f0814cd7e2b7dc03a9979' }, h("slot", { key: '931c58c3c8feeab0488efec0c83358b1726f693e', name: "icon" }, this.showIcon && (h("div", { key: 'fb26611796fd2017590313762e32a49ea65aad52', class: 'icon_container' }, h("wa-icon", { key: 'a08199d6c0e0d15e32f408f9e7af30e9567ef452', name: "ban", style: { transform: 'rotate(90deg)' } })))), h("p", { key: 'c7f6a2c32be4e11b54f6f2bf05542acecb15bec5', part: "message", class: `message ${this.showIcon ? '' : '--secondary'}` }, this.message || t('Lcz_NoRecordsFound', { fallback: 'No records found' })), h("slot", { key: '33abfe8c2f7aa97a75b01fcab0c4b6bd4fb8d1ee' })));
+        return (h(Host, { key: 'd4b8660d14f6654a40828f3f6fe36905ce5440fa' }, h("slot", { key: 'b34245c7d0d9a27cec24de97a2dde524373f1a6d', name: "icon" }, this.showIcon && (h("div", { key: '2c38eaf54aa2135ff558bbd089003b586746da2c', class: 'icon_container' }, h("wa-icon", { key: '2c5c553bc455b59b169dad2204d17c558d14500d', name: "ban", style: { transform: 'rotate(90deg)' } })))), h("p", { key: '69f11e0c499a706743da19766dee6ea00761848a', part: "message", class: `message ${this.showIcon ? '' : '--secondary'}` }, this.message || t('Lcz_NoRecordsFound', { fallback: 'No records found' })), h("slot", { key: 'd008e68923b783bec3f6ae5410ad505f0270c1d3' })));
     }
     static get is() { return "ir-empty-state"; }
     static get encapsulation() { return "shadow"; }

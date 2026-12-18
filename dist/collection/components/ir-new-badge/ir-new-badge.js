@@ -2,7 +2,7 @@ import { Host, h } from "@stencil/core";
 import { t } from "../../services/locale/t";
 export class IrNewBadge {
     render() {
-        return (h(Host, { key: '2d4f57ef33e82aa634c474ec6a2d5db529f3bccd' }, h("span", { key: '675791adbcdc652d10bd883fe1326965cff301db', class: "new-badge" }, t('Lcz_New', { fallback: 'new' }))));
+        return (h(Host, { key: '93a113e0045c39b76304ef73a304b661668d396c' }, h("span", { key: '766bc8374bcfb16ffe66de8f5c7c8d2b6c6a57da', class: "new-badge" }, t('Lcz_New', { fallback: 'new' }))));
     }
     static get is() { return "ir-new-badge"; }
     static get encapsulation() { return "shadow"; }

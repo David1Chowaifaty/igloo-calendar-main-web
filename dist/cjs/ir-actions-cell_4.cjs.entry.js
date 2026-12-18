@@ -194,7 +194,7 @@ const IrGuestNameCell = class {
     }
     name;
     render() {
-        return (index.h(index.Host, { key: 'a9a5ab19811f524c90b7e396d5283beb6d550beb' }, this.name.first_name, " ", this.name.last_name));
+        return (index.h(index.Host, { key: '7221b788011573537d0013e9d1730e08a252da7e' }, this.name.first_name, " ", this.name.last_name));
     }
 };
 IrGuestNameCell.style = irGuestNameCellCss();
@@ -208,7 +208,7 @@ const IrUnitCell = class {
     room;
     showDeparture = false;
     render() {
-        return (index.h(index.Host, { key: '3569fedad80bbfde382ecc7fb81bf38127cfb05c' }, index.h("p", { key: 'f53af1dc1e9a4adbe2817a8f8f9295a2b82fac4d' }, this.room.roomtype.name), this.room.unit && index.h("ir-unit-tag", { key: '3a9204fa71c97b5ccffd5a73c404a357b010695d', unit: this.room.unit.name }), this.showDeparture && this.room?.departure_time?.description && index.h("span", { key: '5cf581429b7eed542886b0757399cd704662d3d7' }, this.room?.departure_time?.description)));
+        return (index.h(index.Host, { key: '048f10d933812baf15a9468bd5a047e168e60faa' }, index.h("p", { key: '7113cb54091ed99679029a3c884831d213dafc0e' }, this.room.roomtype.name), this.room.unit && index.h("ir-unit-tag", { key: '9296f2a2aab69dc5093cde6c7c4a44864c5e524a', unit: this.room.unit.name }), this.showDeparture && this.room?.departure_time?.description && index.h("span", { key: '2b10f61fe8756a0b12765cafa9863d0295259e7e' }, this.room?.departure_time?.description)));
     }
 };
 IrUnitCell.style = irUnitCellCss();

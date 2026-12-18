@@ -76,9 +76,9 @@ const IrRadio = class {
         this.checkChange.emit(this.currentChecked);
     }
     render() {
-        return (index.h("div", { key: '9a83c710affb660ebb7d6cf4efc9c47babda6f6e', class: "input-group" }, index.h("label", { key: '86b63a6e636b763f33ff44792f64780d74d304e8', class: "check-container radio-container align-items-center m-0 py-0" }, index.h("span", { key: 'b524d92b5d3c8841ef50998ffc7b85c96bd019e7' }, this.label), index.h("input", { key: '92ffc391c66d80534b0dc8ac8556404a1c381284', class: "p-0 m-0", type: "radio", value: "000", name: this.el.name, title: "", onChange: () => {
+        return (index.h("div", { key: 'a74dda6e8c1625d4337b82704c4a14481c02e458', class: "input-group" }, index.h("label", { key: '3825039efba0c5774faeb17aff74a5b6bef581ff', class: "check-container radio-container align-items-center m-0 py-0" }, index.h("span", { key: 'ddb1868175fe9d44057746ec36326f68f264f78a' }, this.label), index.h("input", { key: 'ab3b58bb7dd3c925a77711204c0ae957ae2570ef', class: "p-0 m-0", type: "radio", value: "000", name: this.el.name, title: "", onChange: () => {
                 this.handleCheckChange();
-            }, checked: this.currentChecked, ref: el => (this.radioRef = el) }), index.h("span", { key: '64e55bf669b6994b9c3f4debb2fb485dffc5e97b', class: "checkmark" }))));
+            }, checked: this.currentChecked, ref: el => (this.radioRef = el) }), index.h("span", { key: 'e5c5a799cb0d5b87f5edb2338d6e4d39037d6fed', class: "checkmark" }))));
     }
     static get watchers() { return {
         "checked": [{

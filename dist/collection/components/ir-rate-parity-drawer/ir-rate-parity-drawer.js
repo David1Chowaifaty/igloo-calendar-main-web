@@ -1,9 +1,10 @@
 import { h } from "@stencil/core";
 import { ChannelLabel } from "../ir-rate-parity-alert/ChannelLabel";
-import { getGoogleHotelsUrl } from "../ir-rate-parity-alert/utils";
+import { formatRateParityCheckDates, getGoogleHotelsUrl } from "../ir-rate-parity-alert/utils";
 import { t } from "../../services/locale/t";
 import { formatAmount, formatPercent } from "../../utils/number";
 const DISCOUNTS_URL = 'https://x.igloorooms.com/manage/acpromodiscounts.aspx';
+const IGLOOROOMS_LOGO_URL = 'https://x.igloorooms.com/app-assets/images/portrait/small/avatar-s-19.png';
 /**
  * Google Hotels rate parity details for one property: the official website rate against the
  * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
@@ -12,6 +13,8 @@ export class IrRateParityDrawer {
     open;
     /** The alert row to display. */
     item;
+    /** When the run that produced `item` checked the rates (the alert's `run_datetime_utc`, UTC). Omitted, no dates show. */
+    checkedAt;
     el;
     /** Emitted when the drawer is dismissed. */
     rateParityDrawerClosed;
@@ -29,13 +32,13 @@ export class IrRateParityDrawer {
     }
     /** A rate in the layout of ir-dashboard's summary cards: the figure beside an icon tile, the label under both. */
     renderRateCard(label, price, icon, tone) {
-        return (h("wa-card", { class: "rate-card" }, h("span", { class: "rate-card__value", "data-testid": "rate-parity-rate-value" }, price), h("span", { class: `rate-card__icon rate-card__icon--${tone}`, "aria-hidden": "true" }, h("wa-icon", { name: icon })), h("span", { class: "rate-card__label", "data-testid": "rate-parity-rate-label" }, label)));
+        return (h("wa-card", { class: "rate-card" }, h("span", { class: "rate-card__value", "data-testid": "rate-parity-rate-value" }, price), h("span", { class: `rate-card__icon rate-card__icon--${tone}`, "aria-hidden": "true" }, icon), h("span", { class: "rate-card__label", "data-testid": "rate-parity-rate-label" }, label)));
     }
     /** The direct rate first, then the resellers from the cheapest. */
     renderChannels(channels, maxPrice) {
         const { ac_id, direct_nightly, lowest_ota_nightly } = this.item;
         const sorted = [...channels].sort((a, b) => Number(b.is_official_site) - Number(a.is_official_site) || a.nightly_price - b.nightly_price);
-        return (h("section", { class: "channels" }, h("h3", { class: "rate-parity__heading" }, t('Lcz_NightlyRateByChannel', { fallback: 'Nightly rate by channel' })), h("div", { class: "channels__rows" }, sorted.map((channel, index) => {
+        return (h("section", { class: "channels" }, h("div", { class: "channels__header" }, h("h3", { class: "rate-parity__heading" }, t('Lcz_NightlyRateByChannel', { fallback: 'Nightly rate by channel' })), this.checkedAt && (h("p", { class: "channels__checked", "data-testid": "rate-parity-check-dates" }, formatRateParityCheckDates(this.checkedAt)))), h("div", { class: "channels__rows" }, sorted.map((channel, index) => {
             const isLowest = !channel.is_official_site && channel.nightly_price < direct_nightly && channel.nightly_price <= lowest_ota_nightly;
             return (h("div", { key: channel.channel_name, class: "occ-row", "data-testid": "rate-parity-channel" }, h("span", { class: "occ-label", "data-testid": "rate-parity-channel-name" }, h(ChannelLabel, { logoId: `rate-parity-logo-${ac_id}-${index}`, name: channel.channel_name, icon: channel.channel_icon })), h("wa-progress-bar", { class: `occ-bar ${channel.is_official_site ? 'occ-bar--official' : ''} ${isLowest ? 'occ-bar--lowest' : ''}`, value: this.barValue(channel.nightly_price, maxPrice), label: channel.channel_name }), h("span", { class: { 'occ-value': true, 'occ-value--key': channel.is_official_site || isLowest }, "data-testid": "rate-parity-channel-price" }, this.formatPrice(channel.nightly_price))));
         })), h("wa-callout", { size: "s", variant: "warning" }, h("wa-icon", { slot: "icon", name: "triangle-exclamation" }), t('Lcz_RateParityGoogleHotelsNote', { fallback: 'Rates observed on Google Hotels. Booking and cancellation conditions may vary.' }))));
@@ -47,7 +50,7 @@ export class IrRateParityDrawer {
         const maxPrice = Math.max(0, ...channels.map(channel => channel.nightly_price));
         const directRate = this.formatPrice(item.direct_nightly);
         const lowestRate = this.formatPrice(item.lowest_ota_nightly);
-        return (h("div", { class: "rate-parity" }, h("div", { class: "rate-parity__summary" }, h("h3", { class: "rate-parity__verdict", "data-testid": "rate-parity-gap" }, h("span", { class: "rate-parity__verdict-text" }, t('Lcz_YourDirectRateIsHigher', { fallback: 'Your direct rate is %1 higher', params: [formatPercent(item.pct_higher, { maximumFractionDigits: 1 })] }))), h("div", { class: "rate-parity__rates", style: { '--count-chars': String(Math.max(directRate.length, lowestRate.length)) } }, this.renderRateCard(t('Lcz_YourOfficialWebsite', { fallback: 'Your official website' }), directRate, 'globe', 'danger'), this.renderRateCard(t('Lcz_LowestResellerRate', { fallback: 'Lowest reseller rate' }), lowestRate, 'tag', 'success'))), h("wa-divider", null), this.renderChannels(channels, maxPrice), h("wa-divider", null), h("section", { class: "rate-parity__fix", "data-testid": "rate-parity-fix" }, h("h3", { class: "rate-parity__heading" }, t('Lcz_HowToFix', { fallback: 'How to fix' })), h("p", null, t('Lcz_RateParityHowToFixNote', { fallback: 'Add a discount so that your direct rate matches or beats the lowest reseller rate.' })), h("ir-custom-button", { variant: "brand", appearance: "accent", href: DISCOUNTS_URL, target: "_blank", rel: "noopener noreferrer", "data-testid": "rate-parity-fix-link" }, t('Lcz_GoToDiscounts', { fallback: 'Go to Discounts' }), h("wa-icon", { slot: "end", name: "arrow-up-right-from-square" })))));
+        return (h("div", { class: "rate-parity" }, h("div", { class: "rate-parity__summary" }, h("h3", { class: "rate-parity__verdict", "data-testid": "rate-parity-gap" }, h("span", { class: "rate-parity__verdict-text" }, t('Lcz_YourDirectRateIsHigher', { fallback: 'Your direct rate is %1 higher', params: [formatPercent(item.pct_higher, { maximumFractionDigits: 1 })] }))), h("div", { class: "rate-parity__rates", style: { '--count-chars': String(Math.max(directRate.length, lowestRate.length)) } }, this.renderRateCard(t('Lcz_YourOfficialWebsite', { fallback: 'Your official website' }), directRate, h("img", { class: "rate-card__logo", src: IGLOOROOMS_LOGO_URL, alt: "" }), 'danger'), this.renderRateCard(t('Lcz_LowestResellerRate', { fallback: 'Lowest reseller rate' }), lowestRate, h("wa-icon", { name: "tag" }), 'success'))), h("wa-divider", null), this.renderChannels(channels, maxPrice), h("wa-divider", null), h("section", { class: "rate-parity__fix", "data-testid": "rate-parity-fix" }, h("h3", { class: "rate-parity__heading" }, t('Lcz_HowToFix', { fallback: 'How to fix' })), h("p", null, t('Lcz_RateParityHowToFixNote', { fallback: 'Add a discount so that your direct rate matches or beats the lowest reseller rate.' })), h("ir-custom-button", { variant: "brand", appearance: "accent", href: DISCOUNTS_URL, target: "_blank", rel: "noopener noreferrer", "data-testid": "rate-parity-fix-link" }, t('Lcz_GoToDiscounts', { fallback: 'Go to Discounts' }), h("wa-icon", { slot: "end", name: "arrow-up-right-from-square" })))));
     }
     /** A value as a percentage of the highest one, rounded to 2 decimals. */
     barValue(value, max) {
@@ -57,7 +60,7 @@ export class IrRateParityDrawer {
         return Math.round((value / max) * 10000) / 100;
     }
     render() {
-        return (h("ir-drawer", { key: 'df187ec6366cd55230ef0bb67cfa2c118cc2470f', open: this.open, label: this.item?.property_name ?? '', onDrawerHide: this.handleDrawerHide, style: {
+        return (h("ir-drawer", { key: 'cd71b2ee83ef1938c0a83d2451a9e34c0420e546', open: this.open, label: this.item?.property_name ?? '', onDrawerHide: this.handleDrawerHide, style: {
                 '--ir-drawer-width': '40rem',
                 '--ir-drawer-background-color': 'var(--wa-color-surface-default)',
             } }, this.item && this.renderGoogleHotelsLink(), this.item && this.renderContent()));
@@ -118,6 +121,25 @@ export class IrRateParityDrawer {
                 },
                 "getter": false,
                 "setter": false
+            },
+            "checkedAt": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "string",
+                    "resolved": "string",
+                    "references": {}
+                },
+                "required": false,
+                "optional": true,
+                "docs": {
+                    "tags": [],
+                    "text": "When the run that produced `item` checked the rates (the alert's `run_datetime_utc`, UTC). Omitted, no dates show."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "checked-at"
             }
         };
     }

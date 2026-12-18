@@ -1,0 +1,1 @@
+import{r as a,h as f,H as r}from"./p-DKZeCK8T.js";const s=class{constructor(f){a(this,f)}render(){return f(r,{key:"4cf5a547e22ff7fbf36165fb9007427f1ff59418"},f("slot",{key:"6b0bca3faa2d1e5562dd75fa519ae857dc1fe092"}))}};s.style=".sc-ir-financial-summary-h{display:block}";export{s as ir_financial_summary}

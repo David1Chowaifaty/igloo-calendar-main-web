@@ -20,6 +20,8 @@ export declare class IrUnbookableRoomsData {
     private getPropertyName;
     private getPeriodOffset;
     private getEndDateFormatted;
+    /** "2 room types are not bookable for 14 consecutive nights within the next 2 months." — always the filters the results were fetched with. */
+    private getSummary;
     private filterProperties;
     render(): any;
 }

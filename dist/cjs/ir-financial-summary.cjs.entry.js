@@ -9,7 +9,7 @@ const IrFinancialSummary = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '46ec84891befa5d2d6454a01480e876288ad681a' }, index.h("slot", { key: '420ad4ed85b9db48339762912d89815061b737d6' })));
+        return (index.h(index.Host, { key: '4cf5a547e22ff7fbf36165fb9007427f1ff59418' }, index.h("slot", { key: '6b0bca3faa2d1e5562dd75fa519ae857dc1fe092' })));
     }
 };
 IrFinancialSummary.style = irFinancialSummaryCss();

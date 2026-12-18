@@ -1,6 +1,6 @@
 import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host } from './index-DKZeCK8T.js';
 import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
-import { B as BookingService } from './booking.service-BCr699nz.js';
+import { B as BookingService } from './booking.service-CC5uXV2Y.js';
 import { R as RoomService } from './room.service-BBHe5_ZC.js';
 import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-oLlE9o6Q.js';
 import { L as LanguageSync } from './language-sync-e_ZPpByG.js';
@@ -11,7 +11,7 @@ import './_commonjsHelpers-BFTU3MAI.js';
 import './language-injector-CNdaG-6c.js';
 import './IBooking-CTtD1rpE.js';
 import './index-DeW5X45W.js';
-import './utils-DcaWk9Kx.js';
+import './utils-DGBTPRCC.js';
 import './moment-Mki5YqAR.js';
 import './calendar-data-D4DbXAhg.js';
 import './locale-scope-Jre4lb6k.js';
@@ -19,8 +19,8 @@ import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
 import './ir-date-BqdFh9QL.js';
 import './language-observer-CHgzsZkY.js';
-import './booking-xSksqAEz.js';
-import './functions-wIYeaGIq.js';
+import './booking-wBoH8gN0.js';
+import './functions-3VKc8KtT.js';
 import './commonSchemas-CPImcE2L.js';
 
 const iglBookPropertyContainerCss = () => `.sc-igl-book-property-container-h{display:block;margin:0;padding:0;letter-spacing:0px !important;font-family:'Open Sans',     -apple-system,     BlinkMacSystemFont,     'Segoe UI',     Roboto,     'Helvetica Neue',     Arial,     sans-serif !important;font-size:1rem !important;font-weight:400 !important;line-height:1.45 !important;color:#6b6f82 !important;text-align:start !important}.book-container.sc-igl-book-property-container{width:min-content;margin:0;padding:0}h3.sc-igl-book-property-container{font-size:1rem}`;

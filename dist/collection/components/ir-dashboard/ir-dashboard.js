@@ -7,20 +7,24 @@ import { LanguageSync } from "../../services/locale/language-sync";
 import { LocaleController } from "../../services/locale/locale.controller";
 import { SCREEN_TABLES } from "../../services/locale/screen-tables";
 import { t } from "../../services/locale/t";
+import { PropertyService } from "../../services/property/index";
 import { RoomService } from "../../services/room.service";
 import { SetupService } from "../../services/setup/index";
+import { SystemService } from "../../services/system/index";
 import { arrivalsStore, setArrivalsPageSize, setArrivalsSortByTime } from "../../stores/arrivals.store";
 import calendar_data from "../../stores/calendar-data";
 import { departuresStore, setDeparturesPageSize, setDeparturesSortByTime } from "../../stores/departures.store";
 import { BatchingQueue } from "../../utils/Queue/batch-queue";
 import { todayISO } from "../../utils/calendar-dates";
-import { formatCount } from "../../utils/number";
+import { formatCount, formatPercent } from "../../utils/number";
 import { Host, h } from "@stencil/core";
 import moment from "moment";
 import { Subject, debounceTime, filter } from "rxjs";
 import { DASHBOARD_PAGE_SIZE, loadArrivals, loadDepartures } from "./dashboard.data";
 import { countArrivingUnits, countDepartingUnits, countOverdueArrivals, countOverdueDepartures, countRooms, countUnassignedArrivals, DATE_CHANGE_DEBOUNCE_MS, formatCardCount, isCancellationOn, sumOccupancy, } from "./dashboard.helpers";
 import { CountSkeleton, TableSkeleton } from "./dashboard-skeletons";
+import { nextRateParityRun } from "../ir-rate-parity-alert/utils";
+import { dismissRateParityAlertUntilNextRun, isRateParityAlertDismissed } from "./rate-parity-dismissal";
 const TABS = ['arrivals', 'departures', 'inHouse', 'bookings', 'cancellations'];
 /** Shape of each tab's last table column in its skeleton: the check-in / check-out button or the status; in-house has none. */
 const SKELETON_EXTRA_COLUMN = {
@@ -42,6 +46,13 @@ const TAB_ICONS = {
  * bookings reads, which the dashboard covers with skeletons instead.
  */
 const OVERLAY_ENDPOINTS = ['/ReAllocate_Exposed_Room', '/UnBlock_Exposed_Unit'];
+/**
+ * Availability alert: room types that can't be booked for `AVAILABILITY_ALERT_NIGHTS` nights in a row within the next
+ * `AVAILABILITY_ALERT_MONTHS` months, the same check ir-unbookable-rooms runs by default. The alert links to that report.
+ */
+const AVAILABILITY_ALERT_MONTHS = 2;
+const AVAILABILITY_ALERT_NIGHTS = 14;
+const AVAILABILITY_ALERT_URL = 'https://x.igloorooms.com/manage/AcAvailabilityAlert.aspx';
 /** Desktop breakpoint where the rail sits beside the table and shares its height (matches ir-dashboard.css). */
 const DESKTOP_QUERY = '(min-width: 992px)';
 /** Rail heights (px) where each density still leaves the ring room (11rem spacious, 9rem regular, 7.5rem compact); tight lets it shrink. */
@@ -59,6 +70,13 @@ const RAIL_COMPACT_MIN_HEIGHT = 570;
  * 2. the visible tab plus the day's stats (Get_Monthly_Stats, Get_Exposed_Calendar with the front desk only, and
  *    pending bookings when the property's criteria list the pending status);
  * 3. every remaining tab, in the background, so each card's count fills in.
+ *
+ * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
+ * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
+ * the next Thursday run (see rate-parity-dismissal.ts).
+ *
+ * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
+ * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
  *
  * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
  * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
@@ -104,12 +122,24 @@ export class IrDashboard {
     checkoutRoomIdentifier = null;
     booking;
     payment;
+    /** The property's row in the latest rate parity run, when an OTA undercuts its direct rate; null otherwise. */
+    rateParityItem = null;
+    /** When that run checked the rates (`run_datetime_utc`); the drawer shows it with the next check. */
+    rateParityCheckedAt = null;
+    isRateParityDrawerOpen = false;
+    isRateParityDismissOpen = false;
+    /** Hidden "for now": until the page reloads. */
+    isRateParityHiddenForNow = false;
+    /** Room types that can't be booked for `AVAILABILITY_ALERT_NIGHTS` nights in a row in the coming months. */
+    unbookableRoomTypes = 0;
     apiClientService = new ApiClient();
     roomService = new RoomService();
     bookingService = new BookingService();
     bookingListingService = new BookingListingService();
     setupService = new SetupService();
     dashboardService = new DashboardService();
+    systemService = new SystemService();
+    propertyService = new PropertyService();
     paymentFolioRef;
     drawerRef;
     /** Set when the booking open in the drawer was changed; closing the drawer then reloads the day. */
@@ -391,6 +421,33 @@ export class IrDashboard {
             this.isPageLoading = false;
         }
         this.loadRest();
+        this.loadRateParityAlert();
+        this.loadAvailabilityAlert();
+    }
+    /** Finds the property in the latest rate parity run; the run only lists properties an OTA undercuts. */
+    async loadRateParityAlert() {
+        try {
+            const alert = await this.systemService.getExposedOtaRateParityAlert();
+            this.rateParityItem = alert?.items?.find(item => item.ac_id === this.propertyId) ?? null;
+            this.rateParityCheckedAt = alert?.run_datetime_utc ?? null;
+        }
+        catch (error) {
+            console.error('Failed to load the rate parity alert', error);
+        }
+    }
+    /** Counts the property's room types that can't be booked for a stretch of nights; one or more shows the availability alert. */
+    async loadAvailabilityAlert() {
+        try {
+            const rooms = await this.propertyService.fetchUnBookableRooms({
+                property_ids: [this.propertyId],
+                period_to_check: AVAILABILITY_ALERT_MONTHS * 30,
+                consecutive_period: AVAILABILITY_ALERT_NIGHTS,
+            });
+            this.unbookableRoomTypes = rooms?.length ?? 0;
+        }
+        catch (error) {
+            console.error('Failed to load the availability alert', error);
+        }
     }
     subscribeRealtime() {
         this.unsubscribeRealtime?.();
@@ -680,10 +737,70 @@ export class IrDashboard {
                 return (h("ir-dashboard-bookings-table", { variant: "cancellations", date: this.selectedDate, bookings: this.cancellations, emptyMessage: t('Lcz_NoCancellationsOnThisDay', { fallback: 'No cancellations on this day.' }) }));
         }
     }
+    /** Whether the rate parity alert shows: the latest run lists the property and the hotel hasn't hidden it. */
+    get showsRateParityBanner() {
+        return !!this.rateParityItem && !this.isRateParityHiddenForNow && !isRateParityAlertDismissed(this.propertyId);
+    }
+    /**
+     * The rate parity alert: a danger wa-callout beside the date picker, above the summary cards. Its warning icon shakes
+     * every few seconds so it keeps catching the eye: the hotel is losing direct bookings to cheaper resellers until it acts.
+     */
+    renderRateParityBanner() {
+        if (!this.showsRateParityBanner) {
+            return null;
+        }
+        const item = this.rateParityItem;
+        const gap = formatPercent(item.pct_higher, { maximumFractionDigits: 1 });
+        return (h("wa-callout", { class: "dashboard-alert rate-parity-banner", variant: "danger", appearance: "filled-outlined", size: "s", "data-testid": "rate-parity-banner" }, h("wa-icon", { class: "rate-parity-banner__alarm", slot: "icon", name: "triangle-exclamation" }), h("div", { class: "dashboard-alert__row" }, h("div", { class: "dashboard-alert__content" }, h("span", { class: "dashboard-alert__title" }, h("span", { class: "dashboard-alert__label" }, t('Lcz_AlertLabel', { fallback: 'ALERT:' })), ' ', this.emphasize(t('Lcz_YourDirectRateIsHigherThan', { fallback: 'Your direct rate is %1 higher than %2!', params: [gap, item.lowest_ota_name] }), gap))), h("div", { class: "dashboard-alert__actions" }, h("ir-custom-button", { class: "dashboard-alert__open", variant: "danger", appearance: "plain", size: "s", "data-testid": "rate-parity-banner-open", onClickHandler: () => (this.isRateParityDrawerOpen = true) }, t('Lcz_ViewDetails', { fallback: 'View details' }), h("wa-icon", { slot: "end", class: "ir-flip-rtl", name: "arrow-right", "aria-hidden": "true" })), h("ir-custom-button", { class: "dashboard-alert__dismiss", iconBtn: true, variant: "neutral", appearance: "plain", size: "s", "data-testid": "rate-parity-banner-dismiss", onClickHandler: () => (this.isRateParityDismissOpen = true) }, h("wa-icon", { name: "xmark", label: t('Lcz_HideAlert', { fallback: 'Hide alert' }) }))))));
+    }
+    get showsAvailabilityBanner() {
+        return this.unbookableRoomTypes > 0;
+    }
+    /**
+     * The availability alert: the same danger wa-callout as the rate parity one, without its animation, whose button opens
+     * the Availability Alert report. It has no X: it shows as long as a room type can't be booked.
+     */
+    renderAvailabilityBanner() {
+        if (!this.showsAvailabilityBanner) {
+            return null;
+        }
+        return (h("wa-callout", { class: "dashboard-alert", variant: "danger", appearance: "filled-outlined", size: "s", "data-testid": "availability-banner" }, h("wa-icon", { slot: "icon", name: "triangle-exclamation" }), h("div", { class: "dashboard-alert__row" }, h("div", { class: "dashboard-alert__content" }, h("span", { class: "dashboard-alert__title" }, t('Lcz_AvailabilityAlert', { fallback: 'Availability Alert' }))), h("div", { class: "dashboard-alert__actions" }, h("ir-custom-button", { class: "dashboard-alert__open", variant: "danger", appearance: "plain", size: "s", href: AVAILABILITY_ALERT_URL, "data-testid": "availability-banner-open" }, t('Lcz_ViewDetails', { fallback: 'View details' }), h("wa-icon", { slot: "end", class: "ir-flip-rtl", name: "arrow-right", "aria-hidden": "true" }))))));
+    }
+    /** Wraps the first `figure` in a translated sentence in a highlight; the sentence as is when the translation leaves it out. */
+    emphasize(sentence, figure) {
+        const at = sentence.indexOf(figure);
+        if (at === -1) {
+            return sentence;
+        }
+        return [sentence.slice(0, at), h("span", { class: "dashboard-alert__figure" }, figure), sentence.slice(at + figure.length)];
+    }
+    /** Hides the alert on this page; `untilNextRun` also keeps it hidden on later visits until the next Thursday run. */
+    hideRateParity({ untilNextRun }) {
+        if (untilNextRun) {
+            dismissRateParityAlertUntilNextRun(this.propertyId);
+        }
+        this.isRateParityHiddenForNow = true;
+        this.isRateParityDismissOpen = false;
+    }
+    /** Asks whether to hide the alert until the page reloads or until the next Thursday run. */
+    renderRateParityDismissDialog() {
+        const nextRun = moment(nextRateParityRun(new Date())).format('dddd, D MMMM');
+        return (h("ir-dialog", { label: t('Lcz_HideDirectRateAlert', { fallback: 'Hide direct rate alert?' }), open: this.isRateParityDismissOpen, "data-testid": "rate-parity-dismiss-dialog", onIrDialogHide: (e) => {
+                e.stopPropagation();
+                this.isRateParityDismissOpen = false;
+            } }, h("p", { class: "rate-parity-dismiss__text" }, t('Lcz_HideDirectRateAlertNote', {
+            fallback: 'Hide the alert until %1, when rates are checked again, or just until you reload the page.',
+            params: [nextRun],
+        })), h("div", { slot: "footer", class: "rate-parity-dismiss__actions" }, h("ir-custom-button", { variant: "neutral", appearance: "filled", size: "m", "data-testid": "rate-parity-hide-now", onClickHandler: () => this.hideRateParity({ untilNextRun: false }) }, t('Lcz_JustForNow', { fallback: 'Just for now' })), h("ir-custom-button", { variant: "danger", appearance: "accent", size: "m", "data-testid": "rate-parity-hide-until-next-run", onClickHandler: () => this.hideRateParity({ untilNextRun: true }) }, t('Lcz_UntilNextCheck', { fallback: 'Until the next check' })))));
+    }
     render() {
         const counts = this.counts;
         const isPms = this.isPms;
-        return (h(Host, { key: '4c3715a11deaccdeeed8341af661eb6305f892b1' }, h("ir-page", { key: '2267b1aa36b0386d8d329a0f48009a7336ac291a', handledEndpoints: OVERLAY_ENDPOINTS }, h("div", { key: 'af7050166f94880af21892a2be36a0f22c818d9e', class: `dashboard-layout dashboard-layout--${this.railDensity}` }, h("aside", { key: '6a5c7d423fed6da0fdf6698d03d6abd2bb1fa613', class: "dashboard-aside", ref: el => (this.asideRef = el) }, h("ir-dashboard-stats", { key: 'ae602aa2ab3aae14addd18dabfd08332414ef626', date: this.selectedDate, isPms: isPms, density: this.railDensity, performance: this.performance, units: this.units, pendingUnits: this.pendingUnits, currencySymbol: calendar_data.currency?.symbol, performanceLoading: this.isPerformanceLoading, unitsLoading: this.isUnitsLoading, pendingLoading: this.isPendingLoading, onDateChange: e => this.handleDateChange(e) })), h("section", { key: '8f95a4bf2e17445d65212558e1c7f065f4dd1201', class: "dashboard-main", "aria-busy": this.isPageLoading ? 'true' : null }, h("wa-tab-group", { key: 'c2edbd1c7797608fcb4a7ba40df847d7adb8e472', class: "dashboard-tabs", ref: el => (this.tabGroupRef = el), activation: "manual", active: this.activeTab, withoutScrollControls: true, "onwa-tab-show": e => this.handleTabShow(e) }, this.renderTab('arrivals', t('Lcz_Arrivals', { fallback: 'Arrivals' }), counts.arrivals, {
+        return (h(Host, { key: '761977890e073c43a7f3ecaf325ba2ec8f930b97' }, h("ir-page", { key: '59122649d2c41c3bdbfd3b78d3bafb8e5aec79da', handledEndpoints: OVERLAY_ENDPOINTS }, h("div", { key: '8491fb526c3fbf37aebf86a89ad9e58180a62bd2', class: {
+                'dashboard-layout': true,
+                [`dashboard-layout--${this.railDensity}`]: true,
+                'dashboard-layout--alert': this.showsRateParityBanner || this.showsAvailabilityBanner,
+            } }, (this.showsRateParityBanner || this.showsAvailabilityBanner) && (h("div", { key: '3a5a1f8bc0c241512813820574bb5c60d5148c60', class: "dashboard-alerts" }, this.renderRateParityBanner(), this.renderAvailabilityBanner())), h("aside", { key: 'd2c43103ebb8a9903307ecebb2d0313e4a1492ad', class: "dashboard-aside", ref: el => (this.asideRef = el) }, h("ir-dashboard-stats", { key: 'b1b231fb51e505baf11c10763a139d9686178a6f', date: this.selectedDate, isPms: isPms, density: this.railDensity, performance: this.performance, units: this.units, pendingUnits: this.pendingUnits, currencySymbol: calendar_data.currency?.symbol, performanceLoading: this.isPerformanceLoading, unitsLoading: this.isUnitsLoading, pendingLoading: this.isPendingLoading, onDateChange: e => this.handleDateChange(e) })), h("section", { key: '961366e114d1c1432b51825f6ba96e2804fd9cc5', class: "dashboard-main", "aria-busy": this.isPageLoading ? 'true' : null }, h("wa-tab-group", { key: '3e2647fe5c02247f138ef447b29059d56369ecdf', class: "dashboard-tabs", ref: el => (this.tabGroupRef = el), activation: "manual", active: this.activeTab, withoutScrollControls: true, "onwa-tab-show": e => this.handleTabShow(e) }, this.renderTab('arrivals', t('Lcz_Arrivals', { fallback: 'Arrivals' }), counts.arrivals, {
             // Without the front desk nothing is checked in, so nothing is overdue.
             overdueNote: isPms && counts.overdueArrivals > 0
                 ? t('Lcz_OverdueCheckInsCount', { fallback: '%1 overdue check-ins', params: [formatCount(counts.overdueArrivals)] })
@@ -695,11 +812,13 @@ export class IrDashboard {
                 ? t('Lcz_OverdueCheckOutsCount', { fallback: '%1 overdue check-outs', params: [formatCount(counts.overdueDepartures)] })
                 : undefined,
         }), isPms && this.renderTab('inHouse', t('Lcz_InHouse', { fallback: 'In-house' }), counts.inHouse, { guests: counts.inHouseGuests }), this.renderTab('bookings', t('Lcz_Bookings', { fallback: 'Bookings' }), counts.bookings), this.renderTab('cancellations', t('Lcz_Cancellations', { fallback: 'Cancellations' }), counts.cancellations), this.tabs.map(tab => (h("wa-tab-panel", { key: tab, name: tab, class: "dashboard-tab-panel" }, this.renderPanel(tab)))))))), !this.isPageLoading && [
-            h("ir-booking-details-drawer", { key: '2912f46b9580f8f825d5863d996f666c11d6c7a8', open: !!this.bookingNumber, propertyId: this.propertyId, bookingNumber: this.bookingNumber?.toString(), checkoutRoomIdentifier: this.checkoutRoomIdentifier, ticket: this.ticket, language: this.language, ref: el => (this.drawerRef = el), onBookingDetailsDrawerClosed: () => this.handleDrawerClosed() }),
-            h("ir-payment-folio", { key: '2d5116ffe9fcf62a9ea761e952b3a511819b3abe', style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
+            h("ir-booking-details-drawer", { key: '5d649b6d2c1fbaa9e8ca6ec4849ac8e041618555', open: !!this.bookingNumber, propertyId: this.propertyId, bookingNumber: this.bookingNumber?.toString(), checkoutRoomIdentifier: this.checkoutRoomIdentifier, ticket: this.ticket, language: this.language, ref: el => (this.drawerRef = el), onBookingDetailsDrawerClosed: () => this.handleDrawerClosed() }),
+            h("ir-payment-folio", { key: 'fb5c9c34c01b5f03b7e6885b1b28007c83d61ec6', style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
                     this.booking = null;
                     this.payment = null;
                 } }),
+            h("ir-rate-parity-drawer", { key: '3157f784bafd722e4753cb260cb4c6fcff2e63c7', open: this.isRateParityDrawerOpen, item: this.rateParityItem, checkedAt: this.rateParityCheckedAt, onRateParityDrawerClosed: () => (this.isRateParityDrawerOpen = false) }),
+            this.renderRateParityDismissDialog(),
         ]));
     }
     static get is() { return "ir-dashboard"; }
@@ -857,7 +976,13 @@ export class IrDashboard {
             "bookingNumber": {},
             "checkoutRoomIdentifier": {},
             "booking": {},
-            "payment": {}
+            "payment": {},
+            "rateParityItem": {},
+            "rateParityCheckedAt": {},
+            "isRateParityDrawerOpen": {},
+            "isRateParityDismissOpen": {},
+            "isRateParityHiddenForNow": {},
+            "unbookableRoomTypes": {}
         };
     }
     static get elementRef() { return "el"; }

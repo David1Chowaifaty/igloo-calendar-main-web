@@ -25,7 +25,7 @@ const IrArrivalTimeCell = class {
     arrival;
     arrivalTimeLabel;
     render() {
-        return (index.h(index.Host, { key: '795a0f4febb791de73ddf8ed6d6142ec2a4fb390' }, index.h("div", { key: '67d9fe59ce4c2ec6661e0557643a268d234137ea', class: "arrival-time-cell__container" }, this.arrivalTimeLabel && index.h("span", { key: '22f39c230b436c21cc71941c880d9ae841c1b88c', class: "arrival-time-cell__label" }, this.arrivalTimeLabel, ": "), index.h("p", { key: '45866ca5c06ad7bb5cc9ed9ef25855eb28f72556' }, this.arrival?.description))));
+        return (index.h(index.Host, { key: '66e2692602b0e3eb47f917a08aebf361046af9c1' }, index.h("div", { key: '9d92c87fed6f670ecae91a64b4204f522f2f5b3c', class: "arrival-time-cell__container" }, this.arrivalTimeLabel && index.h("span", { key: 'ab4a53c47657d51c17c50572e65b5fd77f16e90f', class: "arrival-time-cell__label" }, this.arrivalTimeLabel, ": "), index.h("p", { key: 'e8c86d9232760a211167482b42db4761a81e17c6' }, this.arrival?.description))));
     }
 };
 IrArrivalTimeCell.style = irArrivalTimeCellCss();
@@ -42,7 +42,7 @@ const IrBookedOnCell = class {
     showTime = true;
     render() {
         const { date, hour, minute } = this.bookedOn;
-        return (index.h(index.Host, { key: '4fcc02160144e7d93bd4dc9805ab1170776a4aee' }, this.label && index.h("p", { key: 'bbbfc17246be069824dd367adb60093c193f83f1', class: "cell-label" }, this.label, ":"), index.h("p", { key: '1bff828548b4312ec16142d8028596bae3dcf7bb', class: "booked-on-cell__date" }, irDate.formatDate(date, 'DD MMM YYYY')), this.showTime && index.h("p", { key: '3dbe6b87470dcece69dca52c004af8897932091c', class: "booked-on-cell__time" }, functions._formatTime(hour.toString(), minute.toString()))));
+        return (index.h(index.Host, { key: '3febda9b78901e69166dcea65b2c30a2f0213bc6' }, this.label && index.h("p", { key: '5fea179aac9f069b8bcdef9863ec9332fadf665c', class: "cell-label" }, this.label, ":"), index.h("p", { key: '6c626f8cd5044f4b9367dc32171e517aa8447e71', class: "booked-on-cell__date" }, irDate.formatDate(date, 'DD MMM YYYY')), this.showTime && index.h("p", { key: 'ec0a5a1b878697070c67231e507bb6dc0de7a7cd', class: "booked-on-cell__time" }, functions._formatTime(hour.toString(), minute.toString()))));
     }
 };
 IrBookedOnCell.style = irBookedOnCellCss();

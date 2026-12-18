@@ -4,7 +4,7 @@ import { a as axios } from './axios-B50ozOIF.js';
 import { L as LanguageSync } from './language-sync-e_ZPpByG.js';
 import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-oLlE9o6Q.js';
 import { t } from './t-kZ3CEDjP.js';
-import { j as showToast } from './utils-DcaWk9Kx.js';
+import { j as showToast } from './utils-DGBTPRCC.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './locale-scope-Jre4lb6k.js';
 import './language-injector-CNdaG-6c.js';

@@ -1,1 +1,0 @@
-import{r as e,h as s,H as c}from"./p-DKZeCK8T.js";const a=class{constructor(s){e(this,s)}render(){return s(c,{key:"ec420d16aea3f79f69616e9ba61e981d1040eec5"},s("slot",{key:"9885a465d966df81ac4e22dda230d3cc131b1ccf"}))}};a.style=":host{display:block}";export{a as ir_unvoiced_bookings_summary}

@@ -6,11 +6,11 @@ export class IrDeparturesFilter {
         setDeparturesSearchTerm(event.detail ?? '');
     };
     render() {
-        return (h("div", { key: '2c57c17d506bd5ebf84a529ad0f1b8d706cdf6ba', class: "departures-filters__container" }, h("ir-date-select", { key: '9eb7edaab7a9015232c7fb6ae4bc4f49595aa9da', onDateChanged: e => {
+        return (h("div", { key: '27cf01e2f079aae2e4dfb75a3cbcffc26b6d1b5e', class: "departures-filters__container" }, h("ir-date-select", { key: '6f2a6bad571d96b0185ad93a6cdd7d83c65cb726', onDateChanged: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 setDeparturesReferenceDate(e.detail.start.format('YYYY-MM-DD'));
-            }, date: departuresStore.today, class: "departures-filters__date-picker" }, h("wa-icon", { key: 'cd7ff7ab54982cebb45f66cd59406722cfd9782b', name: "calendar", slot: "start" })), h("ir-input", { key: '0bf9c4973e2c2a00ce11f9ce35a9bebba93a83f0', withClear: true, class: "departures-filters__search-bar", placeholder: t('Lcz_SearchGuestsOrBookings', { fallback: 'Search guests or bookings' }), value: departuresStore.searchTerm, "onText-change": this.handleSearchChange }, h("wa-icon", { key: 'de92905b1ea11b661155c1d9b4b7da76997863c9', name: "magnifying-glass", slot: "start" }))));
+            }, date: departuresStore.today, class: "departures-filters__date-picker" }, h("wa-icon", { key: '5b8a46bafb8171574f8d31566ce7768359624d70', name: "calendar", slot: "start" })), h("ir-input", { key: 'ec7611bc5ca6752015e2b3851d8c19a53aa1f604', withClear: true, class: "departures-filters__search-bar", placeholder: t('Lcz_SearchGuestsOrBookings', { fallback: 'Search guests or bookings' }), value: departuresStore.searchTerm, "onText-change": this.handleSearchChange }, h("wa-icon", { key: '42bdc64402a38b23617ef6f03d7ea47d58bc7a5f', name: "magnifying-glass", slot: "start" }))));
     }
     static get is() { return "ir-departures-filter"; }
     static get encapsulation() { return "scoped"; }

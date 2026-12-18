@@ -444,7 +444,7 @@ const IrSwitch = class {
         this.checkChange.emit(this.checked);
     }
     render() {
-        return (h(Host, { key: '88d29e3a436e77a5df9bdc390e1bbd9f77cb820b' }, h("button", { key: '06833317c11dc5ccddc771916cb039eabc9dba58', disabled: this.disabled, ref: el => (this.switchRoot = el), type: "button", id: this.switchId || this._id, onClick: this.handleCheckChange.bind(this), role: "switch", "data-state": this.checked ? 'checked' : 'unchecked', value: 'on', class: "SwitchRoot" }, h("span", { key: 'd68ce7c45b27193a78da68ce04b24f3324d0e851', class: "SwitchThumb", "data-state": this.checked ? 'checked' : 'unchecked' })), h("input", { key: '2305581d6615ff461ab4d8ceb3a81cbad97ed74c', type: "checkbox", checked: this.checked, "aria-hidden": "true", tabIndex: -1, value: 'on', class: "hidden-input" })));
+        return (h(Host, { key: '58dcdede444b323a4c0d65ecbde32af8ff85a5bb' }, h("button", { key: 'd3761aebaa29505cfaeaf17ecff5b7b6ffb5a44e', disabled: this.disabled, ref: el => (this.switchRoot = el), type: "button", id: this.switchId || this._id, onClick: this.handleCheckChange.bind(this), role: "switch", "data-state": this.checked ? 'checked' : 'unchecked', value: 'on', class: "SwitchRoot" }, h("span", { key: 'c2166310d68994b3b71e2e3a4d050fd3e4e41f55', class: "SwitchThumb", "data-state": this.checked ? 'checked' : 'unchecked' })), h("input", { key: 'f5959bbf06de74b3221231ecb635f7416a8e5442', type: "checkbox", checked: this.checked, "aria-hidden": "true", tabIndex: -1, value: 'on', class: "hidden-input" })));
     }
 };
 IrSwitch.style = irSwitchCss();

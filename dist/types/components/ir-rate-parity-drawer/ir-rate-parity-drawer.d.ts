@@ -8,6 +8,8 @@ export declare class IrRateParityDrawer {
     open: boolean;
     /** The alert row to display. */
     item: RateParityAlertItem | null;
+    /** When the run that produced `item` checked the rates (the alert's `run_datetime_utc`, UTC). Omitted, no dates show. */
+    checkedAt?: string;
     el: HTMLElement;
     /** Emitted when the drawer is dismissed. */
     rateParityDrawerClosed: EventEmitter<{

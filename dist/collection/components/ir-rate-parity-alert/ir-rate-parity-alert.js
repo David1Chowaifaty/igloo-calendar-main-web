@@ -5,7 +5,7 @@ import { SystemService } from "../../services/system/index";
 import { LocaleController } from "../../services/locale/locale.controller";
 import { SCREEN_TABLES } from "../../services/locale/screen-tables";
 import { t } from "../../services/locale/t";
-import { DEFAULT_RATE_PARITY_FILTERS, filterRateParityItems, getRateParityCountries } from "./utils";
+import { DEFAULT_RATE_PARITY_FILTERS, filterRateParityItems, formatRateParityCheckDates, getRateParityCountries } from "./utils";
 const SUPER_ADMIN_USER_TYPE = '1';
 /** Whether the signed-in user, which login leaves in local storage, is a Super Admin. Missing or unreadable means no. */
 function isStoredUserSuperAdmin() {
@@ -86,7 +86,7 @@ export class IrRateParityAlert {
         const items = this.alert?.items ?? [];
         const visibleItems = filterRateParityItems(items, this.filters);
         const filterableTable = (h("div", { class: "rate-parity-content" }, h("ir-rate-parity-alert-filters", { filters: this.filters, countries: getRateParityCountries(items), properties: items, onApplyFilters: this.handleApplyFilters }), h("ir-rate-parity-alert-table", { items: visibleItems, onOpenRateParityDetails: this.handleOpenDetails })));
-        return (h(Host, null, h("ir-page", { label: t('Lcz_RateParityAlert', { fallback: 'Rate Parity Alert' }) }, this.errorMessage && (h("wa-callout", { size: "s", appearance: "filled-outlined", variant: "danger" }, this.errorMessage)), this.isSuperAdmin ? (h("wa-tab-group", { active: this.activeTab, activation: "manual", "onwa-tab-show": this.handleTabShow }, h("wa-tab", { panel: "table" }, t('Lcz_Table', { fallback: 'Table' })), h("wa-tab", { panel: "chart" }, t('Lcz_Chart', { fallback: 'Chart' })), h("wa-tab-panel", { name: "table" }, filterableTable), h("wa-tab-panel", { name: "chart" }, h("ir-rate-parity-alert-chart", { items: items })))) : (filterableTable), h("ir-rate-parity-drawer", { open: !!this.selectedItem, item: this.selectedItem, onRateParityDrawerClosed: () => (this.selectedItem = null) }))));
+        return (h(Host, null, h("ir-page", { label: t('Lcz_RateParityAlert', { fallback: 'Rate Parity Alert' }), description: this.alert?.run_datetime_utc ? formatRateParityCheckDates(this.alert.run_datetime_utc) : undefined }, this.errorMessage && (h("wa-callout", { size: "s", appearance: "filled-outlined", variant: "danger" }, this.errorMessage)), this.isSuperAdmin ? (h("wa-tab-group", { active: this.activeTab, activation: "manual", "onwa-tab-show": this.handleTabShow }, h("wa-tab", { panel: "table" }, t('Lcz_Table', { fallback: 'Table' })), h("wa-tab", { panel: "chart" }, t('Lcz_Chart', { fallback: 'Chart' })), h("wa-tab-panel", { name: "table" }, filterableTable), h("wa-tab-panel", { name: "chart" }, h("ir-rate-parity-alert-chart", { items: items })))) : (filterableTable), h("ir-rate-parity-drawer", { open: !!this.selectedItem, item: this.selectedItem, checkedAt: this.alert?.run_datetime_utc, onRateParityDrawerClosed: () => (this.selectedItem = null) }))));
     }
     static get is() { return "ir-rate-parity-alert"; }
     static get encapsulation() { return "scoped"; }

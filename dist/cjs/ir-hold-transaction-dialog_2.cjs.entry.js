@@ -131,7 +131,7 @@ const IrInputCell = class {
         this.slotState = newState;
     }
     render() {
-        return (index.h("div", { key: 'f5ba79a70aea1828e93e23ab6dc991984b3bb5c5', onDblClick: () => {
+        return (index.h("div", { key: '6ad66969c460d544cf7e4b4e87bd45eec971dd60', onDblClick: () => {
                 if (this.disabled) {
                     return;
                 }

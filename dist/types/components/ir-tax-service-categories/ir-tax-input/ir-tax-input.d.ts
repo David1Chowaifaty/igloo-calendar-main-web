@@ -49,6 +49,11 @@ export declare class IrTaxInput {
      */
     tax: ChargeRule;
     /**
+     * The percentage exactly as typed. Kept apart from `tax.value` because the number drops
+     * what is still being typed: "1.0", on the way to "1.07", would be written back as "1".
+     */
+    percentageText: string;
+    /**
      * Emitted when the tax rule meaningfully changes.
      *
      * Emission happens on:
@@ -59,6 +64,7 @@ export declare class IrTaxInput {
     componentWillLoad(): void;
     private get isTaxInputDisabled();
     handleTaxValueChange(newValue: ChargeRule, oldValue: ChargeRule): void;
+    private syncFromChargeRule;
     private updateTaxField;
     render(): any;
 }

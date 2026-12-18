@@ -3,7 +3,7 @@ import { F as FdTypes } from './enums-BPejnXUt.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { l as libExports } from './index-DeW5X45W.js';
 import { A as AgentsService } from './agents.service-DVHgCH3d.js';
-import { B as BookingService } from './booking.service-BCr699nz.js';
+import { B as BookingService } from './booking.service-CC5uXV2Y.js';
 import { i as isRequestPending } from './ir-interceptor.store-DjDNm9TC.js';
 import { t } from './t-kZ3CEDjP.js';
 import { c as calendar_data } from './calendar-data-D4DbXAhg.js';
@@ -12,15 +12,15 @@ import { f as formatDate } from './ir-date-BqdFh9QL.js';
 import { a as formatBookingNumber, f as formatAmount } from './number-CexvpHUP.js';
 import { f as getEntryValue } from './utils-DCGNnfo2.js';
 import { c as createColumnHelper, u as useTable, f as flexRender, a as getSortedRowModel, g as getCoreRowModel } from './useTable-CXkYMQoa.js';
-import { _ as _formatTime } from './functions-wIYeaGIq.js';
+import { _ as _formatTime } from './functions-3VKc8KtT.js';
 import { L as LocaleController } from './locale.controller-oLlE9o6Q.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './type-B558UoTO.js';
 import './IBooking-CTtD1rpE.js';
-import './utils-DcaWk9Kx.js';
+import './utils-DGBTPRCC.js';
 import './calendar-dates-D3hVfsrC.js';
-import './booking-xSksqAEz.js';
+import './booking-wBoH8gN0.js';
 import './locale-scope-Jre4lb6k.js';
 import './commonSchemas-CPImcE2L.js';
 import './language-observer-CHgzsZkY.js';
@@ -145,26 +145,26 @@ const IrFiscalDocumentsFilters = class {
         this.updateDraft({ guestId: guest.id });
     }
     render() {
-        return (h("form", { key: '1db1c5a2c2a35074619b797bc9d60ece8095cb98', onSubmit: e => {
+        return (h("form", { key: '41a3f1a2a4885e24ac4ebc8accbb00f38c94249c', onSubmit: e => {
                 e.preventDefault();
                 const submitter = e.submitter;
                 this.applyFilters.emit({ ...this.draft, export: submitter?.value === 'export' });
-            } }, h("div", { key: 'd53d011e356b95f1d8b8f2210631420af8c5be3e', class: "filters-bar" }, h("ir-validator", { key: '1cafa0ded043f1b2997762277f92955f90174685', value: this.draft?.fromDate || this.draft?.toDate, schema: libExports.z.string().nonempty(), class: "filters-bar__dates" }, h("ir-date-range-filter", { key: '17ef4c63b1aed524986e751ee03412a1147272e1', maxDate: today.format('YYYY-MM-DD'), class: "filters-bar__date_picker", fromDate: this.draft.fromDate, toDate: this.draft.toDate, onDatesChanged: e => {
+            } }, h("div", { key: '77c92e48b0de52c07b48d79b42d1eab7cb07d015', class: "filters-bar" }, h("ir-validator", { key: '6770f8379ddcad83b2f591d70dd574b28932df16', value: this.draft?.fromDate || this.draft?.toDate, schema: libExports.z.string().nonempty(), class: "filters-bar__dates" }, h("ir-date-range-filter", { key: '6c6f19a3b3fa96957e6dc641ffab182255052feb', maxDate: today.format('YYYY-MM-DD'), class: "filters-bar__date_picker", fromDate: this.draft.fromDate, toDate: this.draft.toDate, onDatesChanged: e => {
                 this.updateDraft({ fromDate: e.detail.from, toDate: e.detail.to });
                 this.filterChanged.emit({ ...this.draft, fromDate: e.detail.from, toDate: e.detail.to });
-            } })), h("div", { key: '110692d798084bf41d41d08cfc0fb7fd45c1620b', class: "filters-bar__search-group" }, h("div", { key: '9f64002e8b877638eb87ed41ad88fd6ed106d0f6', class: "filters-bar__type-group" }, h("wa-select", { key: 'b1cb02106ef6d1168fbc02ddd907ba472bfe5afc', class: "filters-bar__status-select", value: this.draft.type, defaultValue: this.draft.type, onchange: e => this.updateDraft({ type: e.target.value }), size: "s", placeholder: t('Lcz_DocumentTypePlaceholder', { fallback: 'Document Type' }) }, this.typeOptions.map(option => (h("wa-option", { value: option.value, key: option.value }, option.label)))), h("wa-select", { key: '9a40dfd3d359f39ca6c910f501ce7235767b9bc7', class: "filters-bar__status-select", value: this.draft.folioType, defaultValue: this.draft.folioType, onchange: e => this.handleFolioTypeChange(e.target.value), size: "s", placeholder: t('Lcz_FoliosPlaceholder', { fallback: 'Folios' }) }, this.folioOptions.map(option => (h("wa-option", { value: option.value, key: option.value }, option.label))))), this.draft.folioType === 'agent' && (h("ir-autocomplete", { key: '34677aee72f1a08cd89f10c0b0508a0cfe597030', class: "filters-bar__folio-select", size: "s", placeholder: t('Lcz_SelectAgentPlaceholder', { fallback: 'Select agent' }), withExpandIcon: true, value: this.draft.agentId ? (this.agents.find(a => a.id === this.draft.agentId)?.name ?? '') : allAgentsLabel(), "onText-change": (e) => {
+            } })), h("div", { key: '20e34a34a21cde0cdd92a7fabe08cbe64c7cae27', class: "filters-bar__search-group" }, h("div", { key: '1af5715e48431084e6f5eb1853a8116c8c1cc109', class: "filters-bar__type-group" }, h("wa-select", { key: '71bbd0b3f21529671712f666d509b5aa36a918d8', class: "filters-bar__status-select", value: this.draft.type, defaultValue: this.draft.type, onchange: e => this.updateDraft({ type: e.target.value }), size: "s", placeholder: t('Lcz_DocumentTypePlaceholder', { fallback: 'Document Type' }) }, this.typeOptions.map(option => (h("wa-option", { value: option.value, key: option.value }, option.label)))), h("wa-select", { key: 'cbdaad79a93128a7e8df2fba9efe20db7b45e41d', class: "filters-bar__status-select", value: this.draft.folioType, defaultValue: this.draft.folioType, onchange: e => this.handleFolioTypeChange(e.target.value), size: "s", placeholder: t('Lcz_FoliosPlaceholder', { fallback: 'Folios' }) }, this.folioOptions.map(option => (h("wa-option", { value: option.value, key: option.value }, option.label))))), this.draft.folioType === 'agent' && (h("ir-autocomplete", { key: '29b1a3cca2c4fa239f28e53c3e4666c4c89330fa', class: "filters-bar__folio-select", size: "s", placeholder: t('Lcz_SelectAgentPlaceholder', { fallback: 'Select agent' }), withExpandIcon: true, value: this.draft.agentId ? (this.agents.find(a => a.id === this.draft.agentId)?.name ?? '') : allAgentsLabel(), "onText-change": (e) => {
                 this.agentSearch = e.detail ?? '';
             }, "onCombobox-change": (e) => {
                 this.agentSearch = '';
                 const value = e.detail;
                 this.updateDraft({ agentId: value && value !== ALL_AGENTS_VALUE ? Number(value) : null });
-            } }, h("ir-autocomplete-option", { key: '0089cd776a6643a0a1cbc41bbe04c755e9152458', label: allAgentsLabel(), value: ALL_AGENTS_VALUE }, allAgentsLabel()), this.filteredAgents.map(agent => (h("ir-autocomplete-option", { key: agent.id, label: agent.name, value: String(agent.id) }, agent.name))))), this.draft.folioType === 'guest' && (h("ir-picker", { key: 'c028d825fc9422b2245b187271db9873200d5327', class: "filters-bar__folio-select", size: "s", placeholder: t('Lcz_CustomerEmailOrNamePlaceholder', { fallback: 'Customer email or name' }), withClear: true, mode: "select-async", debounce: 500, loading: isRequestPending('/Fetch_Exposed_Guests'), "onText-change": event => this.fetchGuests(event.detail), "onCombobox-select": this.handleGuestSelect.bind(this), "onCombobox-clear": () => {
+            } }, h("ir-autocomplete-option", { key: '5ebe4b942f750383dbfa2b108159128f6ecb66d4', label: allAgentsLabel(), value: ALL_AGENTS_VALUE }, allAgentsLabel()), this.filteredAgents.map(agent => (h("ir-autocomplete-option", { key: agent.id, label: agent.name, value: String(agent.id) }, agent.name))))), this.draft.folioType === 'guest' && (h("ir-picker", { key: '86fc80d27bd3f29d43622359c47f69acb803a754', class: "filters-bar__folio-select", size: "s", placeholder: t('Lcz_CustomerEmailOrNamePlaceholder', { fallback: 'Customer email or name' }), withClear: true, mode: "select-async", debounce: 500, loading: isRequestPending('/Fetch_Exposed_Guests'), "onText-change": event => this.fetchGuests(event.detail), "onCombobox-select": this.handleGuestSelect.bind(this), "onCombobox-clear": () => {
                 this.updateDraft({ guestId: null });
                 this.applyFilters.emit(this.draft);
             } }, this.guests?.map(guest => {
             const label = `${guest.email} - ${guest.first_name} ${guest.last_name}`;
             return (h("ir-picker-item", { label: label, value: guest.id?.toString(), key: guest.id }, label));
-        }))), h("div", { key: '50587add13553a91d7a643c9bb4c6ae3020cb47c', class: `filters-bar__search-actions${this.draft.folioType === 'guest' ? ' filters-bar__search-actions--wide' : ''}` }, h("div", { key: 'd8e5caa243099cf92cc2063f33d3b856d25bee6b', class: "filters-bar__search-combo" }, h("ir-input", { key: '5763dd0fe162e0d471558239e7747fa4997f9d69', class: `filters-bar__search-input${this.draft.folioType === 'guest' ? ' filters-bar__combo-input' : ''}`, placeholder: this.searchPlaceholder, value: this.draft.docNumber, "onText-change": e => {
+        }))), h("div", { key: '64598550b4c32b72691865088a655a059df5289b', class: `filters-bar__search-actions${this.draft.folioType === 'guest' ? ' filters-bar__search-actions--wide' : ''}` }, h("div", { key: '1a485dc8b18a0c0fe54cdc16746387d034fe5591', class: "filters-bar__search-combo" }, h("ir-input", { key: 'f260f0553d15cb0da0b9a5a73b5f8581a43e9890', class: `filters-bar__search-input${this.draft.folioType === 'guest' ? ' filters-bar__combo-input' : ''}`, placeholder: this.searchPlaceholder, value: this.draft.docNumber, "onText-change": e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.updateDraft({ docNumber: e.detail });
@@ -172,7 +172,7 @@ const IrFiscalDocumentsFilters = class {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.applyFilters.emit({ ...this.draft, docNumber: '' });
-            } }, h("wa-icon", { key: 'fb89776cf7074c4dee82bb8d4c318c4782e335f5', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" })), this.draft.folioType === 'guest' && (h("wa-select", { key: 'df8e5f2e09390537552287aaafece1e610478f75', class: "filters-bar__combo-select", size: "s", value: this.draft.searchBy, defaultValue: this.draft.searchBy, onchange: e => this.updateDraft({ searchBy: e.target.value }) }, h("wa-option", { key: 'aaa2ed0a7c2438026a6d5f5355a5d6fdfdddf738', value: "doc_nbr" }, t('Lcz_DocumentNumberOption', { fallback: 'Document number' })), h("wa-option", { key: 'b858f4ac953a05252117ed7e441d102758f54f9c', value: "booking_nbr" }, t('Lcz_BookingNumber', { fallback: 'Booking number' }))))), h("wa-tooltip", { key: 'c271db26f782bb4964889bf7fbcd07cbf47726d6', for: "search-btn" }, t('Lcz_Search', { fallback: 'Search' })), h("ir-custom-button", { key: '7cc8ec2d28190ff3bb1b8149ef88b8ec5be18333', id: "search-btn", loading: this.loading === 'search', class: "filters-bar__search-submit", value: "search", variant: "neutral", appearance: "outlined", type: "submit" }, h("wa-icon", { key: '0e60ba3c1bc419b41182298d297ebfbb527f517f', name: "magnifying-glass" })), h("wa-tooltip", { key: '6515b74172672ff69285d4317ae3f0bc0f59567b', for: "excel-btn" }, t('Lcz_ExportToExcel', { fallback: 'Export to excel' })), h("ir-custom-button", { key: '6266197b6d221191738e73d26519693175bdf1a3', disabled: !(this.draft?.fromDate || this.draft?.toDate), id: "excel-btn", variant: "neutral", loading: this.loading === 'export', appearance: "outlined", type: "submit", value: "export" }, h("wa-icon", { key: '7f30a9956fd13607f54b2ce33c1409a2494cdd95', name: "file-excel", variant: "regular" })))))));
+            } }, h("wa-icon", { key: 'f08ddcc9b99a709406781024a27cffb239b15e2a', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" })), this.draft.folioType === 'guest' && (h("wa-select", { key: '56a4c52bc9363c2a10f8ed77d673fabe95859f94', class: "filters-bar__combo-select", size: "s", value: this.draft.searchBy, defaultValue: this.draft.searchBy, onchange: e => this.updateDraft({ searchBy: e.target.value }) }, h("wa-option", { key: '32ecda2891427d9581ab9f79dad648b533750839', value: "doc_nbr" }, t('Lcz_DocumentNumberOption', { fallback: 'Document number' })), h("wa-option", { key: '95e5a4b9ee60bbf5c2a29e99dec5bbe167951c2f', value: "booking_nbr" }, t('Lcz_BookingNumber', { fallback: 'Booking number' }))))), h("wa-tooltip", { key: 'c2fd284383cc085ede8c01fd153765039ab3112a', for: "search-btn" }, t('Lcz_Search', { fallback: 'Search' })), h("ir-custom-button", { key: '3645086a5d6b9e3dc15c56a91ec313b718d732ba', id: "search-btn", loading: this.loading === 'search', class: "filters-bar__search-submit", value: "search", variant: "neutral", appearance: "outlined", type: "submit" }, h("wa-icon", { key: 'e760c02d7af411c1a7d039ec3a5b4f8df4b85f91', name: "magnifying-glass" })), h("wa-tooltip", { key: 'e20faaeede2845139c6cb33ca6c4611729f78d0a', for: "excel-btn" }, t('Lcz_ExportToExcel', { fallback: 'Export to excel' })), h("ir-custom-button", { key: 'dcee9ba7411442821c013117ef9652b122b13ba8', disabled: !(this.draft?.fromDate || this.draft?.toDate), id: "excel-btn", variant: "neutral", loading: this.loading === 'export', appearance: "outlined", type: "submit", value: "export" }, h("wa-icon", { key: '3e3b073c5f461004068bfd558492bdf52bcdebc9', name: "file-excel", variant: "regular" })))))));
     }
     static get watchers() { return {
         "filters": [{

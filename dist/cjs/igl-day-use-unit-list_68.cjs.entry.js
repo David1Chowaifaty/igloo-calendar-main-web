@@ -6864,14 +6864,14 @@ const IrGuestInfoDrawer = class {
     _formId = `guest-details-form_${v4.v4()}`;
     render() {
         const drawerLabel = t.t('Lcz_GuestDetails', { fallback: 'Guest info' });
-        return (index.h("ir-drawer", { key: '570350d4e0ba5cc6bff631546afddf09590738c0', open: this.open, label: drawerLabel, onDrawerHide: this.handleDrawerHide, style: {
+        return (index.h("ir-drawer", { key: 'c520a6978da42d36d0e649f49b624f794c938dca', open: this.open, label: drawerLabel, onDrawerHide: this.handleDrawerHide, style: {
                 '--ir-drawer-width': '40rem',
                 '--ir-drawer-background-color': 'var(--wa-color-surface-default)',
                 '--ir-drawer-padding-left': 'var(--spacing)',
                 '--ir-drawer-padding-right': 'var(--spacing)',
                 '--ir-drawer-padding-top': 'var(--spacing)',
                 '--ir-drawer-padding-bottom': 'var(--spacing)',
-            } }, this.open && (index.h("ir-guest-info-form", { key: '7d0b2b7cea696fa923e4ea21f81219a2b867a37c', ticket: this.ticket, language: this.language, email: this.email, booking_nbr: this.booking_nbr, fromId: this._formId })), index.h("div", { key: '034b2fcf32d14fe1104f95bd1c52de6121ebd973', slot: "footer", class: "ir__drawer-footer" }, index.h("ir-custom-button", { key: '993740f1ce17e87a0d16f2caff6f16735769878d', size: "m", appearance: "filled", variant: "neutral", type: "button", onClickHandler: this.handleCancel }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '457de2379b936f0eceda296885aa83cdfdad5c18', type: "submit", form: this._formId, size: "m", variant: "brand", loading: irInterceptor_store.isRequestPending('/Edit_Exposed_Guest') }, t.t('Lcz_Save', { fallback: 'Save' })))));
+            } }, this.open && (index.h("ir-guest-info-form", { key: '41dde6a17ee8f431067070ba866a1c2926e7a6fa', ticket: this.ticket, language: this.language, email: this.email, booking_nbr: this.booking_nbr, fromId: this._formId })), index.h("div", { key: 'bc50ad8536405180ce4f51ed22fe972d303fa27a', slot: "footer", class: "ir__drawer-footer" }, index.h("ir-custom-button", { key: '4458b44b7743d5578b2ebc30e260cd21f26b0617', size: "m", appearance: "filled", variant: "neutral", type: "button", onClickHandler: this.handleCancel }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '228d31594470cbb5173c589cc6beb60a025a03d7', type: "submit", form: this._formId, size: "m", variant: "brand", loading: irInterceptor_store.isRequestPending('/Edit_Exposed_Guest') }, t.t('Lcz_Save', { fallback: 'Save' })))));
     }
 };
 IrGuestInfoDrawer.style = irGuestInfoDrawerCss();

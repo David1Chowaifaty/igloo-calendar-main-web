@@ -2,8 +2,8 @@ import { r as registerInstance, c as createEvent, h, F as Fragment } from './ind
 import { H as HouseKeepingService, h as housekeeping_store, g as getDefaultProperties } from './index-PSBkwi70.js';
 import { c as calendar_data } from './calendar-data-D4DbXAhg.js';
 import { t } from './t-kZ3CEDjP.js';
-import { B as BookingService } from './booking.service-BCr699nz.js';
-import { U as UserService } from './user.service-6Tn6E1KI.js';
+import { B as BookingService } from './booking.service-CC5uXV2Y.js';
+import { U as UserService } from './user.service-BFSCemtQ.js';
 import { C as CONSTANTS } from './constants-DI4DZmiQ.js';
 import { l as libExports } from './index-DeW5X45W.js';
 import './locale-scope-Jre4lb6k.js';
@@ -14,14 +14,14 @@ import './locale.controller-oLlE9o6Q.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
 import './IBooking-CTtD1rpE.js';
-import './utils-DcaWk9Kx.js';
+import './utils-DGBTPRCC.js';
 import './moment-Mki5YqAR.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
 import './ir-date-BqdFh9QL.js';
 import './calendar-dates-D3hVfsrC.js';
-import './booking-xSksqAEz.js';
-import './functions-wIYeaGIq.js';
+import './booking-wBoH8gN0.js';
+import './functions-3VKc8KtT.js';
 
 const irHkUnassignedUnitsDrawerFormCss = () => `.sc-ir-hk-unassigned-units-drawer-form-h{display:block;min-width:20rem;--ir-root-active-color:#1e9ff2;--ir-root-inactive-color:#d2d2d2;text-align:start !important}table.sc-ir-hk-unassigned-units-drawer-form{width:100%}td.sc-ir-hk-unassigned-units-drawer-form{padding-top:3px;padding-bottom:3px}td.sc-ir-hk-unassigned-units-drawer-form:last-child{text-align:end}.title.sc-ir-hk-unassigned-units-drawer-form{min-width:230px !important}.ir-ps-1.sc-ir-hk-unassigned-units-drawer-form{padding-inline-start:0.25rem}`;
 
@@ -125,10 +125,10 @@ const IrHkUnassignedUnitsDrawerForm = class {
         });
     }
     render() {
-        return (h("form", { key: 'fe92f9cdf6a9988ac5de17dc0bf5a14d2606a427', id: this.formId, onSubmit: e => {
+        return (h("form", { key: 'cdf0013a3d92365d89479751a757a4f2eaeaef67', id: this.formId, onSubmit: e => {
                 e.preventDefault();
                 this.assignUnits();
-            } }, h("table", { key: '4411f8af995ac72f7d1b598b5c55494e51bf15ab' }, h("thead", { key: 'db732c320c13a6e1ada9c8f6b67d789a2f040655' }, h("th", { key: '03428850d45bf1d4433fc95037ea3b1757a2da86', class: "sr-only" }, t('Lcz_RoomName', { fallback: 'room name' })), h("th", { key: 'a401266f0032ac008d38ba29bc5511259c0b2f91', class: "sr-only" }, t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), h("th", { key: 'fd846bff01ba03c47cfcc0d4c93b13e43528fb74', class: "sr-only" }, t('Lcz_Actions', { fallback: 'Actions' }))), h("tbody", { key: '98391e1f4eb8273a6b9a9b1ed6e5332d0bc46eab' }, this.renderRooms()))));
+            } }, h("table", { key: '19e1e935ccb02a6212f0c0e4008399e04d769276' }, h("thead", { key: 'c9bd53716f8b02512ccb453d1c715e84805c4030' }, h("th", { key: 'bc7a5724dd59a8e8f220f4d4c37353cb4a2170f8', class: "sr-only" }, t('Lcz_RoomName', { fallback: 'room name' })), h("th", { key: '17dd0f111b80606a066327b99bd3bf564f935aae', class: "sr-only" }, t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), h("th", { key: '1119efedcb18c9303b125a8d2ec825869ea6b658', class: "sr-only" }, t('Lcz_Actions', { fallback: 'Actions' }))), h("tbody", { key: 'fd6af760504862f8fa5f462cf2f96ce183b47092' }, this.renderRooms()))));
     }
 };
 IrHkUnassignedUnitsDrawerForm.style = irHkUnassignedUnitsDrawerFormCss();

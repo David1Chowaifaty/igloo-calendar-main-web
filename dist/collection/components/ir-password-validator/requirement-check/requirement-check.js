@@ -9,7 +9,7 @@ export class RequirementCheck {
      */
     text = '';
     render() {
-        return (h("div", { key: '8a2f8727160418d5e5e384c4880caadd7882d92a', class: { requirement: true, valid: this.isValid } }, h("ir-icons", { key: 'e69575f2ca82add478d43b89255581e37cddca7c', style: { '--icon-size': '0.875rem' }, name: this.isValid ? 'check' : 'xmark' }), h("span", { key: '396b4fd6817d4ce35ef7d6e346c77d6e5acf42c6' }, this.text)));
+        return (h("div", { key: 'd6893a764b5d8210549306aecb845e6a8e8babc1', class: { requirement: true, valid: this.isValid } }, h("ir-icons", { key: '12b9734e047233c484f24c924b7070d1c2a7f47e', style: { '--icon-size': '0.875rem' }, name: this.isValid ? 'check' : 'xmark' }), h("span", { key: '1f820c783f5eedf397feeaf266274f901ef7152f' }, this.text)));
     }
     static get is() { return "requirement-check"; }
     static get encapsulation() { return "scoped"; }

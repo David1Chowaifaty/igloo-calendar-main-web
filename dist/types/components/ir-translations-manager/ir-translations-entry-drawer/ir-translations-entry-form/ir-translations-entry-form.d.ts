@@ -42,9 +42,12 @@ export declare class IrTranslationsEntryForm {
     private get missingLanguages();
     private get canCopyPrompt();
     private get canPasteTranslations();
+    private get canClearTranslations();
     private buildTranslationPrompt;
     private handleCopyPrompt;
     private handlePasteTranslations;
+    /** Blanks every language but the source one. Only the draft changes — nothing is written until Save. */
+    private handleClearTranslations;
     private handleKeyChange;
     /**
      * The other half of the table's "Copy row": a new entry given the copied row's

@@ -8,13 +8,13 @@ export class IrHkUserDrawer {
     closeSideBar;
     formId = 'hk-user-drawer-form';
     render() {
-        return (h("ir-drawer", { key: 'd844e0145cbe1f7ce8c736d03857d72e9b7c782e', open: this.open, onDrawerHide: () => {
+        return (h("ir-drawer", { key: 'be343dded9c1e7f29fe57ff29e0e9e62497893d7', open: this.open, onDrawerHide: () => {
                 this.closeSideBar.emit(null);
-            }, label: this.isEdit ? t('Lcz_EditHousekeeperProfile', { fallback: 'Edit Housekeeper Profile' }) : t('Lcz_CreateHousekeeperProfile', { fallback: 'Create housekeeper profile' }) }, this.open && (h("ir-hk-user-drawer-form", { key: 'db0ab4eb85608689b71dac8e237a6ea1e69a6873', onLoadingChanged: e => {
+            }, label: this.isEdit ? t('Lcz_EditHousekeeperProfile', { fallback: 'Edit Housekeeper Profile' }) : t('Lcz_CreateHousekeeperProfile', { fallback: 'Create housekeeper profile' }) }, this.open && (h("ir-hk-user-drawer-form", { key: 'b56bd424a14a4bae247b189950d49d356fba9c3c', onLoadingChanged: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.isLoading = e.detail;
-            }, isEdit: this.isEdit, user: this.user, formId: this.formId })), h("div", { key: '3981091961dd508efa1f825701f40c4f57a8365c', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '18fc63dbfc5a7867a83bcc7da8d2c7f175b505ca', "data-drawer": "close", variant: "neutral", size: "m", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'd19d04293008fc0b2205480ad6d71ee520185b45', loading: this.isLoading, variant: "brand", type: "submit", form: this.formId, appearance: "accent", size: "m" }, t('Lcz_Save', { fallback: 'Save' })))));
+            }, isEdit: this.isEdit, user: this.user, formId: this.formId })), h("div", { key: '24e9158154d6c6788f73ff5b479870bf364d8655', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'b2b92eefb9e3d7cb5ff5e6f7611de6ba16237e1f', "data-drawer": "close", variant: "neutral", size: "m", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'f470a87ef5fed83f63b8b35e704572d0f4bec0ca', loading: this.isLoading, variant: "brand", type: "submit", form: this.formId, appearance: "accent", size: "m" }, t('Lcz_Save', { fallback: 'Save' })))));
     }
     static get is() { return "ir-hk-user-drawer"; }
     static get encapsulation() { return "scoped"; }

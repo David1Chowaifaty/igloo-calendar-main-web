@@ -3,7 +3,7 @@ import { formatDate } from "../../../../utils/date/index";
 export class IrClInvoiceDateCell {
     date;
     render() {
-        return h(Host, { key: 'b4ac6cffce366ab5ca42915900e2db8939d4c945' }, formatDate(this.date, { style: 'medium' }));
+        return h(Host, { key: 'd63907300d60f354f171c9244ed0a57cc41470bd' }, formatDate(this.date, { style: 'medium' }));
     }
     static get is() { return "ir-cl-invoice-date-cell"; }
     static get encapsulation() { return "scoped"; }

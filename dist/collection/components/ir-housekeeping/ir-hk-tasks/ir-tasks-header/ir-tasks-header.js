@@ -24,19 +24,19 @@ export class IrTasksHeader {
         this.prevSelectedCount = count;
     }
     render() {
-        return (h(Host, { key: 'd397341c62da34b4205c103e9cd7108cc4cfd4a2' }, h("div", { key: '358b5735def4c5e1745047fe137fb6225919e53b', class: "search-filter-container", style: { gap: '1rem' } }, h("ir-input", { key: 'bc6f08b664428a53cc5df15cd38162ca90b91eea', placeholder: t('Lcz_SearchUnit', { fallback: 'Search unit' }), class: "search-filter-input", value: hkTasksStore.searchField, "onText-change": e => updateSearchField(e.detail) }, h("wa-icon", { key: '821c7a455e00f3096c43e7d6184a7f2970500062', name: "magnifying-glass", slot: "start" }))), h("div", { key: '52edd9c0fec814cb2921a5b20999672ead489f96', class: "action-buttons", style: { gap: '1rem' } }, h("ir-custom-button", { key: '12ace4fb8703e7a18d05b10f99b3fe8b42b2717a', appearance: "outlined", variant: "neutral", onClickHandler: e => {
+        return (h(Host, { key: '1483055ce0cc225d37585dd48a928ccbd582f7e3' }, h("div", { key: '8b6ea2b81f2ad6eeb25a2e901b112c297f28eabc', class: "search-filter-container", style: { gap: '1rem' } }, h("ir-input", { key: 'e5fa97db6b29f7a7ac7ce3c4e6aa4c80688779f0', placeholder: t('Lcz_SearchUnit', { fallback: 'Search unit' }), class: "search-filter-input", value: hkTasksStore.searchField, "onText-change": e => updateSearchField(e.detail) }, h("wa-icon", { key: '72387d7eba574bae47d69404b80bcf9ef5001629', name: "magnifying-glass", slot: "start" }))), h("div", { key: '6f7b7e9991140251d33eceaebe6f5b62ebe65cbd', class: "action-buttons", style: { gap: '1rem' } }, h("ir-custom-button", { key: 'fbf4c1a35b3332311a7ef949a9b79f07204b98c3', appearance: "outlined", variant: "neutral", onClickHandler: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.headerButtonPress.emit({ name: 'export' });
-            } }, h("wa-icon", { key: 'eb1a496c3024979304574547c74c7a7cd7626052', slot: "start", name: "download" }), t('Lcz_Export', { fallback: 'Export' })), h("ir-custom-button", { key: '9e913c7be77fa90f72875e50df3c3f0dcbce96e3', appearance: "outlined", variant: "neutral", onClickHandler: e => {
+            } }, h("wa-icon", { key: '3239e8e674199ddd4786c4b91d710fe58546c3df', slot: "start", name: "download" }), t('Lcz_Export', { fallback: 'Export' })), h("ir-custom-button", { key: '6dc46daf709364844b1db630fe7ce654e89db33a', appearance: "outlined", variant: "neutral", onClickHandler: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.headerButtonPress.emit({ name: 'archive' });
-            } }, t('Lcz_Archives', { fallback: 'Archives' })), h("wa-animation", { key: 'fc3e692e1abd15add139eebab7d0b799ede8c8e3', iterations: 1, id: "cleanInspectAnimation", class: "clean-button", name: "rubberBand", easing: "ease-in-out", duration: 800 }, h("ir-custom-button", { key: 'c6c9e205f9d9c947132a3f46650721a13f7403be', appearance: "filled", variant: "brand", onClickHandler: e => {
+            } }, t('Lcz_Archives', { fallback: 'Archives' })), h("wa-animation", { key: 'd74887d441a745e27fb261725aa98a0da8f61ba0', iterations: 1, id: "cleanInspectAnimation", class: "clean-button", name: "rubberBand", easing: "ease-in-out", duration: 800 }, h("ir-custom-button", { key: '4c35c801eb2b0065b9e104b8baae3403ac52d902', appearance: "filled", variant: "brand", onClickHandler: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.headerButtonPress.emit({ name: 'clean-inspect' });
-            }, disabled: !(hkTasksStore.selectedTasks.length > 0) }, t('Lcz_CleanAndInspect', { fallback: 'Clean & Inspect' }))), h("wa-animation", { key: '085d2149e8bcef6662ed3988a0d4b3db058d1c79', iterations: 1, id: "cleanAnimation", class: "clean-button", name: "rubberBand", easing: "ease-in-out", duration: 800 }, h("ir-custom-button", { key: '6444c80b46392053d961eaa8748468a9a58f45e4', disabled: !(hkTasksStore.selectedTasks.length > 0), onClickHandler: e => {
+            }, disabled: !(hkTasksStore.selectedTasks.length > 0) }, t('Lcz_CleanAndInspect', { fallback: 'Clean & Inspect' }))), h("wa-animation", { key: '76528cfa1b9fb5d769f09f1f31e6b7d3d757d431', iterations: 1, id: "cleanAnimation", class: "clean-button", name: "rubberBand", easing: "ease-in-out", duration: 800 }, h("ir-custom-button", { key: '03985bbbd75d1fea19f0205862ae5f50cfdf25da', disabled: !(hkTasksStore.selectedTasks.length > 0), onClickHandler: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.headerButtonPress.emit({ name: 'cleaned' });

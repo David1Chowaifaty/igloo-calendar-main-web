@@ -208,7 +208,7 @@ const IrInvoice = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: 'b3b612e69bbffa9d9d0f41757dd25e55287563a7' }, index.h("ir-drawer", { key: 'e4103996975295504617739787e61a9577a23c69', style: {
+        return (index.h(index.Host, { key: '4e8a6c4d8a8ca76292ecd43402c49d8aa93c29d4' }, index.h("ir-drawer", { key: '056725ee20923016dfdcdaea64a5db11d47a5d96', style: {
                 '--ir-drawer-width': '40rem',
                 '--ir-drawer-background-color': 'var(--wa-color-surface-default)',
                 '--ir-drawer-padding-left': 'var(--spacing)',
@@ -219,16 +219,16 @@ const IrInvoice = class {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeDrawer();
-            } }, index.h("div", { key: 'b58f9b5fc97875e4c99d3f15f074fa7884359142', class: "d-flex align-items-center", slot: "header-actions" }, index.h("wa-switch", { key: '240da601128b288a3aae82378161af9e1882d0ea', defaultChecked: this.viewMode === 'proforma', checked: this.viewMode === 'proforma', onchange: e => {
+            } }, index.h("div", { key: 'd9842d3783285e56837306fa2cc7385fdac26753', class: "d-flex align-items-center", slot: "header-actions" }, index.h("wa-switch", { key: '613f763594127b2fb60463d56ff50e9ef708458a', defaultChecked: this.viewMode === 'proforma', checked: this.viewMode === 'proforma', onchange: e => {
                 if (e.target.checked) {
                     this.viewMode = 'proforma';
                 }
                 else {
                     this.viewMode = 'invoice';
                 }
-            } }, t.t('Lcz_Proforma', { fallback: 'Proforma' }))), this.open && (index.h("ir-invoice-form", { key: 'd3a1c8baf2b2cbe92dd2ef8ea63d7a4719e818fb', viewMode: this.viewMode, for: this.for, roomIdentifier: this.roomIdentifier, booking: this.booking, autoPrint: this.autoPrint, formId: this._id, onPreviewProformaInvoice: e => (this.invoice = e.detail.invoice), invoiceInfo: this.invoiceInfo, onLoadingChange: e => (this.isLoading = e.detail) })), index.h("div", { key: '6fea532273e1e6f2e96b4d2ec1dd501da9c4360a', slot: "footer", class: "ir__drawer-footer" }, index.h("ir-custom-button", { key: '385583cb8efc5a13346f2cf2589ad057397edea9', size: "m", appearance: "filled", class: "w-100 flex-fill", variant: "neutral", onClickHandler: () => {
+            } }, t.t('Lcz_Proforma', { fallback: 'Proforma' }))), this.open && (index.h("ir-invoice-form", { key: '288518511b392f8b6b65ccb67ff796577281fa04', viewMode: this.viewMode, for: this.for, roomIdentifier: this.roomIdentifier, booking: this.booking, autoPrint: this.autoPrint, formId: this._id, onPreviewProformaInvoice: e => (this.invoice = e.detail.invoice), invoiceInfo: this.invoiceInfo, onLoadingChange: e => (this.isLoading = e.detail) })), index.h("div", { key: 'baf53415ffe96eb98666f4461a27be8d0745b566', slot: "footer", class: "ir__drawer-footer" }, index.h("ir-custom-button", { key: '6d99dcf9a97236e5a3755e7039b614ff7a56b282', size: "m", appearance: "filled", class: "w-100 flex-fill", variant: "neutral", onClickHandler: () => {
                 this.closeDrawer();
-            } }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '56e71deeab75da2e5fbd78530a151f1dd74937eb', disabled: this.invoiceInfo?.invoiceable_items?.filter(i => i.is_invoiceable)?.length === 0, loading: this.isLoading, value: "invoice", type: "submit", form: this._id, class: "w-100 flex-fill", size: "m", variant: "brand", id: `confirm-btn_${this._id}` }, t.t('Lcz_Confirm', { fallback: 'Confirm' })))), index.h("ir-fiscal-document-preview", { key: 'a21c7e3ed8519f33aaa1db334b853e4db3614d8d', mode: "all", ticket: this.apiClientService.getToken(), propertyId: calendarData.calendar_data?.property?.id })));
+            } }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '18858f88f904a29c4a62f32b67d021f38eae9655', disabled: this.invoiceInfo?.invoiceable_items?.filter(i => i.is_invoiceable)?.length === 0, loading: this.isLoading, value: "invoice", type: "submit", form: this._id, class: "w-100 flex-fill", size: "m", variant: "brand", id: `confirm-btn_${this._id}` }, t.t('Lcz_Confirm', { fallback: 'Confirm' })))), index.h("ir-fiscal-document-preview", { key: '88ea0ae4dc656a645e1436db1cd42dd97c23c0f2', mode: "all", ticket: this.apiClientService.getToken(), propertyId: calendarData.calendar_data?.property?.id })));
     }
     static get watchers() { return {
         "open": [{

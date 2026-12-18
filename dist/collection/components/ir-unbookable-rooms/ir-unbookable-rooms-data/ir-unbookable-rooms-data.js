@@ -48,6 +48,20 @@ export class IrUnbookableRoomsData {
     getEndDateFormatted() {
         return formatDate(moment().add(this.progressFilters.period_to_check, 'months'), 'MMM DD');
     }
+    /** "2 room types are not bookable for 14 consecutive nights within the next 2 months." — always the filters the results were fetched with. */
+    getSummary(roomTypesCount) {
+        const { consecutive_period, period_to_check } = this.progressFilters;
+        const nights = consecutive_period === 1
+            ? t('Lcz_OneConsecutiveNight', { fallback: '%1 consecutive night', params: [formatCount(consecutive_period)] })
+            : t('Lcz_ConsecutiveNightsCount', { fallback: '%1 consecutive nights', params: [formatCount(consecutive_period)] });
+        const period = period_to_check === 1
+            ? t('Lcz_TheNextMonth', { fallback: 'the next month' })
+            : t('Lcz_TheNextMonthsCount', { fallback: 'the next %1 months', params: [formatCount(period_to_check)] });
+        const params = [formatCount(roomTypesCount), nights, period];
+        return roomTypesCount === 1
+            ? t('Lcz_OneRoomTypeNotBookableSummary', { fallback: '%1 room type is not bookable for %2 within %3.', params })
+            : t('Lcz_RoomTypesNotBookableSummary', { fallback: '%1 room types are not bookable for %2 within %3.', params });
+    }
     filterProperties(value) {
         this.propertyNameFilter = value?.trim().toLowerCase() ?? '';
     }
@@ -69,7 +83,7 @@ export class IrUnbookableRoomsData {
         const sortedEntries = groupedEntries.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) || a.propertyId - b.propertyId);
         const filteredEntries = this.mode === 'mpo' && this.propertyNameFilter ? sortedEntries.filter(item => item.name.toLowerCase().includes(this.propertyNameFilter)) : sortedEntries;
         const todayFormatted = formatDate(moment(), 'MMM DD');
-        return (h(Host, null, !this.isLoading && this.errorMessage && (h("wa-callout", { size: "s", appearance: "filled-outlined", variant: "danger" }, this.errorMessage)), !this.isLoading && !this.errorMessage && totalIssues === 0 && (h("wa-card", { class: "unbookable-rooms__empty-state" }, h("wa-icon", { name: "check-circle", class: "unbookable-rooms__empty-state--icon" }), h("p", null, t('Lcz_NothingToReport', { fallback: 'Hooray! Nothing to report.' })))), totalIssues > 0 && (h("wa-card", { class: "unbookable-rooms__card-container" }, this.mode === 'mpo' && (h("ir-input", { withClear: true, class: "mb-2", "onText-change": e => this.filterProperties(e.detail), style: { maxWidth: '400px' }, placeholder: t('Lcz_SearchProperties', { fallback: 'Search properties' }), appearance: "filled" }, h("wa-icon", { slot: "start", name: "magnifying-glass" }))), filteredEntries.map(({ propertyId, entries }, i) => [
+        return (h(Host, null, !this.isLoading && this.errorMessage && (h("wa-callout", { size: "s", appearance: "filled-outlined", variant: "danger" }, this.errorMessage)), !this.isLoading && !this.errorMessage && totalIssues === 0 && (h("wa-card", { class: "unbookable-rooms__empty-state" }, h("wa-icon", { name: "check-circle", class: "unbookable-rooms__empty-state--icon" }), h("p", null, t('Lcz_NothingToReport', { fallback: 'Hooray! Nothing to report.' })))), totalIssues > 0 && (h("wa-card", { class: "unbookable-rooms__card-container" }, this.mode === 'mpo' && (h("ir-input", { withClear: true, class: "mb-2", "onText-change": e => this.filterProperties(e.detail), style: { maxWidth: '400px' }, placeholder: t('Lcz_SearchProperties', { fallback: 'Search properties' }), appearance: "filled" }, h("wa-icon", { slot: "start", name: "magnifying-glass" }))), this.mode === 'default' && (h("wa-callout", { class: "unbookable-rooms__summary", variant: "danger", appearance: "filled-outlined", size: "s" }, h("wa-icon", { slot: "icon", name: "triangle-exclamation" }), this.getSummary(filteredRooms.length))), filteredEntries.map(({ propertyId, entries }, i) => [
             h("article", { class: "property-card" }, h("wa-details", { name: "issue-card", "onwa-hide": e => {
                     e.stopImmediatePropagation();
                     e.stopPropagation();

@@ -1,10 +1,10 @@
 import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host, a as getElement } from './index-DKZeCK8T.js';
 import { e as getExtraServiceDefaultPrice, c as calendar_data, d as getBabyCotPricingModel, i as isOptimReadOnly, a as isSingleUnit } from './calendar-data-D4DbXAhg.js';
-import { b as booking_store, B as BookingService, m as modifyBookingStore, e as reserveRooms, V as VariationService, j as setDayUseSelection, h as updateBookedByGuest, s as setBookingDraft, d as setBookingSelectOptions, r as resetBookingStore, k as fillMissingReservedGuestNames, l as getReservedRooms, n as resetAvailability, a as resetReserved, o as hasAtLeastOneRoomSelected, c as calculateTotalRooms, p as getBookingTotalPrice, q as syncFirstRoomGuestName, t as bookedByGuestBaseData } from './booking.service-BCr699nz.js';
-import { q as getDayUseUnitAvailability, D as DAY_USE_STATUS_ICON, r as formatDayUseStatusText, d as createDateWithOffsetAndHour, h as buildSplitIndex, a as calculateDaysBetweenDates, e as getPrivateNote, i as isEarlyCheckout, f as formatName } from './booking-xSksqAEz.js';
+import { b as booking_store, B as BookingService, m as modifyBookingStore, e as reserveRooms, V as VariationService, j as setDayUseSelection, h as updateBookedByGuest, s as setBookingDraft, d as setBookingSelectOptions, r as resetBookingStore, k as fillMissingReservedGuestNames, l as getReservedRooms, n as resetAvailability, a as resetReserved, o as hasAtLeastOneRoomSelected, c as calculateTotalRooms, p as getBookingTotalPrice, q as syncFirstRoomGuestName, t as bookedByGuestBaseData } from './booking.service-CC5uXV2Y.js';
+import { q as getDayUseUnitAvailability, D as DAY_USE_STATUS_ICON, r as formatDayUseStatusText, d as createDateWithOffsetAndHour, h as buildSplitIndex, a as calculateDaysBetweenDates, e as getPrivateNote, i as isEarlyCheckout, f as formatName } from './booking-wBoH8gN0.js';
 import { S as SvcCategory, b as InvoiceableItemReason, F as FdTypes, a as FdStatus, C as ClTxTypeCode, V as VatIncludedCodes, I as InOut, P as PayTypes, c as PayStatus, H as HbPreference } from './enums-BPejnXUt.js';
 import { t } from './t-kZ3CEDjP.js';
-import { C as CityLedgerService } from './index-B2xZ8U-e.js';
+import { C as CityLedgerService } from './index-xCfH-JUI.js';
 import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { E as ExtraServiceSchema, R as ROOM_IN_OUT, v as validateSharedPerson, Z as ZSharedPerson } from './booking.dto-Ck0tMxK6.js';
@@ -12,9 +12,9 @@ import { f as formatDate } from './ir-date-BqdFh9QL.js';
 import { b as formatCount, f as formatAmount, a as formatBookingNumber, c as formatNumber } from './number-CexvpHUP.js';
 import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-oLlE9o6Q.js';
 import { e as getSetupEntryLabel, g as groupEntryTablesResult, f as getEntryValue } from './utils-DCGNnfo2.js';
-import { i as isAgentMode, g as getPrintingBaseUrl, a as getRegistrationCardUrl, b as getPrintingUrl, _ as _formatTime, c as _formatDate, d as _getDay } from './functions-wIYeaGIq.js';
+import { i as isAgentMode, g as getPrintingBaseUrl, a as getRegistrationCardUrl, b as getPrintingUrl, _ as _formatTime, c as _formatDate, d as _getDay } from './functions-3VKc8KtT.js';
 import { b as getLocalLanguage } from './locale-scope-Jre4lb6k.js';
-import { a as actionableClTypes, m as mapClTxToFolioRow } from './city-ledger.service-DsemEsAl.js';
+import { a as actionableClTypes, m as mapClTxToFolioRow } from './city-ledger.service-CR-9kcNF.js';
 import { a as axios } from './axios-B50ozOIF.js';
 import { S as SetupService } from './index-trJx8DOh.js';
 import { R as RoomService } from './room.service-BBHe5_ZC.js';
@@ -22,10 +22,10 @@ import { P as PaymentService } from './payment.service-D2gbn5FN.js';
 import { i as isRequestPending } from './ir-interceptor.store-DjDNm9TC.js';
 import { A as AgentsService } from './agents.service-DVHgCH3d.js';
 import { r as realtimeService } from './realtime.service-hNE7vbZc.js';
-import { e as extras, j as showToast, g as getReleaseHoursString, z as toFloat, q as isBookingModified, a as canCheckout, c as canCheckIn, A as renderTime } from './utils-DcaWk9Kx.js';
+import { e as extras, j as showToast, g as getReleaseHoursString, z as toFloat, q as isBookingModified, a as canCheckout, c as canCheckIn, A as renderTime } from './utils-DGBTPRCC.js';
 import { L as LanguageSync } from './language-sync-e_ZPpByG.js';
 import { l as libExports } from './index-DeW5X45W.js';
-import { P as PropertyService, t as taxationModes } from './index-Cn6sG3qM.js';
+import { P as PropertyService, t as taxationModes } from './index-D5niah2C.js';
 import { c as createTimeToMask } from './masks-BEUWvaJD.js';
 import { I as IMask, M as MaskedRange } from './index-BA2Li5R1.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
@@ -6862,14 +6862,14 @@ const IrGuestInfoDrawer = class {
     _formId = `guest-details-form_${v4()}`;
     render() {
         const drawerLabel = t('Lcz_GuestDetails', { fallback: 'Guest info' });
-        return (h("ir-drawer", { key: '570350d4e0ba5cc6bff631546afddf09590738c0', open: this.open, label: drawerLabel, onDrawerHide: this.handleDrawerHide, style: {
+        return (h("ir-drawer", { key: 'c520a6978da42d36d0e649f49b624f794c938dca', open: this.open, label: drawerLabel, onDrawerHide: this.handleDrawerHide, style: {
                 '--ir-drawer-width': '40rem',
                 '--ir-drawer-background-color': 'var(--wa-color-surface-default)',
                 '--ir-drawer-padding-left': 'var(--spacing)',
                 '--ir-drawer-padding-right': 'var(--spacing)',
                 '--ir-drawer-padding-top': 'var(--spacing)',
                 '--ir-drawer-padding-bottom': 'var(--spacing)',
-            } }, this.open && (h("ir-guest-info-form", { key: '7d0b2b7cea696fa923e4ea21f81219a2b867a37c', ticket: this.ticket, language: this.language, email: this.email, booking_nbr: this.booking_nbr, fromId: this._formId })), h("div", { key: '034b2fcf32d14fe1104f95bd1c52de6121ebd973', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '993740f1ce17e87a0d16f2caff6f16735769878d', size: "m", appearance: "filled", variant: "neutral", type: "button", onClickHandler: this.handleCancel }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '457de2379b936f0eceda296885aa83cdfdad5c18', type: "submit", form: this._formId, size: "m", variant: "brand", loading: isRequestPending('/Edit_Exposed_Guest') }, t('Lcz_Save', { fallback: 'Save' })))));
+            } }, this.open && (h("ir-guest-info-form", { key: '41dde6a17ee8f431067070ba866a1c2926e7a6fa', ticket: this.ticket, language: this.language, email: this.email, booking_nbr: this.booking_nbr, fromId: this._formId })), h("div", { key: 'bc50ad8536405180ce4f51ed22fe972d303fa27a', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '4458b44b7743d5578b2ebc30e260cd21f26b0617', size: "m", appearance: "filled", variant: "neutral", type: "button", onClickHandler: this.handleCancel }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '228d31594470cbb5173c589cc6beb60a025a03d7', type: "submit", form: this._formId, size: "m", variant: "brand", loading: isRequestPending('/Edit_Exposed_Guest') }, t('Lcz_Save', { fallback: 'Save' })))));
     }
 };
 IrGuestInfoDrawer.style = irGuestInfoDrawerCss();

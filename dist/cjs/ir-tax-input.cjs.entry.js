@@ -17,6 +17,7 @@ const irTaxInputCss = () => `wa-input[aria-invalid='true']::part(base),wa-textar
 
 // Lazy message: built at module load, before any locale is fetched.
 const taxSetupSchema = index.libExports.z.string({ errorMap: () => ({ message: t.t('Lcz_SelectASetupEntry', { fallback: 'Select a setup entry' }) }) }).min(1);
+const MAX_TAX_PERCENTAGE = 30;
 const IrTaxInput = class {
     constructor(hostRef) {
         index$1.registerInstance(this, hostRef);
@@ -69,6 +70,11 @@ const IrTaxInput = class {
      */
     tax;
     /**
+     * The percentage exactly as typed. Kept apart from `tax.value` because the number drops
+     * what is still being typed: "1.0", on the way to "1.07", would be written back as "1".
+     */
+    percentageText = '';
+    /**
      * Emitted when the tax rule meaningfully changes.
      *
      * Emission happens on:
@@ -78,31 +84,33 @@ const IrTaxInput = class {
     taxChange;
     componentWillLoad() {
         if (this.chargeRule)
-            this.updateTaxField(this.chargeRule);
+            this.syncFromChargeRule(this.chargeRule);
     }
     get isTaxInputDisabled() {
         return this.inputDisabled || this.tax?.mode === '002';
     }
     handleTaxValueChange(newValue, oldValue) {
         if (newValue !== oldValue) {
-            this.updateTaxField(newValue);
+            this.syncFromChargeRule(newValue);
         }
+    }
+    syncFromChargeRule(chargeRule) {
+        this.updateTaxField(chargeRule);
+        this.percentageText = this.tax.value?.toString() ?? '';
     }
     updateTaxField(params) {
         this.tax = { ...(this.tax || {}), ...params };
     }
     render() {
-        return (index$1.h(index$1.Host, { key: 'd826076282627bbaa9e83d6c944e195cbe704bee', class: "ir-tax-input" }, index$1.h("ir-validator", { key: '658ad7b164a8fef84c5a12577f5a539312727903', form: "tax-service-categories__form", class: "ir-tax-input__percentage-wrapper", value: this.tax?.value ?? null, schema: this.isTaxInputDisabled ? index.libExports.z.number().nullable() : index.libExports.z.coerce.number().min(0).max(30) }, index$1.h("ir-input", { key: '41fe27f65cb8a47a210dac1ac96e4f94de24d9d3', disabled: this.isTaxInputDisabled, value: this.tax?.value?.toString() ?? '', mask: {
-                min: 0,
-                max: 30,
-                mask: Number,
-            }, onChange: () => {
+        return (index$1.h(index$1.Host, { key: '0ad9c9d7715a1a59e3a13e44471b65186236487a', class: "ir-tax-input" }, index$1.h("ir-validator", { key: '61623bcb42a1b078a8c9faac800e7a4c1792a0b0', form: "tax-service-categories__form", class: "ir-tax-input__percentage-wrapper", value: this.tax?.value ?? null, schema: this.isTaxInputDisabled ? index.libExports.z.number().nullable() : index.libExports.z.coerce.number().min(0).max(MAX_TAX_PERCENTAGE) }, index$1.h("ir-input", { key: 'c8ca0cfa3c89b17685d321b27af0967656d9a9ce', disabled: this.isTaxInputDisabled, value: this.percentageText, mask: "percentage", max: MAX_TAX_PERCENTAGE, onChange: () => {
                 this.taxChange.emit({ value: this.tax?.value ?? this.chargeRule?.value ?? null, mode: this.tax?.mode ?? this.chargeRule?.mode ?? '' });
             }, part: "input", label: this.label, class: "ir-tax-input__percentage", size: "s", placeholder: this.placeholder, "onText-change": e => {
                 const inputValue = `${e.detail ?? ''}`.trim();
-                const value = inputValue === '' ? null : Number(inputValue);
+                // A lone "." is a decimal that hasn't been typed yet, not a number.
+                const value = inputValue === '' || inputValue === '.' ? null : Number(inputValue);
+                this.percentageText = inputValue;
                 this.updateTaxField({ value });
-            } }, index$1.h("span", { key: 'ebb595278dcade603a016b6161c70cddc20e0ae5', slot: "end", class: "ir-tax-input__percentage-symbol" }, "%"))), index$1.h("ir-validator", { key: '62ed44c69070c560c7eed839497329767961f092', form: "tax-service-categories__form", class: "ir-tax-input__select-wrapper", schema: taxSetupSchema, value: this.tax?.mode || '' }, index$1.h("wa-select", { key: 'd6ae5649cfeb75ee542015e611954841284bd7b1', part: "select", class: "ir-tax-input__select", size: "s", value: this.tax?.mode, defaultValue: this.tax?.mode, onchange: e => {
+            } }, index$1.h("span", { key: '46ae7d1f2b8d7ce41bc685b4605da0ea5ae2a86f', slot: "end", class: "ir-tax-input__percentage-symbol" }, "%"))), index$1.h("ir-validator", { key: '598123ff33d01a48b611b965275fcc010159295f', form: "tax-service-categories__form", class: "ir-tax-input__select-wrapper", schema: taxSetupSchema, value: this.tax?.mode || '' }, index$1.h("wa-select", { key: 'acd4fae845678b25842725430f43fcaf076efd7e', part: "select", class: "ir-tax-input__select", size: "s", value: this.tax?.mode, defaultValue: this.tax?.mode, onchange: e => {
                 const mode = e.target.value.toString();
                 this.updateTaxField({ mode });
                 this.taxChange.emit({ value: this.tax?.value ?? this.chargeRule?.value ?? null, mode });
