@@ -1,4 +1,6 @@
-import { FactoryArg, MaskedRange } from 'imask';
+import { FactoryArg, Masked, MaskedRange } from 'imask';
+/** Text as `masks.permalink` leaves it: "Beirut City" becomes "beirut-city". For text saved before the mask has tidied it. */
+export declare const toPermalink: (text: string) => string;
 export declare const masks: {
     readonly price: {
         readonly mask: NumberConstructor;
@@ -24,6 +26,14 @@ export declare const masks: {
         readonly overwrite: false;
         readonly prepare: (value: string) => string;
         readonly validate: (value: string) => boolean;
+    };
+    /** Part of a web address: lowercase, with a single hyphen between words. */
+    readonly permalink: {
+        readonly mask: RegExp;
+        readonly prepare: (chars: string, masked: Masked, flags?: {
+            tail?: boolean;
+        }) => string;
+        readonly commit: (value: string, masked: Masked) => void;
     };
     readonly url: {
         readonly mask: RegExp;
@@ -81,25 +91,6 @@ export declare const masks: {
             };
         };
     };
-};
-export declare function createTimeToMask(minHour: number): {
-    blocks: {
-        HH: {
-            from: number;
-            mask: typeof MaskedRange;
-            to: 23;
-            placeholderChar: "H";
-        };
-        mm: {
-            readonly mask: typeof MaskedRange;
-            readonly from: 0;
-            readonly to: 59;
-            readonly placeholderChar: "m";
-        };
-    };
-    mask: "HH:mm";
-    lazy: true;
-    placeholderChar: "_";
 };
 /**
  * Wraps mask options so anything typed or pasted in Arabic-Indic / Persian digits is converted to

@@ -1,23 +1,23 @@
-import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import { B as BookingListingService, b as booking_listing } from './index-CmI799Yt.js';
+import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
+import { B as BookingListingService, b as booking_listing } from './index-CvnQv-m-.js';
 import { P as PaymentService } from './payment.service-D2gbn5FN.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
-import { a as formatBookingNumber } from './number-Dfshz0yr.js';
-import { t } from './t-kZ3CEDjP.js';
-import { e as getSetupEntryLabel } from './utils-ZOAwZwP2.js';
-import './locale-scope-Jre4lb6k.js';
-import './commonSchemas-rjQNe9RC.js';
+import { a as formatBookingNumber } from './number-Dit07nwU.js';
+import { t } from './t-ubyOkpZ0.js';
+import { e as getSetupEntryLabel } from './utils-T7pSupeS.js';
+import './locales.store-DmT3qA3j.js';
+import './commonSchemas-D8h4CN7r.js';
 import './index-DeW5X45W.js';
-import './locale.controller-D7vzhOVC.js';
+import './locale.controller-BZDK3XAs.js';
 import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './language-observer-CHgzsZkY.js';
-import './utils-plHF2IbQ.js';
-import './calendar-data-DWzivSW-.js';
+import './utils-BiLUlVzO.js';
+import './calendar-data-C3JhmtqZ.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
-import './ir-date-BjMc0ZtI.js';
+import './ir-date-BOThxy6T.js';
 import './calendar-dates-D3hVfsrC.js';
 import './IBooking-CTtD1rpE.js';
 
@@ -26,8 +26,8 @@ const irListingModalCss = () => `.backdropModal.sc-ir-listing-modal{background-c
 const IrListingModal = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.modalClosed = createEvent(this, "modalClosed");
-        this.resetData = createEvent(this, "resetData");
+        this.modalClosed = createEvent(this, "modalClosed", 7);
+        this.resetData = createEvent(this, "resetData", 7);
     }
     modalTitle;
     editBooking;

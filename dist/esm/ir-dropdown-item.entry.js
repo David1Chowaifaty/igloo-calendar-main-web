@@ -1,13 +1,13 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CvsvRSZX.js';
 
 const irDropdownItemCss = () => `.sc-ir-dropdown-item-h{display:block;cursor:pointer}[hidden].sc-ir-dropdown-item-h{display:none !important}.focused.sc-ir-dropdown-item-h{background:#f4f5fa !important}.active.sc-ir-dropdown-item-h,[aria-selected='true'].sc-ir-dropdown-item-h,.sc-ir-dropdown-item-h:active{outline:none;background-color:var(--blue, #1e9ff2) !important;color:white !important}.dropdown-item.sc-ir-dropdown-item-h{padding:0.25rem 1rem !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;
 
 const IrDropdownItem = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.dropdownItemSelect = createEvent(this, "dropdownItemSelect");
-        this.dropdownItemRegister = createEvent(this, "dropdownItemRegister");
-        this.dropdownItemUnregister = createEvent(this, "dropdownItemUnregister");
+        this.dropdownItemSelect = createEvent(this, "dropdownItemSelect", 7);
+        this.dropdownItemRegister = createEvent(this, "dropdownItemRegister", 7);
+        this.dropdownItemUnregister = createEvent(this, "dropdownItemUnregister", 7);
     }
     get el() { return getElement(this); }
     isComponentConnected = true;
@@ -83,7 +83,7 @@ const IrDropdownItem = class {
         this.dropdownItemSelect.emit(this.value);
     };
     render() {
-        return (h(Host, { key: 'b5e19e9601a6de5f2cfd4ef40ce4aefdcd896a08', role: "option", tabindex: "-1", "aria-selected": "false", class: { 'dropdown-item': true, 'hidden': this.hidden }, onClick: this.handleClick, "data-value": this.value }, this.html_content ? h("span", { innerHTML: this.html_content }) : h("slot", null)));
+        return (h(Host, { key: 'ae732c8fb238a196507f45200e055f3d537bf04a', role: "option", tabindex: "-1", "aria-selected": "false", class: { 'dropdown-item': true, 'hidden': this.hidden }, onClick: this.handleClick, "data-value": this.value }, this.html_content ? h("span", { innerHTML: this.html_content }) : h("slot", null)));
     }
 };
 IrDropdownItem.style = irDropdownItemCss();

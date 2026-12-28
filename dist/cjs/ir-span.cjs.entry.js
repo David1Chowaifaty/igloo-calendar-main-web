@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 
 const IrSpan = class {
     constructor(hostRef) {
@@ -10,7 +10,7 @@ const IrSpan = class {
     connectedCallback() { }
     disconnectedCallback() { }
     render() {
-        return (index.h("span", { key: 'c036b975756b405fe14aad4eed634711fa054c7e' }, this.text));
+        return (index.h("span", { key: 'ac3ada067af0633dfc0101302c91a2a4fab6ab43' }, this.text));
     }
 };
 

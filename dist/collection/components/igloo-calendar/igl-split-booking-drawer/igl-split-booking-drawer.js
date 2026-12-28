@@ -12,11 +12,11 @@ export class IglSplitBookingDrawer {
         return this.booking?.rooms?.find(r => r.identifier === this.identifier);
     }
     render() {
-        return (h("ir-drawer", { key: '3bf853d52ce04f99b9a29d6a989562357db5579e', open: this.open, class: 'split-booking__drawer', label: `${t('Lcz_SplitUnit', { fallback: 'Split unit' })} ${this.room?.unit?.['name'] ?? ''}`, onDrawerHide: e => {
+        return (h("ir-drawer", { key: '16ecde42e36b440395e9871d814037348f3af02a', open: this.open, class: 'split-booking__drawer', label: `${t('Lcz_SplitUnit', { fallback: 'Split unit' })} ${this.room?.unit?.['name'] ?? ''}`, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeModal.emit(null);
-            } }, this.open && h("igl-split-booking-form", { key: '1dbca142cd7e0d252b1920a3f80025cf2e7aec93', booking: this.booking, identifier: this.identifier, formId: this._id }), h("div", { key: '56a1a2ebc064d38c71c257bd42ac2de2293e976f', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '642b4f31ecd205549b1426c089669ad3a9eecaf8', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'a4e49af7df2caaaba51ad9b498d44b5066a7a895', form: this._id, type: "submit", size: "m", appearance: "accent", variant: "brand", loading: isRequestPending('/DoReservation') }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
+            } }, this.open && h("igl-split-booking-form", { key: '9658ceb83dc861e8fd4bf01c9503250da531ae35', booking: this.booking, identifier: this.identifier, formId: this._id }), h("div", { key: '78e30da8c4066ddf3b2c4cb12ddec1c68360adda', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '24078a4b0020176886586ca7c8cb82ba105865ab', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'f09c7b15f79d648f98451466d002e7d806e7f18c', form: this._id, type: "submit", size: "m", appearance: "accent", variant: "brand", loading: isRequestPending('/DoReservation') }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
     }
     static get is() { return "igl-split-booking-drawer"; }
     static get encapsulation() { return "scoped"; }

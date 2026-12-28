@@ -28,7 +28,6 @@ export class IrOtpModal {
     timer = 60;
     open = false;
     el;
-    dialogRef;
     timerInterval;
     systemService = new SystemService();
     apiClientService = new ApiClient();
@@ -63,16 +62,13 @@ export class IrOtpModal {
         this.clearTimer();
     }
     /**
-     * Keeps the dialog non-dismissible: Escape / outside-click / programmatic
-     * hide are ignored, so the flow can only be ended via the Cancel/Verify
-     * buttons (which call closeModal explicitly).
+     * Keeps the dialog non-dismissible: Escape / outside-click are ignored, so the
+     * flow can only be ended via the Cancel/Verify buttons. Those call closeModal,
+     * which turns `open` off first and so lets the dialog close.
      */
     handleDialogHide(e) {
-        e.preventDefault();
-        // ir-dialog has already flipped its internal open state to false; since our
-        // `open` prop is unchanged Stencil won't re-push it, so re-open imperatively.
         if (this.open) {
-            this.dialogRef?.openModal();
+            e.preventDefault();
         }
     }
     async fetchLocale() {
@@ -165,7 +161,7 @@ export class IrOtpModal {
         this.clearTimer();
     }
     render() {
-        return (h(Host, { key: 'c504de23e4be94ea6924d72cad95d36eb851d602' }, h("ir-dialog", { key: '45037c75aa0c19e9c6e67ec9f1b2f18b9628c8bb', class: "otp-modal", ref: el => (this.dialogRef = el), open: this.open, withoutHeader: true, lightDismiss: false, onIrDialogHide: e => this.handleDialogHide(e) }, this.isInitializing || !locales.entries ? (h("div", { class: "modal-loading-container" }, h("ir-spinner", null))) : (h(Fragment, null, h("header", { class: "otp-modal-header" }, h("h5", { class: "otp-modal-title" }, t('Lcz_VerifyYourIdentity'))), h("section", { class: "otp-modal-body" }, h("p", { class: "verification-message" }, t('Lcz_WeSentYuoVerificationCode'), " ", this.email), h("ir-otp", { autoFocus: true, length: this.otpLength, defaultValue: this.otp, onOtpComplete: this.handleOtpComplete }), this.error && h("p", { class: "otp-error" }, this.error), this.showResend && (h(Fragment, null, this.timer > 0 ? (h("p", { class: "otp-resend-timer" }, t('Lcz_ResendCode'), " 00:", String(this.timer).padStart(2, '0'))) : (h("ir-custom-button", { class: "otp-resend-btn", link: true, size: "s", onClickHandler: e => {
+        return (h(Host, { key: 'a043e90ff52caa308f5780ad67c6f276e85104f5' }, h("ir-dialog", { key: '5993c7e73dc63316f43395e725ccb33669186fe5', class: "otp-modal", open: this.open, withoutHeader: true, lightDismiss: false, onIrDialogHide: e => this.handleDialogHide(e) }, this.isInitializing || !locales.entries ? (h("div", { class: "modal-loading-container" }, h("ir-spinner", null))) : (h(Fragment, null, h("header", { class: "otp-modal-header" }, h("h5", { class: "otp-modal-title" }, t('Lcz_VerifyYourIdentity'))), h("section", { class: "otp-modal-body" }, h("p", { class: "verification-message" }, t('Lcz_WeSentYuoVerificationCode'), " ", this.email), h("ir-otp", { autoFocus: true, length: this.otpLength, defaultValue: this.otp, onOtpComplete: this.handleOtpComplete }), this.error && h("p", { class: "otp-error" }, this.error), this.showResend && (h(Fragment, null, this.timer > 0 ? (h("p", { class: "otp-resend-timer" }, t('Lcz_ResendCode'), " 00:", String(this.timer).padStart(2, '0'))) : (h("ir-custom-button", { class: "otp-resend-btn", link: true, size: "s", onClickHandler: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.resendOtp();

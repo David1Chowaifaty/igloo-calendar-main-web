@@ -1,25 +1,25 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var index$1 = require('./index-D5S1sbrs.js');
-var utils = require('./utils-C2Sv7dy1.js');
-var t = require('./t-Bzpk4HGQ.js');
-var number = require('./number-C9q3F6tl.js');
-var utils$1 = require('./utils-Dizt-AFr.js');
+var index = require('./index-DHtMR1k2.js');
+var index$1 = require('./index-B7XMwd5d.js');
+var utils = require('./utils-934WPntA.js');
+var t = require('./t-DoQbzPaU.js');
+var number = require('./number-CWfTdHj1.js');
+var utils$1 = require('./utils-3PF0V9Qb.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./index-CLqkDPTC.js');
-require('./commonSchemas-CU4-7trK.js');
-require('./locale.controller-CO5cJTJS.js');
-require('./locale-scope-Cch-vf1R.js');
+require('./commonSchemas-CiDP0A_z.js');
+require('./locale.controller-GX52Bkc5.js');
+require('./locales.store-CDGGdQYn.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./calendar-dates-BxDGM1ix.js');
 require('./moment-CdViwxPQ.js');
-require('./booking-C4Rh9ZpG.js');
-require('./calendar-data-ShS6b-Ns.js');
-require('./functions-CszxqBYn.js');
-require('./ir-date-XPmSP1S5.js');
+require('./booking-GyRbvhaA.js');
+require('./calendar-data-CSznH-WR.js');
+require('./functions-Ee24GcSd.js');
+require('./ir-date-DcgU6GRB.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
 
@@ -39,11 +39,11 @@ function formatOccupancy({ adult_nbr, children_nbr, infant_nbr }) {
 const IglTbaBookingView = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.highlightToBeAssignedBookingEvent = index.createEvent(this, "highlightToBeAssignedBookingEvent");
-        this.openCalendarSidebar = index.createEvent(this, "openCalendarSidebar");
-        this.addToBeAssignedEvent = index.createEvent(this, "addToBeAssignedEvent");
-        this.scrollPageToRoom = index.createEvent(this, "scrollPageToRoom");
-        this.assignRoomEvent = index.createEvent(this, "assignRoomEvent");
+        this.highlightToBeAssignedBookingEvent = index.createEvent(this, "highlightToBeAssignedBookingEvent", 7);
+        this.openCalendarSidebar = index.createEvent(this, "openCalendarSidebar", 7);
+        this.addToBeAssignedEvent = index.createEvent(this, "addToBeAssignedEvent", 7);
+        this.scrollPageToRoom = index.createEvent(this, "scrollPageToRoom", 7);
+        this.assignRoomEvent = index.createEvent(this, "assignRoomEvent", 7);
     }
     calendarData;
     room;
@@ -172,7 +172,7 @@ const IglTbaBookingView = class {
         const canCheckInNow = utils$1.canCheckIn({ from_date: from_date, to_date: to_date });
         const selectedValue = this.selectedUnitId === null ? '' : String(this.selectedUnitId);
         const actionsDisabled = this.selectedUnitId === null || this.pendingAction !== null;
-        return (index.h(index.Host, { key: 'b4190a830b514973de73da79614220067d961b29' }, index.h("wa-card", { key: '4770f29159b7c304adb6b2a62f63b9941b75e1e1', appearance: "filled", class: this.isHighlighted ? 'tba --active' : 'tba', onClick: this.highlight }, index.h("div", { key: 'ff2670dc3034d5bb62452ad5324fc094d32ff160', slot: "header", class: "tba__header", title: t.t('Lcz_ClickToAssignUnit', { fallback: 'Click to assign unit' }) }, index.h("p", { key: '4b120528dadae2744b743063789f9e8ff6bf25f4', class: "tba__booking-number" }, number.formatBookingNumber(booking_nbr)), index.h("span", { key: 'c5fc722cafaa57e94f348936eb9d25c70164c43f', class: "tba__separator" }, "-"), index.h("p", { key: 'ab6f2a7321b4b2b3f8975a38ea861d1223931b00', class: "tba__guest-name" }, utils.guestName(this.room)), occupancyLabel && (index.h("p", { key: '1f3cb05fa165e272d5b62f3d68e5e9816ddf91de', class: "tba__occupancy" }, index.h("span", { key: '40dae76a026954c93818bb2b1317db11ba13ea85', class: "tba__occupancy-paren" }, "( "), index.h("span", { key: '67eff8c699300cbf4d53fa4985b5ffc478f08a1c', class: "tba__occupancy-values" }, occupancyLabel), index.h("span", { key: 'e41a096c4a937f3bf8b6bcd782ae955e4e739904', class: "tba__occupancy-paren" }, " )")))), index.h("div", { key: '842eaefcaae862fb6a8a4aa625c92f03ce63f896', class: "tba__actions" }, index.h("wa-select", { key: 'ac62f690d3de2ccae6a23c89a25cf736a8fe6f47', class: "tba__select", size: "s", value: selectedValue, defaultValue: selectedValue, onchange: this.handleUnitChange }, index.h("wa-option", { key: '522ab345bf31cda5f8d7d18b4ae91cf46e2e6d4e', value: "" }, t.t('Lcz_AssignUnit')), (this.room.assignable_units ?? []).map(unit => (index.h("wa-option", { key: unit.pr_id, value: String(unit.pr_id) }, unit.name)))), this.isHighlighted && (index.h("div", { key: 'b6e2d27231a340021ec5bfd808a24af97b630163', class: "tba__close" }, index.h("wa-button", { key: '2c99601fa958eb5b391ccf17b56520e5ddb70b4f', type: "button", appearance: "plain", size: "s", class: "tba__close-btn", onClick: this.handleClose }, index.h("wa-icon", { key: '1af4ac89b181b3e9a50805c499892cd9465c2c3c', name: "xmark" }))))), index.h("div", { key: '5e23a3560e70792c44de47644b0d425c15d8148d', class: "tba__assign" }, index.h("wa-button", { key: '0b983716b9986a1f4895db4490794c520aa1b2d6', class: "tba__assign-btn", size: "s", variant: "brand", appearance: canCheckInNow ? 'outlined' : 'accent', loading: this.pendingAction === 'assign', disabled: actionsDisabled, onClick: this.handleAssign }, t.t('Lcz_Assign', { fallback: 'Assign' })), canCheckInNow && (index.h("wa-button", { key: 'dbd9436a727bde062ce89a5a945f9c2eb69de31d', class: "tba__assign-btn", size: "s", variant: "brand", loading: this.pendingAction === 'checkin', disabled: actionsDisabled, onClick: this.handleAssignAndCheckIn }, t.t('Lcz_AssignedAndChecIn')))))));
+        return (index.h(index.Host, { key: 'd7ef1a8074c641c3d44cb77c9b18677ad9dcb71c' }, index.h("wa-card", { key: '9c3797c699c7bfdfd923af48c8d49c44948b4d4e', appearance: "filled", class: this.isHighlighted ? 'tba --active' : 'tba', onClick: this.highlight }, index.h("div", { key: 'fa892e69d3c73bdb843cb91dc69cd4d204c7b900', slot: "header", class: "tba__header", title: t.t('Lcz_ClickToAssignUnit', { fallback: 'Click to assign unit' }) }, index.h("p", { key: '52c7f5409815346ef069ddeef86ea3462aa41b0c', class: "tba__booking-number" }, number.formatBookingNumber(booking_nbr)), index.h("span", { key: '84cbaa091050d2846240f1a81a546f4009778a98', class: "tba__separator" }, "-"), index.h("p", { key: '49fb721266e6ac4f9b42e63c711870781032bb47', class: "tba__guest-name" }, utils.guestName(this.room)), occupancyLabel && (index.h("p", { key: '1494cc60c0f7bf2ddf2e874944545fa797fb285d', class: "tba__occupancy" }, index.h("span", { key: '4001302deb3f02c64320dfad6895051739bbe4b1', class: "tba__occupancy-paren" }, "( "), index.h("span", { key: '8301e736c8d45968ea4687ad6d23701d1528781c', class: "tba__occupancy-values" }, occupancyLabel), index.h("span", { key: 'e97c60100e108ec2276b9ada0c1f8996826b4714', class: "tba__occupancy-paren" }, " )")))), index.h("div", { key: '6b11b45673e3aec41925a91221962a018f63e8ab', class: "tba__actions" }, index.h("wa-select", { key: '32577c180572b469e8d8b8dcee3532d70ecd2dcb', class: "tba__select", size: "s", value: selectedValue, defaultValue: selectedValue, onchange: this.handleUnitChange }, index.h("wa-option", { key: '98f180ed249c649a2003f5ed701ddfe0023ac4d5', value: "" }, t.t('Lcz_AssignUnit')), (this.room.assignable_units ?? []).map(unit => (index.h("wa-option", { key: unit.pr_id, value: String(unit.pr_id) }, unit.name)))), this.isHighlighted && (index.h("div", { key: 'e59cc0f531eeec212db26c7ac6cdadd2a0a61d90', class: "tba__close" }, index.h("wa-button", { key: 'b65f5548a9ec9b4db172651aa710884239ce151b', type: "button", appearance: "plain", size: "s", class: "tba__close-btn", onClick: this.handleClose }, index.h("wa-icon", { key: '02933a0dbb842c81f9137d539bbf61ae113eb8cf', name: "xmark" }))))), index.h("div", { key: 'ab50e79edc81ad47f7367b5db6902623aaf303ab', class: "tba__assign" }, index.h("wa-button", { key: '0c9ce28a09f5608d8878795cca55173e66a41011', class: "tba__assign-btn", size: "s", variant: "brand", appearance: canCheckInNow ? 'outlined' : 'accent', loading: this.pendingAction === 'assign', disabled: actionsDisabled, onClick: this.handleAssign }, t.t('Lcz_Assign', { fallback: 'Assign' })), canCheckInNow && (index.h("wa-button", { key: '9d6d35ef5eeaadb427391ed38fcd079ff76003ce', class: "tba__assign-btn", size: "s", variant: "brand", loading: this.pendingAction === 'checkin', disabled: actionsDisabled, onClick: this.handleAssignAndCheckIn }, t.t('Lcz_AssignedAndChecIn')))))));
     }
     static get watchers() { return {
         "selectedDate": [{

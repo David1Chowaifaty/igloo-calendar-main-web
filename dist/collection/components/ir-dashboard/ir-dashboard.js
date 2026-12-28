@@ -68,10 +68,8 @@ const RAIL_COMPACT_MIN_HEIGHT = 570;
  *    pending bookings when the property's criteria list the pending status);
  * 3. every remaining tab, in the background, so each card's count fills in.
  *
- * ir-rate-parity-banner, on top, warns a property whose direct rate an OTA undercuts. It loads on its own.
- *
  * When at least one room type can't be booked for 14 nights in a row within the next 2 months, a danger banner
- * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
+ * on top links to the Availability Alert report. It can't be hidden.
  *
  * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
  * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
@@ -117,7 +115,6 @@ export class IrDashboard {
     checkoutRoomIdentifier = null;
     booking;
     payment;
-    isRateParityBannerVisible = false;
     /** Room types that can't be booked for `AVAILABILITY_ALERT_NIGHTS` nights in a row in the coming months. */
     unbookableRoomTypes = 0;
     apiClientService = new ApiClient();
@@ -716,22 +713,18 @@ export class IrDashboard {
         return this.unbookableRoomTypes > 0;
     }
     /**
-     * The availability alert: the same danger wa-callout as ir-rate-parity-banner, without its animation, that opens the
-     * Availability Alert report. It has no X: it shows as long as a room type can't be booked.
+     * The availability alert: a danger wa-callout that opens the Availability Alert report. It has no X: it shows as long as a room type can't be booked.
      */
     renderAvailabilityBanner() {
-        if (!this.showsAvailabilityBanner) {
-            return null;
-        }
         return (h("wa-callout", { key: "availability", class: "dashboard-alert availability-banner", variant: "danger", appearance: "filled-outlined", size: "s", "data-testid": "availability-banner", onClick: e => this.handleAlertClick(e, () => window.location.assign(AVAILABILITY_ALERT_URL)) }, h("wa-icon", { slot: "icon", name: "triangle-exclamation" }), h("div", { class: "dashboard-alert__row" }, h("div", { class: "dashboard-alert__content" }, h("span", { class: "dashboard-alert__title" }, t('Lcz_AvailabilityAlert', { fallback: 'Availability Alert' }))), h("div", { class: "dashboard-alert__actions" }, h("ir-custom-button", { class: "dashboard-alert__open", iconBtn: true, variant: "danger", appearance: "plain", size: "s", href: AVAILABILITY_ALERT_URL, "data-testid": "availability-banner-open" }, this.renderAlertArrow())))));
     }
-    /** The alerts' only visible action: an arrow, named for screen readers, that slides forward while the alert is pointed at. */
+    /** The alert's only visible action: an arrow, named for screen readers, that slides forward while the alert is pointed at. */
     renderAlertArrow() {
         return h("wa-icon", { class: "dashboard-alert__arrow ir-flip-rtl", name: "arrow-right", label: t('Lcz_ViewDetails', { fallback: 'View details' }) });
     }
     /**
-     * A click anywhere on an alert does what its arrow does. Clicks on the arrow or the X are left to those buttons, so
-     * the arrow doesn't act twice and hiding the alert doesn't also open it.
+     * A click anywhere on the alert does what its arrow does. Clicks on the arrow are left to that button, so it doesn't
+     * act twice.
      */
     handleAlertClick(e, open) {
         if (e.target.closest('ir-custom-button')) {
@@ -742,11 +735,11 @@ export class IrDashboard {
     render() {
         const counts = this.counts;
         const isPms = this.isPms;
-        return (h(Host, { key: '79326e87ed58146adb971b27fa25db0b8b03756e' }, h("ir-page", { key: '7d38759636274a4e268f947f8c0b7363dbad9c3d', handledEndpoints: OVERLAY_ENDPOINTS }, h("div", { key: 'bb064b148280837c544a2537267e982ff8f38bd0', class: {
+        return (h(Host, { key: 'af8bc077ab004edadcbb3747efec022a87127476' }, h("ir-page", { key: '12131d06e2eb7fb8935b0531b7fe2955a74bedf8', handledEndpoints: OVERLAY_ENDPOINTS }, h("div", { key: '25a65d3a77a238518dec81d6666eef43262a5489', class: {
                 'dashboard-layout': true,
                 [`dashboard-layout--${this.railDensity}`]: true,
-                'dashboard-layout--alert': this.isRateParityBannerVisible || this.showsAvailabilityBanner,
-            } }, h("div", { key: '41a8ffa5bdcf7ed3e84aa9892a988e6a1923d5af', class: "dashboard-alerts" }, this.renderAvailabilityBanner(), h("ir-rate-parity-banner", { key: "rate-parity", ticket: this.ticket, propertyid: this.propertyId, language: this.language, onRateParityBannerVisibilityChange: (e) => (this.isRateParityBannerVisible = e.detail) })), h("aside", { key: '9290574be8aa2fba6fbceeb12495a8cc2102b98c', class: "dashboard-aside", ref: el => (this.asideRef = el) }, h("ir-dashboard-stats", { key: '7cb2339391c8bc8bd3fdc6dd782a5a1a7f52f07e', date: this.selectedDate, isPms: isPms, density: this.railDensity, performance: this.performance, units: this.units, pendingUnits: this.pendingUnits, currencySymbol: calendar_data.currency?.symbol, performanceLoading: this.isPerformanceLoading, unitsLoading: this.isUnitsLoading, pendingLoading: this.isPendingLoading, onDateChange: e => this.handleDateChange(e) })), h("section", { key: '20fac9e54a8b72d29a60c6912d6312e2778439a0', class: "dashboard-main", "aria-busy": this.isPageLoading ? 'true' : null }, h("wa-tab-group", { key: 'dc58b79d7d733ca0f6988b1038d1a3305ae27e08', class: "dashboard-tabs", ref: el => (this.tabGroupRef = el), activation: "manual", active: this.activeTab, withoutScrollControls: true, "onwa-tab-show": e => this.handleTabShow(e) }, this.renderTab('arrivals', t('Lcz_Arrivals', { fallback: 'Arrivals' }), counts.arrivals, {
+                'dashboard-layout--alert': this.showsAvailabilityBanner,
+            } }, this.showsAvailabilityBanner && h("div", { key: '43c63ab734c068c8da077e31feef5626cffe5c53', class: "dashboard-alerts" }, this.renderAvailabilityBanner()), h("aside", { key: 'd2964820ca4073627fd7d32e6ad7cb2d18c5f059', class: "dashboard-aside", ref: el => (this.asideRef = el) }, h("ir-dashboard-stats", { key: 'ce7361b32f78ce3e35fbb2af502b4c119b86aef6', date: this.selectedDate, isPms: isPms, density: this.railDensity, performance: this.performance, units: this.units, pendingUnits: this.pendingUnits, currencySymbol: calendar_data.currency?.symbol, performanceLoading: this.isPerformanceLoading, unitsLoading: this.isUnitsLoading, pendingLoading: this.isPendingLoading, onDateChange: e => this.handleDateChange(e) })), h("section", { key: 'e359bb8777aa0c49a627d1edeef9d8d0a03047aa', class: "dashboard-main", "aria-busy": this.isPageLoading ? 'true' : null }, h("wa-tab-group", { key: 'be79153e556a44859d2b4d6c22ae76fd1df3f068', class: "dashboard-tabs", ref: el => (this.tabGroupRef = el), activation: "manual", active: this.activeTab, withoutScrollControls: true, "onwa-tab-show": e => this.handleTabShow(e) }, this.renderTab('arrivals', t('Lcz_Arrivals', { fallback: 'Arrivals' }), counts.arrivals, {
             // Without the front desk nothing is checked in, so nothing is overdue.
             overdueNote: isPms && counts.overdueArrivals > 0
                 ? t('Lcz_OverdueCheckInsCount', { fallback: '%1 overdue check-ins', params: [formatCount(counts.overdueArrivals)] })
@@ -758,8 +751,8 @@ export class IrDashboard {
                 ? t('Lcz_OverdueCheckOutsCount', { fallback: '%1 overdue check-outs', params: [formatCount(counts.overdueDepartures)] })
                 : undefined,
         }), isPms && this.renderTab('inHouse', t('Lcz_InHouse', { fallback: 'In-house' }), counts.inHouse, { guests: counts.inHouseGuests }), this.renderTab('bookings', t('Lcz_Bookings', { fallback: 'Bookings' }), counts.bookings), this.renderTab('cancellations', t('Lcz_Cancellations', { fallback: 'Cancellations' }), counts.cancellations), this.tabs.map(tab => (h("wa-tab-panel", { key: tab, name: tab, class: "dashboard-tab-panel" }, this.renderPanel(tab)))))))), !this.isPageLoading && [
-            h("ir-booking-details-drawer", { key: '873244c6e2b9b4d552eafe61629dbf52f450db0b', open: !!this.bookingNumber, propertyId: this.propertyId, bookingNumber: this.bookingNumber?.toString(), checkoutRoomIdentifier: this.checkoutRoomIdentifier, ticket: this.ticket, language: this.language, ref: el => (this.drawerRef = el), onBookingDetailsDrawerClosed: () => this.handleDrawerClosed() }),
-            h("ir-payment-folio", { key: '32f048ac8290b39ee8ee8310d5a940cbd5178e66', style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
+            h("ir-booking-details-drawer", { key: 'fdd51c6f7e301622bc7231b39cb5b3dc5261346f', open: !!this.bookingNumber, propertyId: this.propertyId, bookingNumber: this.bookingNumber?.toString(), checkoutRoomIdentifier: this.checkoutRoomIdentifier, ticket: this.ticket, language: this.language, ref: el => (this.drawerRef = el), onBookingDetailsDrawerClosed: () => this.handleDrawerClosed() }),
+            h("ir-payment-folio", { key: 'e22206fbf5b25b0a99884e064dfde2bbaaaf6101', style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
                     this.booking = null;
                     this.payment = null;
                 } }),
@@ -921,7 +914,6 @@ export class IrDashboard {
             "checkoutRoomIdentifier": {},
             "booking": {},
             "payment": {},
-            "isRateParityBannerVisible": {},
             "unbookableRoomTypes": {}
         };
     }

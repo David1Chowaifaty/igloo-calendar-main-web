@@ -1,43 +1,43 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var utils = require('./utils-Dizt-AFr.js');
-var events_service = require('./events.service-Iqxr7NEp.js');
+var index = require('./index-DHtMR1k2.js');
+var utils = require('./utils-3PF0V9Qb.js');
+var events_service = require('./events.service-D68hZUYd.js');
 var moment = require('./moment-CdViwxPQ.js');
 var calendarDates = require('./calendar-dates-BxDGM1ix.js');
-var localeScope = require('./locale-scope-Cch-vf1R.js');
-var calendarData = require('./calendar-data-ShS6b-Ns.js');
-var booking = require('./booking-C4Rh9ZpG.js');
-var index$1 = require('./index-DbT1W8iG.js');
+var locales_store = require('./locales.store-CDGGdQYn.js');
+var calendarData = require('./calendar-data-CSznH-WR.js');
+var booking = require('./booking-GyRbvhaA.js');
+var index$1 = require('./index-CdHP_BpI.js');
 var enums = require('./enums-DY210yp9.js');
-var direction = require('./direction-CuBM8Z-h.js');
-var number = require('./number-C9q3F6tl.js');
-var t = require('./t-Bzpk4HGQ.js');
+var direction = require('./direction-Drt4Jlmk.js');
+var number = require('./number-CWfTdHj1.js');
+var t = require('./t-DoQbzPaU.js');
 require('./index-CLqkDPTC.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./ir-date-XPmSP1S5.js');
+require('./ir-date-DcgU6GRB.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./axios-EresIryl.js');
-require('./booking.store-D-OnL6LS.js');
+require('./booking.service-VyZSmUAc.js');
 require('./IBooking-BT0vyd3Z.js');
-require('./commonSchemas-CU4-7trK.js');
-require('./locale.controller-CO5cJTJS.js');
+require('./commonSchemas-CiDP0A_z.js');
+require('./locale.controller-GX52Bkc5.js');
 require('./language-injector-BAyhgjk2.js');
-require('./functions-CszxqBYn.js');
+require('./functions-Ee24GcSd.js');
 
 const iglBookingEventHoverCss = () => `.sc-igl-booking-event-hover-h{--eh-gap:var(--wa-space-2xs, 0.25rem);--eh-row-gap:var(--wa-space-3xs, 0.125rem);--eh-pad:var(--wa-space-s, 0.5rem);--eh-font:var(--wa-font-size-s, 0.8125rem);--eh-label-color:var(--wa-color-text-quiet, #64748b);--ir-booking-event-arrow:8px;--ir-booking-event-arrow-before:calc(var(--ir-booking-event-arrow) + 1px);--ir-booking-popover-border-color:var(--wa-color-neutral-border-normal, #cbd5e1);display:block}.iglPopOver.sc-igl-booking-event-hover{box-sizing:border-box;padding:var(--eh-pad);text-align:start;white-space:normal;user-select:none;-webkit-user-select:none;font-size:var(--eh-font);line-height:var(--wa-line-height-normal, 1.5);color:var(--wa-color-text-normal, #1e293b);background-color:var(--wa-color-surface-default, #fff);border:var(--wa-panel-border-width, 1px) var(--wa-panel-border-style, solid) var(--ir-booking-popover-border-color);border-radius:var(--wa-panel-border-radius, 0.5rem);box-shadow:var(--wa-shadow-l, 0 10px 38px -10px rgba(15, 23, 42, 0.35));animation:eh-in 160ms cubic-bezier(0.23, 1, 0.32, 1)}.iglPopOver.infoBubble.sc-igl-booking-event-hover{min-width:350px}.iglPopOver.blockedView.sc-igl-booking-event-hover{width:380px;max-width:380px}.iglPopOver.newBookingOptions.sc-igl-booking-event-hover{width:fit-content;overflow-wrap:break-word}@keyframes eh-in{from{opacity:0;scale:0.97}}@media (prefers-reduced-motion: reduce){.iglPopOver.sc-igl-booking-event-hover{animation:eh-fade 120ms ease}@keyframes eh-fade{from{opacity:0}}}.event-hover__header.sc-igl-booking-event-hover{display:flex;align-items:center;justify-content:space-between;gap:var(--eh-gap);margin-block-end:var(--eh-gap)}.event-hover__identity.sc-igl-booking-event-hover{display:flex;align-items:center;gap:var(--eh-gap);min-width:0;font-weight:var(--wa-font-weight-bold, 700)}.event-hover__channel-icon.sc-igl-booking-event-hover{block-size:auto;inline-size:22px;flex-shrink:0}.event-hover__booking-no.sc-igl-booking-event-hover{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.event-hover__price.sc-igl-booking-event-hover{display:flex;align-items:center;gap:var(--eh-gap);flex-shrink:0;font-weight:var(--wa-font-weight-semibold, 600)}.event-hover__color-dropdown.sc-igl-booking-event-hover::part(menu),.event-hover__color-dropdown.sc-igl-booking-event-hover [part~="menu"]{min-width:max-content}.event-hover__color-trigger.sc-igl-booking-event-hover{all:unset;display:inline-flex;cursor:pointer;padding:var(--wa-space-3xs, 2px);border:1px solid var(--wa-color-neutral-border-quiet, #e2e8f0);border-radius:var(--wa-border-radius-s, 0.1875rem);transition:transform 120ms ease-out}.event-hover__color-trigger.sc-igl-booking-event-hover:active{transform:scale(0.97)}.event-hover__color-trigger.sc-igl-booking-event-hover:focus-visible{outline:var(--wa-focus-ring, 2px solid);outline-offset:var(--wa-focus-ring-offset, 1px)}.event-hover__swatch.sc-igl-booking-event-hover{display:block;inline-size:1rem;block-size:1rem;border-radius:var(--wa-border-radius-s, 0.1875rem)}.event-hover__swatch.--none.sc-igl-booking-event-hover{display:inline-flex;align-items:center;justify-content:center;color:#fff}.event-hover__origin-row.sc-igl-booking-event-hover{display:flex;align-items:center;justify-content:space-between;gap:var(--eh-gap)}.event-hover__origin-label.sc-igl-booking-event-hover{font-size:var(--wa-font-size-xs, 0.75rem);font-weight:var(--wa-font-weight-semibold, 600);color:var(--eh-label-color);letter-spacing:0.04em}.event-hover__agent.sc-igl-booking-event-hover{display:inline-block;max-inline-size:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.event-hover__balance.sc-igl-booking-event-hover{flex-shrink:0;font-size:var(--wa-font-size-xs, 0.75rem);color:var(--wa-color-danger-fill-loud, #dc2626)}.event-hover__dates.sc-igl-booking-event-hover{display:block;margin-block:var(--eh-gap);--ir-date-view-font-size:var(--eh-font)}.event-hover__details.sc-igl-booking-event-hover{display:flex;flex-direction:column;gap:var(--eh-row-gap)}.event-hover__actions.sc-igl-booking-event-hover{display:flex;flex-wrap:wrap;gap:var(--eh-gap);margin-block-start:var(--wa-space-s, 0.5rem)}.newBookingOptions.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover,.blockedView.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover{margin-block-start:0}.newBookingOptions.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover{display:grid}.infoBubble.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover,.blockedView.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover{flex-wrap:nowrap}.infoBubble.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover>ir-custom-button.sc-igl-booking-event-hover,.blockedView.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover>ir-custom-button.sc-igl-booking-event-hover{flex:1 1 auto;min-width:0}.event-hover__actions.sc-igl-booking-event-hover ir-custom-button.sc-igl-booking-event-hover::part(label),.event-hover__actions.sc-igl-booking-event-hover ir-custom-button.sc-igl-booking-event-hover [part~="label"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.event-hover__error.sc-igl-booking-event-hover{margin:0;color:var(--wa-color-danger-fill-loud, #dc2626);font-size:var(--wa-font-size-xs, 0.75rem)}.iglPopOver.inDialog.sc-igl-booking-event-hover{width:auto;min-width:0;max-width:none;padding:0;background:none;border:none;border-radius:0;box-shadow:none;animation:none}.inDialog.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover{flex-wrap:wrap;gap:var(--wa-space-xs, 0.5rem);padding-block-end:var(--wa-space-m, 1rem);background:var(--wa-color-surface-raised, #fff)}.inDialog.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover>ir-custom-button.sc-igl-booking-event-hover{flex:1 1 calc(50% - var(--wa-space-xs, 0.5rem));min-width:max-content}.inDialog.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover>ir-custom-button.sc-igl-booking-event-hover:first-child,.inDialog.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover>.event-hover__destructive.sc-igl-booking-event-hover{flex-basis:100%}.inDialog.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover>.event-hover__destructive.sc-igl-booking-event-hover{margin-block-start:var(--wa-space-xs, 0.5rem)}@media (min-height: 501px){.inDialog.sc-igl-booking-event-hover .event-hover__actions.sc-igl-booking-event-hover{position:sticky;inset-block-end:0}}`;
 
 const IglBookingEventHover = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.showBookingPopup = index.createEvent(this, "showBookingPopup");
-        this.hideBubbleInfo = index.createEvent(this, "hideBubbleInfo");
-        this.deleteButton = index.createEvent(this, "deleteButton");
-        this.bookingCreated = index.createEvent(this, "bookingCreated");
-        this.showDialog = index.createEvent(this, "showDialog");
-        this.openCalendarSidebar = index.createEvent(this, "openCalendarSidebar");
+        this.showBookingPopup = index.createEvent(this, "showBookingPopup", 7);
+        this.hideBubbleInfo = index.createEvent(this, "hideBubbleInfo", 7);
+        this.deleteButton = index.createEvent(this, "deleteButton", 7);
+        this.bookingCreated = index.createEvent(this, "bookingCreated", 7);
+        this.showDialog = index.createEvent(this, "showDialog", 7);
+        this.openCalendarSidebar = index.createEvent(this, "openCalendarSidebar", 7);
     }
     get element() { return index.getElement(this); }
     bookingEvent;
@@ -464,7 +464,7 @@ const IglBookingEventHover = class {
             } }, t.t('Lcz_Delete', { fallback: 'Delete' })))));
     }
     render() {
-        return (index.h(index.Host, { key: 'dbca2e1697d3f741399498a269cfe0366025878f', dir: direction.isRtlDirection(localeScope.locales.direction) ? 'rtl' : 'ltr' }, this.isBlockedDateEvent() ? this.getBlockedView() : null, this.isNewBooking() ? this.getNewBookingOptions() : null, !this.isBlockedDateEvent() && !this.isNewBooking() ? this.getInfoElement() : null));
+        return (index.h(index.Host, { key: 'dc1579f4e5a40260484339cb29d51b8590fd36dd', dir: direction.isRtlDirection(locales_store.locales.direction) ? 'rtl' : 'ltr' }, this.isBlockedDateEvent() ? this.getBlockedView() : null, this.isNewBooking() ? this.getNewBookingOptions() : null, !this.isBlockedDateEvent() && !this.isNewBooking() ? this.getInfoElement() : null));
     }
     static get watchers() { return {
         "bookingEvent": [{

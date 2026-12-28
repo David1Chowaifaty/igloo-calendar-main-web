@@ -28,10 +28,10 @@ export class IrClPaymentFields {
         this.fieldChange.emit({ payment_method });
     }
     render() {
-        return (h(Fragment, { key: 'd904b3525de1507a49531043e919a4ec2c903218' }, h("div", { key: 'a269d5f3221799b00b6785e4ec7a35cd03b89b45', class: "payment-section" }, h("div", { key: '6f85701f2e750d23723ce2a0954a9b4a1d97f40e', class: "field" }, h("ir-validator", { key: '57e71601a725daf829fe8695f914acd3fae6fc40', schema: paymentMethodCodeFieldSchema, value: this.paymentMethodCode, valueEvent: "change" }, h("wa-select", { key: '2559dfef7a3f208c9feea4f5b0ddc15658d63f97', size: "s", label: t('Lcz_PaymentMethod', { fallback: 'Payment Method' }), placeholder: t('Lcz_SelectMethodPlaceholder', { fallback: 'Select method…' }), value: this.paymentMethodCode, "onwa-show": e => this.stopPropagation(e), "onwa-hide": e => this.stopPropagation(e), onchange: e => {
+        return (h(Fragment, { key: 'e0ebb35783072a93b8742e7876c612909305c69e' }, h("div", { key: '742b471a10ccc99d1ea61b8270cd30bbea75dac5', class: "payment-section" }, h("div", { key: 'edbbd758a2819eff372422c220d29d1b8298e0ed', class: "field" }, h("ir-validator", { key: '193af7dfd0a5e7d5fa14bcaa1b23efacd1d0304a', schema: paymentMethodCodeFieldSchema, value: this.paymentMethodCode, valueEvent: "change" }, h("wa-select", { key: 'f0d327cc8a0fcbee8bb801f78c9ece929e5dc9c3', size: "s", label: t('Lcz_PaymentMethod', { fallback: 'Payment Method' }), placeholder: t('Lcz_SelectMethodPlaceholder', { fallback: 'Select method…' }), value: this.paymentMethodCode, "onwa-show": e => this.stopPropagation(e), "onwa-hide": e => this.stopPropagation(e), onchange: e => {
                 this.stopPropagation(e);
                 this.handlePaymentMethodChange(e.target.value);
-            } }, h("wa-option", { key: '2bd9db256bcdf4f32ad798f7d8e3ad39a3335ff6', value: "" }, t('Lcz_SelectMethodPlaceholder', { fallback: 'Select method…' })), this.paymentMethods.map(method => (h("wa-option", { key: method.CODE_NAME, label: getSetupEntryLabel(method), value: method.CODE_NAME }, getSetupEntryLabel(method))))))))));
+            } }, h("wa-option", { key: '7e7a1dbe5ca943b5524f9eb76a3f7a369c5c5481', value: "" }, t('Lcz_SelectMethodPlaceholder', { fallback: 'Select method…' })), this.paymentMethods.map(method => (h("wa-option", { key: method.CODE_NAME, label: getSetupEntryLabel(method), value: method.CODE_NAME }, getSetupEntryLabel(method))))))))));
     }
     static get is() { return "ir-cl-payment-fields"; }
     static get encapsulation() { return "scoped"; }

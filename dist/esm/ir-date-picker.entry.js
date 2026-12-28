@@ -1,4 +1,4 @@
-import { r as registerInstance, c as createEvent, a as getElement, h } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, a as getElement, h } from './index-CvsvRSZX.js';
 import { A as AirDatepicker } from './air-datepicker-B-GK2tAj.js';
 import { l as localeEn } from './en-Ca2kHYaa.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
@@ -1798,9 +1798,9 @@ const irDatePickerCss = () => `.air-datepicker-cell.-year-.-other-decade-,.air-d
 const IrDatePicker = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.dateChanged = createEvent(this, "dateChanged");
-        this.datePickerFocus = createEvent(this, "datePickerFocus");
-        this.datePickerBlur = createEvent(this, "datePickerBlur");
+        this.dateChanged = createEvent(this, "dateChanged", 7);
+        this.datePickerFocus = createEvent(this, "datePickerFocus", 7);
+        this.datePickerBlur = createEvent(this, "datePickerBlur", 7);
     }
     get el() { return getElement(this); }
     /**
@@ -2079,7 +2079,7 @@ const IrDatePicker = class {
         this.datePicker?.destroy?.();
     }
     render() {
-        return (h("div", { key: 'a3dc31dff2f84a20c7988f9090175f98c42181c5', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && h("slot", { key: 'f7668f817303c177e45daa3ea7132167febecf96', name: "trigger" }), h("input", { key: '1ba248db39eb76bd5e70bacae157bc6190f94ba6', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
+        return (h("div", { key: '7437172aa9f94d63141b44f901f9db00465055a7', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && h("slot", { key: '93deac3a22ba21c75c3afa50275cbbe32c0f3c85', name: "trigger" }), h("input", { key: 'ce767d5f1fdf8df39a40f021c79c2d0e99fa2dbc', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
     }
     static get watchers() { return {
         "date": [{

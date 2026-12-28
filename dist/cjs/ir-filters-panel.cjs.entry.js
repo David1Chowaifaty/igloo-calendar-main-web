@@ -1,8 +1,8 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var t = require('./t-Bzpk4HGQ.js');
-require('./locale-scope-Cch-vf1R.js');
+var index = require('./index-DHtMR1k2.js');
+var t = require('./t-DoQbzPaU.js');
+require('./locales.store-CDGGdQYn.js');
 
 const irFiltersPanelCss = () => `.sc-ir-filters-panel-h{display:block;height:100%}.filters-panel.sc-ir-filters-panel{height:100%}.filters-panel.sc-ir-filters-panel>.card.sc-ir-filters-panel{height:100%}.filters-panel__header.sc-ir-filters-panel{display:flex;align-items:center;justify-content:space-between}.filters-panel__title-group.sc-ir-filters-panel{display:flex;align-items:center;flex:1 1 auto;gap:0.5rem}.filters-panel__header-actions.sc-ir-filters-panel{display:flex;align-items:center;gap:0.5rem}.filters-panel__content.sc-ir-filters-panel{margin-top:0.5rem}.filters-panel__content.collapse.sc-ir-filters-panel:not(.show){display:none}.filters-panel__content-inner.sc-ir-filters-panel{display:flex;flex-direction:column}.filters-panel__footer.sc-ir-filters-panel{display:flex;align-items:center;gap:1rem;margin-top:0.75rem}.filters-panel__footer--start.sc-ir-filters-panel{justify-content:flex-start}.filters-panel__footer--center.sc-ir-filters-panel{justify-content:center}.filters-panel__footer--end.sc-ir-filters-panel{justify-content:flex-end}.filters-panel__footer--space-between.sc-ir-filters-panel{justify-content:space-between}.filters-panel__footer--space-around.sc-ir-filters-panel{justify-content:space-around}@media (min-width: 768px){.filters-panel--persistent.sc-ir-filters-panel .collapse-btn.sc-ir-filters-panel{display:none}.filters-panel--persistent.sc-ir-filters-panel .filters-panel__content.collapse.sc-ir-filters-panel:not(.show){display:block}}`;
 
@@ -10,9 +10,9 @@ let panelId = 0;
 const IrFiltersPanel = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.filterToggle = index.createEvent(this, "irFilterToggle");
-        this.filterApply = index.createEvent(this, "irFilterApply");
-        this.filterReset = index.createEvent(this, "irFilterReset");
+        this.filterToggle = index.createEvent(this, "irFilterToggle", 7);
+        this.filterApply = index.createEvent(this, "irFilterApply", 7);
+        this.filterReset = index.createEvent(this, "irFilterReset", 7);
     }
     /** Panel headline text */
     filterTitle = t.t('Lcz_Filters', { fallback: 'Filters' });
@@ -125,11 +125,11 @@ const IrFiltersPanel = class {
             [`filters-panel__footer--${this.actionsAlign}`]: true,
         };
         const cardClass = `card mb-0 p-1 d-flex flex-column ${this.cardClass || ''}`.trim();
-        return (index.h("div", { key: '39ef2276c81ee66d93d8bd757e8085a8653bc6d3', class: panelClasses }, index.h("div", { key: 'd2abfe638879820f33c31b65ff9fef417f4e67df', class: cardClass }, index.h("div", { key: '2e9ef1f4acbed0d919683292c6765e209e8c2409', class: headerClasses }, index.h("div", { key: 'fa1986c062682b57db20a9ea59a57e2c2a896143', class: "filters-panel__title-group" }, index.h("slot", { key: 'e1c9dbec8c0ae1bb7f0530c0fb6d92fa736da51e', name: "header-icon" }, this.renderDefaultIcon()), this.filterTitle && index.h("h4", { key: '0caabb48ace7b266d5d4db27f7062f0f92d51d87', class: "filters-panel__title m-0 p-0 flex-grow-1" }, this.filterTitle), index.h("slot", { key: '2677584cfca049828ac2850a2cf3a17aca2aae61', name: "header-title-extra" })), index.h("div", { key: 'eaee434d912af9aab9829a10fde6e82555a49865', class: "filters-panel__header-actions" }, index.h("slot", { key: '79c7684c3ca38086adc3752014e998ff51f3c50d', name: "header-actions" }), this.renderCollapseButton(collapsed))), index.h("div", { key: '2a362cb4414172e08952db202324a1818328f7a4', id: this.targetId, class: {
+        return (index.h("div", { key: '5583fc15d1085b10cb18985a7716bacd1e7e5097', class: panelClasses }, index.h("div", { key: '6500db11bdf21cbf5e3b9c097e43064538c8a508', class: cardClass }, index.h("div", { key: '18f9b07fab0ff866316c15385eb49ebb8061f4a9', class: headerClasses }, index.h("div", { key: '83b2976de97e866bc888fef5cf465111bdd756e0', class: "filters-panel__title-group" }, index.h("slot", { key: '69cb0879cb0f45d70c608255c5c8c7af88eeaeab', name: "header-icon" }, this.renderDefaultIcon()), this.filterTitle && index.h("h4", { key: 'f900bf54f2e20389516d7d9cf03b2d0616324d0b', class: "filters-panel__title m-0 p-0 flex-grow-1" }, this.filterTitle), index.h("slot", { key: '16ed455696380ca1810635babcd6cbc245380065', name: "header-title-extra" })), index.h("div", { key: '22d9dd6deea646eccd25a581a484dc3df85a1612', class: "filters-panel__header-actions" }, index.h("slot", { key: 'e82853d181063c2d774423e948e927208c4ee61b', name: "header-actions" }), this.renderCollapseButton(collapsed))), index.h("div", { key: '0240fbb2c4a3620e17e54e187a710bdb46d7aad0', id: this.targetId, class: {
                 'filters-panel__content': true,
                 'collapse': true,
                 'show': !collapsed,
-            }, "aria-hidden": collapsed ? 'true' : 'false' }, index.h("div", { key: '7dd5894d5e0ef55d78c9e0a6c87b1c2fbcde1d8e', class: contentWrapperClasses, style: { gap: this.contentGap } }, index.h("slot", { key: '9040364c96beb27b60410d44122e2b419ba61e1d' }), !this.hideDefaultActions && (index.h("div", { key: '93b6fd20b2f0296533dd3024c823f7ffa7e23ee0', class: footerClasses }, index.h("slot", { key: 'c87b75702afdf891ac28f094411271fb63dfa2c7', name: "actions" }, index.h("ir-button", { key: 'f5e63b2a2859df182ed057f4ed8fadcb566128d0', btn_type: "button", "data-testid": `${this.actionTestId}-reset`, text: this.resetLabel, size: "sm", btn_color: "secondary", btn_disabled: this.disableReset, onClickHandler: this.handleReset.bind(this) }), index.h("ir-button", { key: '0d97c746ffcdc9d6ba5f21ffe4b804e4806f5677', btn_type: "button", "data-testid": `${this.actionTestId}-apply`, isLoading: this.isApplyLoading, text: this.applyLabel, size: "sm", btn_disabled: this.disableApply, onClickHandler: this.handleApply.bind(this) })))))))));
+            }, "aria-hidden": collapsed ? 'true' : 'false' }, index.h("div", { key: 'e427e5f68620b42dd30b78361463965acfeef7ea', class: contentWrapperClasses, style: { gap: this.contentGap } }, index.h("slot", { key: '743e5f1984de0f33acd03ae64ed703a34c572dcd' }), !this.hideDefaultActions && (index.h("div", { key: '56d452f0ec08c8b941a8f0c00ccecacb3fbd68d9', class: footerClasses }, index.h("slot", { key: 'bc704dd33aa1518c96519d7c6cc6034d704d8455', name: "actions" }, index.h("ir-button", { key: '502d911562e58e9787cf9c7d39191a30d67824a5', btn_type: "button", "data-testid": `${this.actionTestId}-reset`, text: this.resetLabel, size: "sm", btn_color: "secondary", btn_disabled: this.disableReset, onClickHandler: this.handleReset.bind(this) }), index.h("ir-button", { key: 'fa66e64cfb03dcce5f66d4f6c042a1b2c03497e4', btn_type: "button", "data-testid": `${this.actionTestId}-apply`, isLoading: this.isApplyLoading, text: this.applyLabel, size: "sm", btn_disabled: this.disableApply, onClickHandler: this.handleApply.bind(this) })))))))));
     }
     static get watchers() { return {
         "collapsed": [{

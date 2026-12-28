@@ -63,9 +63,9 @@ export class IrBookingExtraNote {
         this.open = false;
     }
     render() {
-        return (h("ir-dialog", { key: '9fa07da4b88bc1002fe1f8b0dffdbebb1627cadf', label: t('Lcz_PrivateNote', { fallback: 'Private Note' }), open: this.open, onIrDialogHide: () => {
+        return (h("ir-dialog", { key: 'e51537104b6e96736f252ba1fcb6b16ecdf943be', label: t('Lcz_PrivateNote', { fallback: 'Private Note' }), open: this.open, onIrDialogHide: () => {
                 this.open = false;
-            } }, h("wa-textarea", { key: '3804e1877b79bd13a9754186ff6733b7a18e30c1', size: "s", placeholder: t('Lcz_PrivateNote_MaxChar'), defaultValue: this.note, onchange: e => this.setNote(e.target.value), value: this.note }), h("div", { key: '039f1a27e05ecc36045f9d3c447c1133a0fc0756', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '412e4c97710dc0b96a181675888b17409238ccdb', "data-dialog": "close", size: "m", variant: "neutral", appearance: "filled", onClickHandler: () => this.closeModal.emit(null), class: `flex-fill'}` }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '47a6e648ea80e7b3094b38146de62ba53c481b56', size: "m", onClickHandler: () => this.savePrivateNote(), variant: "brand", loading: this.isLoading }, t('Lcz_Save', { fallback: 'Save' })))));
+            } }, h("wa-textarea", { key: 'abd4c4b97ee352e0bc70d0cbbe2c2b563346085c', size: "s", placeholder: t('Lcz_PrivateNote_MaxChar'), defaultValue: this.note, onchange: e => this.setNote(e.target.value), value: this.note }), h("div", { key: 'd51f45b2402f82fd74aa7654ab88e470e8738e2b', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '2639a1a94607540dd9e655b27209156f899d032d', "data-dialog": "close", size: "m", variant: "neutral", appearance: "filled", onClickHandler: () => this.closeModal.emit(null), class: `flex-fill'}` }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '6b4deef76ab2ea0cafb7314441771da52e2f3fcb', size: "m", onClickHandler: () => this.savePrivateNote(), variant: "brand", loading: this.isLoading }, t('Lcz_Save', { fallback: 'Save' })))));
     }
     static get is() { return "ir-booking-extra-note"; }
     static get encapsulation() { return "scoped"; }

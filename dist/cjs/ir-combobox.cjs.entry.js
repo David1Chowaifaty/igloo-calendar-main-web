@@ -1,18 +1,18 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var t = require('./t-Bzpk4HGQ.js');
+var index = require('./index-DHtMR1k2.js');
+var t = require('./t-DoQbzPaU.js');
 var v4 = require('./v4-_2BfiRUa.js');
-require('./locale-scope-Cch-vf1R.js');
+require('./locales.store-CDGGdQYn.js');
 
 const irComboboxCss = () => `.sc-ir-combobox-h{display:block;position:relative;padding:0;margin:0;box-sizing:border-box}ul.sc-ir-combobox{position:absolute;box-sizing:border-box;margin:0;margin-top:2px;width:max-content;max-height:80px;border-radius:0.21rem;z-index:10000;padding:1px;background:white;box-shadow:0px 8px 16px 0px rgba(0, 0, 0, 0.2);padding:5px 0;max-height:250px;overflow-y:auto;min-width:100%}ul[data-position='bottom-right'].sc-ir-combobox{inset-inline-end:0}.list-item-image.sc-ir-combobox{height:1rem;aspect-ratio:4/3;border-radius:4px;margin-inline-end:10px}.dropdown-item.sc-ir-combobox{cursor:pointer}ul.sc-ir-combobox li.sc-ir-combobox,span.sc-ir-combobox,loader-container.sc-ir-combobox{padding:0px 16px;margin:0px;margin-top:2px;width:100%;border-radius:2px}ul.sc-ir-combobox li.sc-ir-combobox{cursor:pointer}ul.sc-ir-combobox li.sc-ir-combobox{display:flex;align-items:center;flex-wrap:wrap;gap:3px}ul.sc-ir-combobox li.sc-ir-combobox p.sc-ir-combobox{margin:0;padding:0}ul.sc-ir-combobox li.sc-ir-combobox:hover{background:#f4f5fa}ul.sc-ir-combobox li[data-selected].sc-ir-combobox,ul.sc-ir-combobox li[data-selected].sc-ir-combobox:hover{color:#fff;text-decoration:none;background-color:#666ee8}`;
 
 const IrCombobox = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.comboboxValueChange = index.createEvent(this, "comboboxValueChange");
-        this.inputCleared = index.createEvent(this, "inputCleared");
-        this.toast = index.createEvent(this, "toast");
+        this.comboboxValueChange = index.createEvent(this, "comboboxValueChange", 7);
+        this.inputCleared = index.createEvent(this, "inputCleared", 7);
+        this.toast = index.createEvent(this, "toast", 7);
     }
     get el() { return index.getElement(this); }
     /**

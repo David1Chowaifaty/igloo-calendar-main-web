@@ -1,7 +1,8 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var slot = require('./slot-D9vKbNSO.js');
+var index = require('./index-DHtMR1k2.js');
+var ClickOutside = require('./ClickOutside-BPtvOMyr.js');
+var slot = require('./slot-Be3WCAWZ.js');
 
 const irAutocompleteCss = () => `.listbox{display:block;position:relative;font:inherit;box-shadow:var(--wa-shadow-m);background:var(--wa-color-surface-raised);border-color:var(--wa-color-surface-border);border-radius:var(--wa-border-radius-m);border-style:var(--wa-border-style);border-width:var(--wa-border-width-s);padding-block:0.5em;padding-inline:0;overflow:auto;overscroll-behavior:none;max-width:var(--auto-size-available-width);max-height:var(--auto-size-available-height);&::slotted(wa-divider){--spacing:0.5em}}::slotted(ir-autocomplete-option){display:block}.selected-tags{display:flex;flex-wrap:wrap;gap:0.25rem;align-items:center}.expand-icon{flex:0 0 auto;display:flex;align-items:center;cursor:pointer;color:var(--wa-color-neutral-on-quiet);transition:rotate var(--wa-transition-slow, 0.3s) var(--wa-transition-easing, ease);rotate:0deg;margin-inline-start:var(--wa-form-control-padding-inline, 0.25rem)}.expand-icon--open{rotate:-180deg}`;
 
@@ -18,8 +19,8 @@ var __decorate = (undefined && undefined.__decorate) || function (decorators, ta
 const IrAutocomplete = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.textChange = index.createEvent(this, "text-change");
-        this.comboboxChange = index.createEvent(this, "combobox-change");
+        this.textChange = index.createEvent(this, "text-change", 7);
+        this.comboboxChange = index.createEvent(this, "combobox-change", 7);
     }
     get el() { return index.getElement(this); }
     /**
@@ -587,9 +588,9 @@ const IrAutocomplete = class {
         this.open ? this.hide() : this.show();
     };
     render() {
-        return (index.h(index.Host, { key: '5ee373704125aacf325125ee688d15ee7db0637c' }, index.h("wa-popup", { key: 'b11cfa5a078973c2b6015f5d9b7944896dbd3516', active: this.open, flip: true, shift: true, sync: "width", "auto-size": "vertical", "auto-size-padding": 10, placement: this.placement, exportparts: "popup, arrow, hover-bridge" }, index.h("ir-input", { key: '664e6bfce11e57a06e9f4fb83099affb5f4e196d', slot: "anchor", ref: el => (this.inputRef = el), onKeyDown: this.handleKeydownChange, "onText-change": this.handleTextChange, onClick: this.handleClick, name: this.name, value: this.value, type: this.type, defaultValue: this.defaultValue, size: this.size, appearance: this.appearance, pill: this.pill, label: this.label, hint: this.hint, withClear: this.withClear, placeholder: this.placeholder, readonly: this.readonly, passwordToggle: this.passwordToggle, passwordVisible: this.passwordVisible, withoutSpinButtons: this.withoutSpinButtons, form: this.form, required: this.required, pattern: this.pattern, minlength: this.minlength, maxlength: this.maxlength, min: this.min, max: this.max, step: this.step, inputClass: this.inputClass, autocapitalize: this.autocapitalize,
+        return (index.h(index.Host, { key: '310b8c607c64df065830f659daa39f531090e19b' }, index.h("wa-popup", { key: 'bb6cd13c4ef0e88da717b63af25f3adadf98fb3d', active: this.open, flip: true, shift: true, sync: "width", "auto-size": "vertical", "auto-size-padding": 10, placement: this.placement, exportparts: "popup, arrow, hover-bridge" }, index.h("ir-input", { key: 'b13a5817de2e1b2e6cb0f0e17306dc39a8599ad7', slot: "anchor", ref: el => (this.inputRef = el), onKeyDown: this.handleKeydownChange, "onText-change": this.handleTextChange, onClick: this.handleClick, name: this.name, value: this.value, type: this.type, defaultValue: this.defaultValue, size: this.size, appearance: this.appearance, pill: this.pill, label: this.label, hint: this.hint, withClear: this.withClear, placeholder: this.placeholder, readonly: this.readonly, passwordToggle: this.passwordToggle, passwordVisible: this.passwordVisible, withoutSpinButtons: this.withoutSpinButtons, form: this.form, required: this.required, pattern: this.pattern, minlength: this.minlength, maxlength: this.maxlength, min: this.min, max: this.max, step: this.step, inputClass: this.inputClass, autocapitalize: this.autocapitalize,
             // autocorrect={this.autocorrect}
-            autocomplete: this.autocomplete, autofocus: this.autofocus, enterkeyhint: this.enterkeyhint, spellcheck: this.spellcheck, inputmode: this.inputmode, withLabel: this.withLabel, withHint: this.withHint, mask: this.mask, returnMaskedValue: this.returnMaskedValue, disabled: this.disabled, exportparts: "base, hint, label, input, start, end, clear-button, password-toggle-button" }, this.multiple && this.selectedOptions.length > 0 && this.renderSelectedTags(), this.withExpandIcon && (index.h("div", { key: 'd3013425796ebba44e562addd62b5de777eac9b1', slot: "end", class: `expand-icon${this.open ? ' expand-icon--open' : ''}`, "aria-hidden": "true", onClick: this.handleExpandIconClick }, index.h("wa-icon", { key: 'b110d7d74733601359da50806dfc1b44d62161c9', library: "system", variant: "solid", name: "chevron-down" }))), this.slotManager.hasSlot('label') && index.h("slot", { key: 'd1f521f98faaefdc8257e45ca5a2ce969a3f0cdb', name: "label", slot: "label" }), this.slotManager.hasSlot('start') && index.h("slot", { key: 'ce7cdbd2b230910491909d437a41db7357f8002d', name: "start", slot: "start" }), this.slotManager.hasSlot('end') && index.h("slot", { key: '0bb7f9d33326fff7a2a2462ddd82e173b3f5f154', name: "end", slot: "end" }), this.slotManager.hasSlot('clear-icon') && index.h("slot", { key: '7a8ea65b48a99f2b482ef7caf43aec70912fbea7', name: "clear-icon", slot: "clear-icon" }), this.slotManager.hasSlot('hint') && index.h("slot", { key: '92ef443095ac7b1b8bf5a9223d58a5e2fe559819', name: "hint", slot: "hint" })), index.h("div", { key: '42ffc3e4506dca7718d58f1c6adad8d901cc3b07', id: "listbox", ref: el => (this.listboxRef = el), role: "listbox", "aria-multiselectable": this.multiple ? 'true' : 'false', "aria-label": this.label || this.placeholder, part: "listbox", class: "listbox", tabindex: "-1", hidden: !this.open, onKeyDown: this.handleKeydownChange }, index.h("slot", { key: '8557a7b0a4bf18efc9b31ab19b29fb256863c1d2', onSlotchange: this.handleOptionsSlotChange })))));
+            autocomplete: this.autocomplete, autofocus: this.autofocus, enterkeyhint: this.enterkeyhint, spellcheck: this.spellcheck, inputmode: this.inputmode, withLabel: this.withLabel, withHint: this.withHint, mask: this.mask, returnMaskedValue: this.returnMaskedValue, disabled: this.disabled, exportparts: "base, hint, label, input, start, end, clear-button, password-toggle-button" }, this.multiple && this.selectedOptions.length > 0 && this.renderSelectedTags(), this.withExpandIcon && (index.h("div", { key: '5526dec36d9e4029a0ba9ba409a486d8b9caa9b3', slot: "end", class: `expand-icon${this.open ? ' expand-icon--open' : ''}`, "aria-hidden": "true", onClick: this.handleExpandIconClick }, index.h("wa-icon", { key: 'f24733d88c10ab7fd53ed2bba7daac035e8226af', library: "system", variant: "solid", name: "chevron-down" }))), this.slotManager.hasSlot('label') && index.h("slot", { key: 'b7948c8dfc910a4b4cbd463c1c04c86244c40acf', name: "label", slot: "label" }), this.slotManager.hasSlot('start') && index.h("slot", { key: '8f3cec60d1c54c2b1186faff93a6f6be804ee95e', name: "start", slot: "start" }), this.slotManager.hasSlot('end') && index.h("slot", { key: '7c6118979086ec515d6d2863873f7795eb3e78f8', name: "end", slot: "end" }), this.slotManager.hasSlot('clear-icon') && index.h("slot", { key: '75af8a3909b064900d88d0e3a8f4c614cf4f3fcd', name: "clear-icon", slot: "clear-icon" }), this.slotManager.hasSlot('hint') && index.h("slot", { key: 'efffd502e1eabbd6f3b69fd76a6842ff215ef4ef', name: "hint", slot: "hint" })), index.h("div", { key: '30d9b3caee75f260fd8334aa223bf11ade62f847', id: "listbox", ref: el => (this.listboxRef = el), role: "listbox", "aria-multiselectable": this.multiple ? 'true' : 'false', "aria-label": this.label || this.placeholder, part: "listbox", class: "listbox", tabindex: "-1", hidden: !this.open, onKeyDown: this.handleKeydownChange }, index.h("slot", { key: '43739fe52853d3dd3251345a043ef20c2966cdd4', onSlotchange: this.handleOptionsSlotChange })))));
     }
     static get watchers() { return {
         "open": [{
@@ -601,7 +602,7 @@ const IrAutocomplete = class {
     }; }
 };
 __decorate([
-    slot.ClickOutside()
+    ClickOutside.ClickOutside()
 ], IrAutocomplete.prototype, "hide", null);
 IrAutocomplete.style = irAutocompleteCss();
 
@@ -641,7 +642,7 @@ const IrAutocompleteOption = class {
         waOption.removeAttribute('aria-selected');
     }
     render() {
-        return (index.h(index.Host, { key: '110f36525276459f101b53f802f97b4507d2b085', role: "option", "aria-selected": this.selected ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false' }, index.h("wa-option", { key: '84d27593e4b6e5681ca1134b7f8ecc41244b0fa8', ref: el => (this.waOptionRef = el), value: this.value, label: this.label, disabled: this.disabled, current: this.current, selected: this.selected, exportparts: "checked-icon, label, start, end" }, index.h("slot", { key: '9fffbc30b9de7ca33a7843018412aeac48553d5d' }), index.h("slot", { key: '853c774a7213f61c1a5eeb6873baaae6cec22b83', name: "start", slot: "start" }), index.h("slot", { key: '548c16764228c24b63aa3079a92eda03481f4ceb', name: "end", slot: "end" }))));
+        return (index.h(index.Host, { key: '195caeaf4cf2d248e978f4d8d7152729429aae98', role: "option", "aria-selected": this.selected ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false' }, index.h("wa-option", { key: 'e83826d008994e102799bb00eddbe6307b4c53ca', ref: el => (this.waOptionRef = el), value: this.value, label: this.label, disabled: this.disabled, current: this.current, selected: this.selected, exportparts: "checked-icon, label, start, end" }, index.h("slot", { key: '3bea8360c1c636c5d13445c966abe65d30321705' }), index.h("slot", { key: 'a3a737216661650c6052c632fab4865d9469a1fd', name: "start", slot: "start" }), index.h("slot", { key: '8a4399aeb77cf487a3fdc68bf6cf0d85958d633b', name: "end", slot: "end" }))));
     }
 };
 IrAutocompleteOption.style = irAutocompleteOptionCss();

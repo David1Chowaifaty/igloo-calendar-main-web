@@ -1,0 +1,1 @@
+import{I as a,d as o}from"./ir-marketplace-link-dialog2.js";const r=a,i=o;export{r as IrMarketplaceLinkDialog,i as defineCustomElement}

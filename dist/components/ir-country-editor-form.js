@@ -1,0 +1,1 @@
+import{I as o,d as r}from"./ir-country-editor-form2.js";const t=o,s=r;export{t as IrCountryEditorForm,s as defineCustomElement}

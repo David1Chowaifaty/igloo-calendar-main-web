@@ -120,9 +120,9 @@ export class IglBookingForm {
             isValidProperty(this.selectedBookedByData, 'email', ''));
     }
     render() {
-        return (h("form", { key: '90d430f8a8061f764e72ec43ce0b4c85dcda2556', class: "d-flex flex-column h-100", id: "new_booking_form", autoComplete: "off", onSubmit: e => {
+        return (h("form", { key: '27c3e025054aaa7c13ddc8a5231d7d0d6410d0fc', class: "d-flex flex-column h-100", id: "new_booking_form", autoComplete: "off", onSubmit: e => {
                 e.preventDefault();
-            } }, h("div", { key: '76a95955afd87e3584ce1b474268160523bfed57', class: "d-flex flex-wrap" }, h("ir-date-view", { key: 'a3802543889c24a84c964c2bfb2efbf46d1fdcec', class: "ir-me-1 flex-fill font-weight-bold font-medium-1", from_date: this.dateRangeData.fromDate, to_date: this.dateRangeData.toDate }), this.guestData.length > 1 && (h("div", { key: 'f8c3d58c28c9b121f8254d90594e812c7203f590', class: "mt-1 mt-md-0 ir-text-end" }, t('Lcz_TotalPrice', { fallback: 'Total price' }), ' ', h("span", { key: 'f6509869f7f45c9749b91bfcb3a2fd33b737d7a6', class: "font-weight-bold font-medium-1" }, formatAmount(this.currency.symbol, this.bookingData.TOTAL_PRICE || '0'))))), Object.values(booking_store.ratePlanSelections).map(val => Object.values(val).map(ratePlan => {
+            } }, h("div", { key: 'a1fb5aafaa2c1581e57ad152f66c004c9e27f572', class: "d-flex flex-wrap" }, h("ir-date-view", { key: 'd4836704dc800e914e0a9292cf86cd49ac3e0511', class: "ir-me-1 flex-fill font-weight-bold font-medium-1", from_date: this.dateRangeData.fromDate, to_date: this.dateRangeData.toDate }), this.guestData.length > 1 && (h("div", { key: '643eda8c87f1f1221e8e30614f31ca9d861dc99f', class: "mt-1 mt-md-0 ir-text-end" }, t('Lcz_TotalPrice', { fallback: 'Total price' }), ' ', h("span", { key: '81270142a194c8cf3d7afee9742dfe42f31a2d29', class: "font-weight-bold font-medium-1" }, formatAmount(this.currency.symbol, this.bookingData.TOTAL_PRICE || '0'))))), Object.values(booking_store.ratePlanSelections).map(val => Object.values(val).map(ratePlan => {
             const rp = ratePlan;
             if (rp.reserved === 0) {
                 return null;

@@ -14,9 +14,9 @@ export class IrClAdjustmentFields {
     //   return [];
     // }
     render() {
-        return (h(Fragment, { key: '2a3f03cfb132a1161d1458152f9b7ca8511ad785' }, h("div", { key: '2b7d6972879885237198afbf0339d34598a4a214', class: "field field--full-width" }, h("ir-validator", { key: 'bd737c1411b80e7907c9b9ffdef9136bf8ae0d30', schema: entryTypeFieldSchema, value: this.entryType, valueEvent: "change" }, h("wa-radio-group", { key: '69b404dce6babc90b54e1d08e468e2b49aa76c34', label: t('Lcz_EntryType', { fallback: 'Entry Type' }), orientation: "horizontal", size: "s", value: this.entryType, onchange: event => {
+        return (h(Fragment, { key: '2f8f6ca73eb0afc71961222548a58154443297a1' }, h("div", { key: '950941cb281517d5a694731992324d3b72c112bb', class: "field field--full-width" }, h("ir-validator", { key: '5bca707adc66469a81a39d695184ec9e5d2c4a41', schema: entryTypeFieldSchema, value: this.entryType, valueEvent: "change" }, h("wa-radio-group", { key: '6510946d596081a5e460259da3c0b4595ad5bddb', label: t('Lcz_EntryType', { fallback: 'Entry Type' }), orientation: "horizontal", size: "s", value: this.entryType, onchange: event => {
                 this.fieldChange.emit({ entryType: event.target.value });
-            } }, h("wa-radio", { key: 'c2605c730f45de00bda12103e8f5fc7cb20558ea', value: "CR", appearance: "button", class: "entry-type --credit" }, t('Lcz_Credit', { fallback: 'Credit' })), h("wa-radio", { key: 'e3d54d4c634a75c540264f0ab6eed30bbd823276', value: "DB", appearance: "button", class: "entry-type --debit" }, t('Lcz_Debit', { fallback: 'Debit' })))))));
+            } }, h("wa-radio", { key: '4ac112b4651e7381c3b56bdde885a0aa05d49301', value: "CR", appearance: "button", class: "entry-type --credit" }, t('Lcz_Credit', { fallback: 'Credit' })), h("wa-radio", { key: 'dea2bac8f7c55e45df8c7e41b1da7e641e4102bc', value: "DB", appearance: "button", class: "entry-type --debit" }, t('Lcz_Debit', { fallback: 'Debit' })))))));
     }
     static get is() { return "ir-cl-adjustment-fields"; }
     static get encapsulation() { return "scoped"; }

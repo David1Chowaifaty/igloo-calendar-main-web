@@ -69,7 +69,7 @@ export class IrVoidDocumentDialog {
     render() {
         const documentLabel = this.isInvoice ? t('Lcz_DocumentTypeInvoice', { fallback: 'Invoice' }) : t('Lcz_DocumentTypeReceipt', { fallback: 'Receipt' });
         const creditDocumentLabel = this.isInvoice ? t('Lcz_DocumentTypeCreditNote', { fallback: 'Credit Note' }) : t('Lcz_CreditReceipt', { fallback: 'Credit Receipt' });
-        return (h(Host, { key: '2913c4363a61244ad74d0d57a202a853bcadec2a' }, h("ir-dialog", { key: '4b831c9dde9882dcf4ac3df8e561519f17a72ff5', label: t('Lcz_Alert', { fallback: 'Alert' }), open: this.isOpen, lightDismiss: false, onIrDialogHide: e => {
+        return (h(Host, { key: '989234980ce3358157ce0079943ba5fd12e9bbbc' }, h("ir-dialog", { key: '6db0d987e2610eeb0b47ffe59fc25f5879be3899', label: t('Lcz_Alert', { fallback: 'Alert' }), open: this.isOpen, lightDismiss: false, onIrDialogHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
             }, onIrDialogAfterHide: e => {
@@ -77,7 +77,7 @@ export class IrVoidDocumentDialog {
                 e.stopPropagation();
                 this.isOpen = false;
                 this.request = null;
-            } }, h("p", { key: 'afb66203947de5947b6dd946015560443a36477c', class: "void-document-dialog__message" }, t('Lcz_VoidDocumentConfirm', { fallback: 'Void %1 %2 by generating a %3?', params: [documentLabel, this.request?.documentNumber ?? '', creditDocumentLabel] })), h("div", { key: '7cd6c83b844f920255ff057f05de42688b6d9563', slot: "footer", class: "void-document-dialog__footer" }, h("ir-custom-button", { key: '5a7ccf80d3ad89f3f0bba91a69682a1c105ce63f', "data-dialog": "close", size: "m", appearance: "filled", variant: "neutral", disabled: this.isLoading }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '60ff80b7ff37e11c5ee7fab6f6826c0cbb143ffd', loading: this.isLoading, onClickHandler: () => this.handleConfirm(), size: "m", variant: "danger" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
+            } }, h("p", { key: '6eee6a345fab9ebec081c5b05021a6bac393c334', class: "void-document-dialog__message" }, t('Lcz_VoidDocumentConfirm', { fallback: 'Void %1 %2 by generating a %3?', params: [documentLabel, this.request?.documentNumber ?? '', creditDocumentLabel] })), h("div", { key: 'be88ca1762cbfd850e142fe91d922e8d1127552b', slot: "footer", class: "void-document-dialog__footer" }, h("ir-custom-button", { key: '6fb2e6daa275b449968f9672ca293ad035cd5e2a', "data-dialog": "close", size: "m", appearance: "filled", variant: "neutral", disabled: this.isLoading }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'e69a498c90fdff054b7a053e6022b1d0863998a6', loading: this.isLoading, onClickHandler: () => this.handleConfirm(), size: "m", variant: "danger" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
     }
     static get is() { return "ir-void-document-dialog"; }
     static get encapsulation() { return "scoped"; }

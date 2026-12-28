@@ -6,6 +6,8 @@
 export declare class IrBookingEditorDayUse {
     private isValidDayUseTime;
     private getDayUseHour;
+    /** "to" can't start in an earlier hour than "from". The browser refuses to submit the form when it does. */
+    private getDayUseToMin;
     private handleDayUseFromChange;
     private getDayUseDuration;
     render(): any;

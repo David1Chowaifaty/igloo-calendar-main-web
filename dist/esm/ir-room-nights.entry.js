@@ -1,21 +1,21 @@
-import { r as registerInstance, c as createEvent, h, F as Fragment } from './index-DKZeCK8T.js';
-import { B as BookingService, b as booking_store } from './booking.store-Co5hP_kG.js';
-import { o as getDaysArray, p as convertDatePrice } from './utils-plHF2IbQ.js';
-import { f as formatDate } from './ir-date-BjMc0ZtI.js';
+import { r as registerInstance, c as createEvent, h, F as Fragment } from './index-CvsvRSZX.js';
+import { B as BookingService, b as booking_store } from './booking.service-CibM8zOZ.js';
+import { o as getDaysArray, p as convertDatePrice } from './utils-BiLUlVzO.js';
+import { f as formatDate } from './ir-date-BOThxy6T.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
-import { c as calendar_data } from './calendar-data-DWzivSW-.js';
-import { f as formatAmount, a as formatBookingNumber } from './number-Dfshz0yr.js';
-import { L as LocaleController } from './locale.controller-D7vzhOVC.js';
-import { t } from './t-kZ3CEDjP.js';
+import { c as calendar_data } from './calendar-data-C3JhmtqZ.js';
+import { f as formatAmount, a as formatBookingNumber } from './number-Dit07nwU.js';
+import { L as LocaleController } from './locale.controller-BZDK3XAs.js';
+import { t } from './t-ubyOkpZ0.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './IBooking-CTtD1rpE.js';
 import './index-DeW5X45W.js';
 import './calendar-dates-D3hVfsrC.js';
-import './booking-Sigo-RL1.js';
-import './locale-scope-Jre4lb6k.js';
-import './functions-B4Jt0CKd.js';
-import './commonSchemas-rjQNe9RC.js';
+import './booking-DLz5akxH.js';
+import './locales.store-DmT3qA3j.js';
+import './functions-vGg5dVUW.js';
+import './commonSchemas-D8h4CN7r.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
 import './language-observer-CHgzsZkY.js';
@@ -28,7 +28,7 @@ const sheetCss = () => `.sc-ir-room-nights-h{height:100%}.sheet-container.sc-ir-
 const IrRoomNights = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeRoomNightsDialog = createEvent(this, "closeRoomNightsDialog");
+        this.closeRoomNightsDialog = createEvent(this, "closeRoomNightsDialog", 7);
     }
     bookingNumber;
     propertyId;

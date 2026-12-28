@@ -1,26 +1,26 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var booking_store = require('./booking.store-D-OnL6LS.js');
-var calendarData = require('./calendar-data-ShS6b-Ns.js');
+var index = require('./index-DHtMR1k2.js');
+var booking_service = require('./booking.service-VyZSmUAc.js');
+var calendarData = require('./calendar-data-CSznH-WR.js');
 var moment = require('./moment-CdViwxPQ.js');
 var index$1 = require('./index-CLqkDPTC.js');
-var t = require('./t-Bzpk4HGQ.js');
-var utils = require('./utils-Dizt-AFr.js');
-var booking = require('./booking-C4Rh9ZpG.js');
+var t = require('./t-DoQbzPaU.js');
+var utils = require('./utils-3PF0V9Qb.js');
+var booking = require('./booking-GyRbvhaA.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./locale-scope-Cch-vf1R.js');
-require('./commonSchemas-CU4-7trK.js');
-require('./locale.controller-CO5cJTJS.js');
+require('./commonSchemas-CiDP0A_z.js');
+require('./locale.controller-GX52Bkc5.js');
+require('./locales.store-CDGGdQYn.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./ir-date-XPmSP1S5.js');
-require('./functions-CszxqBYn.js');
+require('./ir-date-DcgU6GRB.js');
+require('./functions-Ee24GcSd.js');
 
 class ReloadInterceptor {
     isActive = false;
@@ -64,8 +64,8 @@ const iglBulkBlockCss = () => `.sc-igl-bulk-block-h{display:flex;flex-direction:
 const IglBulkBlock = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.closeDrawer = index.createEvent(this, "closeDrawer");
-        this.loadingChanged = index.createEvent(this, "loadingChanged");
+        this.closeDrawer = index.createEvent(this, "closeDrawer", 7);
+        this.loadingChanged = index.createEvent(this, "loadingChanged", 7);
     }
     formId;
     maxDatesLength = 8;
@@ -81,7 +81,7 @@ const IglBulkBlock = class {
     dateRefs = [];
     reloadInterceptor;
     minDate = moment.hooks().format('YYYY-MM-DD');
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     datesSchema = index$1.libExports.z.array(index$1.libExports.z.object({
         from: index$1.libExports.z
             .any()
@@ -208,10 +208,10 @@ const IglBulkBlock = class {
         }, 100);
     }
     render() {
-        return (index.h("form", { key: '3f2e253eca3f7485957c1f3e005a02bd5184e825', id: this.formId, class: "igl-bulk-block__form", onSubmit: e => {
+        return (index.h("form", { key: 'cb0c42526608eafa7a8a13c10e05d02fcf396599', id: this.formId, class: "igl-bulk-block__form", onSubmit: e => {
                 e.preventDefault();
                 this.addBlockDates();
-            } }, index.h("wa-radio-group", { key: 'ce99d8817b5f0274df7cd7182c6ea05304847f43', size: "s", label: t.t('Lcz_BlockOrUnblockAUnit', { fallback: 'Block or unblock a unit' }), orientation: "horizontal", name: "action" }, index.h("wa-radio", { key: '97ff149ff31ffe3b824301ec03ff9d41347f9524', style: { flex: '1 1 0%' }, appearance: "button", value: "block" }, t.t('Lcz_Block', { fallback: 'Block' })), index.h("wa-radio", { key: 'f548f3b1f689d31b5a73db3daa8a30d83a056c5a', style: { flex: '1 1 0%' }, appearance: "button", value: "unblock" }, t.t('Lcz_Unblock', { fallback: 'Unblock' }))), index.h("div", { key: '43c70eb9e27bbb3c35d15579fde222c1f2af6a63' }, this.errors === 'rooms' && index.h("p", { key: 'd4d7e62fcd29c73060036f4fab2356ea0935a185', class: "igl-bulk-block__error" }, calendarData.calendar_data.is_vacation_rental ? t.t('Lcz_PlzSelectOneListing') : t.t('Lcz_PlzSelectOneUnit')), index.h("wa-radio-group", { key: '9d3e4d8266d37e153087ba387bc1886ce1449ba2', name: "unit", ref: el => (this.unitSections = el), onchange: e => {
+            } }, index.h("wa-radio-group", { key: '7fb2f65fc8299badfa1883186302ea3e3a50e151', size: "s", label: t.t('Lcz_BlockOrUnblockAUnit', { fallback: 'Block or unblock a unit' }), orientation: "horizontal", name: "action" }, index.h("wa-radio", { key: '3cfad1d062c23afa0b78d2b30d6aa29a9daddf96', style: { flex: '1 1 0%' }, appearance: "button", value: "block" }, t.t('Lcz_Block', { fallback: 'Block' })), index.h("wa-radio", { key: '1f13f29500d6a7c5e33acae01f4f8174191824f8', style: { flex: '1 1 0%' }, appearance: "button", value: "unblock" }, t.t('Lcz_Unblock', { fallback: 'Unblock' }))), index.h("div", { key: '11e58965931d4233fdd79df0bfcb29640d335a8f' }, this.errors === 'rooms' && index.h("p", { key: '8c2ea03c66dd803ed06c6a15cbf1fed72925b5b8', class: "igl-bulk-block__error" }, calendarData.calendar_data.is_vacation_rental ? t.t('Lcz_PlzSelectOneListing') : t.t('Lcz_PlzSelectOneUnit')), index.h("wa-radio-group", { key: '14a4adee7870279dc93aee028609e3dd1a8c6741', name: "unit", ref: el => (this.unitSections = el), onchange: e => {
                 const [roomtypeId, unitId] = e.target.value?.toString().split('-');
                 this.selectedUnit = {
                     roomtype_id: roomtypeId,
@@ -222,9 +222,9 @@ const IglBulkBlock = class {
                 const rowStyle = j === roomType.physicalrooms.length - 1 ? 'igl-bulk-block__unit-row--last' : '';
                 return (index.h("div", { key: `physicalRoom-${room.id}-${j}`, class: `igl-bulk-block__unit-row ${rowStyle}` }, index.h("div", { class: "igl-bulk-block__unit-choice" }, index.h("wa-radio", { value: `${roomType.id}-${room.id}`, "data-roomtype": roomType.id, checked: this.selectedUnit?.unit_id === room.id }, room.name))));
             })));
-        }))), index.h("table", { key: 'cc19d8e5aeca693e3d142465bafb903aaf448efa', class: "igl-bulk-block__dates-table", ref: el => (this.datesSections = el) }, index.h("thead", { key: '303f14347e9018947913d117b1c10f8378632671' }, index.h("tr", { key: '6eae971c3e8d95e95c75addfe469f5023c4afad7' }, index.h("td", { key: '4d54539092663d17e3a2d20f47a8f649334d52ec', class: "igl-bulk-block__dates-header" }, t.t('Lcz_From', { fallback: 'From' })), index.h("td", { key: '17ff9a2772d3984e692342aad0e1341d697b332e', class: "igl-bulk-block__dates-header" }, t.t('Lcz_ToInclusive', { fallback: 'To (inclusive)' })), index.h("td", { key: '2a40f040a42de84819db6e273fe6d87cc7b7de73' }, this.dates.length !== this.maxDatesLength && this.blockState === 'block' && (index.h("ir-custom-button", { key: '16620c13568a5af310c65244b239746c63baa4ec', appearance: "plain", variant: "neutral", onClickHandler: () => {
+        }))), index.h("table", { key: 'f9483b304954bd24ea54e56b2dbbe0fb49524d85', class: "igl-bulk-block__dates-table", ref: el => (this.datesSections = el) }, index.h("thead", { key: 'e816ce6788ae90ead4d1eaa828a37796c69800ba' }, index.h("tr", { key: '73616a43c6f4018401cff212dd642496f2a238d2' }, index.h("td", { key: '51343d97761576e535584646be1f8ff0e200e645', class: "igl-bulk-block__dates-header" }, t.t('Lcz_From', { fallback: 'From' })), index.h("td", { key: 'd79fc7636c8718876ec9df0090f709a091dc9aa0', class: "igl-bulk-block__dates-header" }, t.t('Lcz_ToInclusive', { fallback: 'To (inclusive)' })), index.h("td", { key: '0e3702bafdda870c033091e427e50708acaebd78' }, this.dates.length !== this.maxDatesLength && this.blockState === 'block' && (index.h("ir-custom-button", { key: 'b99c899a47a0069980b9e4796565b6d794e81381', appearance: "plain", variant: "neutral", onClickHandler: () => {
                 this.addDateRow();
-            } }, index.h("wa-icon", { key: '97b5c809d9d659dcc1d5923ee8185aac0a884fb1', name: "plus", style: { fontSize: '1.2rem' } })))))), index.h("tbody", { key: '9b88f3472906e2787794dc759e2a68c559b7799f' }, this.dates.map((d, i) => {
+            } }, index.h("wa-icon", { key: '8eb080fce2d824d0db22c6d5463ade03ebabd786', name: "plus", style: { fontSize: '1.2rem' } })))))), index.h("tbody", { key: 'f210d10b3967bf6402d43240350ef475df73b938' }, this.dates.map((d, i) => {
             if (!this.dateRefs[i]) {
                 this.dateRefs[i] = {};
             }
@@ -282,8 +282,8 @@ const sheetCss = () => `.sc-igl-bulk-stop-sale-h{height:100%}.sheet-container.sc
 const IglBulkStopSale = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.closeDrawer = index.createEvent(this, "closeDrawer");
-        this.loadingChanged = index.createEvent(this, "loadingChanged");
+        this.closeDrawer = index.createEvent(this, "closeDrawer", 7);
+        this.loadingChanged = index.createEvent(this, "loadingChanged", 7);
     }
     formId;
     maxDatesLength = 8;
@@ -301,7 +301,7 @@ const IglBulkStopSale = class {
     // private allRoomTypes: SelectedRooms[] = [];
     reloadInterceptor;
     minDate = moment.hooks().format('YYYY-MM-DD');
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     getDayIndex(dateStr) {
         return moment.hooks(dateStr, 'YYYY-MM-DD').day();
     }
@@ -515,10 +515,10 @@ const IglBulkStopSale = class {
         }, 100);
     }
     render() {
-        return (index.h("form", { key: 'f76a04add34c84f45451b3c67de5e551f35165ef', id: this.formId, class: 'bulk-sheet-container', onSubmit: e => {
+        return (index.h("form", { key: 'aa42720bd87d332db85ef27da5213afaa6fe39d9', id: this.formId, class: 'bulk-sheet-container', onSubmit: e => {
                 e.preventDefault();
                 this.addBlockDates();
-            } }, index.h("div", { key: 'e2317b4e6a8fb7d197ea169ca871ece23b19af4a', class: "sheet-body bulk-stop-sale__body" }, index.h("div", { key: '2f408b321e71a83351cda6c1b7c64184dc347f8b', class: "bulk-stop-sale__intro" }, index.h("p", { key: 'a5aa6983e5e16cf9618e3428f3441aa24901d236' }, t.t('Lcz_SelectTypesToStopOrOpenSale', { fallback: 'Select the types to stop or open sales for all related rate plans' }))), index.h("div", { key: '45ff99ff9dc1ac27fc3420d121f4bb0c70aa785f' }, this.errors === 'rooms' && (index.h("p", { key: 'ddbb3436a29321b6d0497f62a3878b0500771a5d', class: "bulk-stop-sale__error bulk-stop-sale__error--spaced" }, calendarData.calendar_data.is_vacation_rental ? t.t('Lcz_PlzSelectOneListing') : t.t('Lcz_PlzSelectOneUnit'))), index.h("table", { key: 'e2abd483952f5a2ddc6e82b1b848cb06015f69ab', ref: el => (this.unitSections = el) }, index.h("thead", { key: '2f17652d0de8a4c4a1b9142d9d89eebc406884e2' }, index.h("tr", { key: '63ccd0e6b71616b379898a66a367df6523c2045f' }, index.h("th", { key: 'c209e9b782ef08f2744733dfb694061af1284d6d', class: "sr-only" }, t.t('Lcz_Choice', { fallback: 'choice' })), index.h("th", { key: 'f5a3b8feca0a85bd1fae21ce1418531f9385f69a', class: "sr-only" }, t.t('Lcz_RoomType', { fallback: 'room type' })))), index.h("tbody", { key: 'ec50eb7f0205e8b20df2c540641c8d95e4c7b424' }, calendarData.calendar_data.roomsInfo.map((roomType, i) => {
+            } }, index.h("div", { key: 'c56d326245e6a795e85155d9737cb9a64a5c5d3a', class: "sheet-body bulk-stop-sale__body" }, index.h("div", { key: '1cf531eefde85c7f9a90ccc88aa0c247361f61bb', class: "bulk-stop-sale__intro" }, index.h("p", { key: 'd977d16c7a3a4c6c039f4a93641612b20ddb5484' }, t.t('Lcz_SelectTypesToStopOrOpenSale', { fallback: 'Select the types to stop or open sales for all related rate plans' }))), index.h("div", { key: '13091b17ef49f077f3d5f1dba007319b5cec66c1' }, this.errors === 'rooms' && (index.h("p", { key: 'ff6551dc1a2a331fba96c1b079ab9a318a36e559', class: "bulk-stop-sale__error bulk-stop-sale__error--spaced" }, calendarData.calendar_data.is_vacation_rental ? t.t('Lcz_PlzSelectOneListing') : t.t('Lcz_PlzSelectOneUnit'))), index.h("table", { key: '8c722e368ffdd159eaca4c7d9c89765e0e0c3ebc', ref: el => (this.unitSections = el) }, index.h("thead", { key: '03f69f2307ef5409b7643dfc63d1fc70041e8d98' }, index.h("tr", { key: 'a8252d73e36cbe5fa24a932f0e7e06e12d750728' }, index.h("th", { key: 'bfd009ff35a9f3cb6b763e7961a206f08f216c51', class: "sr-only" }, t.t('Lcz_Choice', { fallback: 'choice' })), index.h("th", { key: '5a4e7ec6ffae43b2e5704acf36f6153ecdfd8bf9', class: "sr-only" }, t.t('Lcz_RoomType', { fallback: 'room type' })))), index.h("tbody", { key: '695135a562db1b01c9af33ced5102f8619802cf1' }, calendarData.calendar_data.roomsInfo.map((roomType, i) => {
             const isLastRoom = i === calendarData.calendar_data.roomsInfo.length - 1;
             return (index.h("tr", { key: roomType.id }, index.h("td", { class: { 'bulk-stop-sale__cell--spaced': !isLastRoom } }, index.h("div", { class: "bulk-stop-sale__choice-cell" }, index.h("wa-select", { onchange: e => {
                     const { value } = e.target;
@@ -531,13 +531,13 @@ const IglBulkStopSale = class {
                     }
                     this.selectedRoomTypes = rest;
                 }, size: "s", placeholder: `${t.t('Lcz_Select', { fallback: 'Select' })}...` }, index.h("wa-option", { value: "open" }, t.t('Lcz_Open')), index.h("wa-option", { value: "closed" }, t.t('Lcz_StopSale'))))), index.h("td", { class: { 'bulk-stop-sale__name-td': true, 'bulk-stop-sale__cell--spaced': !isLastRoom } }, roomType.name)));
-        })))), index.h("p", { key: 'ce5587a784a61a0b307192250b53013b755fed5f', class: "bulk-stop-sale__section-label" }, t.t('Lcz_IncludedDays', { fallback: 'Included days' })), this.errors === 'weekdays' && index.h("p", { key: '89b241ed7c16f6d73d2af1fbaf72c68494545973', class: "bulk-stop-sale__error" }, t.t('Lcz_PleaseSelectAtLeastOneDay', { fallback: 'Please select at least one day' })), index.h("ir-weekday-selector", { key: '416145bfc6d2eb93611cbb4b0dff6cc1a1b9a796', ref: el => (this.weekdaysSections = el), weekdays: Array.from(this.selectedWeekdays), onWeekdayChange: e => {
+        })))), index.h("p", { key: '1d26925ffd12165f908c4ef87fc4b7b76dd5c883', class: "bulk-stop-sale__section-label" }, t.t('Lcz_IncludedDays', { fallback: 'Included days' })), this.errors === 'weekdays' && index.h("p", { key: '16434014693740fa88629f79b1e686421fe3a199', class: "bulk-stop-sale__error" }, t.t('Lcz_PleaseSelectAtLeastOneDay', { fallback: 'Please select at least one day' })), index.h("ir-weekday-selector", { key: 'e6cbeac3868a7dc37092cc2b4a26d6db19d2be1c', ref: el => (this.weekdaysSections = el), weekdays: Array.from(this.selectedWeekdays), onWeekdayChange: e => {
                 e.stopPropagation();
                 e.stopImmediatePropagation();
                 this.selectedWeekdays = new Set(e.detail);
-            } }), index.h("table", { key: 'dcbe5502c39f09db0019a448132d7d12d8d5d9eb', class: "bulk-stop-sale__dates-table", ref: el => (this.datesSections = el) }, index.h("thead", { key: 'b588d84dce5dd3328fb4a1692121668568a37068' }, index.h("tr", { key: '9c9431f00f393ecec91dd12a76b3cbb2917b38f1' }, index.h("td", { key: 'c227251369c98c001ddc83381d7b929546e143ca', class: "bulk-stop-sale__date-label" }, t.t('Lcz_From', { fallback: 'From' })), index.h("td", { key: '10d4882403004b6812eee58cef1c4c3b2581b562', class: "bulk-stop-sale__date-label" }, t.t('Lcz_ToInclusive')), index.h("td", { key: '629e6e7393eb96b348c95f690dae6044b81e7e7b' }, this.dates.length !== this.maxDatesLength && (index.h("ir-custom-button", { key: '4e8ee455ecc67213789fab48a36eb07d8b57b6f7', appearance: "plain", variant: "neutral", onClickHandler: () => {
+            } }), index.h("table", { key: '1f7450fb217652b5a500db2e2833cb1fa84a19c3', class: "bulk-stop-sale__dates-table", ref: el => (this.datesSections = el) }, index.h("thead", { key: '7860075a4d6b0be3e9fd9e99f7f508fc9712be67' }, index.h("tr", { key: '0e7a6718fe54e5b0b95b43eba3278ab3a5d2898c' }, index.h("td", { key: '5218c4c5523ef0d55d4b12144116abc3efa5021b', class: "bulk-stop-sale__date-label" }, t.t('Lcz_From', { fallback: 'From' })), index.h("td", { key: '212b4862eec0866fce9c525807d2a699046578da', class: "bulk-stop-sale__date-label" }, t.t('Lcz_ToInclusive')), index.h("td", { key: '3d0f3fd6dae0bf10ff954f8ad0dae8900e9891a5' }, this.dates.length !== this.maxDatesLength && (index.h("ir-custom-button", { key: '36b09177fe8fc379de1b212f196cd166310514ca', appearance: "plain", variant: "neutral", onClickHandler: () => {
                 this.addDateRow();
-            } }, index.h("wa-icon", { key: 'fadc5dba90d2c21287a5ef21893a8fcdde0de9b6', name: "plus", style: { fontSize: '1.2rem' } })))))), index.h("tbody", { key: '3e057c7f03340eae67c72c6f3f5dfee470edb630' }, this.dates.map((d, i) => {
+            } }, index.h("wa-icon", { key: '7adb84bd853a0aa7c54da88f1a804734ad01ba7b', name: "plus", style: { fontSize: '1.2rem' } })))))), index.h("tbody", { key: '341b28b3a934ac19e79791150472078cf3405ae5' }, this.dates.map((d, i) => {
             if (!this.dateRefs[i]) {
                 this.dateRefs[i] = {};
             }

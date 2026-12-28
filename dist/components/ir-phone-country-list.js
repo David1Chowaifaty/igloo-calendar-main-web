@@ -1,0 +1,1 @@
+import{I as o,d as r}from"./ir-phone-country-list2.js";const s=o,t=r;export{s as IrPhoneCountryList,t as defineCustomElement}

@@ -1,14 +1,14 @@
-import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import { t } from './t-kZ3CEDjP.js';
-import './locale-scope-Jre4lb6k.js';
+import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
+import { t } from './t-ubyOkpZ0.js';
+import './locales.store-DmT3qA3j.js';
 
 const irCloneRatesReviewCss = () => `.sc-ir-clone-rates-review-h{display:contents}.clone-rates-review__summary.sc-ir-clone-rates-review{display:flex;flex-direction:column;gap:var(--wa-space-s);margin:0}.clone-rates-review__row.sc-ir-clone-rates-review{display:flex;flex-wrap:wrap;gap:var(--wa-space-2xs)}.clone-rates-review__row.sc-ir-clone-rates-review dt.sc-ir-clone-rates-review{font-weight:var(--wa-font-weight-bold)}.clone-rates-review__row.sc-ir-clone-rates-review dd.sc-ir-clone-rates-review{margin:0}`;
 
 const IrCloneRatesReview = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.goBack = createEvent(this, "goBack");
-        this.confirmClone = createEvent(this, "confirmClone");
+        this.goBack = createEvent(this, "goBack", 7);
+        this.confirmClone = createEvent(this, "confirmClone", 7);
     }
     open = false;
     /** Summary lines rendered as label/value pairs. */
@@ -32,7 +32,7 @@ const IrCloneRatesReview = class {
         }
     }
     render() {
-        return (h("ir-dialog", { key: '26493977c73474f4f18ae33f410674a1e40670ee', label: t('Lcz_ReviewYourSelections', { fallback: 'Review your selections' }), lightDismiss: false, ref: el => (this.dialogRef = el), onIrDialogHide: () => this.goBack.emit() }, h("dl", { key: '9c8fc373be4fff3da764d0d5222f2fd7a8a28749', class: "clone-rates-review__summary" }, this.rows.map(row => (h("div", { class: "clone-rates-review__row", key: row.label }, h("dt", null, row.label, ":"), h("dd", null, row.value))))), h("div", { key: '45a8652f08dd43661bcfe764ce538eda11f6b456', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'b6eb19e9e9bdead356b28b368a2ab9357a8aed97', size: "m", appearance: "outlined", variant: "neutral", disabled: this.loading, onClickHandler: () => this.goBack.emit() }, t('Lcz_GoBack', { fallback: 'Go back' })), h("ir-custom-button", { key: 'b490193f8efebfe7262ee080bc7892ab5f712074', size: "m", variant: "brand", loading: this.loading, onClickHandler: () => this.confirmClone.emit() }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
+        return (h("ir-dialog", { key: '5125ef11cba8ea15974e66e844f88d904b5783a1', label: t('Lcz_ReviewYourSelections', { fallback: 'Review your selections' }), lightDismiss: false, ref: el => (this.dialogRef = el), onIrDialogHide: () => this.goBack.emit() }, h("dl", { key: 'ce3052e824993d45c9c7c600a58a5b0b1ede9579', class: "clone-rates-review__summary" }, this.rows.map(row => (h("div", { class: "clone-rates-review__row", key: row.label }, h("dt", null, row.label, ":"), h("dd", null, row.value))))), h("div", { key: '8133ba44733be9e3e6cb86442c29eefbcac3b9da', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '56ee8abbbcfa5df407055cf1e411ffe7a26222f0', size: "m", appearance: "outlined", variant: "neutral", disabled: this.loading, onClickHandler: () => this.goBack.emit() }, t('Lcz_GoBack', { fallback: 'Go back' })), h("ir-custom-button", { key: '3d857163d329ba82904da6e378431a87af83e72c', size: "m", variant: "brand", loading: this.loading, onClickHandler: () => this.confirmClone.emit() }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
     }
     static get watchers() { return {
         "open": [{

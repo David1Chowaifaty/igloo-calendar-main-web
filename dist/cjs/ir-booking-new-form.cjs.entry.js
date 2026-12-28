@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var t = require('./t-Bzpk4HGQ.js');
+var index = require('./index-DHtMR1k2.js');
+var t = require('./t-DoQbzPaU.js');
 var calendarDates = require('./calendar-dates-BxDGM1ix.js');
-require('./locale-scope-Cch-vf1R.js');
+require('./locales.store-CDGGdQYn.js');
 require('./moment-CdViwxPQ.js');
 
 const irBookingNewFormCss = () => `.sc-ir-booking-new-form-h{display:block}`;
@@ -41,9 +41,9 @@ const IrBookingNewForm = class {
         };
     }
     render() {
-        return (index.h(index.Host, { key: '4f4ad574fcebea6310e9a89a38012907f04303bc', lang: this.language || undefined }, index.h("div", { key: '6280c5e18419cb4ccd2801aad12b990c15680ed1', onClick: () => {
+        return (index.h(index.Host, { key: 'f6744bfabf01b8cb391d0a302a4e8cb1084af273', lang: this.language || undefined }, index.h("div", { key: '67d8c70bed7c9adefccf1d295e4fa7f1b7f6fcc7', onClick: () => {
                 this.handleTriggerClicked();
-            } }, index.h("slot", { key: 'b015371d2afb6189ca1e386380412fc5d1ceda47', name: "trigger" }, index.h("ir-custom-button", { key: 'ca5e50460d4778e0b8b8043853ad733a786e6d1f', appearance: "plain", variant: "brand" }, index.h("wa-icon", { key: '2e98dee22bccb4cadaf6a6edf082d76df79c26b6', name: "circle-plus", style: { fontSize: '1.2rem' } })))), index.h("ir-booking-editor-drawer", { key: '824e28558a94adb098d1d7463b90200350f4a864', onBookingEditorClosed: e => {
+            } }, index.h("slot", { key: '82d2e3b4bd886427bd1686c9a3cbb82e9a7941e7', name: "trigger" }, index.h("ir-custom-button", { key: '78569c9b5a308b371b0f7415c193c0d180169379', appearance: "plain", variant: "brand" }, index.h("wa-icon", { key: 'ffd6ca9ae1877d4d60eb8f6031eb213bd9cd4efe', name: "circle-plus", style: { fontSize: '1.2rem' } })))), index.h("ir-booking-editor-drawer", { key: '7260d3ee4d4615fb51fa07c2063f59079ca8f314', onBookingEditorClosed: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.bookingItem = null;

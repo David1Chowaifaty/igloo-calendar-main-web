@@ -10,6 +10,7 @@ export declare class IrDialog {
     /**
      * Indicates whether or not the dialog is open.
      * Toggle this attribute to show and hide the dialog.
+     * It goes back to `false` by itself when the user dismisses the dialog.
      */
     open: boolean;
     /**
@@ -26,7 +27,7 @@ export declare class IrDialog {
      */
     irDialogShow: EventEmitter<void>;
     /**
-     * Emitted when the dialog is requested to close.
+     * Emitted once each time the dialog is requested to close.
      * Calling event.preventDefault() will prevent the dialog from closing.
      * You can inspect event.detail.source to see which element caused the dialog to close.
      * If the source is the dialog element itself, the user has pressed Escape or the dialog has been closed programmatically.
@@ -43,14 +44,21 @@ export declare class IrDialog {
      * Emitted after the dialog closes and all animations are complete.
      */
     irDialogAfterHide: EventEmitter<void>;
-    private slotState;
-    private slotObserver;
-    private readonly SLOT_NAMES;
-    componentWillLoad(): void;
-    componentDidLoad(): void;
+    private slotStateVersion;
+    private slotManager;
+    private dialogRef?;
+    /** True from the moment `wa-dialog` requests to close until the close animation is over. */
+    private isClosing;
+    connectedCallback(): void;
     disconnectedCallback(): void;
     openModal(): Promise<void>;
     closeModal(): Promise<void>;
+    /**
+     * Pushes `open` to the native dialog by hand instead of through JSX. `wa-dialog` changes its own `open`, which a
+     * virtual DOM diff cannot see, and setting it to `false` while it is closing makes it request the close again.
+     */
+    syncOpen(): void;
+    private readonly setDialogRef;
     /**
      * Nested Web Awesome components (dropdowns, selects, tooltips) emit their own
      * composed `wa-show`/`wa-hide`, which bubble through the slot into these
@@ -58,14 +66,11 @@ export declare class IrDialog {
      * the dialog's own events count.
      */
     private isOwnEvent;
-    private handleWaHide;
-    private handleWaShow;
-    private handleWaAfterHide;
-    private handleWaAfterShow;
-    private setupSlotListeners;
-    private removeSlotListeners;
-    private handleSlotChange;
-    private updateSlotState;
-    private hasSlot;
+    private readonly handleWaShow;
+    private readonly handleWaHide;
+    private readonly handleWaAfterShow;
+    private readonly handleWaAfterHide;
+    private emitDialogShow;
+    private emitDialogHide;
     render(): any;
 }

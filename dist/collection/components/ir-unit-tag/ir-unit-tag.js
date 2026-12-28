@@ -70,7 +70,7 @@ export class IrUnitTag {
         }
     }
     render() {
-        return (h(Fragment, { key: '42a2bb4c93870bc529fbfe9c54dd2feb71a99390' }, this.showTooltip && h("wa-tooltip", { key: '67eb6527709f56353a02b757bec409b0a99cdae4', for: this._id }, this.unit), h("wa-tag", { key: '063baf6c205257d7e83f93f4f7deb776c4164e6a', id: this._id, class: "unit-tag__el", size: "s", appearance: "filled", variant: "brand" }, h("span", { key: '879657cff740a3ce9799e2f95f53d13fc3563bd7', class: "unit-tag__content", ref: this.setContentRef }, this.unit))));
+        return (h(Fragment, { key: 'db3947a9348285689b95cf3a7f608b7fb421f3bc' }, this.showTooltip && h("wa-tooltip", { key: '2ceb6db76f5cb3ebc855e1971ab17a4944f8c805', for: this._id }, this.unit), h("wa-tag", { key: 'a1368a549e97c0bab5150e38acab9a722ec94cbd', id: this._id, class: "unit-tag__el", size: "s", appearance: "filled", variant: "brand" }, h("span", { key: '5848097003c81a35239733c99b5ccf057a5bacff', class: "unit-tag__content", ref: this.setContentRef }, this.unit))));
     }
     static get is() { return "ir-unit-tag"; }
     static get encapsulation() { return "scoped"; }

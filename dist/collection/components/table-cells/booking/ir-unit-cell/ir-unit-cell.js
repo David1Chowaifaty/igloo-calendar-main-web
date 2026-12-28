@@ -3,7 +3,7 @@ export class IrUnitCell {
     room;
     showDeparture = false;
     render() {
-        return (h(Host, { key: '6e84fc0001ecfc922970384906ac0e2e2f1e87bb' }, h("p", { key: '0d5fca5060a8b1738e41461c4b2127736902f9ff' }, this.room.roomtype.name), this.room.unit && h("ir-unit-tag", { key: '4727c88902a99eddb58bb90014dfe1da7b85b779', unit: this.room.unit.name }), this.showDeparture && this.room?.departure_time?.description && h("span", { key: 'cd47ec87b3a12d50668b666c7e60a6c40b2bd7d1' }, this.room?.departure_time?.description)));
+        return (h(Host, { key: '21f8ea37f86fe8eeb4e6a35acdc07e8705c5bbb7' }, h("p", { key: 'f2bf62318dae8ebd3bb66e4fd359ed09fe88c5c0' }, this.room.roomtype.name), this.room.unit && h("ir-unit-tag", { key: '7333b7511a4ade07dbd2852fcd3c62ef7917c62d', unit: this.room.unit.name }), this.showDeparture && this.room?.departure_time?.description && h("span", { key: '0b9485479f784d74eaeb7eb9825f33318b2258eb' }, this.room?.departure_time?.description)));
     }
     static get is() { return "ir-unit-cell"; }
     static get encapsulation() { return "scoped"; }

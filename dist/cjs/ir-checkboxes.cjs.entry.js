@@ -1,11 +1,11 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 
 const IrCheckBoxes = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.checkboxesChange = index.createEvent(this, "checkboxesChange");
+        this.checkboxesChange = index.createEvent(this, "checkboxesChange", 7);
     }
     checkboxes = [];
     checkedCheckboxes = [];
@@ -26,7 +26,7 @@ const IrCheckBoxes = class {
         }
     }
     render() {
-        return (index.h("div", { key: '574c1bc453d68f7e858953f55ec20d72dfcf60ad' }, this.checkboxes.map((checkbox, index$1) => (index.h("ir-checkbox", { name: index$1.toString(), label: checkbox.text, checked: checkbox.checked || false })))));
+        return (index.h("div", { key: 'fa650be4b70e092ddb80e88b4132d65177e44051' }, this.checkboxes.map((checkbox, index$1) => (index.h("ir-checkbox", { name: index$1.toString(), label: checkbox.text, checked: checkbox.checked || false })))));
     }
 };
 

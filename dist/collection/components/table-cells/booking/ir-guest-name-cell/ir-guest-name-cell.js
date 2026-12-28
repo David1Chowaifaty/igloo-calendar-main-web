@@ -2,7 +2,7 @@ import { Host, h } from "@stencil/core";
 export class IrGuestNameCell {
     name;
     render() {
-        return (h(Host, { key: 'f533aeaae86e125c05a94d0771c720b281f6289d' }, this.name.first_name, " ", this.name.last_name));
+        return (h(Host, { key: 'a03ecc135b8af65a037bb155843137adb624b99b' }, this.name.first_name, " ", this.name.last_name));
     }
     static get is() { return "ir-guest-name-cell"; }
     static get encapsulation() { return "scoped"; }

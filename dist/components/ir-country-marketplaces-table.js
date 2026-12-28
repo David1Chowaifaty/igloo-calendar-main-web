@@ -1,0 +1,1 @@
+import{I as r,d as t}from"./ir-country-marketplaces-table2.js";const a=r,o=t;export{a as IrCountryMarketplacesTable,o as defineCustomElement}

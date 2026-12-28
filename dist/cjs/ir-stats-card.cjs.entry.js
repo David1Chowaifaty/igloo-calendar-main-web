@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 
 const irStatsCardCss = () => `.sc-ir-stats-card-h{display:block}`;
 

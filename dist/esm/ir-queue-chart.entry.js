@@ -1,7 +1,7 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-DKZeCK8T.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-CvsvRSZX.js';
 import { C as Chart, r as registerables } from './chart-3KrsuFTS.js';
-import { t } from './t-kZ3CEDjP.js';
-import './locale-scope-Jre4lb6k.js';
+import { t } from './t-ubyOkpZ0.js';
+import './locales.store-DmT3qA3j.js';
 
 const irQueueChartCss = () => `:host{display:block}`;
 
@@ -106,7 +106,7 @@ const IrQueueChart = class {
         this.chart.update();
     }
     render() {
-        return (h(Host, { key: '2c0f08e92a7da49962183df14d92a3aacd2d0a5d' }, h("div", { key: 'e7ccc94a6991bfe7ee4311852d35da60fbbd9e51', class: "chart-container" }, h("canvas", { key: '918f51891f2b84b089857165f2e12f7cfdff2739', ref: el => (this.canvas = el) }))));
+        return (h(Host, { key: '8c975dd0b51618f8ce594fdd40f0a983c04075dd' }, h("div", { key: '2e8df4f59b6da6e4ac51fb7e6a35f35f3d2235ff', class: "chart-container" }, h("canvas", { key: '68e3ab53f589ed320ce1bca42406c98ce4892298', ref: el => (this.canvas = el) }))));
     }
     static get watchers() { return {
         "values": [{

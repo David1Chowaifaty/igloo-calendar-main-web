@@ -1,10 +1,10 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var t = require('./t-Bzpk4HGQ.js');
-var number = require('./number-C9q3F6tl.js');
-require('./locale-scope-Cch-vf1R.js');
-require('./ir-date-XPmSP1S5.js');
+var index = require('./index-DHtMR1k2.js');
+var t = require('./t-DoQbzPaU.js');
+var number = require('./number-CWfTdHj1.js');
+require('./locales.store-CDGGdQYn.js');
+require('./ir-date-DcgU6GRB.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
@@ -17,7 +17,7 @@ const IrOtaService = class {
     }
     service;
     render() {
-        return (index.h("div", { key: '3271095484dcb553077758b86c769ffbb5d9440f', class: "p-1" }, index.h("div", { key: '3f6e09e54d184c97529a87a25a4af9b4cd1803cf', class: "m-0 p-0 d-flex align-items-center justify-content-between" }, index.h("p", { key: '9cb7a8e90fd6d7e98051e70e06dce9a623dfcff3', class: "m-0 d-flex align-items-center", style: { gap: '0.5rem' } }, index.h("b", { key: '863de4f6e5655e050597db8dd57f2f3ce4262bcf' }, this.service.name), index.h("span", { key: 'a7f8df138bd481f3685568c838b354f646c16c12', class: "p-0 m-0" }, number.formatCount(this.service?.persons), " ", this.service.persons > 1 ? t.t('Lcz_PersonPlural', { fallback: 'persons' }) : t.t('Lcz_PersonSingular', { fallback: 'person' })), index.h("span", { key: 'c812f1b465255ec2014e91faf67c5944414459d3', class: "p-0 m-0" }, number.formatCount(this.service?.nights), " ", this.service.nights > 1 ? t.t('Lcz_Nights', { fallback: 'nights' }) : t.t('Lcz_Night', { fallback: 'night' }))), index.h("b", { key: 'd9ddea0283dceca379e9b6be823e0f4e0555f528' }, number.formatNumber(this.service.total_price, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))), index.h("div", { key: 'ff5ec89b07264dda44ffde20caedd824a739527e' }, index.h("ir-label", { key: 'a08a7e406b66e6fc9de2dc35c61d4ffe185301fe', containerStyle: { margin: '0', padding: '0' }, content: this.service?.price_mode, labelText: t.t('Lcz_PriceMode', { fallback: 'Price mode:' }) }), index.h("ir-label", { key: '41142ccce73fb3e24de6871ad796204f50f6ea55', containerStyle: { margin: '0', padding: '0' }, class: "m-0 p-0", content: this.service?.price_per_unit?.toString(), labelText: t.t('Lcz_PricePerUnit', { fallback: 'Price per unit:' }) }))));
+        return (index.h("div", { key: 'e7df4a2ef97348d00e2fc335ee5216c5143db35f', class: "p-1" }, index.h("div", { key: '448bf8d0df27845b5dcbf7bf3cbe2da127febc16', class: "m-0 p-0 d-flex align-items-center justify-content-between" }, index.h("p", { key: '8af2e40741ca23e2028ee8535023b34c24c6aa48', class: "m-0 d-flex align-items-center", style: { gap: '0.5rem' } }, index.h("b", { key: '7424d8f29ba4398a7756412f90b7cada434405a8' }, this.service.name), index.h("span", { key: '42670fe4fbb44110b9878d833f45dffeb9dfd697', class: "p-0 m-0" }, number.formatCount(this.service?.persons), " ", this.service.persons > 1 ? t.t('Lcz_PersonPlural', { fallback: 'persons' }) : t.t('Lcz_PersonSingular', { fallback: 'person' })), index.h("span", { key: '25d89c6502c6241816abdc34f20360a6729f1081', class: "p-0 m-0" }, number.formatCount(this.service?.nights), " ", this.service.nights > 1 ? t.t('Lcz_Nights', { fallback: 'nights' }) : t.t('Lcz_Night', { fallback: 'night' }))), index.h("b", { key: '92adef311601d4b36f9748add9523360261f10cd' }, number.formatNumber(this.service.total_price, { minimumFractionDigits: 2, maximumFractionDigits: 2 }))), index.h("div", { key: 'b3305f00f19414f5f27f7e732bbf6a28820891f8' }, index.h("ir-label", { key: '85e9bce26d7d9368b751fff068a9a835bf408eb2', containerStyle: { margin: '0', padding: '0' }, content: this.service?.price_mode, labelText: t.t('Lcz_PriceMode', { fallback: 'Price mode:' }) }), index.h("ir-label", { key: 'fa6b2117658345d5949d4d9b45dcc44067fcaf0f', containerStyle: { margin: '0', padding: '0' }, class: "m-0 p-0", content: this.service?.price_per_unit?.toString(), labelText: t.t('Lcz_PricePerUnit', { fallback: 'Price per unit:' }) }))));
     }
 };
 IrOtaService.style = irOtaServiceCss();

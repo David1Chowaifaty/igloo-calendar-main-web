@@ -2,7 +2,7 @@ import { Host, h } from "@stencil/core";
 export class IrClInvoiceDescriptionCell {
     description;
     render() {
-        return (h(Host, { key: 'bc44a00944a1bc38b9ee84e8ea6df15672ca9eb4' }, h("span", { key: 'ee9cd1dbe19d98f753e8d869670ae0773996433b', class: "desc" }, this.description)));
+        return (h(Host, { key: '159f962e7f595f658090251f833be399196fcd22' }, h("span", { key: 'd234087761a3d934a9782a22f91ea732d39e3354', class: "desc" }, this.description)));
     }
     static get is() { return "ir-cl-invoice-description-cell"; }
     static get encapsulation() { return "scoped"; }

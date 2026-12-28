@@ -1,31 +1,31 @@
-import { r as registerInstance, c as createEvent, h, a as getElement, H as Host, f as forceUpdate, F as Fragment } from './index-DKZeCK8T.js';
-import { B as BookingService, b as booking_store, r as resetBookingStore } from './booking.store-Co5hP_kG.js';
-import { g as getReleaseHoursString, f as isBlockUnit, j as showToast, w as checkMealPlan, x as isWeekend, o as getDaysArray, y as rateplanOptionLabel } from './utils-plHF2IbQ.js';
-import { t } from './t-kZ3CEDjP.js';
-import { a as calculateDaysBetweenDates, t as transformNewBooking, o as buildSplitIndex, p as getSplitRole, c as calendar_dates, b as compareTime, d as createDateWithOffsetAndHour } from './booking-Sigo-RL1.js';
+import { r as registerInstance, c as createEvent, h, a as getElement, H as Host, f as forceUpdate, F as Fragment } from './index-CvsvRSZX.js';
+import { B as BookingService, b as booking_store, r as resetBookingStore } from './booking.service-CibM8zOZ.js';
+import { g as getReleaseHoursString, f as isBlockUnit, j as showToast, w as checkMealPlan, x as isWeekend, o as getDaysArray, y as rateplanOptionLabel } from './utils-BiLUlVzO.js';
+import { t } from './t-ubyOkpZ0.js';
+import { a as calculateDaysBetweenDates, t as transformNewBooking, h as buildSplitIndex, p as getSplitRole, c as calendar_dates, b as compareTime, d as createDateWithOffsetAndHour } from './booking-DLz5akxH.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { c as cjsExports } from './index-Bn8mRT4P.js';
 import { a as addDaysISO, n as nightsBetween, t as todayISO } from './calendar-dates-D3hVfsrC.js';
-import { E as EventsService } from './events.service-CS5QdPVG.js';
-import { l as locales } from './locale-scope-Jre4lb6k.js';
-import { c as calendar_data } from './calendar-data-DWzivSW-.js';
-import { E as EVENT_SPACE, C as CELL_WIDTH, R as ROOM_HEADER_WIDTH, a as EVENT_HEIGHT, g as getEventTopWithinRow, c as computeEventHorizontalGeometry, t as toPhysicalLeft, s as snapEventLeft, d as getTotalGridWidth, e as getUnassignedUnitsCountForDate, i as isUnassignedUnitsDateLoading, f as getUnassignedUnitsDateKeys, r as replaceUnassignedUnitsRange, h as getUnassignedUnitsForDate, j as removeUnassignedRoom } from './calendar-grid-BSelLXEi.js';
-import { a as formatBookingNumber, f as formatAmount, c as formatNumber, b as formatCount, d as formatPercent } from './number-Dfshz0yr.js';
-import { L as LocaleController } from './locale.controller-D7vzhOVC.js';
-import { c as isRtlDirection } from './direction-CcpbVppy.js';
-import { _ as _formatTime } from './functions-B4Jt0CKd.js';
-import { f as formatDate } from './ir-date-BjMc0ZtI.js';
-import { H as HouseKeepingService } from './index-BqXsPyMs.js';
-import { P as PropertyService, E as ExposedRectifierParamsSchema } from './index-D5eBGlcI.js';
+import { E as EventsService } from './events.service-CxtHJxqR.js';
+import { l as locales } from './locales.store-DmT3qA3j.js';
+import { c as calendar_data } from './calendar-data-C3JhmtqZ.js';
+import { E as EVENT_SPACE, C as CELL_WIDTH, R as ROOM_HEADER_WIDTH, a as EVENT_HEIGHT, g as getEventTopWithinRow, c as computeEventHorizontalGeometry, t as toPhysicalLeft, s as snapEventLeft, d as getTotalGridWidth, e as getUnassignedUnitsCountForDate, i as isUnassignedUnitsDateLoading, f as getUnassignedUnitsDateKeys, r as replaceUnassignedUnitsRange, h as getUnassignedUnitsForDate, j as removeUnassignedRoom } from './calendar-grid-BEsYDg6k.js';
+import { a as formatBookingNumber, f as formatAmount, c as formatNumber, b as formatCount, d as formatPercent } from './number-Dit07nwU.js';
+import { L as LocaleController } from './locale.controller-BZDK3XAs.js';
+import { c as isRtlDirection } from './direction-D-O24qcM.js';
+import { _ as _formatTime } from './functions-vGg5dVUW.js';
+import { f as formatDate } from './ir-date-BOThxy6T.js';
+import { H as HouseKeepingService } from './index-BAsJBWQA.js';
+import { P as PropertyService, E as ExposedRectifierParamsSchema } from './index-Dh2df-cO.js';
 import { l as libExports } from './index-DeW5X45W.js';
-import { i as isRequestPending } from './ir-interceptor.store-DjDNm9TC.js';
+import { i as isRequestPending } from './ir-interceptor.store-DLnkab_W.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
-import { U as UnassignedUnitsService } from './index-Bv4uE0gl.js';
-import { b as groupIntoCategories } from './utils-CuNTjiKH.js';
+import { U as UnassignedUnitsService } from './index-Cv17chCF.js';
+import { b as groupIntoCategories } from './utils-D0U17WUq.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-rjQNe9RC.js';
+import './commonSchemas-D8h4CN7r.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
 import './language-injector-CNdaG-6c.js';
@@ -36,7 +36,7 @@ const iglBlockedDateDrawerCss = () => `.sc-igl-blocked-date-drawer-h{display:blo
 const IglBlockedDateDrawer = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.blockedDateDrawerClosed = createEvent(this, "blockedDateDrawerClosed");
+        this.blockedDateDrawerClosed = createEvent(this, "blockedDateDrawerClosed", 7);
     }
     /**
      * Controls whether the blocked date drawer is open or closed.
@@ -116,11 +116,11 @@ const IglBlockedDateDrawer = class {
         };
     }
     render() {
-        return (h("ir-drawer", { key: 'cff8a5ecfdfe4fb8f872e65466d1671cf5e434b3', label: this.label, onDrawerHide: e => {
+        return (h("ir-drawer", { key: 'a25f68178deae254e7b1135675f5e648eaeeecbb', label: this.label, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeDrawer();
-            }, open: this.open }, this.open && (h("igl-block-dates-view", { key: '4e6e2fa2a16d6f429f5b65199a13a5044749dc5b', onDataUpdateEvent: e => (this.blockDatesData = { ...e.detail.data }), fromDate: this.fromDate, toDate: this.toDate })), h("div", { key: 'b52afa93735f707028e686ca59ff6dae30132ae0', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'ad7919e198d45722ab3d5318ae59ad4f852eb9d8', "data-drawer": "close", size: "m", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '5de1d18af1ec198bbd43f54f387a877763f2001f', loading: this.isLoading, onClickHandler: () => {
+            }, open: this.open }, this.open && (h("igl-block-dates-view", { key: '9ef8c6879c1d528bf8bf8ab5de7bf1bbbada1081', onDataUpdateEvent: e => (this.blockDatesData = { ...e.detail.data }), fromDate: this.fromDate, toDate: this.toDate })), h("div", { key: '0370593ba7de3e06cee9b8436f37e5e95480f146', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'c73c9e4a642d3873f755eec9f3d26b642c319072', "data-drawer": "close", size: "m", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '73cde6413fd92d7635596d144363ccf609f08b6e', loading: this.isLoading, onClickHandler: () => {
                 this.handleBlockDate();
             }, size: "m", appearance: "accent", variant: "brand" }, t('Lcz_Save', { fallback: 'Save' })))));
     }
@@ -742,10 +742,10 @@ const FETCHED_STATUSES = ['IN-HOUSE', 'CONFIRMED', 'PENDING-CONFIRMATION', 'CHEC
 const IglBookingEvent = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.dragOverEventData = createEvent(this, "dragOverEventData");
-        this.showRoomNightsDialog = createEvent(this, "showRoomNightsDialog");
-        this.showDialog = createEvent(this, "showDialog");
-        this.updateBookingEvent = createEvent(this, "updateBookingEvent");
+        this.dragOverEventData = createEvent(this, "dragOverEventData", 7);
+        this.showRoomNightsDialog = createEvent(this, "showRoomNightsDialog", 7);
+        this.showDialog = createEvent(this, "showDialog", 7);
+        this.updateBookingEvent = createEvent(this, "updateBookingEvent", 7);
     }
     get element() { return getElement(this); }
     currency;
@@ -1617,18 +1617,18 @@ const IglBookingEvent = class {
         const isBlock = isBlockUnit(this.bookingEvent.STATUS_CODE);
         const skewClasses = { skewedLeft: startsAfterWindowOpen, skewedRight: endsBeforeWindowClose };
         const reachInput = { isRtl: isRtlDirection(locales.direction), canGrow: this.canGrow(), splitRole };
-        const infoPanel = (h("igl-booking-event-hover", { key: '265f622a4b464756d29b27b0daa6b6b8e6d0b3ef', inDialog: this.infoInDialog, is_vacation_rental: this.is_vacation_rental, countries: this.countries, bookingEvent: this.bookingEvent }));
-        return (h(Host, { key: '5363e4474e51c1fe8f631277e9f9dff8441d93f5', class: { bookingEvent: true, newEvent: this.isNewEvent() || this.isHighlightEventType(), [legend.clsName]: !!legend.clsName }, style: this.getPosition(), id: barId, dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr', tabindex: this.isHighlightEventType() ? undefined : '0', role: "button", "aria-label": this.getAccessibleName(), "aria-haspopup": "dialog", "aria-expanded": this.showInfoPopup ? 'true' : 'false', onPointerDown: this.onPointerDown, onKeyDown: this.onKeyDown }, h("div", { key: '8c68d8e94111dd3b31667cf233c1df5c306d6b59', "data-identifier": this.bookingEvent.IDENTIFIER, "data-status": this.bookingEvent.STATUS, class: {
+        const infoPanel = (h("igl-booking-event-hover", { key: 'e46d46069b74114ef516b572d3439d4957e21cbe', inDialog: this.infoInDialog, is_vacation_rental: this.is_vacation_rental, countries: this.countries, bookingEvent: this.bookingEvent }));
+        return (h(Host, { key: 'e47091579204b9fa6262386ddc83a76882256569', class: { bookingEvent: true, newEvent: this.isNewEvent() || this.isHighlightEventType(), [legend.clsName]: !!legend.clsName }, style: this.getPosition(), id: barId, dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr', tabindex: this.isHighlightEventType() ? undefined : '0', role: "button", "aria-label": this.getAccessibleName(), "aria-haspopup": "dialog", "aria-expanded": this.showInfoPopup ? 'true' : 'false', onPointerDown: this.onPointerDown, onKeyDown: this.onKeyDown }, h("div", { key: '4ee7399084f124a7e2f260ca4e66b9b4a9962d3a', "data-identifier": this.bookingEvent.IDENTIFIER, "data-status": this.bookingEvent.STATUS, class: {
                 'bookingEventBase': true,
                 pending,
                 ...skewClasses,
                 'striped-bar animated': isBlock && this.bookingEvent.STATUS_CODE === '003',
                 'ota-booking-event': !this.bookingEvent.is_direct && !isBlock && this.bookingEvent.STATUS !== 'TEMP-EVENT' && !this.isNewEvent(),
                 [splitRole]: !!splitRole,
-            }, style: { 'backgroundColor': backgroundColor, '--ir-event-bg': backgroundColor, '--ir-event-bg-stripe-color': stripe } }), isDepartureAfterHotelCheckout && (h("wa-tooltip", { key: 'f1690c7a2a8208d054eccda9cdf6655df64cbb33', for: lateCheckoutId }, t('Lcz_DepartureTime', { fallback: 'Departure time:' }), " ", this.bookingEvent.DEPARTURE_TIME?.description)), hasBalance && (h("wa-tooltip", { key: '36db7e5d5992e6b1e7f880273e51fbd096efcf10', for: balanceId }, t('Lcz_Balance', { fallback: 'Balance' }) + ':', " ", formatAmount(calendar_data.property.currency.symbol, this.bookingEvent.BALANCE))), noteNode && h("div", { key: '3239447a702135d027f2ad31c0c2655b861d5bfd', class: "legend_circle noteIcon", style: { backgroundColor: noteNode.color } }), (hasBalance || isDepartureAfterHotelCheckout) && (h("div", { key: 'b060c4c26ac48164f787640e70ee51b475264628', class: "balanceIcon" }, isDepartureAfterHotelCheckout && h("div", { key: 'a1d25c0cc3096ff19e4d69790d6746b9628c186a', id: lateCheckoutId, class: "legend_circle lateCheckoutDot" }), hasBalance && h("div", { key: 'b63892d359f27b226c6f6be9628f6274bcae1bb9', id: balanceId, class: "legend_circle balanceDot" }))), h("div", { key: 'f9be69b873f95bedf47b04768abda2b2ea8f1482', class: { bookingEventTitle: true, pending }, style: pending ? undefined : { color: foreground }, ref: el => (this.titleElement = el) }, this.bookingEvent.NAME, this.renderEventBookingNumber()), h("div", { key: '8de4a8f9fd1bee1825fe091f71b35d81f8cb10f3', "data-handle": "leftSide", "data-reach": getHandleReach({ side: 'leftSide', ...reachInput }), class: { bookingEventDragHandle: true, leftSide: true, ...skewClasses } }), h("div", { key: '33324da7ff5e8a5a4cee61e1fc5427fa7f92ddd4', "data-handle": "rightSide", "data-reach": getHandleReach({ side: 'rightSide', ...reachInput }), class: { bookingEventDragHandle: true, rightSide: true, ...skewClasses } }), this.infoInDialog && (h("ir-dialog", { key: '00bcd68234a662f37599def047732288a07256cb', class: "bookingEventDialog", label: this.getInfoDialogLabel(), open: this.showInfoPopup, onIrDialogHide: () => this.showEventInfo(false), onIrDialogAfterHide: this.handleInfoDialogClosed }, infoPanel)), this.showInfoPopup && !this.infoInDialog && (
+            }, style: { 'backgroundColor': backgroundColor, '--ir-event-bg': backgroundColor, '--ir-event-bg-stripe-color': stripe } }), isDepartureAfterHotelCheckout && (h("wa-tooltip", { key: '93cbb5586d2012915acfe8806e448dff5f46f797', for: lateCheckoutId }, t('Lcz_DepartureTime', { fallback: 'Departure time:' }), " ", this.bookingEvent.DEPARTURE_TIME?.description)), hasBalance && (h("wa-tooltip", { key: 'dd6ab831d54c482e814c346c0633c1c1ab252216', for: balanceId }, t('Lcz_Balance', { fallback: 'Balance' }) + ':', " ", formatAmount(calendar_data.property.currency.symbol, this.bookingEvent.BALANCE))), noteNode && h("div", { key: 'ff98c5664263111b4ea0b14c1f6450e44e20c865', class: "legend_circle noteIcon", style: { backgroundColor: noteNode.color } }), (hasBalance || isDepartureAfterHotelCheckout) && (h("div", { key: '5225a5e7a2c1c86997bc8c443cfd39ba8699b781', class: "balanceIcon" }, isDepartureAfterHotelCheckout && h("div", { key: 'c0ad793fc1b625e86fca273772229dcb39d60068', id: lateCheckoutId, class: "legend_circle lateCheckoutDot" }), hasBalance && h("div", { key: '49d9d99f4a86a1ee357adeea3c9d26f899efed0c', id: balanceId, class: "legend_circle balanceDot" }))), h("div", { key: '2da474bb67e8b8ca26f2ba434482d76639aeb1bb', class: { bookingEventTitle: true, pending }, style: pending ? undefined : { color: foreground }, ref: el => (this.titleElement = el) }, this.bookingEvent.NAME, this.renderEventBookingNumber()), h("div", { key: 'b8f88e1be0219e7ebdf49fe54ec0e46b1fc9941d', "data-handle": "leftSide", "data-reach": getHandleReach({ side: 'leftSide', ...reachInput }), class: { bookingEventDragHandle: true, leftSide: true, ...skewClasses } }), h("div", { key: 'b11cd3b3398df72ae0c9bc2327475e9e6c6857a5', "data-handle": "rightSide", "data-reach": getHandleReach({ side: 'rightSide', ...reachInput }), class: { bookingEventDragHandle: true, rightSide: true, ...skewClasses } }), this.infoInDialog && (h("ir-dialog", { key: 'cb600a0abe56e0e733c6b212d062ea103d10558d', class: "bookingEventDialog", label: this.getInfoDialogLabel(), open: this.showInfoPopup, onIrDialogHide: () => this.showEventInfo(false), onIrDialogAfterHide: this.handleInfoDialogClosed }, infoPanel)), this.showInfoPopup && !this.infoInDialog && (
         // Rendered in the top layer by wa-popup, but still a DOM child of the bar: outside-click
         // detection and the "presses in the bubble are not drags" guard keep working as before.
-        h("wa-popup", { key: 'f5e80c39a5bafad318e1c36de90d311b4492a00c', class: "bookingEventPopup", active: true, anchor: this.popupAnchor?.anchor, placement: "bottom", distance: 10, flip: true,
+        h("wa-popup", { key: '9041ead6082ed302888c0ab158c2874b6f2a6261', class: "bookingEventPopup", active: true, anchor: this.popupAnchor?.anchor, placement: "bottom", distance: 10, flip: true,
             // wa-popup types these as numbers, but hands them to Floating UI, which takes per-side padding.
             flipPadding: this.popupPadding, flipBoundary: this.getScroller() ?? undefined, shift: true, shiftPadding: this.popupPadding, shiftBoundary: this.getScroller() ?? undefined, arrow: true, arrowPadding: 14, "onwa-reposition": this.handlePopupReposition, ref: el => (this.popupElement = el) }, infoPanel))));
     }
@@ -1645,8 +1645,8 @@ const iglBulkOperationsDrawerCss = () => `.sc-igl-bulk-operations-drawer-h{text-
 const IglBulkOperationsDrawer = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeDrawer = createEvent(this, "closeDrawer");
-        this.toast = createEvent(this, "toast");
+        this.closeDrawer = createEvent(this, "closeDrawer", 7);
+        this.toast = createEvent(this, "toast", 7);
     }
     open;
     maxDatesLength = 8;
@@ -1668,7 +1668,7 @@ const IglBulkOperationsDrawer = class {
     }
     render() {
         const formId = `${this.formId}-${this.selectedTab}`;
-        return (h(Host, { key: '9264b30ff7ab34217b95b060d43b923c090c047b' }, h("ir-drawer", { key: 'e7599946fc502841f2ca9cb0751dd04dd32f17dc', onDrawerHide: this.handleDrawerClose.bind(this), label: t('Lcz_BulkAvailabilityOperations', { fallback: 'Bulk Availability Operations' }), open: this.open, class: "bulk-operations__drawer" }, this.open && (h("wa-tab-group", { key: '7ffbc0184d2acbe59cf680c906dddda489cabeb9', class: "bulk-operations__tab-group", active: this.selectedTab, activation: "manual", "onwa-tab-show": e => (this.selectedTab = e.detail.name?.toString()) }, h("wa-tab", { key: 'dc67ca361ac3b7488e6f2453d4b249eba080459f', panel: "stop-sale" }, t('Lcz_StopOpenSale', { fallback: 'Stop/Open Sale' })), h("wa-tab", { key: 'b70ddbda9c9e9301f9be7b17f548ef62461ac6f9', panel: "block" }, t('Lcz_BlockUnit', { fallback: 'Block Unit' })), h("wa-tab-panel", { key: '58de496eeda45738f7ce731a4f07cb3da51b2dc3', name: "stop-sale" }, this.selectedTab === 'stop-sale' && (h("igl-bulk-stop-sale", { key: '8c33cfd985dbd87ad13b92b810a0856db44d5d0f', onCloseDrawer: this.handleDrawerClose.bind(this), maxDatesLength: this.maxDatesLength, formId: formId, property_id: this.property_id }))), h("wa-tab-panel", { key: 'ae0973be6139b278b8a0eccf9c53200b6361f4c1', name: "block" }, this.selectedTab === 'block' && (h("igl-bulk-block", { key: 'be254b04de052500e70b40d9730b3bf00af9a5e2', onCloseDrawer: this.handleDrawerClose.bind(this), formId: formId, maxDatesLength: this.maxDatesLength, property_id: this.property_id }))))), h("div", { key: 'd1000503d4c9cc6d6df07ea87f6071d5fd15c3db', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'cb6e478a719134f0e95413ad14da9a51b925fd41', size: "m", variant: "neutral", appearance: "filled", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '62a038a9a6612e68f6e67308ef233b8917e9ba94', loading: this.isLoading, type: "submit", form: formId, size: "m", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
+        return (h(Host, { key: 'aafcd5513f3f42dc43e586242caf47660ca24dc0' }, h("ir-drawer", { key: '1c8a014c0d7de6e8fb2a4685edd78c31267a9cd4', onDrawerHide: this.handleDrawerClose.bind(this), label: t('Lcz_BulkAvailabilityOperations', { fallback: 'Bulk Availability Operations' }), open: this.open, class: "bulk-operations__drawer" }, this.open && (h("wa-tab-group", { key: '2c04b6822c32da9bd23742a461e78f24ec461eaf', class: "bulk-operations__tab-group", active: this.selectedTab, activation: "manual", "onwa-tab-show": e => (this.selectedTab = e.detail.name?.toString()) }, h("wa-tab", { key: '70bc5ee0efe5b5bb7dbf22536cabbc182f1c01d3', panel: "stop-sale" }, t('Lcz_StopOpenSale', { fallback: 'Stop/Open Sale' })), h("wa-tab", { key: 'd5e6d46d238f74c329ea6442564e9c1c4cdb7cb2', panel: "block" }, t('Lcz_BlockUnit', { fallback: 'Block Unit' })), h("wa-tab-panel", { key: '50d1f02516c2693dee2b0c55c21d5f555ec305e3', name: "stop-sale" }, this.selectedTab === 'stop-sale' && (h("igl-bulk-stop-sale", { key: 'b9d02490b88453e3b418226c734d593f7b484c73', onCloseDrawer: this.handleDrawerClose.bind(this), maxDatesLength: this.maxDatesLength, formId: formId, property_id: this.property_id }))), h("wa-tab-panel", { key: '185bfc7582678c70e9f990766349e7dc7ee07c31', name: "block" }, this.selectedTab === 'block' && (h("igl-bulk-block", { key: '3fac717989a054cd93cd3b95baf791b195c5e4c7', onCloseDrawer: this.handleDrawerClose.bind(this), formId: formId, maxDatesLength: this.maxDatesLength, property_id: this.property_id }))))), h("div", { key: 'a93fc8823ae45acf13b971fabe1a54c1b1c476e8', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '0a287ac0e104df08f8368b9eeedbad3c6c3f1a2f', size: "m", variant: "neutral", appearance: "filled", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'a69f4899c0c80fc163495f575042459cd2e6e6ca', loading: this.isLoading, type: "submit", form: formId, size: "m", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
     }
 };
 IglBulkOperationsDrawer.style = iglBulkOperationsDrawerCss();
@@ -1678,9 +1678,9 @@ const iglCalBodyCss = () => `.sc-igl-cal-body-h{display:block;color:var(--wa-col
 const IglCalBody = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.addBookingDatasEvent = createEvent(this, "addBookingDatasEvent");
-        this.showBookingPopup = createEvent(this, "showBookingPopup");
-        this.scrollPageToRoom = createEvent(this, "scrollPageToRoom");
+        this.addBookingDatasEvent = createEvent(this, "addBookingDatasEvent", 7);
+        this.showBookingPopup = createEvent(this, "showBookingPopup", 7);
+        this.scrollPageToRoom = createEvent(this, "scrollPageToRoom", 7);
     }
     isScrollViewDragging;
     propertyId;
@@ -2352,13 +2352,13 @@ const IglCalBody = class {
     render() {
         const roomTopOffsets = this.getRoomTopOffsets();
         this.lastRenderedRoomTops = roomTopOffsets;
-        return (h(Host, { key: 'b27f6847e1b2e6e10885b239e7e153d02a08b85d', dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("div", { key: 'fbd9daddfdf012a1a89145b7249054b0486af5c2', class: "bodyContainer" }, this.getRoomRows(), h("div", { key: '8a5d9e5e423add5dd85bc99132d78f20dc9313c2', class: "bookingEventsContainer preventPageScroll" }, this.getBookingData()?.map(bookingEvent => {
+        return (h(Host, { key: 'cc61f29f9a161c1282100588f71cbdd97084fa3a', dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("div", { key: '3e107fee915dd84ce9d6e393b7bb0d9d76e986ed', class: "bodyContainer" }, this.getRoomRows(), h("div", { key: '68a7efe0bd810360a0fcf0dc75bd65b9b06af802', class: "bookingEventsContainer preventPageScroll" }, this.getBookingData()?.map(bookingEvent => {
             return (h("igl-booking-event", { key: bookingEvent.ID, "data-testid": `booking_${bookingEvent.BOOKING_NUMBER}`, "data-room-name": bookingEvent.roomsInfo?.find(r => r.id === bookingEvent.RATE_TYPE)?.physicalrooms.find(r => r.id === bookingEvent.PR_ID)?.name, language: this.language, is_vacation_rental: this.calendarData.is_vacation_rental, countries: this.countries, currency: this.currency, "data-component-id": bookingEvent.ID, bookingEvent: bookingEvent, getAllBookingEvents: this.getAllBookingEvents, roomTop: roomTopOffsets.get(Number(bookingEvent.PR_ID)) }));
-        }))), h("igl-housekeeping-dialog", { key: 'c7d3b5c303ba46467b252870684d0bd688da0ea2', onIrAfterClose: e => {
+        }))), h("igl-housekeeping-dialog", { key: '25cabbd57b038702d2a3ac478a071c16ba8f0a02', onIrAfterClose: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.selectedRoom = null;
-            }, bookingNumber: this.selectedRoom ? this.bookingMap.get(this.selectedRoom?.id) : undefined, selectedRoom: this.selectedRoom, open: this.selectedRoom !== null }), h("igl-hk-issues-dialog", { key: 'f2bfadb5a91f05b227c7356919684996e01f739a', open: this.issues !== null, issues: this.issues, unitName: this.issues?.length > 0 ? this.issues[0]?.unit?.name : '', propertyId: this.propertyId, onIrAfterClose: e => {
+            }, bookingNumber: this.selectedRoom ? this.bookingMap.get(this.selectedRoom?.id) : undefined, selectedRoom: this.selectedRoom, open: this.selectedRoom !== null }), h("igl-hk-issues-dialog", { key: '29985a333268c52b2cc961ea6aa3d590b8005b60', open: this.issues !== null, issues: this.issues, unitName: this.issues?.length > 0 ? this.issues[0]?.unit?.name : '', propertyId: this.propertyId, onIrAfterClose: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.issues = null;
@@ -2383,7 +2383,7 @@ const iglCalFooterCss = () => `.sc-igl-cal-footer-h{display:block;position:stick
 const IglCalFooter = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.optionEvent = createEvent(this, "optionEvent");
+        this.optionEvent = createEvent(this, "optionEvent", 7);
     }
     optionEvent;
     calendarData;
@@ -2397,7 +2397,7 @@ const IglCalFooter = class {
         this.optionEvent.emit({ key, data });
     }
     render() {
-        return (h(Host, { key: '7dcd668461968eadb66ee8a7e6967d6605573faf', class: "footerContainer" }, h("div", { key: '14e1e4f7944705f33f96f21aa42be22d14b15270', class: "footerCell bottomLeftCell align-items-center preventPageScroll", style: { paddingInlineStart: '10px' } }, h("button", { key: 'ace9a8fdb6cbf718855e3509034221a881fb5f1b', class: "m-0 p-0 btn btn-sm  legendBtn d-flex align-items-center", style: { gap: '0.25rem' }, onClick: () => this.handleOptionEvent('showLegend') }, this.isLegendOpen ? (h("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 640 640", height: 16, width: 16 }, h("path", { fill: "currentColor", d: "M105.4 297.4C92.9 309.9 92.9 330.2 105.4 342.7L265.4 502.7C277.9 515.2 298.2 515.2 310.7 502.7C323.2 490.2 323.2 469.9 310.7 457.4L173.3 320L310.6 182.6C323.1 170.1 323.1 149.8 310.6 137.3C298.1 124.8 277.8 124.8 265.3 137.3L105.3 297.3zM457.4 137.4L297.4 297.4C284.9 309.9 284.9 330.2 297.4 342.7L457.4 502.7C469.9 515.2 490.2 515.2 502.7 502.7C515.2 490.2 515.2 469.9 502.7 457.4L365.3 320L502.6 182.6C515.1 170.1 515.1 149.8 502.6 137.3C490.1 124.8 469.8 124.8 457.3 137.3z" }))) : (h("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 640 640", height: 16, width: 16 }, h("path", { fill: "currentColor", d: "M535.1 342.6C547.6 330.1 547.6 309.8 535.1 297.3L375.1 137.3C362.6 124.8 342.3 124.8 329.8 137.3C317.3 149.8 317.3 170.1 329.8 182.6L467.2 320L329.9 457.4C317.4 469.9 317.4 490.2 329.9 502.7C342.4 515.2 362.7 515.2 375.2 502.7L535.2 342.7zM183.1 502.6L343.1 342.6C355.6 330.1 355.6 309.8 343.1 297.3L183.1 137.3C170.6 124.8 150.3 124.8 137.8 137.3C125.3 149.8 125.3 170.1 137.8 182.6L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7z" }))), h("span", { key: 'bea72e9ad7ed73511ef238b11de36232b87c448b' }, t('Lcz_Legend')), h("span", { key: 'e7605a0623f14f2d6082dbc042e902d126012549' }, "v1.79"))), this.calendarData.days.map(dayInfo => (h("div", { class: "footerCell align-items-center" }, h("div", { class: {
+        return (h(Host, { key: 'bbf309b9879dbd236cc50fe07104a516fd8c4022', class: "footerContainer" }, h("div", { key: '2cf478b95286f08bd70d52bef99a9459ad21c9d4', class: "footerCell bottomLeftCell align-items-center preventPageScroll", style: { paddingInlineStart: '10px' } }, h("button", { key: '4f2d75bec8ac11eccc5b3a2984c83c16b1076e1c', class: "m-0 p-0 btn btn-sm  legendBtn d-flex align-items-center", style: { gap: '0.25rem' }, onClick: () => this.handleOptionEvent('showLegend') }, this.isLegendOpen ? (h("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 640 640", height: 16, width: 16 }, h("path", { fill: "currentColor", d: "M105.4 297.4C92.9 309.9 92.9 330.2 105.4 342.7L265.4 502.7C277.9 515.2 298.2 515.2 310.7 502.7C323.2 490.2 323.2 469.9 310.7 457.4L173.3 320L310.6 182.6C323.1 170.1 323.1 149.8 310.6 137.3C298.1 124.8 277.8 124.8 265.3 137.3L105.3 297.3zM457.4 137.4L297.4 297.4C284.9 309.9 284.9 330.2 297.4 342.7L457.4 502.7C469.9 515.2 490.2 515.2 502.7 502.7C515.2 490.2 515.2 469.9 502.7 457.4L365.3 320L502.6 182.6C515.1 170.1 515.1 149.8 502.6 137.3C490.1 124.8 469.8 124.8 457.3 137.3z" }))) : (h("svg", { xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 640 640", height: 16, width: 16 }, h("path", { fill: "currentColor", d: "M535.1 342.6C547.6 330.1 547.6 309.8 535.1 297.3L375.1 137.3C362.6 124.8 342.3 124.8 329.8 137.3C317.3 149.8 317.3 170.1 329.8 182.6L467.2 320L329.9 457.4C317.4 469.9 317.4 490.2 329.9 502.7C342.4 515.2 362.7 515.2 375.2 502.7L535.2 342.7zM183.1 502.6L343.1 342.6C355.6 330.1 355.6 309.8 343.1 297.3L183.1 137.3C170.6 124.8 150.3 124.8 137.8 137.3C125.3 149.8 125.3 170.1 137.8 182.6L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7z" }))), h("span", { key: '52ffb373074d999f1b4b2d39cbb27e1de8a74ae8' }, t('Lcz_Legend')), h("span", { key: '9a472f379f989ec50dfba5ec3028121f828fe083' }, "v1.79"))), this.calendarData.days.map(dayInfo => (h("div", { class: "footerCell align-items-center" }, h("div", { class: {
                 'dayTitle full-height align-items-center': true,
                 'weekend': isWeekend(dayInfo.value),
                 'currentDay': dayInfo.value === this._today || this.highlightedDate === dayInfo.value,
@@ -2411,9 +2411,9 @@ const iglCalHeaderCss = () => `.sc-igl-cal-header-h{display:block;position:absol
 const IglCalHeader = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.optionEvent = createEvent(this, "optionEvent");
-        this.gotoRoomEvent = createEvent(this, "gotoRoomEvent");
-        this.gotoToBeAssignedDate = createEvent(this, "gotoToBeAssignedDate");
+        this.optionEvent = createEvent(this, "optionEvent", 7);
+        this.gotoRoomEvent = createEvent(this, "gotoRoomEvent", 7);
+        this.gotoToBeAssignedDate = createEvent(this, "gotoToBeAssignedDate", 7);
     }
     optionEvent;
     gotoRoomEvent;
@@ -2514,7 +2514,7 @@ const IglCalHeader = class {
         }, 100);
     };
     render() {
-        return (h(Host, { key: 'af74e1f113272ccb6b9e8a87439b67f84728e2be', dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("igl-cal-header-toolbar", { key: 'a19b81e10c20fd3fc6352829a35baf2b6cfb133b', isVacationRental: this.calendarData.is_vacation_rental, showDayUseButton: !this.calendarData.is_vacation_rental && this.dayUseBookings?.length > 0, minDate: hooks().add(-2, 'months').startOf('month').format('YYYY-MM-DD'), roomsList: this.roomsList, onActionSelected: this.handleToolbarAction, onRoomSelected: this.handleRoomSelected }), h("igl-cal-header-days", { key: '8e7f95bc7d0b5f62f9d15ae157dafaa66fc4eeca', isVacationRental: this.calendarData.is_vacation_rental, today: this.today, highlightedDate: this.highlightedDate, monthsInfo: this.calendarData.monthsInfo, days: this.calendarData.days, unassignedRoomsNumber: this.getUnassignedRoomsNumberMap(), loadingDays: this.getUnassignedLoadingDaysMap(), onDayBadgeClicked: this.handleDayBadgeClicked })));
+        return (h(Host, { key: 'd8c6d17ed4a93337a116447ff39abb1444781633', dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("igl-cal-header-toolbar", { key: '4e0bb93f599596bd0106e64af52c6283d6c77c06', isVacationRental: this.calendarData.is_vacation_rental, showDayUseButton: !this.calendarData.is_vacation_rental && this.dayUseBookings?.length > 0, minDate: hooks().add(-2, 'months').startOf('month').format('YYYY-MM-DD'), roomsList: this.roomsList, onActionSelected: this.handleToolbarAction, onRoomSelected: this.handleRoomSelected }), h("igl-cal-header-days", { key: '0187a262142f2dc3c07c8687f4e2c81f8037d745', isVacationRental: this.calendarData.is_vacation_rental, today: this.today, highlightedDate: this.highlightedDate, monthsInfo: this.calendarData.monthsInfo, days: this.calendarData.days, unassignedRoomsNumber: this.getUnassignedRoomsNumberMap(), loadingDays: this.getUnassignedLoadingDaysMap(), onDayBadgeClicked: this.handleDayBadgeClicked })));
     }
 };
 IglCalHeader.style = iglCalHeaderCss();
@@ -2533,7 +2533,7 @@ const REVEAL_TOTAL_MS = REVEAL_STEP_MS * REVEAL_MAX_STEPS + Math.max(REVEAL_DURA
 const IglCalHeaderDays = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.dayBadgeClicked = createEvent(this, "dayBadgeClicked");
+        this.dayBadgeClicked = createEvent(this, "dayBadgeClicked", 7);
     }
     isVacationRental;
     /** `YYYY-MM-DD` */
@@ -2601,7 +2601,7 @@ const IglCalHeaderDays = class {
     }
     render() {
         const todayIndex = Math.max(this.days.findIndex(dayInfo => dayInfo.value === this.today), 0);
-        return (h(Host, { key: '0f4ff421d0c4c7a49610d6202e2888f5784e85af' }, h("div", { key: 'f380782175cd9ced7e2b6c5a499a3ee31f8da7eb', class: { 'stickyCell': true, 'headersContainer': true, 'is-revealing': this.revealing } }, h("div", { key: '3741135204b5017b0b17fe93c474e8dae95d189c', class: "monthsContainer" }, this.monthsInfo.map(monthInfo => {
+        return (h(Host, { key: '8c562913d422c3a10201164d753c28e84941b5c7' }, h("div", { key: '57f39a342f821078f0ed04f7339a0f524d89ef61', class: { 'stickyCell': true, 'headersContainer': true, 'is-revealing': this.revealing } }, h("div", { key: 'ab834d0e41ea1a456b3709cca8f2c21ba1ab6c01', class: "monthsContainer" }, this.monthsInfo.map(monthInfo => {
             return (h("div", { class: "monthCell", style: { width: monthInfo.daysCount * 58 + 'px' } }, h("div", { class: "monthTitle" }, formatDate(monthInfo.firstDayValue, 'MMM YYYY'))));
         })), this.days.map((dayInfo, index) => {
             const count = this.unassignedRoomsNumber[dayInfo.value] || dayInfo.unassigned_units_nbr;
@@ -2624,8 +2624,8 @@ const iglCalHeaderToolbarCss = () => `.stickyCell.sc-igl-cal-header-toolbar{disp
 const IglCalHeaderToolbar = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.actionSelected = createEvent(this, "actionSelected");
-        this.roomSelected = createEvent(this, "roomSelected");
+        this.actionSelected = createEvent(this, "actionSelected", 7);
+        this.roomSelected = createEvent(this, "roomSelected", 7);
     }
     isVacationRental;
     showDayUseButton;
@@ -2647,10 +2647,10 @@ const IglCalHeaderToolbar = class {
         this.roomSelected.emit({ roomId });
     }
     render() {
-        return (h(Host, { key: 'c96c8b8a3f3a4127588ed5acbbd0cd7b2f607266' }, h("div", { key: '13c5c21842a1f742971b074fa7d94888ba172f3c', class: "stickyCell align-items-center topLeftCell preventPageScroll" }, h("div", { key: '7faa74f541e4c703a265e58d8f31d1f69f5b204b', class: "header__fd-actions" }, h("div", { key: '0f71fc504affc05f20817cedebb74210cda3591d', class: "row justify-content-around no-gutters", style: { gap: '0' } }, !this.isVacationRental && (h(Fragment, { key: 'ac4c28fd79d36d2e3d45a89b0551139c366cf850' }, h("wa-tooltip", { key: '8d33376672cb78d1d94ba6663e35ed8d9cd1c0ca', trigger: "hover", for: "fd-unassigned-dates_btn" }, t('Lcz_UnassignedUnitsTooltip')), h("ir-custom-button", { key: '5d7528e3f5a17bc8d69cb7864809472b6a6f360c', id: "fd-unassigned-dates_btn", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('showAssigned') }, h("wa-icon", { key: '24b4c359c6d82787c6140d22916cecf7c96b494b', style: { fontSize: '1.3rem' }, name: "list-ol", label: t('Lcz_UnassignedUnitsTooltip'), "aria-label": t('Lcz_UnassignedUnitsTooltip') })))), this.showDayUseButton && (h(Fragment, { key: 'dacf40879498803caee8692bca8587d762d1f228' }, h("wa-tooltip", { key: '541756989f5419c23792d921eafa890fdf1d7efa', trigger: "hover", for: "fd-day-use-bookings_btn" }, t('Lcz_DayUseBookings', { fallback: 'Day Use Bookings' })), h("ir-custom-button", { key: '027a03ade04e6ad582fb69e0eaaf9629560a9375', id: "fd-day-use-bookings_btn", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('showDayUseBookings') }, h("wa-icon", { key: '0ac8854a77f352fdd5a781148a780f7f1d0beabd', style: { fontSize: '1.3rem' }, name: "sun", label: t('Lcz_DayUse', { fallback: 'Day use' }), "aria-label": t('Lcz_DayUse', { fallback: 'Day use' }) })))), h("wa-tooltip", { key: 'ebc1429908743a66136e7377efbb4a31ffdefda8', trigger: "hover", for: "fd-dates-navigation_btn" }, t('Lcz_Navigate')), h("ir-date-select", { key: 'd6be6b08476992b35f40042f945ec52a57bcdf6b', minDate: this.minDate, onDateChanged: evt => this.handleDateSelect(evt), ref: el => (this.dateSelectRef = el) }, h("ir-custom-button", { key: 'd81b6172f80fde089a9adb232e534386c62b4408', slot: "trigger", id: "fd-dates-navigation_btn", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('calendar') }, h("wa-icon", { key: 'be2eac49b3bf781f55c51aaa42623b16319c758b', style: { fontSize: '1.3rem' }, name: "calendar-days", variant: "regular", label: t('Lcz_Navigate'), "aria-label": t('Lcz_Navigate') })), h("div", { key: '97d29545cd82f78420563673a3ce07b86b412986', class: "fd-dates__actions" }, h("wa-divider", { key: 'ee4f154adca2824310c466f05f1282cf691c0698' }), h("ir-custom-button", { key: 'b76fc4d0c174b1a2d0fde1a2b1936c8032e02f92', variant: "neutral", appearance: "outlined", onClickHandler: () => {
+        return (h(Host, { key: '2d8569d31decf248994055c11255a592cf36020e' }, h("div", { key: 'f8c46bd44a4f4dc17b0b80e24a0f0aaf6be2a95e', class: "stickyCell align-items-center topLeftCell preventPageScroll" }, h("div", { key: 'a1d6855e356a1504a4d83dbaca3dde46bd9b3d9a', class: "header__fd-actions" }, h("div", { key: '534d427eb0db8f4ce016852dd58a4ca5996e0c68', class: "row justify-content-around no-gutters", style: { gap: '0' } }, !this.isVacationRental && (h(Fragment, { key: '720f01e74d85a112c347d7447f3feb15000acd66' }, h("wa-tooltip", { key: 'ef24809ee7c708706c1cc39cc86233d0c586ba21', trigger: "hover", for: "fd-unassigned-dates_btn" }, t('Lcz_UnassignedUnitsTooltip')), h("ir-custom-button", { key: 'ae5ffa21db08e534f35174df9afd861a9eafa749', id: "fd-unassigned-dates_btn", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('showAssigned') }, h("wa-icon", { key: '3de98fc897fff144f268e9c545502d721de740a5', style: { fontSize: '1.3rem' }, name: "list-ol", label: t('Lcz_UnassignedUnitsTooltip'), "aria-label": t('Lcz_UnassignedUnitsTooltip') })))), this.showDayUseButton && (h(Fragment, { key: 'd34b084cf6d19d2d695c2e4ffddfc09d35535e23' }, h("wa-tooltip", { key: '41df098cc7b34c006072bff9245d1496b7306b78', trigger: "hover", for: "fd-day-use-bookings_btn" }, t('Lcz_DayUseBookings', { fallback: 'Day Use Bookings' })), h("ir-custom-button", { key: 'd6fc8dee3bd7e9d576677ecd7cc9452814d07910', id: "fd-day-use-bookings_btn", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('showDayUseBookings') }, h("wa-icon", { key: '9c34747845edbccba908a511dd0666e507a30495', style: { fontSize: '1.3rem' }, name: "sun", label: t('Lcz_DayUse', { fallback: 'Day use' }), "aria-label": t('Lcz_DayUse', { fallback: 'Day use' }) })))), h("wa-tooltip", { key: 'bf4352e0deb1fda74b8c0a353b71e22fe798c365', trigger: "hover", for: "fd-dates-navigation_btn" }, t('Lcz_Navigate')), h("ir-date-select", { key: 'b8b4554081a8b411de617f2217380891ac6eda15', minDate: this.minDate, onDateChanged: evt => this.handleDateSelect(evt), ref: el => (this.dateSelectRef = el) }, h("ir-custom-button", { key: '87b8929f3d496b22fb611c6e8db83740848feaec', slot: "trigger", id: "fd-dates-navigation_btn", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('calendar') }, h("wa-icon", { key: '7e3fcad8272b1716299f9334c3187009ca9aff63', style: { fontSize: '1.3rem' }, name: "calendar-days", variant: "regular", label: t('Lcz_Navigate'), "aria-label": t('Lcz_Navigate') })), h("div", { key: '7e6d35b2efa872145e9bcb07821dfaab925de9f1', class: "fd-dates__actions" }, h("wa-divider", { key: 'efe7904f31088e59b44d66384909a2e806c4de98' }), h("ir-custom-button", { key: '5b1e24132c4f7e0a4ca04f3c23ca86df08892c54', variant: "neutral", appearance: "outlined", onClickHandler: () => {
                 this.handleAction('gotoToday');
                 this.dateSelectRef.hide();
-            } }, t('Lcz_Today', { fallback: 'Today' })))), h("wa-tooltip", { key: 'cb140aba9ed3726b89c16042eaf36c93379707ab', trigger: "hover", for: "fd-rectifier" }, t('Lcz_RectifyOrOpenAvailability', { fallback: 'Rectify or open availability' })), h("ir-custom-button", { key: '466af16d74df43f5e59cf49e9888f98909e261de', id: "fd-rectifier", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('rectify') }, h("wa-icon", { key: 'f1e2152038b702d7ba068e71ef8278571f52fb90', style: { fontSize: '1.3rem' }, name: "circle-check", variant: "regular", label: t('Lcz_RectifyOrOpenAvailability', { fallback: 'Rectify or open availability' }), "aria-label": t('Lcz_RectifyOrOpenAvailability', { fallback: 'Rectify or open availability' }) })), h(Fragment, { key: 'd9176bc93b2264088c518af025644d946bf072b2' }, h("wa-tooltip", { key: '3cdfe09594e747c44fee0e92798e02efeed2df69', trigger: "hover", for: "fd-stop-open-sale_btn" }, t('Lcz_StopOpenSale')), h("ir-custom-button", { key: 'ce9b5bb432482dc60cf08c048a81d93045fae8bc', id: "fd-stop-open-sale_btn", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('bulk') }, h("wa-icon", { key: 'bd0c2b614f4185c9f4257e7cf814c5505206ec0a', style: { fontSize: '1.3rem' }, name: "xmarks-lines", label: t('Lcz_StopOpenSale'), "aria-label": t('Lcz_StopOpenSale') })))), this.roomsList.length >= 20 && (h("div", { key: '6d198ada482a89ca92c7012f481f41b18e5b921e', class: "searchContiner" }, h("ir-picker", { key: 'af2e0a253df057c82b72fa3486e561d8efee5f1e', size: "s", "onCombobox-select": e => {
+            } }, t('Lcz_Today', { fallback: 'Today' })))), h("wa-tooltip", { key: 'e455ff66dafb9ae4ab95009c994860c57c3cc828', trigger: "hover", for: "fd-rectifier" }, t('Lcz_RectifyOrOpenAvailability', { fallback: 'Rectify or open availability' })), h("ir-custom-button", { key: '7b2bc6354b3fca09e73b1eb44eae559b888543b6', id: "fd-rectifier", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('rectify') }, h("wa-icon", { key: '3891acb0b4d258197e1fd821c4cbbd4055734957', style: { fontSize: '1.3rem' }, name: "circle-check", variant: "regular", label: t('Lcz_RectifyOrOpenAvailability', { fallback: 'Rectify or open availability' }), "aria-label": t('Lcz_RectifyOrOpenAvailability', { fallback: 'Rectify or open availability' }) })), h(Fragment, { key: '402726a937ae3c31e55c245f0f4169dd235ccec9' }, h("wa-tooltip", { key: '986bccf3ea79b72f7495ff9129b406528a33337d', trigger: "hover", for: "fd-stop-open-sale_btn" }, t('Lcz_StopOpenSale')), h("ir-custom-button", { key: '375f49b1e7f0d82cfac75e4f035b5a5b63aa329f', id: "fd-stop-open-sale_btn", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleAction('bulk') }, h("wa-icon", { key: '563d3515998cdb20b2759cb19661cac510d711e8', style: { fontSize: '1.3rem' }, name: "xmarks-lines", label: t('Lcz_StopOpenSale'), "aria-label": t('Lcz_StopOpenSale') })))), this.roomsList.length >= 20 && (h("div", { key: 'ccd9eb4618928105604854636bf332ffe2fa4c12', class: "searchContiner" }, h("ir-picker", { key: '0107ab096bbeaca21e9cb06de91130557ceddbb0', size: "s", "onCombobox-select": e => {
                 this.handleScrollToRoom(Number(e.detail.item.value));
             } }, this.roomsList.map(room => (h("ir-picker-item", { label: room.name, value: String(room.id) }, room.name))))))))));
     }
@@ -2684,8 +2684,8 @@ const UNSET_ARRIVAL_TIME_CODE = '001';
 const IglDayUseBookings = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.optionEvent = createEvent(this, "optionEvent");
-        this.showBookingPopup = createEvent(this, "showBookingPopup");
+        this.optionEvent = createEvent(this, "optionEvent", 7);
+        this.showBookingPopup = createEvent(this, "showBookingPopup", 7);
     }
     /** Day-use bookings for whatever calendar window has been loaded (from `getDayUseBookingsForCalendar`) — same source `igl-cal-body` uses for its cell markers. */
     dayUseBookings = [];
@@ -2852,7 +2852,7 @@ const IglDayUseBookings = class {
         const grouped = this.groupByRoomType(bookings);
         const hasDates = this.orderedDates.length > 0;
         const isEmpty = bookings.length === 0;
-        return (h(Host, { key: '92b53ef67112ccb5ac4be8cb1b92f59f69038c6b' }, h("div", { key: 'af662306bdf3f97ad16e9f78f191db8b4fcb6596', class: "dub-panel" }, h("div", { key: 'b5f1a1355b460d59ee7dced7b4d8de733c79ef44', class: "dub-panel__head" }, h("header", { key: 'e969e1d33cfa7cb6df4c7d2881f21b8c1d6cd058', class: "dub-panel__header" }, h("h2", { key: '9a48f2d83e1c0696c8a0671bad116bf9bf7e2e75', class: "dub-panel__title", id: "day-use-bookings-title" }, t('Lcz_DayUseBookings', { fallback: 'Day Use Bookings' })), h("ir-custom-button", { key: '160f9e79e5fe24fa45c96ab46affff89a5dfb966', size: "m", appearance: "plain", variant: "neutral", onClickHandler: () => this.handleOptionEvent('closeSideMenu') }, h("wa-icon", { key: '13230ad901d2df4af59f93c7c5685086b69a051b', name: "xmark", variant: "solid", label: t('Lcz_Close', { fallback: 'Close' }), "aria-label": t('Lcz_Close', { fallback: 'Close' }), role: "img" }))), hasDates && (h("div", { key: '1278bfa63e5f542b0e6449b953f9cb111ba873a5', class: "dub-panel__toolbar" }, h("wa-select", { key: '8cb2c0de6791cdffbb3dccd3aa92c509e67d0f5d', size: "s", "aria-label": t('Lcz_DateLabel', { fallback: 'Date' }), value: this.selectedDate, defaultValue: this.selectedDate, onchange: evt => (this.selectedDate = evt.target.value) }, this.orderedDates.map(date => (h("wa-option", { value: date }, formatDate(date, 'ddd, DD MMM YYYY')))))))), h("div", { key: 'd0dcde8abd22ecf1db587f4aa21c9a41cc667698', class: "dub-panel__body" }, isEmpty ? (h("ir-empty-state", { message: t('Lcz_NoDayUseBookingsForDate', { fallback: 'No day-use bookings for this date.' }) })) : (Array.from(grouped.entries()).map(([roomTypeId, roomTypeBookings]) => this.renderCategory(roomTypeId, roomTypeBookings)))))));
+        return (h(Host, { key: 'd9730e9bb1cc3859f6c5b6d8a148cc6f285e6ed8' }, h("div", { key: 'f27cdc635fa291ca596eb7bd51d5b12da6cfa98d', class: "dub-panel" }, h("div", { key: 'f448ba681170085637f8c0eee4fe4bcc33c9e98c', class: "dub-panel__head" }, h("header", { key: 'c3b54fef871695ad94fa78afb9fcfaeda348dfc2', class: "dub-panel__header" }, h("h2", { key: 'ccf6f1658228e7b5bee360d6d493c7bc59f01169', class: "dub-panel__title", id: "day-use-bookings-title" }, t('Lcz_DayUseBookings', { fallback: 'Day Use Bookings' })), h("ir-custom-button", { key: 'd3b90b66980ee4a1708aed8bda1dc71d6ff6aefa', size: "m", appearance: "plain", variant: "neutral", onClickHandler: () => this.handleOptionEvent('closeSideMenu') }, h("wa-icon", { key: 'b61735fe21234445570f23306b070c853191a5e7', name: "xmark", variant: "solid", label: t('Lcz_Close', { fallback: 'Close' }), "aria-label": t('Lcz_Close', { fallback: 'Close' }), role: "img" }))), hasDates && (h("div", { key: '2f5c169f61f4a9f4cbe7e1307b3aef3ffa0dc03f', class: "dub-panel__toolbar" }, h("wa-select", { key: '58f2c7f0d5babb7e1d3ebabff69c4d790cec071e', size: "s", "aria-label": t('Lcz_DateLabel', { fallback: 'Date' }), value: this.selectedDate, defaultValue: this.selectedDate, onchange: evt => (this.selectedDate = evt.target.value) }, this.orderedDates.map(date => (h("wa-option", { value: date }, formatDate(date, 'ddd, DD MMM YYYY')))))))), h("div", { key: '4fc233bd28dbd819fe1a007df62204d19826dc36', class: "dub-panel__body" }, isEmpty ? (h("ir-empty-state", { message: t('Lcz_NoDayUseBookingsForDate', { fallback: 'No day-use bookings for this date.' }) })) : (Array.from(grouped.entries()).map(([roomTypeId, roomTypeBookings]) => this.renderCategory(roomTypeId, roomTypeBookings)))))));
     }
     static get watchers() { return {
         "dayUseBookings": [{
@@ -2867,7 +2867,7 @@ const iglHkIssuesDialogCss = () => `.sc-igl-hk-issues-dialog-h{display:block;tex
 const IglHkIssuesDialog = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.irAfterClose = createEvent(this, "irAfterClose");
+        this.irAfterClose = createEvent(this, "irAfterClose", 7);
     }
     open = false;
     unitId;
@@ -2963,7 +2963,7 @@ const IglHkIssuesDialog = class {
         const multiple = (this.issues?.length ?? 0) > 1;
         const selectedCount = this.selectedIds.size;
         const unitSuffix = this.unitName ? ` · ${this.unitName}` : '';
-        return (h("ir-dialog", { key: '24657620ef51712cbe7ee37acbf2d5ca6a411c4a', ref: el => (this.dialogRef = el), label: `${multiple ? t('Lcz_ReportedIssues', { fallback: 'Reported Issues' }) : t('Lcz_ReportedIssue', { fallback: 'Reported Issue' })}${unitSuffix}`, onIrDialogAfterHide: () => this.irAfterClose.emit() }, this.renderBody(), h("div", { key: '161e2aca8744a9932afafcb55cff455040801522', slot: "footer", class: "footer" }, multiple && selectedCount > 0 && h("span", { key: 'c37930adccb023241cca4206b07bf471bdcb3ef3', class: "footer__hint" }, t('Lcz_SelectedItemsCount', { params: [selectedCount], fallback: `${selectedCount} selected` })), h("ir-custom-button", { key: '8f07e1452c9f077dd957b31940977f07e462c3a1', variant: "neutral", size: "m", appearance: "filled", onClickHandler: () => this.dialogRef?.closeModal(), disabled: this.isResolving }, t('Lcz_Close', { fallback: 'Close' })), h("ir-custom-button", { key: '2b7df895c491b5670f70ad2602929bfc8d11eb15', variant: "brand", size: "m", appearance: "accent", onClickHandler: this.handleResolve, disabled: selectedCount === 0, loading: this.isResolving }, multiple
+        return (h("ir-dialog", { key: '75be535a04f13287ec3d9b5466e5e198f8001aff', ref: el => (this.dialogRef = el), label: `${multiple ? t('Lcz_ReportedIssues', { fallback: 'Reported Issues' }) : t('Lcz_ReportedIssue', { fallback: 'Reported Issue' })}${unitSuffix}`, onIrDialogAfterHide: () => this.irAfterClose.emit() }, this.renderBody(), h("div", { key: 'edbdc3445c9f15209f2c55d38d4d5efae1dd44ab', slot: "footer", class: "footer" }, multiple && selectedCount > 0 && h("span", { key: '8ebff4500d778226c1d1a535eaec8964167dd7d7', class: "footer__hint" }, t('Lcz_SelectedItemsCount', { params: [selectedCount], fallback: `${selectedCount} selected` })), h("ir-custom-button", { key: 'da159545ce6a8101f2853e00e33e3b24bbe57ef4', variant: "neutral", size: "m", appearance: "filled", onClickHandler: () => this.dialogRef?.closeModal(), disabled: this.isResolving }, t('Lcz_Close', { fallback: 'Close' })), h("ir-custom-button", { key: '2a17b9545bdbd07514c5fd479234ace374bebd80', variant: "brand", size: "m", appearance: "accent", onClickHandler: this.handleResolve, disabled: selectedCount === 0, loading: this.isResolving }, multiple
             ? selectedCount
                 ? t('Lcz_ResolveCount', { params: [selectedCount], fallback: `Resolve ${selectedCount}` })
                 : t('Lcz_Resolve', { fallback: 'Resolve' })
@@ -2985,7 +2985,7 @@ const iglHousekeepingDialogCss = () => `.sc-igl-housekeeping-dialog-h{display:bl
 const IglHousekeepingDialog = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.irAfterClose = createEvent(this, "irAfterClose");
+        this.irAfterClose = createEvent(this, "irAfterClose", 7);
     }
     /**
      * Controls whether the dialog is open.
@@ -3070,7 +3070,7 @@ const IglHousekeepingDialog = class {
         }
     }
     render() {
-        return (h("ir-dialog", { key: 'cffa9262cdf47c2380960137cd0845031dfd131e', ref: el => (this.dialogRef = el), open: this.open, label: t('Lcz_HousekeepingUpdate', { fallback: 'Housekeeping Update' }), onIrDialogAfterHide: () => this.irAfterClose.emit() }, h("p", { key: 'db291f79325125ebb5ce702001d64de296ef0cea', style: { margin: '0' } }, this.selectedRoom?.name, " ", t('Lcz_UnitCurrentlyMarkedAs', { fallback: 'is currently marked as' }), " ", this.getStatusLabel(), "."), h("div", { key: 'a916cee8e74025976a5d403fd8f1c6796b1550a6', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '9bf2321ee925e2c5c5abe5d7776d9f4877b92505', "data-dialog": "close", size: "m", variant: "neutral", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '5a17af386562712b7d5f9ec73ccd3c11185ea727', value: "hk-toggle-clean-dirty", size: "m", variant: "brand", appearance: "outlined", loading: this.isLoading === 'hk-toggle-clean-dirty', onClickHandler: e => this.updateHousekeeping(e, this.selectedRoom.hk_status === '002' ? '001' : '002') }, this.middleButtonLabel()), h("ir-custom-button", { key: '59b4ebc0e1c6b252b8b3e2e53ee4a42ccc928809', value: "hk-clean-inspect", size: "m", variant: "brand", appearance: "accent", loading: this.isLoading === 'hk-clean-inspect', onClickHandler: e => this.updateHousekeeping(e, this.selectedRoom.hk_status === '004' ? '001' : '004') }, this.rightButtonLabel()))));
+        return (h("ir-dialog", { key: 'ed80db415252b3f708d7e0487d5e3339681422af', ref: el => (this.dialogRef = el), open: this.open, label: t('Lcz_HousekeepingUpdate', { fallback: 'Housekeeping Update' }), onIrDialogAfterHide: () => this.irAfterClose.emit() }, h("p", { key: 'd0436dc74d79820536fb2c1d674144b744d1e921', style: { margin: '0' } }, this.selectedRoom?.name, " ", t('Lcz_UnitCurrentlyMarkedAs', { fallback: 'is currently marked as' }), " ", this.getStatusLabel(), "."), h("div", { key: 'e4b016c8fc1a02c6eb420b54d55f37e0a94f0aa1', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'c48e0d92b66bd8ac11029155d087896356f32fbe', "data-dialog": "close", size: "m", variant: "neutral", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '42709c5d99568566f8cea0380bae39471d476149', value: "hk-toggle-clean-dirty", size: "m", variant: "brand", appearance: "outlined", loading: this.isLoading === 'hk-toggle-clean-dirty', onClickHandler: e => this.updateHousekeeping(e, this.selectedRoom.hk_status === '002' ? '001' : '002') }, this.middleButtonLabel()), h("ir-custom-button", { key: 'c12d5e4ad76927cd29a8aad15b61992c2737612c', value: "hk-clean-inspect", size: "m", variant: "brand", appearance: "accent", loading: this.isLoading === 'hk-clean-inspect', onClickHandler: e => this.updateHousekeeping(e, this.selectedRoom.hk_status === '004' ? '001' : '004') }, this.rightButtonLabel()))));
     }
 };
 IglHousekeepingDialog.style = iglHousekeepingDialogCss();
@@ -3080,7 +3080,7 @@ const iglLegendCss = () => `.sc-igl-legend-h{--spacing:var(--wa-space-l);display
 const IglLegend = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.optionEvent = createEvent(this, "optionEvent");
+        this.optionEvent = createEvent(this, "optionEvent", 7);
     }
     legendData;
     bookingColors = [];
@@ -3175,16 +3175,16 @@ const IglLegend = class {
     }
     render() {
         const legend = this.updateLegend();
-        return (h(Host, { key: '4db55ee77e15d0432981c7d273682ef1d72de419', class: "legendContainer", dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("div", { key: '0869fc5cd9d1a766c68d20dadbfa7e5d46fc8703', class: "fd-legend__header" }, h("h2", { key: '2138a5c05fdbfb3aa185db8a4a908240d7bfd68e', class: "fd-legend__title", id: "legend-title" }, t('Lcz_Legend')), h("ir-custom-button", { key: 'ed1c9054158c3b1db2488860c80de5ebe9ef1170', size: "m", onClickHandler: () => this.handleOptionEvent('closeSideMenu'), appearance: "plain", variant: "neutral" }, h("wa-icon", { key: 'f120e631f2fa32a46da9e40fbce78766e2fda2ce', name: "xmark", variant: "solid", label: t('Lcz_Close', { fallback: 'Close' }), "aria-label": t('Lcz_Close', { fallback: 'Close' }), role: "img" }))), h("section", { key: '7094fd6c64dc9b776ef57e8bed3feedceb1031a8', class: "fd-legend__body" }, h("div", { key: 'aa96d9f45dbf60b5e02a1274a23babbf08e82f3c' }, legend.map(legendInfo => {
+        return (h(Host, { key: 'e7574cda1b5530e939dfff793c13b495112e185e', class: "legendContainer", dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("div", { key: 'faf10d75a0d5e55a894349d61ee3f6af6155feb9', class: "fd-legend__header" }, h("h2", { key: '9fffa89c6cfeaee3203a3994936eb24feedfa627', class: "fd-legend__title", id: "legend-title" }, t('Lcz_Legend')), h("ir-custom-button", { key: '9266c2743c89b507a0c5b142e8d95b2562d05b17', size: "m", onClickHandler: () => this.handleOptionEvent('closeSideMenu'), appearance: "plain", variant: "neutral" }, h("wa-icon", { key: '69734d1223ab7b45e70b771c590e739436a53648', name: "xmark", variant: "solid", label: t('Lcz_Close', { fallback: 'Close' }), "aria-label": t('Lcz_Close', { fallback: 'Close' }), role: "img" }))), h("section", { key: '828f3be5078b4088f7ad7be340c3e78866bc0601', class: "fd-legend__body" }, h("div", { key: '46803ba0f9481584c5f1b710337c9bd82c98122b' }, legend.map(legendInfo => {
             const stripeColor = calendar_data.colorsForegrounds[legendInfo?.color];
             return (h("div", { class: "fd-legend__row" }, h("div", { class: 'fd-legend__shape' }, legendInfo.design === 'broom' ? (h("svg", { xmlns: "http://www.w3.org/2000/svg", height: "12", width: "13.5", viewBox: "0 0 576 512", style: { display: 'block' } }, h("path", { fill: "var(--wa-color-text-normal,black)", d: "M566.6 54.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192-34.7-34.7c-4.2-4.2-10-6.6-16-6.6c-12.5 0-22.6 10.1-22.6 22.6l0 29.1L364.3 320l29.1 0c12.5 0 22.6-10.1 22.6-22.6c0-6-2.4-11.8-6.6-16l-34.7-34.7 192-192zM341.1 353.4L222.6 234.9c-42.7-3.7-85.2 11.7-115.8 42.3l-8 8C76.5 307.5 64 337.7 64 369.2c0 6.8 7.1 11.2 13.2 8.2l51.1-25.5c5-2.5 9.5 4.1 5.4 7.9L7.3 473.4C2.7 477.6 0 483.6 0 489.9C0 502.1 9.9 512 22.1 512l173.3 0c38.8 0 75.9-15.4 103.4-42.8c30.6-30.6 45.9-73.1 42.3-115.8z" }))) : legendInfo.design === 'check' ? (h("svg", { height: 14, width: 14, xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 640 640" }, h("path", { fill: "green", d: "M530.8 134.1C545.1 144.5 548.3 164.5 537.9 178.8L281.9 530.8C276.4 538.4 267.9 543.1 258.5 543.9C249.1 544.7 240 541.2 233.4 534.6L105.4 406.6C92.9 394.1 92.9 373.8 105.4 361.3C117.9 348.8 138.2 348.8 150.7 361.3L252.2 462.8L486.2 141.1C496.6 126.8 516.6 123.6 530.9 134z" }))) : (h("div", { class: `legend_${legendInfo.design}  ${legendInfo.id === '3' ? 'pending' : ''} ${legendInfo.id === '1' ? 'in-house' : ''} ${['1', '7'].includes(legendInfo.id.toString()) ? `striped ${legendInfo.id.toString() === '1' ? 'vertical' : ''}` : ''}`, style: { '--ir-skew-background': legendInfo.color, '--ir-event-bg-stripe-color': stripeColor?.stripe, 'backgroundColor': legendInfo.color } }, legendInfo.id === '1' && '5'))), h("p", { class: "fd-legend__row-title" }, legendInfo.name)));
-        }), h("div", { key: '300e876dc34135a419c93df3f829c119ef3d2de8', class: "fd-legend__row" }, h("div", { key: 'b57c1393422cc65a0cd7bf39268d9af17c916f45', class: 'fd-legend__shape' }, h("wa-icon", { key: '300ab08f6c6467841ec311db7997c211ac3a4105', name: "triangle-exclamation", style: { color: 'var(--wa-color-danger-fill-loud)', fontSize: '1rem' } })), h("p", { key: '7a1254d0d7832fccf1cb219113d2f7b394ad6693', class: "fd-legend__row-title" }, t('Lcz_HousekeepingReportedIssue', { fallback: 'Housekeeping reported issue' }))), h("div", { key: '6be908da213b269d7c212056a4dc91e88493a757', class: "fd-legend__row" }, h("div", { key: '2f80ddcc9e76ad802830aeed2a676b63fbc750b2', class: 'fd-legend__shape' }, h("div", { key: '3cb49fa86c58b6751d28cadc427a0decee3338e0', class: 'legend_rectangle', style: { background: 'var(--wa-color-success-fill-loud)', opacity: '0.6' } })), h("p", { key: '5a5817ee7bf9d561ee409080efcf085ee4e99e39', class: "fd-legend__row-title --day-use" }, h("span", { key: '20db98ed925cdb5466ff9f6fd61d10d41b0a7e17' }, t('Lcz_DayUse', { fallback: 'Day use' })), h("div", { key: 'c4c7714d3a216540b0ce1e858e3c83684aa53667', class: 'legend_rectangle', style: { background: 'var(--wa-color-brand-fill-loud)', opacity: '0.6' } }), h("div", { key: 'fce5546e7dbec2566beb5a211a6c89d391476a57', class: 'legend_rectangle', style: { background: 'rgb(160, 160, 160)', opacity: '0.6' } }))), h("wa-divider", { key: '0290d80c4b1dce67dcf1ac9ccf8a5a8bfc73c63b' }), h("h5", { key: 'd5a46432abf10b25a7436112e9e47e35e7d6e822', class: "fd-legend__section-title" }, t('Lcz_UseCustomColors', { fallback: 'Use custom colors' })), calendar_data.property.calendar_extra?.booking_colors.map((legendInfo, index) => {
+        }), h("div", { key: '93144cd2014dc7a1894cc393ef0b60e848ead705', class: "fd-legend__row" }, h("div", { key: '69829c8297ebbeecf948c353348d070667469870', class: 'fd-legend__shape' }, h("wa-icon", { key: 'd3de77911cf68ffe3cbc6ed130d2161e31fcfbf0', name: "triangle-exclamation", style: { color: 'var(--wa-color-danger-fill-loud)', fontSize: '1rem' } })), h("p", { key: 'c820c7115305df6746c73c8e6fc5202776376706', class: "fd-legend__row-title" }, t('Lcz_HousekeepingReportedIssue', { fallback: 'Housekeeping reported issue' }))), h("div", { key: '7510f10b4d1d5fcbb1acebb3856865ac699d10e3', class: "fd-legend__row" }, h("div", { key: '19f036a2a509c9ef53fdc0334ba6f050bac5078b', class: 'fd-legend__shape' }, h("div", { key: 'a228e44e15c84f614d5b59a82aa259e121fed6f6', class: 'legend_rectangle', style: { background: 'var(--wa-color-success-fill-loud)', opacity: '0.6' } })), h("p", { key: '55a547e714f1df21f591bff75dc22f7b26f821ce', class: "fd-legend__row-title --day-use" }, h("span", { key: 'e3a29f4e7eaaef092e9413380d1d0354cb476f45' }, t('Lcz_DayUse', { fallback: 'Day use' })), h("div", { key: '95479fb3ac7a54d50c4069ded32014710acba972', class: 'legend_rectangle', style: { background: 'var(--wa-color-brand-fill-loud)', opacity: '0.6' } }), h("div", { key: 'f56b66c82191dd230ebb609436d77e18892f4c4a', class: 'legend_rectangle', style: { background: 'rgb(160, 160, 160)', opacity: '0.6' } }))), h("wa-divider", { key: '3a363fd969b6b7de730c999cc339c4e5a640a7f9' }), h("h5", { key: '6348bc5e598f0dca881ab07e2fc1ca045ce9c65a', class: "fd-legend__section-title" }, t('Lcz_UseCustomColors', { fallback: 'Use custom colors' })), calendar_data.property.calendar_extra?.booking_colors.map((legendInfo, index) => {
             const previewClass = `legend_${legendInfo.design}`;
             return (h("div", { key: `legend_${index}`, class: "fd-legend__row" }, h("div", { class: 'fd-legend__shape' }, h("div", { class: previewClass, style: { backgroundColor: legendInfo.color } })), h("wa-input", { autocomplete: "off", class: "legendTextarea", value: legendInfo.name, size: "s", placeholder: t('Lcz_ReasonForThisColor', { fallback: 'Reason for this color' }), onchange: event => {
                     this.handleNameInput(index, event.target.value);
                     this.handleBlur(index);
                 } }, this.loadingIndex.includes(index) && (this.saveState === 'saving' || this.saveState === 'saved') ? (h("ir-success-loader", { slot: "end", onLoaderComplete: () => this.handleLoaderComplete(index) })) : null)));
-        })), h("wa-divider", { key: '3db7e3df360946d684f2710263437fde12f9dee9' }), h("div", { key: '7922c39b0a832a58f7c7ae5856185963526c4e6a' }, h("div", { key: 'b09ccb773305245e3a7b41197c8a20d40f170cee', class: "legendCalendar" }, h("div", { key: 'd41861697f61f55ba2a5b136b4076593c3cf9f93', class: "legendRow" }, h("div", { key: '65f119a54f2aaba2b6e579d56a896add5278274c', class: "legendCal br-t br-s br-bt" }, h("strong", { key: '9a27956c428c71fead4062d2131f61ae53fb9aef' }, t('Lcz_ExampleMonthYearLabel', { fallback: 'MAR 2022' }))), h("div", { key: 'abcb7128188b606ebe7730893628a8d698f00623', class: "hyphenLegend" }, t('Lcz_MonthAndYear'))), h("div", { key: '6f4a09f7d929282b8cbfd06ec109439ddc652825', class: "legendRow" }, h("div", { key: 'c261719abe82281c6bec852a1245757125d1c784', class: "legendCal headerCell br-s" }, h("wa-badge", { key: '10736c89280a1e2cc62a4ac66a9b561a72205858', pill: true }, "3")), h("div", { key: 'f2faa8c622a991a2a6769aa1d1c54894a549b0d5', class: "hyphenLegend" }, h("div", { key: 'd4f477dc7ad2554c993f005c12a2421ea9b9b18a' }, t('Lcz_UnassignedUnits')))), h("div", { key: '4b2bfb3cac9036c89cca576a45576981a945bcc1', class: "legendRow" }, h("div", { key: 'df3ec76d78ea738b6b85153935c269013431d778', class: "legendCal dayTitle br-s" }, t('Lcz_ExampleDayLabel', { fallback: 'Fri 18' })), h("div", { key: 'f79261f371c6646dae8e90e32318fff33393d78d', class: "hyphenLegend" }, t('Lcz_DateLabel', { fallback: 'Date' }))), h("div", { key: 'c82c3e4873743456c513e985e7fde37f5d5bc372', class: "legendRow" }, h("div", { key: '4f316a77bbf05fcefc1152a436e1461b07a81711', class: "legendCal br-s br-bt dayCapacityPercent" }, "15%"), h("div", { key: 'f31f0a227027d85d701f9808622ecc4e48241ca6', class: "hyphenLegend" }, t('Lcz_Occupancy'))), h("div", { key: 'd29fa585828b5c7a7b08c98ce4de1a647cf2bf89', class: "legendRow" }, h("div", { key: 'ca8f8eb987ba0b6dff96a8ae5c1c57a99f0508e3', class: "legendCal br-s br-bt total-availability" }, "20"), h("div", { key: '85e252664e136201c78de95225bb7c0832011643', class: "hyphenLegend" }, t('Lcz_TotalAvailability'))))))));
+        })), h("wa-divider", { key: '446eb86402eab73071cfc686f2d7cacf4dd271b7' }), h("div", { key: 'd2fb659a3fbfdef3210c84352fd161fb2c88acec' }, h("div", { key: '458ecad674cc966b8d7da7659cec3520208abca1', class: "legendCalendar" }, h("div", { key: '0908ab0409a98e670e8fff877d62ba0187155d3a', class: "legendRow" }, h("div", { key: '240fee92315100cd37eb2ac761cf418c13fa784c', class: "legendCal br-t br-s br-bt" }, h("strong", { key: '67f141713f30358588fbca0d1d7b316b245c35f7' }, t('Lcz_ExampleMonthYearLabel', { fallback: 'MAR 2022' }))), h("div", { key: '16248e30b77471787dab62767f9f92d91636d5d8', class: "hyphenLegend" }, t('Lcz_MonthAndYear'))), h("div", { key: '2e0f16ad2112af227e3c10539eeb93a09f40770c', class: "legendRow" }, h("div", { key: '2193de3b553a89c140a48a15d6c5993333e72a4f', class: "legendCal headerCell br-s" }, h("wa-badge", { key: '9bdfa31e9837f44313ad8be1f1a09a8340937a02', pill: true }, "3")), h("div", { key: 'b519f266b734b47e6a42ed7d3d4a7ac9871cfd41', class: "hyphenLegend" }, h("div", { key: 'bcf9cbc313dd3aba2c4fd2347172d659955de3f4' }, t('Lcz_UnassignedUnits')))), h("div", { key: 'e2c568caf473b3f0c90af5d6c0be9d7a462dcac8', class: "legendRow" }, h("div", { key: '2e4e5d021fbc40567f69e76ed9a3a73c75d47891', class: "legendCal dayTitle br-s" }, t('Lcz_ExampleDayLabel', { fallback: 'Fri 18' })), h("div", { key: 'c335bcb475ab208f17f72e5fdddc868b0136e95e', class: "hyphenLegend" }, t('Lcz_DateLabel', { fallback: 'Date' }))), h("div", { key: 'de071b7a9c1d9a1366b4b04cc53f0d3adee95a3e', class: "legendRow" }, h("div", { key: 'eeeef2d103606c309fbffcbc0623b2d6f0cad7a7', class: "legendCal br-s br-bt dayCapacityPercent" }, "15%"), h("div", { key: '6a3cfd96789f5f5bf7edae14d92a97c868f581c5', class: "hyphenLegend" }, t('Lcz_Occupancy'))), h("div", { key: 'c78d79a045ff11ebde04436b02d25abb26ac112e', class: "legendRow" }, h("div", { key: '3d3e9bf933f0edddd3ac276211ad477d6acc8765', class: "legendCal br-s br-bt total-availability" }, "20"), h("div", { key: 'e887017772e1a602a329ab7f312e014e03b7020c', class: "hyphenLegend" }, t('Lcz_TotalAvailability'))))))));
     }
     static get watchers() { return {
         "saveState": [{
@@ -3199,7 +3199,7 @@ const iglRateExtenderDrawerCss = () => `.sc-igl-rate-extender-drawer-h{display:b
 const IglRateExtenderDrawer = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeRoomNightsDialog = createEvent(this, "closeRoomNightsDialog");
+        this.closeRoomNightsDialog = createEvent(this, "closeRoomNightsDialog", 7);
     }
     open = false;
     bookingNumber;
@@ -3224,7 +3224,7 @@ const IglRateExtenderDrawer = class {
         this.closeRoomNightsDialog.emit({ type: 'cancel', pool: this.pool });
     };
     render() {
-        return (h("ir-drawer", { key: '8fbbee66b6920ec4012acc244c8db52f98e22323', open: this.open, label: this.label, onDrawerHide: this.handleDrawerHide }, this.open && (h("igl-rate-extender-form", { key: '16ebf88c435b79dc482231191fd44c5b6061503d', bookingNumber: this.bookingNumber, propertyId: this.propertyId, language: this.language, identifier: this.identifier, toDate: this.toDate, fromDate: this.fromDate, pool: this.pool, defaultDates: this.defaultDates, onLoadingChanged: e => {
+        return (h("ir-drawer", { key: 'f8612ead1fc22666f01638e697709f120bf8d9aa', open: this.open, label: this.label, onDrawerHide: this.handleDrawerHide }, this.open && (h("igl-rate-extender-form", { key: 'c4307422dcf9373304f587b12f62d69518268693', bookingNumber: this.bookingNumber, propertyId: this.propertyId, language: this.language, identifier: this.identifier, toDate: this.toDate, fromDate: this.fromDate, pool: this.pool, defaultDates: this.defaultDates, onLoadingChanged: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.isLoading = e.detail;
@@ -3236,7 +3236,7 @@ const IglRateExtenderDrawer = class {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeRoomNightsDialog.emit(e.detail);
-            } })), h("div", { key: '089ef0281827b440efe62d92de40d0d8f45b9927', slot: "footer", class: 'ir__drawer-footer' }, h("ir-custom-button", { key: 'ff670e7e11611bda3e344b7115cef6a7dbfa97a1', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'ebb484edbb161b5db2d98b72516733cc2e91482c', loading: this.isLoading, disabled: !this.hasInventory, size: "m", type: "submit", form: "rate-extender-form", appearance: "accent", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
+            } })), h("div", { key: 'c7ddce69ce1aa1866427373074caa61a3213ae52', slot: "footer", class: 'ir__drawer-footer' }, h("ir-custom-button", { key: '5450267fc1797b0413334dea9b0d621be8012113', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'b3845985271ed1c99d69ae74cfa3db46cd3652f8', loading: this.isLoading, disabled: !this.hasInventory, size: "m", type: "submit", form: "rate-extender-form", appearance: "accent", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
     }
 };
 IglRateExtenderDrawer.style = iglRateExtenderDrawerCss();
@@ -3246,9 +3246,9 @@ const iglRateExtenderFormCss = () => `.sc-igl-rate-extender-form-h{display:block
 const IglRateExtenderForm = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeRoomNightsDialog = createEvent(this, "closeRoomNightsDialog");
-        this.loadingChanged = createEvent(this, "loadingChanged");
-        this.availabilityChanged = createEvent(this, "availabilityChanged");
+        this.closeRoomNightsDialog = createEvent(this, "closeRoomNightsDialog", 7);
+        this.loadingChanged = createEvent(this, "loadingChanged", 7);
+        this.availabilityChanged = createEvent(this, "availabilityChanged", 7);
     }
     bookingNumber;
     propertyId;
@@ -3488,9 +3488,9 @@ const iglReallocationDialogCss = () => `.sc-igl-reallocation-dialog-h{display:bl
 const IglReallocationDialog = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.dialogClose = createEvent(this, "dialogClose");
-        this.revertBooking = createEvent(this, "revertBooking");
-        this.resetModalState = createEvent(this, "resetModalState");
+        this.dialogClose = createEvent(this, "dialogClose", 7);
+        this.revertBooking = createEvent(this, "revertBooking", 7);
+        this.resetModalState = createEvent(this, "resetModalState", 7);
     }
     get hostEl() { return getElement(this); }
     data;
@@ -3589,7 +3589,7 @@ const IglReallocationDialog = class {
     };
     render() {
         const hasRateplans = this.hasRateplanRequirement();
-        return (h("ir-dialog", { key: '8961fe059226f6078ca821c2b34b74ce6af374e6', label: t('Lcz_Alert', { fallback: 'Alert' }), ref: el => (this.dialogEl = el), onIrDialogHide: this.handleDialogVisibilityChange }, this.data && (h(Fragment, { key: 'fc27ee6da15f07a6f19a7516c66130e06cf20136' }, h("div", { key: '87885b177a001e0525eea0354d05251dc1a7da20', class: "dialog-body" }, h("p", { key: 'd3e8ddbe3149bce0fcc049b1a4b7776d03a72566', class: "ir-text-start dialog-body__description m-0 p-0" }, this.data.description), hasRateplans && (
+        return (h("ir-dialog", { key: 'b6816dd3b4095ac744fcc986460bc9b5ebbcffdd', label: t('Lcz_Alert', { fallback: 'Alert' }), ref: el => (this.dialogEl = el), onIrDialogHide: this.handleDialogVisibilityChange }, this.data && (h(Fragment, { key: '65de9f3ef7f876172e50ea87bb5687c138d2c5b5' }, h("div", { key: '03741a87c6da9639e490bddca4e7cec7aa8ac957', class: "dialog-body" }, h("p", { key: '61b3b27c9f4c1b628fc2074c6b4148ba5aa20332', class: "ir-text-start dialog-body__description m-0 p-0" }, this.data.description), hasRateplans && (
         // <ir-select
         //   ref={el => (this.rateplanSelectEl = el)}
         //   required
@@ -3598,13 +3598,13 @@ const IglReallocationDialog = class {
         //   error={this.showRateplanError}
         //   onSelectChange={this.handleRateplanChange}
         // ></ir-select>
-        h("wa-select", { key: '686536ebb0da96f0149e1f64394aaa2fc59f62b3', "onwa-hide": e => {
+        h("wa-select", { key: '10c84dde91a8e9e68de9d27038806d7629d96072', "onwa-hide": e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
             }, defaultValue: '', "onwa-show": e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
-            }, size: "s", "aria-invalid": String(this.showRateplanError), onchange: e => this.handleRateplanChange(e.target.value) }, h("wa-option", { key: '65d989e18d0cabcd9c6a77e7acefc95ab1d0db67', value: "" }, t('Lcz_SelectRatePlan', { fallback: 'Select rate plan...' })), this.rateplanOptions.map(option => (h("wa-option", { key: option.value, value: option.value }, option.text)))))), h("div", { key: 'aaf4f5ee564e4905d7190563e5caccb519bb0f9a', class: "dialog-footer", slot: "footer" }, h("ir-custom-button", { key: '473254a45e1730ced9092ecf98bf8fa52e542124', appearance: "filled", variant: "neutral", onClickHandler: this.handleCancelClick, size: "m" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '95926d6be879704422e8572d6bd06a92c8808894', variant: "brand", onClickHandler: () => this.reallocateUnit(), size: "m", loading: isRequestPending('/ReAllocate_Exposed_Room') }, t('Lcz_Confirm', { fallback: 'Confirm' })))))));
+            }, size: "s", "aria-invalid": String(this.showRateplanError), onchange: e => this.handleRateplanChange(e.target.value) }, h("wa-option", { key: 'f3b7075a82bd7d7e1535e8fcdc333ec3d9cdc613', value: "" }, t('Lcz_SelectRatePlan', { fallback: 'Select rate plan...' })), this.rateplanOptions.map(option => (h("wa-option", { key: option.value, value: option.value }, option.text)))))), h("div", { key: '9cfd4246298e19e0da4ad9afeb7564edb61e77c3', class: "dialog-footer", slot: "footer" }, h("ir-custom-button", { key: '302c71297893cfaa77f3d35491b0553f01a5ea20', appearance: "filled", variant: "neutral", onClickHandler: this.handleCancelClick, size: "m" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '450533ae9d7d412c112ff3005003716bb1d963e0', variant: "brand", onClickHandler: () => this.reallocateUnit(), size: "m", loading: isRequestPending('/ReAllocate_Exposed_Room') }, t('Lcz_Confirm', { fallback: 'Confirm' })))))));
     }
     static get watchers() { return {
         "data": [{
@@ -3619,7 +3619,7 @@ const iglSplitBookingDrawerCss = () => `.sc-igl-split-booking-drawer-h{display:b
 const IglSplitBookingDrawer = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeModal = createEvent(this, "closeModal");
+        this.closeModal = createEvent(this, "closeModal", 7);
     }
     booking;
     identifier;
@@ -3630,11 +3630,11 @@ const IglSplitBookingDrawer = class {
         return this.booking?.rooms?.find(r => r.identifier === this.identifier);
     }
     render() {
-        return (h("ir-drawer", { key: '3bf853d52ce04f99b9a29d6a989562357db5579e', open: this.open, class: 'split-booking__drawer', label: `${t('Lcz_SplitUnit', { fallback: 'Split unit' })} ${this.room?.unit?.['name'] ?? ''}`, onDrawerHide: e => {
+        return (h("ir-drawer", { key: '16ecde42e36b440395e9871d814037348f3af02a', open: this.open, class: 'split-booking__drawer', label: `${t('Lcz_SplitUnit', { fallback: 'Split unit' })} ${this.room?.unit?.['name'] ?? ''}`, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeModal.emit(null);
-            } }, this.open && h("igl-split-booking-form", { key: '1dbca142cd7e0d252b1920a3f80025cf2e7aec93', booking: this.booking, identifier: this.identifier, formId: this._id }), h("div", { key: '56a1a2ebc064d38c71c257bd42ac2de2293e976f', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '642b4f31ecd205549b1426c089669ad3a9eecaf8', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'a4e49af7df2caaaba51ad9b498d44b5066a7a895', form: this._id, type: "submit", size: "m", appearance: "accent", variant: "brand", loading: isRequestPending('/DoReservation') }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
+            } }, this.open && h("igl-split-booking-form", { key: '9658ceb83dc861e8fd4bf01c9503250da531ae35', booking: this.booking, identifier: this.identifier, formId: this._id }), h("div", { key: '78e30da8c4066ddf3b2c4cb12ddec1c68360adda', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '24078a4b0020176886586ca7c8cb82ba105865ab', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'f09c7b15f79d648f98451466d002e7d806e7f18c', form: this._id, type: "submit", size: "m", appearance: "accent", variant: "brand", loading: isRequestPending('/DoReservation') }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
     }
 };
 IglSplitBookingDrawer.style = iglSplitBookingDrawerCss();
@@ -3650,7 +3650,7 @@ const iglSplitBookingFormCss = () => `.sc-igl-split-booking-form-h{display:flex;
 const IglSplitBookingForm = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeModal = createEvent(this, "closeModal");
+        this.closeModal = createEvent(this, "closeModal", 7);
     }
     booking;
     identifier;
@@ -3862,14 +3862,14 @@ const IglSplitBookingForm = class {
     }
     render() {
         const eligibleRoomTypes = this.eligibleRoomTypes;
-        return (h("form", { key: 'ed473c19e88d0bf3493ba44477e8b26c67b89df6', id: this.formId, onSubmit: e => {
+        return (h("form", { key: '757d80ed836a08f82104dab40315c5ca46b583f0', id: this.formId, onSubmit: e => {
                 e.preventDefault();
                 this.doReservation();
-            } }, h("div", { key: 'b16fd0b21fb22aa6f8ad5bf4a6791d6175cc824c', class: "split-header" }, h("div", { key: '296038782488300268478771d08ba457c7183f57', class: "split-header__summary" }, h("span", { key: 'a9d5a87540a4ff9bb8b9a0839b449c1a5b812071', class: "split-header__room" }, this.room.unit?.['name'] ?? this.room.roomtype?.name), h("span", { key: 'b366e7d77cd225aa5874809cec72ceca79bacadf', class: "split-header__rateplan" }, this.room.rateplan.short_name, this.room.rateplan.is_non_refundable && (h("wa-tag", { key: 'e3badbf2463b0b536d7b13d5272bff180b0e1e44', size: "s", variant: "warning" }, t('Lcz_NonRefundable', { fallback: 'Non-refundable' }))))), h("div", { key: 'e5b3b754b85dd852543320779825663b9c86b0f5', class: "split-search-row" }, h("ir-date-select", { key: '19c587ad532f6a104237ef33d86e3091f3708eac',
+            } }, h("div", { key: 'a6cdbb89ed79e03b2cbb4c7e21652ebe0b471912', class: "split-header" }, h("div", { key: 'ed432b6cc0908dbd864c0dde1c17f993b06880fd', class: "split-header__summary" }, h("span", { key: '70c7c451ba8f4b9ceb63b779481ab2110db002f4', class: "split-header__room" }, this.room.unit?.['name'] ?? this.room.roomtype?.name), h("span", { key: '87946a21ee1aa93d8be444924b1872c802d47d66', class: "split-header__rateplan" }, this.room.rateplan.short_name, this.room.rateplan.is_non_refundable && (h("wa-tag", { key: '474ab090479874789f842b7b7baa8a6d994c0f12', size: "s", variant: "warning" }, t('Lcz_NonRefundable', { fallback: 'Non-refundable' }))))), h("div", { key: '8491ae1a07c6fa48fd4d2804a17bc507b41d8deb', class: "split-search-row" }, h("ir-date-select", { key: '5166e6113a84036bb47efc04e0ba04fb7395274d',
             // customPicker
             class: "split-search__date", "data-testid": "pickup_arrival_date", date: this.selectedDates?.from_date?.format('YYYY-MM-DD'), maxDate: this.defaultDates?.to_date.format('YYYY-MM-DD'), minDate: this.defaultDates?.from_date.format('YYYY-MM-DD'), emitEmptyDate: true, onDateChanged: evt => {
                 this.selectedDates = { ...this.selectedDates, from_date: evt.detail.start };
-            } }, h("wa-icon", { key: '56dd1e052287f427f36b9e340c8e2be14730222b', slot: "start", name: "calendar" })), h("ir-custom-button", { key: 'ff497415c31f766e71547c48514b325fdcb20652', class: "split-search__submit", appearance: "accent", variant: "brand", size: "s", loading: this.isSearching, onClickHandler: () => this.checkBookingAvailability() }, t('Lcz_CheckAvailability', { fallback: 'Check availability' })))), this.errors?.roomtype_id && (h("p", { key: 'f062157bffa7568a04067ec64f7bd4682601dedd', class: "error-message" }, h("wa-icon", { key: 'e9f6c25766d54872878952ddf223ee9c3b2d643c', name: "circle-exclamation" }), t('Lcz_PleaseSelectARoom', { fallback: 'Please select a room' }))), this.isSearching ? (h("div", { class: "split-loading" })) : !this.hasSearched ? (h("div", { class: "split-empty" }, h("ir-empty-state", { message: t('Lcz_PickDateAndSearchForAvailableUnits', { fallback: 'Pick a date and search to see available units' }) }), h("ir-custom-button", { class: "split-empty__action", loading: this.isSearching, onClickHandler: () => this.checkBookingAvailability(), variant: "brand", size: "s" }, t('Lcz_CheckAvailability', { fallback: 'Check availability' })))) : eligibleRoomTypes.length === 0 ? (h("div", { class: "split-empty" }, h("ir-empty-state", { message: t('Lcz_NoAvailableUnitsForTheseDates', { fallback: 'No available units for these dates' }) }))) : (h("wa-radio-group", { class: "room-type-list", name: "unit", onchange: e => {
+            } }, h("wa-icon", { key: '53bf1c1fa8773e8a595d8a991ace760116b9638f', slot: "start", name: "calendar" })), h("ir-custom-button", { key: 'c9c1f15b6e8e4bbab81149a2792826f46952000e', class: "split-search__submit", appearance: "accent", variant: "brand", size: "s", loading: this.isSearching, onClickHandler: () => this.checkBookingAvailability() }, t('Lcz_CheckAvailability', { fallback: 'Check availability' })))), this.errors?.roomtype_id && (h("p", { key: '90604316f920b92f952775826c783f0c1fe3ede6', class: "error-message" }, h("wa-icon", { key: '81c4ecf42439715efeacc881bc3a81e647cef13f', name: "circle-exclamation" }), t('Lcz_PleaseSelectARoom', { fallback: 'Please select a room' }))), this.isSearching ? (h("div", { class: "split-loading" })) : !this.hasSearched ? (h("div", { class: "split-empty" }, h("ir-empty-state", { message: t('Lcz_PickDateAndSearchForAvailableUnits', { fallback: 'Pick a date and search to see available units' }) }), h("ir-custom-button", { class: "split-empty__action", loading: this.isSearching, onClickHandler: () => this.checkBookingAvailability(), variant: "brand", size: "s" }, t('Lcz_CheckAvailability', { fallback: 'Check availability' })))) : eligibleRoomTypes.length === 0 ? (h("div", { class: "split-empty" }, h("ir-empty-state", { message: t('Lcz_NoAvailableUnitsForTheseDates', { fallback: 'No available units for these dates' }) }))) : (h("wa-radio-group", { class: "room-type-list", name: "unit", onchange: e => {
                 const [roomtype_id, unit_id] = e.target.value.split('_');
                 this.updateSelectedUnit({
                     roomtype_id: Number(roomtype_id),
@@ -3895,7 +3895,7 @@ const iglTbaCategoryViewCss = () => `.sc-igl-tba-category-view-h{display:block}.
 const IglTbaCategoryView = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.assignUnitEvent = createEvent(this, "assignUnitEvent");
+        this.assignUnitEvent = createEvent(this, "assignUnitEvent", 7);
     }
     calendarData;
     category;
@@ -3909,7 +3909,7 @@ const IglTbaCategoryView = class {
     };
     render() {
         const { roomTypeId, roomTypeName, rooms } = this.category;
-        return (h(Host, { key: '4ff666e4dae477d41e3eb97c3e3876603811721f' }, h("div", { key: '42bc30ccb6ab4355644d1f9f1187aaca940c6541', class: "tba-category" }, h("h5", { key: 'ca7c44d12e50bfeffb827c928d3d804d36429586', class: "tba-category__title" }, roomTypeName), rooms.map((room, index) => (h("igl-tba-booking-view", { key: room.room_identifier, calendarData: this.calendarData, selectedDate: this.selectedDate, room: room, roomTypeId: roomTypeId, roomTypeName: roomTypeName, categoryIndex: this.categoryIndex, eventIndex: index, onAssignRoomEvent: this.handleAssignRoom }))))));
+        return (h(Host, { key: 'bad9eccd89ed4f0b8ab9ce47a27377851a2fb597' }, h("div", { key: '90ad3282274a8eac903ade2b61ae1cbd35e084e7', class: "tba-category" }, h("h5", { key: 'e7f241b7eba9fa584025451a89d107a7dff71bee', class: "tba-category__title" }, roomTypeName), rooms.map((room, index) => (h("igl-tba-booking-view", { key: room.room_identifier, calendarData: this.calendarData, selectedDate: this.selectedDate, room: room, roomTypeId: roomTypeId, roomTypeName: roomTypeName, categoryIndex: this.categoryIndex, eventIndex: index, onAssignRoomEvent: this.handleAssignRoom }))))));
     }
 };
 IglTbaCategoryView.style = iglTbaCategoryViewCss();
@@ -3919,10 +3919,10 @@ const iglToBeAssignedCss = () => `.sc-igl-to-be-assigned-h{--spacing:var(--wa-sp
 const IglToBeAssigned = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.optionEvent = createEvent(this, "optionEvent");
-        this.showBookingPopup = createEvent(this, "showBookingPopup");
-        this.addToBeAssignedEvent = createEvent(this, "addToBeAssignedEvent");
-        this.highlightToBeAssignedBookingEvent = createEvent(this, "highlightToBeAssignedBookingEvent");
+        this.optionEvent = createEvent(this, "optionEvent", 7);
+        this.showBookingPopup = createEvent(this, "showBookingPopup", 7);
+        this.addToBeAssignedEvent = createEvent(this, "addToBeAssignedEvent", 7);
+        this.highlightToBeAssignedBookingEvent = createEvent(this, "highlightToBeAssignedBookingEvent", 7);
     }
     propertyid;
     calendarData;
@@ -4046,7 +4046,7 @@ const IglToBeAssigned = class {
         // dropdown doesn't go blank under the user. It drops off as soon as another date is picked.
         const options = this.selectedDate && !dates.includes(this.selectedDate) ? [...dates, this.selectedDate].sort() : dates;
         const categories = this.selectedDate ? this.categoriesFor(this.selectedDate) : [];
-        return (h(Host, { key: 'd097c5863e8f8b12f9a053607efbef6fbb67ede4' }, h("div", { key: 'eb7547a257b037d7de490d8668f68e72cb68c266', class: "tba-panel" }, h("div", { key: '587558f3df82abcdd803c77c82a6054b426af4f0', class: "tba-panel__head" }, h("header", { key: 'e2a2b815e21cd4c5e28714fb9aa78c1bc9dad1b2', class: "tba-panel__header" }, h("h2", { key: '5a17e8c949dcbd56bb5722175cccf64b9c057847', class: "tba-panel__title", id: "to-be-assigned-title" }, t('Lcz_Assignments')), h("ir-custom-button", { key: 'a9b925552d440c9c334c131235e407dba9cfe927', size: "m", appearance: "plain", variant: "neutral", onClickHandler: this.handleClose }, h("wa-icon", { key: '18a6fddd269efe26c3159af628f5c469066d53b4', name: "xmark", variant: "solid", label: t('Lcz_Close', { fallback: 'Close' }), "aria-label": t('Lcz_Close', { fallback: 'Close' }), role: "img" }))), options.length > 0 && (h("div", { key: '6a1f9e9938ea3e89434e9c498575734169b54624', class: "tba-panel__toolbar" }, h("wa-select", { key: 'fb8532de855c5fb830b2c41128cc8228298ec671', size: "s", "aria-label": t('Lcz_Assignments'), value: this.selectedDate ?? '', defaultValue: this.selectedDate ?? '', onchange: this.handleDateChange }, options.map(date => (h("wa-option", { key: date, value: date }, formatDate(date, 'ddd, DD MMM YYYY')))))))), h("div", { key: '3abf7a58e33853e9a01ecea9aec85d83388e11c5', class: "tba-panel__body" }, this.renderBody(dates.length > 0, categories)))));
+        return (h(Host, { key: '2cf8ccc15e2977dba2ed127d986938bb2dc55157' }, h("div", { key: '59c9595f3993d5fa04a559cd6261361703b23867', class: "tba-panel" }, h("div", { key: '67aefd7af833947e5b06ed973d44f928a498cdcf', class: "tba-panel__head" }, h("header", { key: 'e08ff2a87762c0b49caf907ff0897851a7a1dbe2', class: "tba-panel__header" }, h("h2", { key: 'fb8cd1af920080a8ac68a2250dabed7ed9e5179d', class: "tba-panel__title", id: "to-be-assigned-title" }, t('Lcz_Assignments')), h("ir-custom-button", { key: 'e5e4e471117eb908b8cf8c343c3d249f906ff8c7', size: "m", appearance: "plain", variant: "neutral", onClickHandler: this.handleClose }, h("wa-icon", { key: '67785a953b2284c1399e65918d9f7b1caa78b90b', name: "xmark", variant: "solid", label: t('Lcz_Close', { fallback: 'Close' }), "aria-label": t('Lcz_Close', { fallback: 'Close' }), role: "img" }))), options.length > 0 && (h("div", { key: 'e870092be0ceb9981318f3745ed408c3b84ad188', class: "tba-panel__toolbar" }, h("wa-select", { key: 'bfd387efaf4c35998123c8a71a65bff98cdab1af', size: "s", "aria-label": t('Lcz_Assignments'), value: this.selectedDate ?? '', defaultValue: this.selectedDate ?? '', onchange: this.handleDateChange }, options.map(date => (h("wa-option", { key: date, value: date }, formatDate(date, 'ddd, DD MMM YYYY')))))))), h("div", { key: 'e7d4781aac5ab858472897137460f90b45c1ef68', class: "tba-panel__body" }, this.renderBody(dates.length > 0, categories)))));
     }
 };
 IglToBeAssigned.style = iglToBeAssignedCss();
@@ -4095,7 +4095,7 @@ const IrInteractiveTitle = class {
     titleId = `ir-title-${++titleIdCounter}`;
     render() {
         const title = this.popoverTitle || '';
-        return (h(Host, { key: 'd4640396818288f0a0a5c5bba81c79d18449a193', style: { '--ir-popover-left': this.irPopoverLeft } }, h("p", { key: '96e024db300fa4f73f051d19d7e1ff70b25e7413', class: "popover-title" }, title.length > this.cropSize && (h("wa-tooltip", { key: 'e5d7a98de15d779bb105dedd7244598256757e6d', for: this.titleId, placement: "top" }, title)), h("span", { key: 'e68e0db905af24f2c118f205b4305ebe9c681a78', id: this.titleId, class: "cropped-title" }, title), this.hkStatus && (h("div", { key: 'fda8cb50e8eb7645776c8a69cb1dfd201cfd1b98', class: "hk-dot" }, h("slot", { key: 'e6d09e78462273003a86c7ef6989be2aec6659d9', name: "end" }))))));
+        return (h(Host, { key: '9bbdb87c7ede3c02cf989bb106fde4ea3c69dbf5', style: { '--ir-popover-left': this.irPopoverLeft } }, h("p", { key: 'f3a2b7e1ee47c635389afba9f12aa16bb33f7e2f', class: "popover-title" }, title.length > this.cropSize && (h("wa-tooltip", { key: 'a103a06fba328e8068c0008e9b0e47acdc9a47c1', for: this.titleId, placement: "top" }, title)), h("span", { key: '51a57f41d6454aff3b2bcd3c0076506c214db311', id: this.titleId, class: "cropped-title" }, title), this.hkStatus && (h("div", { key: '22a2cfc99ed02f03554a45cb1545f0999e8bf321', class: "hk-dot" }, h("slot", { key: 'd5498cc4d3b8f24c730bb62cd91cd8ebf10881de', name: "end" }))))));
     }
 };
 IrInteractiveTitle.style = irInteractiveTitleCss();
@@ -4105,9 +4105,9 @@ const irModalCss = () => `.backdropModal.sc-ir-modal{background-color:rgba(0, 0,
 const IrModal = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.confirmModal = createEvent(this, "confirmModal");
-        this.cancelModal = createEvent(this, "cancelModal");
-        this.middleModal = createEvent(this, "middleModal");
+        this.confirmModal = createEvent(this, "confirmModal", 7);
+        this.cancelModal = createEvent(this, "cancelModal", 7);
+        this.middleModal = createEvent(this, "middleModal", 7);
     }
     /**
      * The title text displayed in the modal header.
@@ -4252,13 +4252,13 @@ const IrModal = class {
     }
     render() {
         return [
-            h("div", { key: '9f8f0a483cda4953de44d51815307c8e53df4ae9', class: `backdropModal ${this.isOpen ? 'active' : ''}`, onClick: () => {
+            h("div", { key: 'b803d97d8ea48377edfd83a87764e5e9055b85a4', class: `backdropModal ${this.isOpen ? 'active' : ''}`, onClick: () => {
                     this.cancelModal.emit();
                     if (this.autoClose && !this.isLoading) {
                         this.closeModal();
                     }
                 } }),
-            h("div", { key: '897e2919e076b38ef89282aa67bfe4c2ba916de0', "data-state": this.isOpen ? 'opened' : 'closed', class: `ir-modal`, tabindex: "-1" }, h("div", { key: '835ed2f613c0e5ff3d5998dad057495e384e7eb1', class: `ir-alert-content p-2` }, this.showTitle && (h("div", { key: '411b43939ccf14591b86a626981652d450826cf1', class: `ir-alert-header` }, h("p", { key: '59909f4a10070459471242a70ada915626a352eb' }, this.resolvedModalTitle))), h("div", { key: 'faa02d1f1d0c1003f99d201e7172c152af00d6d3', class: "modal-body ir-text-start p-0 mb-2" }, h("div", { key: 'b8690cc5356a372e45d7e154ade430b3bea5bd30' }, this.resolvedModalBody)), h("div", { key: 'b1d18169791ac63c0bb8db351ed550f5402380d2', class: `ir-alert-footer border-0  d-flex justify-content-${this.btnPosition === 'center' ? 'center' : this.btnPosition === 'left' ? 'start' : 'end'}` }, this.leftBtnActive && (h("ir-button", { key: '250b0e5456ced35423f821fafc199b8cbb2d8236', btn_disabled: this.isLoading, btn_color: this.leftBtnColor, btn_block: true, text: this.resolvedLeftBtnText, name: this.resolvedLeftBtnText })), this.middleBtnActive && (h("ir-button", { key: '398c1dbfe8fddef5ae0131fca20b9d4531da61a2', btn_disabled: this.isMiddleButtonLoading, btn_color: this.middleBtnColor, btn_block: true, text: this.resolvedMiddleBtnText, isLoading: this.isMiddleButtonLoading, name: this.resolvedMiddleBtnText })), this.rightBtnActive && (h("ir-button", { key: '81c0e40a54d761dad07cf889a646d8237e4902bb', btn_color: this.rightBtnColor, btn_disabled: this.isLoading, isLoading: this.isLoading, btn_block: true, text: this.resolvedRightBtnText, name: this.resolvedRightBtnText }))))),
+            h("div", { key: '29313ed8c2d3fb484bc979e2f3c8f7ab6895096f', "data-state": this.isOpen ? 'opened' : 'closed', class: `ir-modal`, tabindex: "-1" }, h("div", { key: '77f1c3de8c83a92103a67c4673d581c0d1acb7ac', class: `ir-alert-content p-2` }, this.showTitle && (h("div", { key: '099243f5eef69bb11f272ab4802dd58582c41f7b', class: `ir-alert-header` }, h("p", { key: 'a648b628c3bbf0a9df273e9173bf4902e6f81c9f' }, this.resolvedModalTitle))), h("div", { key: '19d872894ad67f12237f176ac619e6751a7a10db', class: "modal-body ir-text-start p-0 mb-2" }, h("div", { key: '094f61dc2c4a61fbca526e56da7d56683617517e' }, this.resolvedModalBody)), h("div", { key: '01a080265af3a79cb5f77bcb273988ba42d97ef2', class: `ir-alert-footer border-0  d-flex justify-content-${this.btnPosition === 'center' ? 'center' : this.btnPosition === 'left' ? 'start' : 'end'}` }, this.leftBtnActive && (h("ir-button", { key: '727d54eeabc7af4a9faf41205bfbdc7def1a07de', btn_disabled: this.isLoading, btn_color: this.leftBtnColor, btn_block: true, text: this.resolvedLeftBtnText, name: this.resolvedLeftBtnText })), this.middleBtnActive && (h("ir-button", { key: '75f8499a746af3a128d85c9f5875c6042a478a75', btn_disabled: this.isMiddleButtonLoading, btn_color: this.middleBtnColor, btn_block: true, text: this.resolvedMiddleBtnText, isLoading: this.isMiddleButtonLoading, name: this.resolvedMiddleBtnText })), this.rightBtnActive && (h("ir-button", { key: 'f35469d0e01fd2b808b45b7a7ad9d10eedebfb18', btn_color: this.rightBtnColor, btn_disabled: this.isLoading, isLoading: this.isLoading, btn_block: true, text: this.resolvedRightBtnText, name: this.resolvedRightBtnText }))))),
         ];
     }
 };
@@ -4269,7 +4269,7 @@ const irReallocationDrawerCss = () => `.sc-ir-reallocation-drawer-h{display:bloc
 const IrReallocationDrawer = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeModal = createEvent(this, "closeModal");
+        this.closeModal = createEvent(this, "closeModal", 7);
     }
     open;
     booking;
@@ -4278,11 +4278,11 @@ const IrReallocationDrawer = class {
     closeModal;
     _id = `reallocation-form_${v4()}`;
     render() {
-        return (h("ir-drawer", { key: 'd6ce5517b3cf69338fe8a6dbd702ca6c74eae94c', label: t('Lcz_ReassignUnit', { fallback: 'Reassign Unit' }), open: this.open, onDrawerHide: e => {
+        return (h("ir-drawer", { key: 'd6a557922b58f7055f730e0d8263f8d92defc9d8', label: t('Lcz_ReassignUnit', { fallback: 'Reassign Unit' }), open: this.open, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeModal.emit();
-            } }, this.open && h("ir-reallocation-form", { key: '72f9142047024276cd33d83c7c6335dc9375916f', pool: this.pool, formId: this._id, booking: this.booking, identifier: this.roomIdentifier }), h("div", { key: 'ec9b2a741df435520eb45b8b8e3c171822c0f1ea', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '87db9d1ef3ca272b840af321a7b0f7d08d11dd6d', size: "m", "data-drawer": "close", variant: "neutral", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'c11874f04fef42d41ba1de4abfe206a726c75c6a', form: this._id, size: "m", loading: isRequestPending('/ReAllocate_Exposed_Room'), type: "submit", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
+            } }, this.open && h("ir-reallocation-form", { key: '4921ad89e3436ab6f4ccea445d762ed064817661', pool: this.pool, formId: this._id, booking: this.booking, identifier: this.roomIdentifier }), h("div", { key: '002aedb0d6b08f20b18e0068a31ba9a83f6f1679', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'f3b8a56b6fb14999c07421c30e4346105ffc5c83', size: "m", "data-drawer": "close", variant: "neutral", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'c7fe35fc8afa8bae176b66c39ca5ac6eecbbf77e', form: this._id, size: "m", loading: isRequestPending('/ReAllocate_Exposed_Room'), type: "submit", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
     }
 };
 IrReallocationDrawer.style = irReallocationDrawerCss();
@@ -4292,7 +4292,7 @@ const irReallocationFormCss = () => `.sc-ir-reallocation-form-h{display:block;he
 const IrReallocationForm = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeModal = createEvent(this, "closeModal");
+        this.closeModal = createEvent(this, "closeModal", 7);
     }
     booking;
     identifier;
@@ -4474,8 +4474,8 @@ const irRectifierCss = () => `.ir-rectifier__form.sc-ir-rectifier{display:flex;f
 const IrRectifier = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.loadingChanged = createEvent(this, "loadingChanged");
-        this.closeDrawer = createEvent(this, "closeDrawer");
+        this.loadingChanged = createEvent(this, "loadingChanged", 7);
+        this.closeDrawer = createEvent(this, "closeDrawer", 7);
     }
     formId;
     form = {
@@ -4568,12 +4568,12 @@ const IrRectifier = class {
         const validRoomTypeIds = this.getValidRoomTypeIds();
         const allSelected = validRoomTypeIds.length > 0 && validRoomTypeIds.every(id => this.form.room_type_ids.includes(id));
         const someSelected = validRoomTypeIds.some(id => this.form.room_type_ids.includes(id));
-        return (h(Host, { key: '35eea56b3999766551df70359ea990d002cf1394' }, h("form", { key: '6dee976d1efe57d3655863dc6f2fe900a6a98617', onSubmit: e => {
+        return (h(Host, { key: '96d75820c84c3f6c374f8b05025aa00200243e8b' }, h("form", { key: 'ddcdd422d1bf8af2b08cf5c291f4b901db03d056', onSubmit: e => {
                 e.preventDefault();
                 this.handleSubmit();
-            }, class: "ir-rectifier__form", id: this.formId }, h("wa-callout", { key: 'fdc905fdbb606641b511bf889c832876ab781e83', size: "s", appearance: "filled", variant: "warning" }, h("wa-icon", { key: 'ab2dc544939e1d37c9dd2c58b827083bac5f0711', slot: "icon", name: "triangle-exclamation" }), t('Lcz_RectifierCalloutExplanation', {
+            }, class: "ir-rectifier__form", id: this.formId }, h("wa-callout", { key: 'bfa6921c95e50cbc037223e84a61121094d7117b', size: "s", appearance: "filled", variant: "warning" }, h("wa-icon", { key: '532106dc5abe2c300e23fefb8d50fd7b042a02f4', slot: "icon", name: "triangle-exclamation" }), t('Lcz_RectifierCalloutExplanation', {
             fallback: 'This will update the total availability of the selected room types by calculating: No. of physical rooms - Booked - Blocked - Pending',
-        })), h("div", { key: 'd0877c26f46324e8b6fde9e11a1aa30e79246763', class: "ir-rectifier__roomtypes" }, validRoomTypeIds.length > 0 && (h("wa-checkbox", { key: 'c9d5d3019f4cef7111440f4d49bfec0a86f0d995', class: "ir-rectifier__roomtype-checkbox ir-rectifier__roomtype-checkbox--all", checked: allSelected, indeterminate: !allSelected && someSelected, onchange: e => {
+        })), h("div", { key: 'c8e82699e1a36031b08e0de390df3f72854eef4b', class: "ir-rectifier__roomtypes" }, validRoomTypeIds.length > 0 && (h("wa-checkbox", { key: 'cbe4743a895f00e2b255282ad587455ec7903a7f', class: "ir-rectifier__roomtype-checkbox ir-rectifier__roomtype-checkbox--all", checked: allSelected, indeterminate: !allSelected && someSelected, onchange: e => {
                 const checked = e.target.checked;
                 this.toggleSelectAllRoomTypes(checked);
             } }, t('Lcz_SelectAll', { fallback: 'Select all' }))), roomTypes.map(roomtype => {
@@ -4586,11 +4586,11 @@ const IrRectifier = class {
                     const checked = e.target.checked;
                     this.updateRoomTypeSelection(roomTypeId, checked);
                 } }, roomtype.name));
-        })), this.showRoomTypeError && h("p", { key: '8fa8f96d4256712160600e10b7818e38dc55e739', class: "text-danger m-0" }, t('Lcz_PleaseSelectAtLeastOneRoomType', { fallback: 'Please select at least one room type.' })), h("div", { key: '68e8c13b3405a34d270003b8bd279e36c0e946eb', class: "ir-rectifier__date-range" }, h("ir-validator", { key: 'e8685762dd26d32ec583eff415ac1221e30d72f5', value: this.form.from ?? null, schema: ExposedRectifierParamsSchema.shape.from, autovalidate: this.autoValidate }, h("ir-date-select", { key: 'bac8f3dc2ed63e43834d9f9252f46e013206be77', class: "ir-rectifier__date-picker ir-rectifier__date-picker--from", label: t('Lcz_DateFrom', { fallback: 'Date from' }), emitEmptyDate: true, date: this.form.from, onDateChanged: e => {
+        })), this.showRoomTypeError && h("p", { key: '8b7a49a5af587cf27ab0f1b645b366ab3682cc45', class: "text-danger m-0" }, t('Lcz_PleaseSelectAtLeastOneRoomType', { fallback: 'Please select at least one room type.' })), h("div", { key: 'a045d10ef8eb670587a828ba9a5d6f666be7c60b', class: "ir-rectifier__date-range" }, h("ir-validator", { key: '1f8b28eea337dcb49f4847233814161bb43642ac', value: this.form.from ?? null, schema: ExposedRectifierParamsSchema.shape.from, autovalidate: this.autoValidate }, h("ir-date-select", { key: '45113f925885054fa6a3d82153604a3c103489eb', class: "ir-rectifier__date-picker ir-rectifier__date-picker--from", label: t('Lcz_DateFrom', { fallback: 'Date from' }), emitEmptyDate: true, date: this.form.from, onDateChanged: e => {
                 const from = e.detail.start?.format('YYYY-MM-DD') ?? null;
                 this.updateForm(this.normalizeDateRange({ from }));
                 requestAnimationFrame(() => this.toDateRef?.show());
-            } })), h("ir-validator", { key: '03d3ca3688e9d805e0bff52eb0314c63c3f27ef3', value: this.form.to ?? null, schema: ExposedRectifierParamsSchema.shape.to, autovalidate: this.autoValidate }, h("ir-date-select", { key: 'eca2db511782a1b8e9f2dc742b4fd2ce1620e6b0', class: "ir-rectifier__date-picker ir-rectifier__date-picker--to", label: t('Lcz_ToInclusive', { fallback: 'To (inclusive)' }), emitEmptyDate: true, disabled: !this.form.from, ref: el => (this.toDateRef = el), date: this.form.to, minDate: this.form.from, onDateChanged: e => {
+            } })), h("ir-validator", { key: '7863c88fb53d853bb1a98f7c76ad4a8b777b7e56', value: this.form.to ?? null, schema: ExposedRectifierParamsSchema.shape.to, autovalidate: this.autoValidate }, h("ir-date-select", { key: '8f1becdf45f1a489ce41369ca7d825cff3940540', class: "ir-rectifier__date-picker ir-rectifier__date-picker--to", label: t('Lcz_ToInclusive', { fallback: 'To (inclusive)' }), emitEmptyDate: true, disabled: !this.form.from, ref: el => (this.toDateRef = el), date: this.form.to, minDate: this.form.from, onDateChanged: e => {
                 const to = e.detail.start?.format('YYYY-MM-DD') ?? null;
                 this.updateForm(this.normalizeDateRange({ to }));
             } }))))));
@@ -4603,7 +4603,7 @@ const irRectifierDrawerCss = () => `.sc-ir-rectifier-drawer-h{display:block}`;
 const IrRectifierDrawer = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeDrawer = createEvent(this, "closeDrawer");
+        this.closeDrawer = createEvent(this, "closeDrawer", 7);
     }
     open;
     closeDrawer;
@@ -4620,7 +4620,7 @@ const IrRectifierDrawer = class {
         this.isLoading = e.detail;
     }
     render() {
-        return (h(Host, { key: '013a6657b2e317eaaf279466f725d6ec573088fe' }, h("ir-drawer", { key: '50e5942c379235a12c9d2e24e295e6c9378c37ea', onDrawerHide: this.handleDrawerClose.bind(this), label: t('Lcz_RectifyExtendAvailability', { fallback: 'Rectify/Extend Availability' }), open: this.open, class: "rectifier__drawer" }, this.open && h("ir-rectifier", { key: '22aa808fab0480455f235fd1b8d583f807c5eeeb', formId: this.formId, onCloseDrawer: this.handleDrawerClose.bind(this), onLoadingChanged: this.handleLoadingChange.bind(this) }), h("div", { key: 'c91f737feaa8cb05a9154730df1277b0e6fc3cc8', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '5d72bb2862d99daa7ef58ab9022db7c941349a84', size: "m", variant: "neutral", appearance: "filled", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '863270dc9cc001d7c283d48273266adfceb64592', loading: this.isLoading, type: "submit", form: this.formId, size: "m", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
+        return (h(Host, { key: 'b24a65939804d9f5654390fa57123b75e845e1d7' }, h("ir-drawer", { key: 'bb76a70467004ede99635fb482f15e52430e8787', onDrawerHide: this.handleDrawerClose.bind(this), label: t('Lcz_RectifyExtendAvailability', { fallback: 'Rectify/Extend Availability' }), open: this.open, class: "rectifier__drawer" }, this.open && h("ir-rectifier", { key: '63e5ac03694ff1a2917960819b31a56d6cbfca09', formId: this.formId, onCloseDrawer: this.handleDrawerClose.bind(this), onLoadingChanged: this.handleLoadingChange.bind(this) }), h("div", { key: '4298ac7d36c501fda25e58e38ac1c949313cc831', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '56423b7fb4cd49ba1b17821c131e0bda1ee72155', size: "m", variant: "neutral", appearance: "filled", "data-drawer": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'eb298744f4778e94a0ba8c1077b4f47aee662b69', loading: this.isLoading, type: "submit", form: this.formId, size: "m", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
     }
 };
 IrRectifierDrawer.style = irRectifierDrawerCss();
@@ -4630,7 +4630,7 @@ const irSuccessLoaderCss = () => `:host{display:block}.spinner{transform-origin:
 const IrSuccessLoader = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.loaderComplete = createEvent(this, "loaderComplete");
+        this.loaderComplete = createEvent(this, "loaderComplete", 7);
     }
     /**
      * How long the spinner should be shown before transitioning to the success icon.
@@ -4718,7 +4718,7 @@ const IrSuccessLoader = class {
         }
     }
     render() {
-        return (h(Host, { key: 'cd7a71e8651642ad1196a42722e94c8c063fd2ca' }, this.phase === 'spinner' ? h("wa-spinner", null) : h("wa-icon", { part: "check", name: "check", style: { color: 'var(--wa-color-success-fill-loud,#45b16d)' } })));
+        return (h(Host, { key: 'fe76c9d2642fc399264534da13eab4f280037352' }, this.phase === 'spinner' ? h("wa-spinner", null) : h("wa-icon", { part: "check", name: "check", style: { color: 'var(--wa-color-success-fill-loud,#45b16d)' } })));
     }
     static get watchers() { return {
         "active": [{

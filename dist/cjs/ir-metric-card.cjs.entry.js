@@ -1,10 +1,10 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var number = require('./number-C9q3F6tl.js');
-var t = require('./t-Bzpk4HGQ.js');
-require('./ir-date-XPmSP1S5.js');
-require('./locale-scope-Cch-vf1R.js');
+var index = require('./index-DHtMR1k2.js');
+var number = require('./number-CWfTdHj1.js');
+var t = require('./t-DoQbzPaU.js');
+require('./ir-date-DcgU6GRB.js');
+require('./locales.store-CDGGdQYn.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
@@ -14,7 +14,7 @@ const irMetricCardCss = () => `:host{box-sizing:border-box !important}:host *,:h
 const IrMetricCard = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.metricClick = index.createEvent(this, "metricClick");
+        this.metricClick = index.createEvent(this, "metricClick", 7);
     }
     /** Metric label / title. */
     label;
@@ -86,7 +86,7 @@ const IrMetricCard = class {
         const hasIcon = !!this.icon;
         const interactive = this.clickable && !this.loading;
         const ariaLabel = [this.label, this.value, this.unit].filter(Boolean).join(' ') || undefined;
-        return (index.h(index.Host, { key: 'aaf53c788f55610e4283e9698959d11f5b82e5a6', role: this.clickable ? 'button' : null, tabindex: interactive ? '0' : null, "aria-label": this.clickable ? ariaLabel : null, "aria-busy": this.loading ? 'true' : null, onClick: interactive ? this.handleActivate : undefined, onKeyDown: interactive ? this.handleKeyDown : undefined }, index.h("div", { key: 'b2fe615e474ebb64f47750456a9b75c6a236b324', part: "base", class: "metric" }, (hasIcon || this.label) && (index.h("div", { key: '8dcfe427bf07359b13a6f443b6eeffa9c36c458a', part: "header", class: "metric__header" }, hasIcon && this.renderIcon(), index.h("span", { key: 'e3c188293088384e1fb071234f4f8759e0c0a71f', part: "label", class: "metric__label" }, index.h("slot", { key: '803fd905653a7ed50e7fea8a6ceef473c05bbb75', name: "label" }, this.label)))), this.loading ? (index.h("div", { class: "metric__skeleton" }, index.h("span", { class: "metric__skeleton-bar metric__skeleton-bar--value" }), index.h("span", { class: "metric__skeleton-bar metric__skeleton-bar--caption" }))) : (index.h("div", { class: "metric__main" }, index.h("div", { part: "value", class: "metric__value" }, index.h("slot", { name: "value" }, this.value !== undefined && this.value !== null && (index.h("span", { class: "metric__value-number" }, typeof this.value === 'number' ? number.formatNumber(this.value) : this.value)), this.unit && (index.h("span", { part: "unit", class: "metric__unit" }, this.unit))), this.renderTrend()), this.caption && (index.h("p", { part: "caption", class: "metric__caption" }, this.caption)))), index.h("div", { key: '5c0f4d41267ac5544f719866545979840e22637d', part: "body", class: "metric__body" }, index.h("slot", { key: '2b5e302736a291e28be075eb7c37169f381b977e' })), index.h("div", { key: '20fd66f6d0e76dcb7c23ee3b32aee4ef2824364d', part: "footer", class: "metric__footer" }, index.h("slot", { key: '7d58dfdb507ceae75ecf1e7d5143950a817f0abd', name: "footer" })))));
+        return (index.h(index.Host, { key: '29feeb06f08f154da7c51a7d5b64d4f664420f2b', role: this.clickable ? 'button' : null, tabindex: interactive ? '0' : null, "aria-label": this.clickable ? ariaLabel : null, "aria-busy": this.loading ? 'true' : null, onClick: interactive ? this.handleActivate : undefined, onKeyDown: interactive ? this.handleKeyDown : undefined }, index.h("div", { key: '53948e8ca19c5325c7ef7060dcee2e52625bdfb3', part: "base", class: "metric" }, (hasIcon || this.label) && (index.h("div", { key: 'faea102b611e0e72bdef4733d5ac7db8160e336a', part: "header", class: "metric__header" }, hasIcon && this.renderIcon(), index.h("span", { key: '95d577283611ee2e4609d68d0d76e26b557f7cba', part: "label", class: "metric__label" }, index.h("slot", { key: 'b0c133c795db5a1ef339a3c17c8ca2cf040c5747', name: "label" }, this.label)))), this.loading ? (index.h("div", { class: "metric__skeleton" }, index.h("span", { class: "metric__skeleton-bar metric__skeleton-bar--value" }), index.h("span", { class: "metric__skeleton-bar metric__skeleton-bar--caption" }))) : (index.h("div", { class: "metric__main" }, index.h("div", { part: "value", class: "metric__value" }, index.h("slot", { name: "value" }, this.value !== undefined && this.value !== null && (index.h("span", { class: "metric__value-number" }, typeof this.value === 'number' ? number.formatNumber(this.value) : this.value)), this.unit && (index.h("span", { part: "unit", class: "metric__unit" }, this.unit))), this.renderTrend()), this.caption && (index.h("p", { part: "caption", class: "metric__caption" }, this.caption)))), index.h("div", { key: 'ea4ceeee93b12cbf562f868e6353cbca7e10a5da', part: "body", class: "metric__body" }, index.h("slot", { key: '9a73b7622763108aabbf4a39402d10d91347e5d1' })), index.h("div", { key: '309effe5a7d454bff7f98de41c96e3568cc84990', part: "footer", class: "metric__footer" }, index.h("slot", { key: '48d948c60852a0a1546f3dc9c7e1f7773ac7570c', name: "footer" })))));
     }
 };
 IrMetricCard.style = irMetricCardCss();

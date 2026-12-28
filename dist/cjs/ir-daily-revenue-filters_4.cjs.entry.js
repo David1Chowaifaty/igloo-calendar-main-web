@@ -1,24 +1,24 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 var moment = require('./moment-CdViwxPQ.js');
-var irDate = require('./ir-date-XPmSP1S5.js');
-var t = require('./t-Bzpk4HGQ.js');
-var number = require('./number-C9q3F6tl.js');
-var calendarData = require('./calendar-data-ShS6b-Ns.js');
-var utils = require('./utils-Dizt-AFr.js');
+var irDate = require('./ir-date-DcgU6GRB.js');
+var t = require('./t-DoQbzPaU.js');
+var number = require('./number-CWfTdHj1.js');
+var calendarData = require('./calendar-data-CSznH-WR.js');
+var utils = require('./utils-3PF0V9Qb.js');
 var global_variables = require('./global.variables-BldIv7Je.js');
 require('./booking.dto-CoE7ybFw.js');
-require('./locale-scope-Cch-vf1R.js');
-var utils$1 = require('./utils-CowuLW9v.js');
+require('./locales.store-CDGGdQYn.js');
+var utils$1 = require('./utils-J4Rjh-X5.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./index-CLqkDPTC.js');
 require('./calendar-dates-BxDGM1ix.js');
 require('./type-CGs9vIqN.js');
 require('./IBooking-BT0vyd3Z.js');
-require('./commonSchemas-CU4-7trK.js');
-require('./locale.controller-CO5cJTJS.js');
+require('./commonSchemas-CiDP0A_z.js');
+require('./locale.controller-GX52Bkc5.js');
 require('./language-injector-BAyhgjk2.js');
 require('./axios-EresIryl.js');
 
@@ -27,7 +27,7 @@ const irDailyRevenueFiltersCss = () => `.sc-ir-daily-revenue-filters-h{display:b
 const IrDailyRevenueFilters = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.fetchNewReports = index.createEvent(this, "fetchNewReports");
+        this.fetchNewReports = index.createEvent(this, "fetchNewReports", 7);
     }
     payments;
     isLoading;
@@ -80,18 +80,18 @@ const IrDailyRevenueFilters = class {
         });
     }
     render() {
-        return (index.h("ir-filter-card", { key: '43f8e7df969d570da09c1f636751d099d8a1ac1a' }, index.h("wa-select", { key: '966c45d5588d2bd97b12b56e0b860ccf0b670a67', label: t.t('Lcz_Source', { fallback: 'Source' }), size: "s", value: this.filters?.source ?? '', defaultValue: this.filters?.source ?? '', onchange: (e) => {
+        return (index.h("ir-filter-card", { key: '95303e49033ce9508895d2979e1c4ef1c90fe4ba' }, index.h("wa-select", { key: '6e16e7c64cd8fb2ffdc8a8ff867405c70b8eaaad', label: t.t('Lcz_Source', { fallback: 'Source' }), size: "s", value: this.filters?.source ?? '', defaultValue: this.filters?.source ?? '', onchange: (e) => {
                 const value = e.target.value;
                 this.updateFilter({ source: value || null });
-            } }, index.h("wa-option", { key: 'e6c969b5a21c5cf92489b6e2c9e2b8269de99925', value: "" }, t.t('Lcz_AllSources', { fallback: 'All sources' })), this.sources.map(({ label, value }) => (index.h("wa-option", { key: value, value: value }, label)))), index.h("wa-select", { key: '530d86457536787add11e37fdce552dd762794a6', label: t.t('Lcz_SelectedPeriod', { fallback: 'Selected period' }), size: "s", value: this.filters?.date?.toString(), defaultValue: this.filters?.date?.toString(), onchange: (e) => {
+            } }, index.h("wa-option", { key: '41b9c79b9d95ac8726504136ffa5dad1ab53a178', value: "" }, t.t('Lcz_AllSources', { fallback: 'All sources' })), this.sources.map(({ label, value }) => (index.h("wa-option", { key: value, value: value }, label)))), index.h("wa-select", { key: '476597242db6038404527c4bc6594ea84426945e', label: t.t('Lcz_SelectedPeriod', { fallback: 'Selected period' }), size: "s", value: this.filters?.date?.toString(), defaultValue: this.filters?.date?.toString(), onchange: (e) => {
                 const value = e.target.value;
                 this.updateFilter({ date: value, to_date: value, from_date: value });
-            } }, this.getLast30Days().map(({ text, value }) => (index.h("wa-option", { key: value, value: value }, text)))), index.h("div", { key: '14e7f3d3775ba7dba11242bdbce0b08f004ed1dd', class: "or-divider" }, index.h("span", { key: 'b6247b6ebd10f9552bf69bc181e4c5ce305574ba', class: "or-divider__line" }), index.h("span", { key: '07070f4129912693b0cc9af9feeaff7a767e2f57', class: "or-divider__text" }, t.t('Lcz_Or', { fallback: 'Or' })), index.h("span", { key: '2c28ea9045a68903ad3712e105e2995ceb8e482c', class: "or-divider__line" })), index.h("ir-date-range-filter", { key: '0a3f7793a27df452d86b50b957cbd882dfd46f8e', showQuickActions: false, label: t.t('Lcz_DateRange', { fallback: 'Date range' }), fromDate: this.filters?.from_date, toDate: this.filters?.to_date, selectionMode: "auto", withClear: false, maxDate: moment.hooks().format('YYYY-MM-DD'), onDatesChanged: e => {
+            } }, this.getLast30Days().map(({ text, value }) => (index.h("wa-option", { key: value, value: value }, text)))), index.h("div", { key: '544f23961f0b00536b77a1091aa1814d279dfa49', class: "or-divider" }, index.h("span", { key: '1d6c37408ecb89608d25fb7aeddf51ad10610022', class: "or-divider__line" }), index.h("span", { key: 'bce7e5a88adfc4f5ef7512df69b74ecd8d09b94f', class: "or-divider__text" }, t.t('Lcz_Or', { fallback: 'Or' })), index.h("span", { key: 'eb13a59d5030414bb6b35b19371d203a1e7cea1b', class: "or-divider__line" })), index.h("ir-date-range-filter", { key: '54fd089f7d726fad6b83d91f6c1df51403bfcfbd', showQuickActions: false, label: t.t('Lcz_DateRange', { fallback: 'Date range' }), fromDate: this.filters?.from_date, toDate: this.filters?.to_date, selectionMode: "auto", withClear: false, maxDate: moment.hooks().format('YYYY-MM-DD'), onDatesChanged: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 const { from, to } = e.detail;
                 this.updateFilter({ from_date: from, to_date: to, date: null });
-            } }), index.h("div", { key: '9440fb77af168b89e3a4343c6fcb2832da853eed', slot: "footer" }, index.h("ir-custom-button", { key: '25c3fbec1593363cd92f98c72927ed4850ef3d7b', variant: "neutral", appearance: "outlined", onClickHandler: e => this.resetFilters(e) }, t.t('Lcz_Reset', { fallback: 'Reset' })), index.h("ir-custom-button", { key: '7cc4bb193291c8cb5ad6acdefe0f71150209221c', variant: "brand", loading: this.isLoading, onClickHandler: e => this.applyFiltersEvt(e) }, t.t('Lcz_Apply', { fallback: 'Apply' })))));
+            } }), index.h("div", { key: 'b86443d1b458c35bc861c73815ba6cc7b4757824', slot: "footer" }, index.h("ir-custom-button", { key: 'b3617e072b4a3e6f751bb0b2520f77708b6f88fb', variant: "neutral", appearance: "outlined", onClickHandler: e => this.resetFilters(e) }, t.t('Lcz_Reset', { fallback: 'Reset' })), index.h("ir-custom-button", { key: 'b17c5098e73a68922511f6cf6c79da050bcd79f9', variant: "brand", loading: this.isLoading, onClickHandler: e => this.applyFiltersEvt(e) }, t.t('Lcz_Apply', { fallback: 'Apply' })))));
     }
     static get watchers() { return {
         "payments": [{
@@ -116,7 +116,7 @@ const IrRevenueRow = class {
     contentId = `ir-rr-content-${++accId}`;
     render() {
         const total = this.payments.reduce((prev, curr) => prev + curr.amount, 0);
-        return (index.h(index.Host, { key: 'b0df9528e2d94a58ade7cf45b11f1566c865d98a' }, index.h("ir-accordion", { key: '4a056df78e89d6455c1322ffd4cdbeaf153df384', class: "ir-revenue-row__accordion" }, index.h("div", { key: '9bf3668ff1301dc5cc881c87e3cb3092593b6d85', slot: "trigger", class: "ir-revenue-row__title" }, index.h("div", { key: '80c3db8b5053e913510c4bd9c57831e2dfbbd3cb', class: "ir-revenue-row__header-left" }, index.h("p", { key: '7bb54e774422b0c8ac0bcd2fe7a7763b59000ea6', class: "ir-revenue-row__group" }, this.groupName, ' ', index.h("wa-badge", { key: '7c6101365226e5f13fe86eb2a6d7e570af9a8277', variant: "brand", "aria-label": t.t('Lcz_TransactionsCountAriaLabel', { fallback: '%1 transactions', params: [number.formatCount(this.payments.length)] }) }, number.formatCount(this.payments.length)))), index.h("p", { key: '145df447d3ee973dfed140f3e722f4d1d34233fe', class: "ir-revenue-row__total" }, number.formatAmount(calendarData.calendar_data.currency.symbol, total))), index.h("div", { key: 'af950338a47b85de3755d89c6e7867f6f8229b56', class: "ir-revenue-row__details", id: this.contentId }, index.h("div", { key: '281035ce275ed334117d0f8acee63cd6510b3ef6', class: "ir-revenue-row__details-inner" }, this.payments.map(payment => (index.h("ir-revenue-row-details", { class: "ir-revenue-row__detail", id: payment.id, payment: payment, key: payment.id }))))))));
+        return (index.h(index.Host, { key: 'e206c8ad5d121fdbf7d9d1b1d2ac63bac37bc07d' }, index.h("ir-accordion", { key: '133b306b5cdef4df03c64a1c8924d79e6a06f076', class: "ir-revenue-row__accordion" }, index.h("div", { key: 'fe32fb1a8b5f80e95fa8543584f7684cc45dced6', slot: "trigger", class: "ir-revenue-row__title" }, index.h("div", { key: 'b52f3ad4e8b24c279db419468105f080a73c6381', class: "ir-revenue-row__header-left" }, index.h("p", { key: 'ecba6b6d39e6931b9b0da6e8aab7a196a597256e', class: "ir-revenue-row__group" }, this.groupName, ' ', index.h("wa-badge", { key: '464c2185653b753b9f11b2e727ca3fc6b4e42cdb', variant: "brand", "aria-label": t.t('Lcz_TransactionsCountAriaLabel', { fallback: '%1 transactions', params: [number.formatCount(this.payments.length)] }) }, number.formatCount(this.payments.length)))), index.h("p", { key: 'e9fa2b09c51f560022d8c66b89a657fee54c7118', class: "ir-revenue-row__total" }, number.formatAmount(calendarData.calendar_data.currency.symbol, total))), index.h("div", { key: 'dd4142d1725202c6e175138147a19950513a6817', class: "ir-revenue-row__details", id: this.contentId }, index.h("div", { key: 'cbd41cdf41501b7ffa70babb44e4edadce6cb85d', class: "ir-revenue-row__details-inner" }, this.payments.map(payment => (index.h("ir-revenue-row-details", { class: "ir-revenue-row__detail", id: payment.id, payment: payment, key: payment.id }))))))));
     }
 };
 IrRevenueRow.style = irRevenueRowCss();
@@ -167,7 +167,7 @@ const IrRevenueSummary = class {
         const previousDateRefundAmount = this.calculateTotalRefunds(this.previousDateGroupedPayments);
         const previousDateTotalAmount = previousDatePaymentsTotal + previousDateRefundAmount;
         const hasPrevious = Boolean(this.filters?.date && this.previousDateGroupedPayments?.size > 0);
-        return (index.h(index.Host, { key: '6982baf172822bc5021cedb35d0fded5df0e3d49' }, index.h("div", { key: 'b3cc0a1aacf8730e1f59bd2e55d39b3f83779576', class: "revenue-summary__row" }, index.h("ir-metric-card", { key: 'ee7442200c12f062ed7194ef6237fb18b60eba60', class: "revenue-summary__metric", icon: "arrow-trend-up", label: t.t('Lcz_Payments', { fallback: 'Payments' }), value: number.formatAmount(calendarData.calendar_data.currency.symbol, paymentsTotal), trend: hasPrevious ? utils.calculateTrend(paymentsTotal, previousDatePaymentsTotal) : undefined, trendLabel: t.t('Lcz_FromPreviousDay', { fallback: 'from previous day' }), caption: hasPrevious ? `${t.t('Lcz_PreviousDay', { fallback: 'Previous day:' })} ${number.formatAmount(calendarData.calendar_data.currency.symbol, previousDatePaymentsTotal)}` : undefined }), index.h("ir-metric-card", { key: '2d54802c5ba7b7f6bc4d273a78a474f4d171d349', class: "revenue-summary__metric", icon: "arrow-trend-down", label: t.t('Lcz_Refunds', { fallback: 'Refunds' }), value: number.formatAmount(calendarData.calendar_data.currency.symbol, refundAmount), trend: hasPrevious ? utils.calculateTrend(refundAmount, previousDateRefundAmount) : undefined, trendLabel: t.t('Lcz_FromPreviousDay', { fallback: 'from previous day' }), invertTrend: true, caption: hasPrevious ? `${t.t('Lcz_PreviousDay', { fallback: 'Previous day:' })} ${number.formatAmount(calendarData.calendar_data.currency.symbol, previousDateRefundAmount)}` : undefined }), index.h("ir-metric-card", { key: 'e8becf86bf47fd613607698b43fd87b4600d744e', class: "revenue-summary__metric", icon: this.getTrendIcon(totalAmount, previousDateTotalAmount) ?? 'money-bill', label: t.t('Lcz_NetTotal', { fallback: 'Net Total' }), value: number.formatAmount(calendarData.calendar_data.currency.symbol, totalAmount), trend: hasPrevious ? utils.calculateTrend(totalAmount, previousDateTotalAmount) : undefined, trendLabel: t.t('Lcz_FromPreviousDay', { fallback: 'from previous day' }), caption: hasPrevious ? `${t.t('Lcz_PreviousDay', { fallback: 'Previous day:' })} ${number.formatAmount(calendarData.calendar_data.currency.symbol, previousDateTotalAmount)}` : undefined }))));
+        return (index.h(index.Host, { key: '44478aee83ed99d3110f091ceba7ee4a92dcecfc' }, index.h("div", { key: '5a29a8b417a891ba1767ca9daec7dad667e71f34', class: "revenue-summary__row" }, index.h("ir-metric-card", { key: 'e325e912702408d656fbfb14576dc99c5362a1e5', class: "revenue-summary__metric", icon: "arrow-trend-up", label: t.t('Lcz_Payments', { fallback: 'Payments' }), value: number.formatAmount(calendarData.calendar_data.currency.symbol, paymentsTotal), trend: hasPrevious ? utils.calculateTrend(paymentsTotal, previousDatePaymentsTotal) : undefined, trendLabel: t.t('Lcz_FromPreviousDay', { fallback: 'from previous day' }), caption: hasPrevious ? `${t.t('Lcz_PreviousDay', { fallback: 'Previous day:' })} ${number.formatAmount(calendarData.calendar_data.currency.symbol, previousDatePaymentsTotal)}` : undefined }), index.h("ir-metric-card", { key: '2200573c9a0216561d0c289601ec8465f865fc8d', class: "revenue-summary__metric", icon: "arrow-trend-down", label: t.t('Lcz_Refunds', { fallback: 'Refunds' }), value: number.formatAmount(calendarData.calendar_data.currency.symbol, refundAmount), trend: hasPrevious ? utils.calculateTrend(refundAmount, previousDateRefundAmount) : undefined, trendLabel: t.t('Lcz_FromPreviousDay', { fallback: 'from previous day' }), invertTrend: true, caption: hasPrevious ? `${t.t('Lcz_PreviousDay', { fallback: 'Previous day:' })} ${number.formatAmount(calendarData.calendar_data.currency.symbol, previousDateRefundAmount)}` : undefined }), index.h("ir-metric-card", { key: 'fdf17ed55e91de2d521a69fe9e3e42d6aae73661', class: "revenue-summary__metric", icon: this.getTrendIcon(totalAmount, previousDateTotalAmount) ?? 'money-bill', label: t.t('Lcz_NetTotal', { fallback: 'Net Total' }), value: number.formatAmount(calendarData.calendar_data.currency.symbol, totalAmount), trend: hasPrevious ? utils.calculateTrend(totalAmount, previousDateTotalAmount) : undefined, trendLabel: t.t('Lcz_FromPreviousDay', { fallback: 'from previous day' }), caption: hasPrevious ? `${t.t('Lcz_PreviousDay', { fallback: 'Previous day:' })} ${number.formatAmount(calendarData.calendar_data.currency.symbol, previousDateTotalAmount)}` : undefined }))));
     }
 };
 IrRevenueSummary.style = irRevenueSummaryCss();
@@ -252,7 +252,7 @@ const IrRevenueTable = class {
     render() {
         this.buildPaymentLookups();
         const hasPayments = this.payments instanceof Map && this.payments.size > 0;
-        return (index.h("wa-card", { key: '0346a64c764cdbcbd56d0c884e287c7309c165fa', class: "revenue-table__table" }, hasPayments ? (index.h(index.Fragment, null, index.h("div", { class: "revenue-table__header" }, index.h("p", null, t.t('Lcz_Method', { fallback: 'Method' })), index.h("p", null, t.t('Lcz_Amount', { fallback: 'Amount' }))), this.groupType === 'type' &&
+        return (index.h("wa-card", { key: '6e5a2dc350c3e616607f73f9ae7d50ae2d13a363', class: "revenue-table__table" }, hasPayments ? (index.h(index.Fragment, null, index.h("div", { class: "revenue-table__header" }, index.h("p", null, t.t('Lcz_Method', { fallback: 'Method' })), index.h("p", null, t.t('Lcz_Amount', { fallback: 'Amount' }))), this.groupType === 'type' &&
             Array.from(this.payments.entries()).map(([key, list]) => {
                 list = this.sortByDateTime(list);
                 const [paymentType, paymentMethod] = key.split('_');

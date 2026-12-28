@@ -1,0 +1,1 @@
+import{I as o,d as s}from"./ir-city-pois-table2.js";const t=o,i=s;export{t as IrCityPoisTable,i as defineCustomElement}

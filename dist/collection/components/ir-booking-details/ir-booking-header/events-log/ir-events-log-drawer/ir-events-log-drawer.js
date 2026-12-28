@@ -17,10 +17,10 @@ export class IrEventsLogDrawer {
         this.eventsLogDrawerClosed.emit({ source: event.detail?.source ?? this.hostElement });
     };
     render() {
-        return (h("ir-drawer", { key: 'c4e1287ef5cc32ab84e510a155ac4cc54868ef97', open: this.open, label: t('Lcz_EventsLog', { fallback: 'Events log' }), onDrawerHide: this.handleDrawerHide, style: {
+        return (h("ir-drawer", { key: '33d60453e5f99bc1a756684423cbf681cabc3ac0', open: this.open, label: t('Lcz_EventsLog', { fallback: 'Events log' }), onDrawerHide: this.handleDrawerHide, style: {
                 '--ir-drawer-width': '52rem',
                 '--ir-drawer-background-color': 'var(--wa-color-surface-default)',
-            } }, this.open && h("ir-events-log", { key: 'fe7b7bd52bc9138a277c0d60bc63a31a3977240e', events: this.events })));
+            } }, this.open && h("ir-events-log", { key: '349e2587db581ee92560d98c02c999a0c24518d4', events: this.events })));
     }
     static get is() { return "ir-events-log-drawer"; }
     static get encapsulation() { return "scoped"; }

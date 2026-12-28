@@ -1,13 +1,13 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var types = require('./types-CbdqFdEP.js');
+var index = require('./index-DHtMR1k2.js');
+var types = require('./types-BSH03Sbk.js');
 var enums = require('./enums-DY210yp9.js');
-var t = require('./t-Bzpk4HGQ.js');
-var number = require('./number-C9q3F6tl.js');
+var t = require('./t-DoQbzPaU.js');
+var number = require('./number-CWfTdHj1.js');
 require('./index-CLqkDPTC.js');
-require('./locale-scope-Cch-vf1R.js');
-require('./ir-date-XPmSP1S5.js');
+require('./locales.store-CDGGdQYn.js');
+require('./ir-date-DcgU6GRB.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
@@ -19,8 +19,8 @@ const tableCss = () => `.sc-ir-extra-services-table-h{--ir-cell-padding:0.5rem 1
 const IrExtraServicesTable = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.upsertExtraService = index.createEvent(this, "upsertExtraService");
-        this.toggleExtraServiceActive = index.createEvent(this, "toggleExtraServiceActive");
+        this.upsertExtraService = index.createEvent(this, "upsertExtraService", 7);
+        this.toggleExtraServiceActive = index.createEvent(this, "toggleExtraServiceActive", 7);
     }
     services = [];
     section;
@@ -47,10 +47,10 @@ const IrExtraServicesTable = class {
         this.upsertExtraService.emit(types.createBlankAddon(this.propertyId));
     };
     render() {
-        return (index.h(index.Host, { key: 'd3aee75029c8b6c62331f25001462013946f7d0f' }, index.h("div", { key: '10189bd3172852780585a9abfe1e784c2ed38c95', class: "table--container" }, index.h("table", { key: 'd385b334a2f844e8090b8328ae6f8d27a389a99d', class: "table" }, index.h("thead", { key: 'f903d97cf5bb8f42ed902d579c65626681850686' }, index.h("tr", { key: '79140c1b6f9a50a9c62ed300f7bd087d49343a59' }, index.h("th", { key: 'ea44d6493c9147fa78447fc2e042e4901e94a127', class: "extra-services-table__header" }, t.t('Lcz_Name', { fallback: 'Name' })), index.h("th", { key: '769b601ffe16ee816126ef5df90933345e421f0e', class: "extra-services-table__header" }, t.t('Lcz_DefaultPriceUsd', { fallback: 'Default Price (USD)' })), index.h("th", { key: 'b983073944a84de3aad736033c2b4a295a22f7d1', class: "extra-services-table__header" }, t.t('Lcz_Vat', { fallback: 'VAT' })), index.h("th", { key: 'cba60568a7267f157549d16d59d32f9059efb157', class: "extra-services-table__header" }, t.t('Lcz_AllowOverrideHeader', { fallback: 'Allow Override' })), index.h("th", { key: '92ecdea95b990cbb41191ea51e7cec6dd3a93ac0', class: "extra-services-table__header" }, t.t('Lcz_DetailsHeader', { fallback: 'Details' })), index.h("th", { key: '29641bddc1d0be048aee0aaae8e91dc4f96b8115', class: "extra-services-table__header" }, t.t('Lcz_Active', { fallback: 'Active' })), index.h("th", { key: '35f28f953a192c88c25716bac98871cc1abe450a', class: "extra-services-table__header" }, this.isAddonSection() && (index.h("div", { key: '66a4737cc82faaee86fa7c18cb7a77f7d9eeac2a', class: "extra-services-table__action" }, index.h("wa-tooltip", { key: '807f2656cbd6346c4e06a3c989d633035009e767', for: "create-addon-button" }, t.t('Lcz_NewAddOn', { fallback: 'New Add-On' })), index.h("ir-custom-button", { key: 'ba9f9288acd697070f8fcc8c785526c3d48dc42c', onClickHandler: this.createAddon, variant: "neutral", appearance: "plain", id: "create-addon-button", "data-testid": "create-addon-button" }, index.h("wa-icon", { key: '7420f7284520e95fd6459c595677ff52e2daec07', name: "plus", style: { fontSize: '1.2rem' }, label: t.t('Lcz_NewAddOn', { fallback: 'New Add-On' }) }))))))), index.h("tbody", { key: 'a2bd614fe5196eaeccc5759608018f63edd3b22a' }, this.services.map(service => {
+        return (index.h(index.Host, { key: '654bf4aea3fcd44232affc5b3c702313f5bd96e8' }, index.h("div", { key: 'be03f9fbee8266add4dea739149254ffbefb0232', class: "table--container" }, index.h("table", { key: '2d05485985b0661abfa415d594f78488f7aa56f9', class: "table" }, index.h("thead", { key: 'abceaaa46b5a6036aab171c8af54462d8f6389cc' }, index.h("tr", { key: '6323c22c1196251292125b053647e6dff8f26908' }, index.h("th", { key: 'db1e64a1308bd4d2e504ce350f527de08c0a0c4d', class: "extra-services-table__header" }, t.t('Lcz_Name', { fallback: 'Name' })), index.h("th", { key: '5a938f590d5e2408507e66cc64afef0d946c16f0', class: "extra-services-table__header" }, t.t('Lcz_DefaultPriceUsd', { fallback: 'Default Price (USD)' })), index.h("th", { key: 'a04a70b52556bcebc987bbe652f0e124f8016b24', class: "extra-services-table__header" }, t.t('Lcz_Vat', { fallback: 'VAT' })), index.h("th", { key: '8877bb7c18d0bda6ca7994237cb1de6aa2dcf39e', class: "extra-services-table__header" }, t.t('Lcz_AllowOverrideHeader', { fallback: 'Allow Override' })), index.h("th", { key: '9e01bc53862508e5596c5041c6a75339eb2d8561', class: "extra-services-table__header" }, t.t('Lcz_DetailsHeader', { fallback: 'Details' })), index.h("th", { key: 'e216ec67e9858d329ecea6781b1924eb2a4b72b9', class: "extra-services-table__header" }, t.t('Lcz_Active', { fallback: 'Active' })), index.h("th", { key: '77f79cbcb777f0fbab027db28204ee85a389dd57', class: "extra-services-table__header" }, this.isAddonSection() && (index.h("div", { key: '5242885b3771e17770a8ec0cee0c1caf01967e34', class: "extra-services-table__action" }, index.h("wa-tooltip", { key: '3743b966a6674883a3f6fed5e8cf20ca0c52882e', for: "create-addon-button" }, t.t('Lcz_NewAddOn', { fallback: 'New Add-On' })), index.h("ir-custom-button", { key: '78d299554dedd32581d9413c5c6303498afc0dc8', onClickHandler: this.createAddon, variant: "neutral", appearance: "plain", id: "create-addon-button", "data-testid": "create-addon-button" }, index.h("wa-icon", { key: 'd84cbc2c29c7bd4e32dd37ae325b825d9f29b57e', name: "plus", style: { fontSize: '1.2rem' }, label: t.t('Lcz_NewAddOn', { fallback: 'New Add-On' }) }))))))), index.h("tbody", { key: '6dae8a1ad1a68b6f09e0a2f528a9c15e76c599d8' }, this.services.map(service => {
             const details = this.getDetails(service);
             return (index.h("tr", { class: "ir-table-row", key: service.code ?? service.id }, index.h("td", null, service.name), index.h("td", null, number.formatNumber(service.default_price, { minimumFractionDigits: 2, maximumFractionDigits: 2 })), index.h("td", null, this.getVatLabel(service)), index.h("td", null, service.allow_price_override ? t.t('Lcz_YES', { fallback: 'Yes' }) : t.t('Lcz_NO', { fallback: 'No' })), index.h("td", { class: "extra-services-table__muted" }, details ?? '—'), index.h("td", null, index.h("wa-switch", { onchange: e => this.toggleExtraServiceActive.emit({ ...service, is_active: e.target.checked }), defaultChecked: service.is_active, checked: service.is_active })), index.h("td", null, index.h("div", { class: "extra-services-table__action" }, index.h("ir-custom-button", { appearance: "plain", variant: "neutral", onClickHandler: () => this.upsertExtraService.emit(service) }, index.h("wa-icon", { name: "edit", "aria-hidden": "true", style: { fontSize: '1.2rem' } }))))));
-        }), this.services?.length === 0 && (index.h("tr", { key: 'ea06694448eafa8e3d1903368a6dfd19ed32d5ae', class: "empty-row" }, index.h("td", { key: 'd44366d99660d9b72f6575164f8ec795ddf227ac', colSpan: 7 }, index.h("ir-empty-state", { key: 'd361f53ae5352faed3739f8ba87f779e9173d998', message: t.t('Lcz_NoAddOnsYet', { fallback: 'No add-ons yet' }) })))))))));
+        }), this.services?.length === 0 && (index.h("tr", { key: '6de6d9ce09e0e5744837c96a255e5bae0ec92214', class: "empty-row" }, index.h("td", { key: 'b090ebff1d0b2838053ecfcfe1fa9a25465a7e24', colSpan: 7 }, index.h("ir-empty-state", { key: '4d5109fcc36569340290810d971c221f81f0a4b5', message: t.t('Lcz_NoAddOnsYet', { fallback: 'No add-ons yet' }) })))))))));
     }
 };
 IrExtraServicesTable.style = irExtraServicesTableCss() + tableCss();

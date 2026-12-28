@@ -1,34 +1,34 @@
-import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host } from './index-CvsvRSZX.js';
 import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
-import { B as BookingService } from './booking.store-Co5hP_kG.js';
-import { R as RoomService } from './room.service-DAB4ssTt.js';
-import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-D7vzhOVC.js';
-import { L as LanguageSync } from './language-sync-Bmm0ACWV.js';
-import { t } from './t-kZ3CEDjP.js';
+import { B as BookingService } from './booking.service-CibM8zOZ.js';
+import { R as RoomService } from './room.service-DMXGS37x.js';
+import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-BZDK3XAs.js';
+import { L as LanguageSync } from './language-sync-Ct6jWnBx.js';
+import { t } from './t-ubyOkpZ0.js';
 import { t as todayISO, a as addDaysISO } from './calendar-dates-D3hVfsrC.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './language-injector-CNdaG-6c.js';
 import './IBooking-CTtD1rpE.js';
 import './index-DeW5X45W.js';
-import './utils-plHF2IbQ.js';
+import './utils-BiLUlVzO.js';
 import './moment-Mki5YqAR.js';
-import './calendar-data-DWzivSW-.js';
-import './locale-scope-Jre4lb6k.js';
+import './calendar-data-C3JhmtqZ.js';
+import './locales.store-DmT3qA3j.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
-import './ir-date-BjMc0ZtI.js';
+import './ir-date-BOThxy6T.js';
 import './language-observer-CHgzsZkY.js';
-import './booking-Sigo-RL1.js';
-import './functions-B4Jt0CKd.js';
-import './commonSchemas-rjQNe9RC.js';
+import './booking-DLz5akxH.js';
+import './functions-vGg5dVUW.js';
+import './commonSchemas-D8h4CN7r.js';
 
 const iglBookPropertyContainerCss = () => `.sc-igl-book-property-container-h{display:block;margin:0;padding:0;letter-spacing:0px !important;font-family:'Open Sans',     -apple-system,     BlinkMacSystemFont,     'Segoe UI',     Roboto,     'Helvetica Neue',     Arial,     sans-serif !important;font-size:1rem !important;font-weight:400 !important;line-height:1.45 !important;color:#6b6f82 !important;text-align:start !important}.book-container.sc-igl-book-property-container{width:min-content;margin:0;padding:0}h3.sc-igl-book-property-container{font-size:1rem}`;
 
 const IglBookPropertyContainer = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.resetBookingData = createEvent(this, "resetBookingData");
+        this.resetBookingData = createEvent(this, "resetBookingData", 7);
     }
     language = '';
     ticket = '';
@@ -127,7 +127,7 @@ const IglBookPropertyContainer = class {
         };
     }
     render() {
-        return (h(Host, { key: 'e8176ad5b4ab380b6db22979a4a3bc9bccb1aeeb' }, this.withIrToastAndInterceptor && (h(Fragment, { key: '19b950accc8132c5de9765d54fd0f8915ff7a0f8' }, h("ir-toast", { key: '57ec86481a4f4ed71e8f703ce39daaaf9d759ade' }), h("ir-interceptor", { key: 'c2fe5cee327977596dd83f509329a7ed57217a58' }))), h("div", { key: '7f2f3a04e9d04b39bda2ed79d7e5541d728ffd2e', class: "book-container", onClick: this.handleTriggerClicked.bind(this) }, h("slot", { key: 'f7c621e79bb7652ca038354b040b56514df0d01b', name: "trigger" })), this.bookingItem && (h("igl-book-property", { key: '5084e48e843421c48eccdfa1450eac678262432d', allowedBookingSources: this.calendarData.allowed_booking_sources, adultChildConstraints: this.calendarData.adult_child_constraints, showPaymentDetails: this.showPaymentDetails, countries: this.countries, currency: this.calendarData.currency, language: this.language, propertyid: this.propertyid, bookingData: this.bookingItem, onResetBookingEvt: (e) => {
+        return (h(Host, { key: '4c081703fc9b531dd93216de687fdb54e9b5bd43' }, this.withIrToastAndInterceptor && (h(Fragment, { key: 'bfa338b61332dc6e441b83e327f03742e0c3d2d9' }, h("ir-toast", { key: '2d60753b8f0abfc1987955a3f46347dd01893317' }), h("ir-interceptor", { key: '21cabee5cb204d226ecaceb0c8eac4a1db39db1e' }))), h("div", { key: 'c12bf97bd78ff997980117542409214ae6f95ad0', class: "book-container", onClick: this.handleTriggerClicked.bind(this) }, h("slot", { key: '44138b1e36116e953c25d7d0a6b4bc5b40c95291', name: "trigger" })), this.bookingItem && (h("igl-book-property", { key: '4af98c7938c184e1e5cfca089b2f9797e5b74407', allowedBookingSources: this.calendarData.allowed_booking_sources, adultChildConstraints: this.calendarData.adult_child_constraints, showPaymentDetails: this.showPaymentDetails, countries: this.countries, currency: this.calendarData.currency, language: this.language, propertyid: this.propertyid, bookingData: this.bookingItem, onResetBookingEvt: (e) => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.resetBookingData.emit(null);

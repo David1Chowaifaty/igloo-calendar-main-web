@@ -1,10 +1,10 @@
-import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
 import { a as axios } from './axios-B50ozOIF.js';
-import { t } from './t-kZ3CEDjP.js';
-import { b as formatCount } from './number-Dfshz0yr.js';
+import { t } from './t-ubyOkpZ0.js';
+import { b as formatCount } from './number-Dit07nwU.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './locale-scope-Jre4lb6k.js';
-import './ir-date-BjMc0ZtI.js';
+import './locales.store-DmT3qA3j.js';
+import './ir-date-BOThxy6T.js';
 import './language-observer-CHgzsZkY.js';
 import './moment-Mki5YqAR.js';
 
@@ -15,10 +15,10 @@ const tableCss$1 = () => `.sc-ir-ghs-candidate-table-h{--ir-cell-padding:0.5rem 
 const IrGhsCandidateTable = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.toggleSelection = createEvent(this, "toggleSelection");
-        this.toggleAll = createEvent(this, "toggleAll");
-        this.activateProperty = createEvent(this, "activateProperty");
-        this.countryChange = createEvent(this, "countryChange");
+        this.toggleSelection = createEvent(this, "toggleSelection", 7);
+        this.toggleAll = createEvent(this, "toggleAll", 7);
+        this.activateProperty = createEvent(this, "activateProperty", 7);
+        this.countryChange = createEvent(this, "countryChange", 7);
     }
     properties = [];
     countries = [];
@@ -62,7 +62,7 @@ const IrGhsCandidateTable = class {
     render() {
         const selectedIds = this.selectedProperties.map(p => p.AC_ID);
         const allVisibleSelected = this.properties.length > 0 && this.properties.every(p => selectedIds.includes(p.AC_ID));
-        return (h("wa-card", { key: '7ac84214a46a1316cd0c2acd3b63f07607921568', class: "ir-ghs-candidate-table__container" }, h("div", { key: '16779b8b59509c70d1815370757b3a2a1e9bb591', slot: "header", class: "ir-ghs-candidate-table__header" }, h("div", { key: '5e03cf8085eb219f21a09b6c0c5909b45b446379', class: "d-flex align-items-center gap-2" }, h("h3", { key: '0846b8c842593861a29825c85c5df2458a555f98', class: "ir-ghs-candidate-table__title" }, t('Lcz_CandidateProperties', { fallback: 'Candidate properties' })), h("span", { key: '6398da319060f027016c31bc472111d2537659c6', id: "ghs-help-icon", style: { cursor: 'pointer', display: 'inline-flex' } }, h("wa-icon", { key: '37ab9754fff638e672f9bb42a7bbbef5e86120ef', name: "circle-info", style: { fontSize: '18px', color: 'var(--wa-color-brand-fill)' } })), h("wa-popover", { key: '6fe4097210e1d2cc30d88930de077e18f804f566', for: "ghs-help-icon", placement: "right" }, h("div", { key: '23495ca4e9aca8664bead4286e57a3360cc8f364', style: {
+        return (h("wa-card", { key: '83bf5106611d45cb46586b7f7de52711ff63cf82', class: "ir-ghs-candidate-table__container" }, h("div", { key: 'aee6a0dc5b69ee7c22f7e926529a5c5dcac5b225', slot: "header", class: "ir-ghs-candidate-table__header" }, h("div", { key: '2a2e65fad07b5bd13343366a132f5304fce306cc', class: "d-flex align-items-center gap-2" }, h("h3", { key: '9d5f52219212a475366594aa57f6bd67316b8617', class: "ir-ghs-candidate-table__title" }, t('Lcz_CandidateProperties', { fallback: 'Candidate properties' })), h("span", { key: '95bff9f2920164b8018ea2cd94d6654d44c8d5b6', id: "ghs-help-icon", style: { cursor: 'pointer', display: 'inline-flex' } }, h("wa-icon", { key: '0db79b73745d13c890d45cdfb461f0b162262940', name: "circle-info", style: { fontSize: '18px', color: 'var(--wa-color-brand-fill)' } })), h("wa-popover", { key: '9f197ea53ebd8fbd83fc28c164126326b5650580', for: "ghs-help-icon", placement: "right" }, h("div", { key: 'dfe409c2b630375dfa3ebcb5491b33d1db3d6d1f', style: {
                 padding: 'var(--wa-space-m)',
                 background: 'var(--wa-color-neutral-0)',
                 border: '1px solid var(--wa-color-neutral-200)',
@@ -72,7 +72,7 @@ const IrGhsCandidateTable = class {
                 width: 'auto',
                 textAlign: 'start',
                 zIndex: '9999',
-            } }, h("h6", { key: '3fcf7a41221cc3d56cdc09b0935887192eaf8604', style: {
+            } }, h("h6", { key: '524e1fabbd5632c212563586e0af190727b53e42', style: {
                 color: 'var(--wa-color-brand-fill)',
                 fontSize: '15px',
                 fontWeight: 'var(--wa-font-weight-bold)',
@@ -80,29 +80,29 @@ const IrGhsCandidateTable = class {
                 paddingBottom: 'var(--wa-space-xs)',
                 marginBottom: 'var(--wa-space-m)',
                 marginTop: '0',
-            } }, t('Lcz_GoogleHotelsOnboardingWorkflowGuide', { fallback: 'Google Hotels Onboarding Workflow Guide' })), h("ul", { key: '43e81d56812d407d9d5c76accc289cdfb5f60d0a', style: { listStyleType: 'disc', fontSize: '13px', lineHeight: '1.6', paddingInlineStart: 'var(--wa-space-l)', marginBottom: '0' } }, h("li", { key: '2c3e0417e709ecac10aecbeb0afae6f928a6e5d8', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep1Selection', {
+            } }, t('Lcz_GoogleHotelsOnboardingWorkflowGuide', { fallback: 'Google Hotels Onboarding Workflow Guide' })), h("ul", { key: '6663f9fa0afbaf618568cc101ecadaf387f6656b', style: { listStyleType: 'disc', fontSize: '13px', lineHeight: '1.6', paddingInlineStart: 'var(--wa-space-l)', marginBottom: '0' } }, h("li", { key: 'ee9c1eaebeace16928d74d81ff5a097230513958', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep1Selection', {
             fallback: 'Step 1 - Selection: Select candidate properties and click Generate request to download the onboarding XML listing.',
-        })), h("li", { key: '7b952b67d4737e47db2b830187603af9dc47b1b4', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep2Upload', {
+        })), h("li", { key: '657069811c67adb2d19170952993fc06d8fc17bc', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep2Upload', {
             fallback: 'Step 2 - Upload: Log in to the Google Hotel Center portal and upload the generated XML file to the property feed section.',
-        })), h("li", { key: '1acf59c8b6e0997872305823fb0a739329c08be0', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep3Processing', {
+        })), h("li", { key: '3bd35407e0dbef8a85fe220ab9f03fa65d7086ec', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep3Processing', {
             fallback: "Step 3 - Processing: Wait for Google's automated processing confirmation email (this confirms the XML is valid).",
-        })), h("li", { key: 'b4c718dda033b4d11d86d94362a0ed9ff60edfe8', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep4Publication', {
+        })), h("li", { key: '7ee07e46e7c6f0d69d7566f77b37ee942b53f604', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep4Publication', {
             fallback: 'Step 4 - Publication: Once the confirmation email is received, return to the GHS portal and click Publish to initiate review.',
-        })), h("li", { key: 'aae734fbd9e0ec4bd00d647ed90d838018ea7dd3', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep5FinalApproval', {
+        })), h("li", { key: 'ae951ae9a684dec34b706c456faae59a159a33db', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep5FinalApproval', {
             fallback: 'Step 5 - Final Approval: Wait 1-2 working days for Google to complete the manual verification and approval process.',
-        })), h("li", { key: 'a4301a5729cf3e1ef56d2bc41b9dd7d0a9c6c254' }, t('Lcz_GhsStep6LiveSyncFull', {
+        })), h("li", { key: 'aac537ca00769e91d138a296be124fdeea10560a' }, t('Lcz_GhsStep6LiveSyncFull', {
             fallback: 'Step 6 - Live Sync: Only enable the "GOOGLE_HOTEL_ENABLED" flag in IR after you have received final approval from Google.',
-        })))))), h("div", { key: '1b8709988acc06800186905e6e934dbb00152bdf', class: "ir-ghs-candidate-table__controls" }, h("wa-select", { key: 'bfe40aa1c3d7753fdd4a3a419c86521ef27cad43', size: "s", value: this.selectedCountryId?.toString() || '', defaultValue: this.selectedCountryId?.toString() || '', class: "ir-ghs-candidate-table__country-select", "onwa-hide": e => {
+        })))))), h("div", { key: '710a30aac1b677e1359ec2a4880dd2d9b134a002', class: "ir-ghs-candidate-table__controls" }, h("wa-select", { key: '53be9dda025bcbf6ef1bffcc0516f068198031e1', size: "s", value: this.selectedCountryId?.toString() || '', defaultValue: this.selectedCountryId?.toString() || '', class: "ir-ghs-candidate-table__country-select", "onwa-hide": e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
             }, onchange: (e) => {
                 const val = e.target.value;
                 this.countryChange.emit(val ? parseInt(val, 10) : null);
-            } }, h("wa-option", { key: '8568522e95cd2cbb82e70dfc9caac4223a8041fb', value: "" }, t('Lcz_AllCountries', { fallback: 'All countries' })), this.countries.map(c => (h("wa-option", { value: c.id.toString() }, c.name)))), h("div", { key: '0acc2d30c5ddd40d993fe5263257db5a760c5f0f', class: "ir-ghs-candidate-table__search-wrapper" }, h("ir-input", { key: '7f6715ed17652a953ec9c4b0d0d32d3f2efc4906', size: "s", placeholder: t('Lcz_SearchByNameOrAname', { fallback: 'Search by name or aname...' }), value: this.searchQuery, "onText-change": (e) => {
+            } }, h("wa-option", { key: '283b53ae7399746dc621d5ed2ef59772cce01021', value: "" }, t('Lcz_AllCountries', { fallback: 'All countries' })), this.countries.map(c => (h("wa-option", { value: c.id.toString() }, c.name)))), h("div", { key: '93289795211fd9a6dcafdba329084039ed948267', class: "ir-ghs-candidate-table__search-wrapper" }, h("ir-input", { key: '11ff9bf4be88f4aac935b703ae4b1a8b9e59ef65', size: "s", placeholder: t('Lcz_SearchByNameOrAname', { fallback: 'Search by name or aname...' }), value: this.searchQuery, "onText-change": (e) => {
                 this.searchQuery = e.detail;
-            } }, h("wa-icon", { key: 'dc048dc5a4c5140811175fa5d9099bd95b25c1d6', name: "search", slot: "start", style: { fontSize: '12px' } }))))), h("div", { key: '7e300767c3f9125bea7d00daaa46b7bbe250d448', class: "ir-ghs-candidate-table__body" }, this.isLoading && (h("div", { key: '30fceccc263da559498fd8752c2c14c6a27bc28e', class: "ir-ghs-candidate-table__loading-overlay" }, h("ir-spinner", { key: 'cda2a3c96764c2e789f97e32247a66383dcd41db' }))), h("div", { key: '84dac404ed6bdfd98706c317de7884803c31f79e', class: "ir-ghs-candidate-table__table-wrapper table--container" }, h("table", { key: 'd735d7cd330ba339ba020f695b29a4af530cd342', class: "ir-ghs-candidate-table__table table align-middle mb-0 w-100", style: { tableLayout: 'fixed', minWidth: '380px' } }, h("thead", { key: '4501029047a48533a79f0511ec036848b0393283' }, h("tr", { key: 'c10fdbc415bd55471a238ed8661a1c351056fdd0', class: "ir-ghs-candidate-table__header-row table-header" }, h("th", { key: 'a76236d4f7ce8ce280a9dcd88f43196cff547a02', class: "ir-ghs-candidate-table__header-cell ir-ghs-candidate-table__header-cell--center", style: { width: '30px' } }, this.properties.length > 0 && (h("div", { key: 'f1054638af2ae328745750326b1aab992266a98d', class: "ir-ghs-candidate-table__checkbox-wrapper" }, h("wa-checkbox", { key: '2471a0a61a092f1610285dec04bf5d1e2e784f00', checked: allVisibleSelected, indeterminate: this.selectedProperties.length > 0 && !allVisibleSelected, onchange: e => {
+            } }, h("wa-icon", { key: '377bb656e57dc34644a0938a68547004ec61243a', name: "search", slot: "start", style: { fontSize: '12px' } }))))), h("div", { key: 'a4fee9977dbe6f85624dc41e15753b9760c1913d', class: "ir-ghs-candidate-table__body" }, this.isLoading && (h("div", { key: '4dd601049ad1c3398e8f8135aba769a9ec5c91f9', class: "ir-ghs-candidate-table__loading-overlay" }, h("ir-spinner", { key: '496f1405962671d77e98dd5f253ac4c4fe6fbf64' }))), h("div", { key: '826023c5665fd4a1723300df2264b6aa56fbc831', class: "ir-ghs-candidate-table__table-wrapper table--container" }, h("table", { key: '59e7e9f1f3c98ad710bf8c9ea2f35e27f387a740', class: "ir-ghs-candidate-table__table table align-middle mb-0 w-100", style: { tableLayout: 'fixed', minWidth: '380px' } }, h("thead", { key: '5a0bbe3905ffcaad167d2c787b593f011582d03f' }, h("tr", { key: '8f6915d1dae8bd293ec6ab55e8f4dd16170a0c81', class: "ir-ghs-candidate-table__header-row table-header" }, h("th", { key: '780d569a26a6531d167fdf1377f09c8602d7f3c9', class: "ir-ghs-candidate-table__header-cell ir-ghs-candidate-table__header-cell--center", style: { width: '30px' } }, this.properties.length > 0 && (h("div", { key: '9f483f0f1f8c7dcb59e1a63b2d98820ab5819c49', class: "ir-ghs-candidate-table__checkbox-wrapper" }, h("wa-checkbox", { key: '83ba437fd2a89f8d82f6ba087c96f5b4675b94a4', checked: allVisibleSelected, indeterminate: this.selectedProperties.length > 0 && !allVisibleSelected, onchange: e => {
                 this.toggleAll.emit(e.target.checked);
-            }, disabled: this.properties.length === 0 })))), h("th", { key: '312e6c0cb7633c0d7817c491f0c076f903fbbf85', class: "ir-ghs-candidate-table__header-cell", style: { width: '70px' } }, t('Lcz_Country', { fallback: 'Country' })), h("th", { key: 'f4461bb68ca13dcdac98945722c1dfacff967fd0', class: "ir-ghs-candidate-table__header-cell", style: { width: '60px' } }, t('Lcz_Level2', { fallback: 'Level2' })), h("th", { key: '2c8b005cb8aa74db3d535b7dc62bfc4732166c6e', class: "ir-ghs-candidate-table__header-cell", style: { width: '60px' } }, t('Lcz_Username', { fallback: 'Username' })), h("th", { key: '328f1763ed51d5e7216f3cfeef3e411c28cc1678', class: "ir-ghs-candidate-table__header-cell", style: { width: '140px' } }, t('Lcz_PropertyName', { fallback: 'Property name' })), h("th", { key: 'a76abf2eef09b4bfa272eea56831cc66b01334fa', class: "ir-ghs-candidate-table__header-cell ir-ghs-candidate-table__header-cell--center", style: { width: '65px' } }, h("div", { key: 'ad45360fbbdadabc540b6e83dcbeb7bed2d212e3', class: "ir-ghs-candidate-table__header-center-wrapper" }, t('Lcz_ActivateQuestion', { fallback: 'Activate?' }))))), h("tbody", { key: 'ace0dcf893f324b48b8f571b6f75bd53876b9e6c' }, this.properties
+            }, disabled: this.properties.length === 0 })))), h("th", { key: 'c4d0e4bc934fcf92a055d8814a94e5b1bb76ad6f', class: "ir-ghs-candidate-table__header-cell", style: { width: '70px' } }, t('Lcz_Country', { fallback: 'Country' })), h("th", { key: '79223741baf3eaec4845e3f87121c64a74c8ec21', class: "ir-ghs-candidate-table__header-cell", style: { width: '60px' } }, t('Lcz_Level2', { fallback: 'Level2' })), h("th", { key: '426248702d7218a3be20f378e49c268aa80e9c25', class: "ir-ghs-candidate-table__header-cell", style: { width: '60px' } }, t('Lcz_Username', { fallback: 'Username' })), h("th", { key: 'af91a2a21931eead1a3df7dd216072d35dfb290e', class: "ir-ghs-candidate-table__header-cell", style: { width: '140px' } }, t('Lcz_PropertyName', { fallback: 'Property name' })), h("th", { key: 'f0bfbeb7c70b09bb974dc2195b2200bef33e8047', class: "ir-ghs-candidate-table__header-cell ir-ghs-candidate-table__header-cell--center", style: { width: '65px' } }, h("div", { key: '83de9b01226e1bc616d86f81f22379a547cab5de', class: "ir-ghs-candidate-table__header-center-wrapper" }, t('Lcz_ActivateQuestion', { fallback: 'Activate?' }))))), h("tbody", { key: 'e6ba38007a3be383d2b63c3b9d843aea6be244ea' }, this.properties
             .filter(p => !this.searchQuery || p.aname.toLowerCase().includes(this.searchQuery.toLowerCase()) || p.NAME.toLowerCase().includes(this.searchQuery.toLowerCase()))
             .map(p => ({
             ...p,
@@ -126,7 +126,7 @@ const IrGhsCandidateTable = class {
                         this.activateProperty.emit(p);
                     }
                 } })))));
-        }), !this.isLoading && this.properties.length === 0 && (h("tr", { key: '1e29cac98a10fa269a9e1a6a7f1d9eb2d6372f7f' }, h("td", { key: '957509d1810df9af2b8edaa02f49877695cfa237', colSpan: 6, class: "ir-ghs-candidate-table__empty-state border-0 bg-white" }, h("p", { key: '13371ff4c07249361ef16ff03c86f99e0f150a2b', class: "mb-0 small" }, t('Lcz_NoCandidatePropertiesFound', { fallback: 'No candidate properties found.' })))))))))));
+        }), !this.isLoading && this.properties.length === 0 && (h("tr", { key: 'fd3cb64043f19009d28420833502738a3608dc9d' }, h("td", { key: '13383dbdacc63c4a0c5b03feb44bab4308a1389d', colSpan: 6, class: "ir-ghs-candidate-table__empty-state border-0 bg-white" }, h("p", { key: 'b30542cdf4e64d6e82bde02c9a6d5a87d46d7b81', class: "mb-0 small" }, t('Lcz_NoCandidatePropertiesFound', { fallback: 'No candidate properties found.' })))))))))));
     }
 };
 IrGhsCandidateTable.style = irGhsCandidateTableCss() + tableCss$1();
@@ -138,9 +138,9 @@ const tableCss = () => `.sc-ir-ghs-selection-bucket-h{--ir-cell-padding:0.5rem 1
 const IrGhsSelectionBucket = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.generateRequest = createEvent(this, "generateRequest");
-        this.removeAll = createEvent(this, "removeAll");
-        this.removeProperty = createEvent(this, "removeProperty");
+        this.generateRequest = createEvent(this, "generateRequest", 7);
+        this.removeAll = createEvent(this, "removeAll", 7);
+        this.removeProperty = createEvent(this, "removeProperty", 7);
     }
     selectedProperties = [];
     isGenerating = false;
@@ -148,14 +148,14 @@ const IrGhsSelectionBucket = class {
     removeAll;
     removeProperty;
     render() {
-        return (h("wa-card", { key: '33ae2d32f494aecca2543323418b803152b7863a', class: "ir-ghs-selection-bucket__container" }, h("div", { key: '94d9884836b01846dea8c73905fb5ab93aea7822', slot: "header", class: "ir-ghs-selection-bucket__header" }, h("div", { key: '9115bc51bc7703c9993579fe8abca9a02c54306c', class: "ir-ghs-selection-bucket__header-left" }, h("h3", { key: 'cd03be56f145c929dd1c0b7787db340422aaf6c7', class: "ir-ghs-selection-bucket__title" }, t('Lcz_ToBeAdded', { fallback: 'To be added' })), h("wa-badge", { key: '74e3cca9dbb033a6ea4880678d8b68906989df6b', variant: "brand" }, formatCount(this.selectedProperties.length))), h("div", { key: 'a5b2f7e0a0422e16029099a72c5709f6c1f18f14', class: "ir-ghs-selection-bucket__header-right" }, h("ir-custom-button", { key: '244000825a6789d3b3cc19e2fb1659c6659af6d3', type: "button", size: "s", variant: "brand", appearance: "filled", loading: this.isGenerating, onClickHandler: (e) => {
+        return (h("wa-card", { key: 'aa2980ad9a4456a199e9ae1a8eda4853110b7ca5', class: "ir-ghs-selection-bucket__container" }, h("div", { key: 'a6192cebf43863bebc0f8a94a8b76012859adab8', slot: "header", class: "ir-ghs-selection-bucket__header" }, h("div", { key: 'bf995971fd15d2f787f862fd4bac7148c8eafb44', class: "ir-ghs-selection-bucket__header-left" }, h("h3", { key: '10bf1d841f4aac26f7e90e76b8b17453da79663c', class: "ir-ghs-selection-bucket__title" }, t('Lcz_ToBeAdded', { fallback: 'To be added' })), h("wa-badge", { key: '9f775154ec5e2a324bdae9e3622ab9dbc9410c9a', variant: "brand" }, formatCount(this.selectedProperties.length))), h("div", { key: '34021f13df0bfbd783cfb503116ee78cf512f6b2', class: "ir-ghs-selection-bucket__header-right" }, h("ir-custom-button", { key: 'cd78badbc0521f248a0b5dc2506e7e7b492a1fc2', type: "button", size: "s", variant: "brand", appearance: "filled", loading: this.isGenerating, onClickHandler: (e) => {
                 const ev = e.detail;
                 if (ev && typeof ev.preventDefault === 'function') {
                     ev.preventDefault();
                     ev.stopPropagation();
                 }
                 this.generateRequest.emit();
-            }, disabled: this.selectedProperties.length === 0 }, t('Lcz_GenerateRequest', { fallback: 'Generate request' })))), h("div", { key: 'a3f1042bf8a8d289e2cfdec0d9e6cbbad18b45b5', class: "ir-ghs-selection-bucket__body" }, h("div", { key: '8872f98ff5a5332f61cfcebaa4db37efc12a7cc0', class: "ir-ghs-selection-bucket__table-wrapper table--container" }, h("table", { key: 'c8dee9a663ead64c21746ea5f41b3a4b919cbded', class: "ir-ghs-selection-bucket__table table align-middle mb-0" }, h("thead", { key: '6b70026b82deadf2cbd5bd02995edf17119e32f3' }, h("tr", { key: '3543d077f84b5d9e31f10a91ad69bd51764a21f9', class: "ir-ghs-selection-bucket__header-row table-header" }, h("th", { key: 'd4b8a9bec065e1b7cb45c5f7b347c8a2a6e0797a', class: "ir-ghs-selection-bucket__header-cell" }, t('Lcz_PropertyName', { fallback: 'Property name' })), h("th", { key: '8ac9522d92e6d139c5834016867a05c8bac19286', class: "ir-ghs-selection-bucket__header-cell ir-ghs-selection-bucket__header-cell--end", style: { width: '50px' } }, this.selectedProperties.length > 0 && (h("wa-button", { key: 'e358b59fe81ebc07712ec8477cdeb9dc45d2f28e', variant: "danger", appearance: "plain", size: "s", onClick: () => this.removeAll.emit(), title: t('Lcz_RemoveAll', { fallback: 'Remove all' }) }, h("wa-icon", { key: '3b8be7247901266f2841a60e2b1a71cd8753a9f2', name: "trash" })))))), h("tbody", { key: 'c823649dd9340e18615741bff90997c9d1a7f67a' }, this.selectedProperties.map(p => (h("tr", { class: "ir-ghs-selection-bucket__row ir-table-row" }, h("td", { class: "ir-ghs-selection-bucket__cell ir-ghs-selection-bucket__cell--bold", title: p.NAME }, p.NAME, h("div", { class: "ir-ghs-selection-bucket__property-aname", title: p.aname }, p.aname)), h("td", { class: "ir-ghs-selection-bucket__cell ir-ghs-selection-bucket__cell--end" }, h("wa-button", { variant: "danger", appearance: "plain", size: "s", onClick: () => this.removeProperty.emit(p.AC_ID), title: t('Lcz_RemoveFromList', { fallback: 'Remove from list' }) }, h("wa-icon", { name: "trash" })))))), this.selectedProperties.length === 0 && (h("tr", { key: '61bde3ec121a9d7013d07093a3b31f5411676755' }, h("td", { key: '63bb8fc669ca14327d53c72c102b48e71d06c989', colSpan: 2, class: "ir-ghs-selection-bucket__empty-state" }, h("p", { key: 'b6c58fcef1d5c21307ddd2fdcd6e2df34c424b94', class: "ir-ghs-selection-bucket__empty-text" }, t('Lcz_NoPropertiesSelectedYet', { fallback: 'No properties selected yet.' })))))))))));
+            }, disabled: this.selectedProperties.length === 0 }, t('Lcz_GenerateRequest', { fallback: 'Generate request' })))), h("div", { key: '332c8e962f370bd64110a728990ddc9f55e7d0c3', class: "ir-ghs-selection-bucket__body" }, h("div", { key: '09b1fe067c7c4a42fa17c0839bc87f1b9dc9651b', class: "ir-ghs-selection-bucket__table-wrapper table--container" }, h("table", { key: 'b46b4f5851686bf57e8c7f766d4b33006522c7bf', class: "ir-ghs-selection-bucket__table table align-middle mb-0" }, h("thead", { key: '5fb3c897c9bbe547d408ec2b9d2405c52431a7cd' }, h("tr", { key: 'c3ed09c755375b600967262e824ce4168f5f4c70', class: "ir-ghs-selection-bucket__header-row table-header" }, h("th", { key: '4b9628bbfd33bee32041dc089cc5c0d312395be0', class: "ir-ghs-selection-bucket__header-cell" }, t('Lcz_PropertyName', { fallback: 'Property name' })), h("th", { key: 'f3ff7dc5208f6783e86fd597ea62260571a38dc8', class: "ir-ghs-selection-bucket__header-cell ir-ghs-selection-bucket__header-cell--end", style: { width: '50px' } }, this.selectedProperties.length > 0 && (h("wa-button", { key: '30e056da6b5e432823f4f35718ae5d304537f1d6', variant: "danger", appearance: "plain", size: "s", onClick: () => this.removeAll.emit(), title: t('Lcz_RemoveAll', { fallback: 'Remove all' }) }, h("wa-icon", { key: '15b9832737b0cd9b198360d9042a2dff4d395800', name: "trash" })))))), h("tbody", { key: '51d4c8d9bb8fa62eb03c70f3bedf2d53072b8280' }, this.selectedProperties.map(p => (h("tr", { class: "ir-ghs-selection-bucket__row ir-table-row" }, h("td", { class: "ir-ghs-selection-bucket__cell ir-ghs-selection-bucket__cell--bold", title: p.NAME }, p.NAME, h("div", { class: "ir-ghs-selection-bucket__property-aname", title: p.aname }, p.aname)), h("td", { class: "ir-ghs-selection-bucket__cell ir-ghs-selection-bucket__cell--end" }, h("wa-button", { variant: "danger", appearance: "plain", size: "s", onClick: () => this.removeProperty.emit(p.AC_ID), title: t('Lcz_RemoveFromList', { fallback: 'Remove from list' }) }, h("wa-icon", { name: "trash" })))))), this.selectedProperties.length === 0 && (h("tr", { key: '73bbd1a42953692b1ece5d8d620c2932f90a7eef' }, h("td", { key: 'efaec2e8e4ed8990fd1c6c685286a7c3bb6a73f6', colSpan: 2, class: "ir-ghs-selection-bucket__empty-state" }, h("p", { key: 'cf1e4fd328e49bae7f1b6df5cc5e0a2daaaeb109', class: "ir-ghs-selection-bucket__empty-text" }, t('Lcz_NoPropertiesSelectedYet', { fallback: 'No properties selected yet.' })))))))))));
     }
 };
 IrGhsSelectionBucket.style = irGhsSelectionBucketCss() + tableCss();

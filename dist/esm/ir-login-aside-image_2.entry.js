@@ -1,7 +1,7 @@
-import { r as registerInstance, h } from './index-DKZeCK8T.js';
-import { c as createLoginAsideTranslate, S as STORY_MS } from './dynamic-pricing-story-D9AJBBwX.js';
-import './t-kZ3CEDjP.js';
-import './locale-scope-Jre4lb6k.js';
+import { r as registerInstance, h } from './index-CvsvRSZX.js';
+import { c as createLoginAsideTranslate, S as STORY_MS } from './dynamic-pricing-story-0Qmd6OTf.js';
+import './t-ubyOkpZ0.js';
+import './locales.store-DmT3qA3j.js';
 
 const irLoginAsideImageCss = () => `ir-login-aside-image{display:block;height:100%}.login-aside-image{position:relative;box-sizing:border-box;width:100%;height:100%;min-height:100%;overflow:hidden;background:#1e293b}.login-aside-image__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}`;
 
@@ -14,7 +14,7 @@ const IrLoginAsideImage = class {
     /** Alternative text. Leave empty when the image is purely decorative. */
     imageAlt = '';
     render() {
-        return (h("aside", { key: 'fca635588cabde0cd36c1208cb437256d885f8c5', class: "login-aside-image" }, this.imageSrc && h("img", { key: '5d79863b1cdd46045f76b2c9872bd0fb7d88b5f8', class: "login-aside-image__img", src: this.imageSrc, alt: this.imageAlt, "aria-hidden": this.imageAlt ? undefined : 'true', decoding: "async" })));
+        return (h("aside", { key: '31253c0c2bb26be55c8865b53d88ee285a29bd76', class: "login-aside-image" }, this.imageSrc && h("img", { key: 'b4f860d591535fa329bbc80a4f05aea29b2e6114', class: "login-aside-image__img", src: this.imageSrc, alt: this.imageAlt, "aria-hidden": this.imageAlt ? undefined : 'true', decoding: "async" })));
     }
 };
 IrLoginAsideImage.style = irLoginAsideImageCss();
@@ -75,10 +75,10 @@ const IrLoginAsideShowcase = class {
     render() {
         const tr = this.tr;
         const nextLabel = tr('Lcz_LoginPromoShowNext', 'Show next');
-        return (h("section", { key: '150c78a9aaaaf04864b825b9d79001ea721307d0', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, h("div", { key: '373bccd93a12c323c987108986e21ec7015636cb', class: "aside-showcase__controls" }, SLIDES.map((slide, index) => {
+        return (h("section", { key: '9a9f2dc44358ac3ac1def97e1e7b1b0a4279a9c3', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, h("div", { key: '0d0b70dd3b60477fe388893b3acd60d3fb89884a', class: "aside-showcase__controls" }, SLIDES.map((slide, index) => {
             const label = tr(slide.labelKey, slide.label);
             return (h("button", { type: "button", class: "aside-showcase__segment", title: label, "aria-label": label, "aria-current": index === this.active ? 'true' : undefined, onClick: () => this.show(index) }, h("span", { class: "aside-showcase__track" }, index === this.active && h("span", { class: "aside-showcase__fill", style: { animationDuration: `${slide.durationMs}ms` }, onAnimationEnd: this.next }))));
-        }), h("button", { key: '79107b4f556f2577894bc57f294df206bdd455a0', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, h("wa-icon", { key: 'a1367a2bed14fc39a7c5060737d574b7655044af', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), h("div", { key: 'ff521e85535337f2e5ede529db46e22dbdbf30de', class: "aside-showcase__stage" }, SLIDES.map((slide, index) => {
+        }), h("button", { key: '5d1b10e9f59566eed0155469d3ca27e75ec55c95', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, h("wa-icon", { key: '9d3b5eb48041ab2ef9f393b43607d683a8964ce5', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), h("div", { key: 'a792930062594730020df110035fea7d1d6e6573', class: "aside-showcase__stage" }, SLIDES.map((slide, index) => {
             const isActive = index === this.active;
             if (!isActive && index !== this.leaving) {
                 return null;

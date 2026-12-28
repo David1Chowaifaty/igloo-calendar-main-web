@@ -2,7 +2,7 @@ import { h } from "@stencil/core";
 export class IrLoadingScreen {
     message = '';
     render() {
-        return (h("div", { key: 'dda1b9bea4449ee2e0e17aa39e4a63dd4e7a2884', class: "loader__container", "data-testid": "loading-screen" }, h("wa-spinner", { key: '4296a3e9a35ce05ab4c304b39260408fc7020abe', style: { 'fontSize': '2.5rem', '--track-width': '3.5px' } })));
+        return (h("div", { key: 'b378fd749cce82d558208c66ef31d48587de14b4', class: "loader__container", "data-testid": "loading-screen" }, h("wa-spinner", { key: '3bce69c03c5dcee8a961b4fceedf2d20a9f937ed', style: { 'fontSize': '2.5rem', '--track-width': '3.5px' } })));
     }
     static get is() { return "ir-loading-screen"; }
     static get encapsulation() { return "scoped"; }

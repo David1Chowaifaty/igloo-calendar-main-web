@@ -12,7 +12,7 @@ export class IglTbaCategoryView {
     };
     render() {
         const { roomTypeId, roomTypeName, rooms } = this.category;
-        return (h(Host, { key: '4ff666e4dae477d41e3eb97c3e3876603811721f' }, h("div", { key: '42bc30ccb6ab4355644d1f9f1187aaca940c6541', class: "tba-category" }, h("h5", { key: 'ca7c44d12e50bfeffb827c928d3d804d36429586', class: "tba-category__title" }, roomTypeName), rooms.map((room, index) => (h("igl-tba-booking-view", { key: room.room_identifier, calendarData: this.calendarData, selectedDate: this.selectedDate, room: room, roomTypeId: roomTypeId, roomTypeName: roomTypeName, categoryIndex: this.categoryIndex, eventIndex: index, onAssignRoomEvent: this.handleAssignRoom }))))));
+        return (h(Host, { key: 'bad9eccd89ed4f0b8ab9ce47a27377851a2fb597' }, h("div", { key: '90ad3282274a8eac903ade2b61ae1cbd35e084e7', class: "tba-category" }, h("h5", { key: 'e7f241b7eba9fa584025451a89d107a7dff71bee', class: "tba-category__title" }, roomTypeName), rooms.map((room, index) => (h("igl-tba-booking-view", { key: room.room_identifier, calendarData: this.calendarData, selectedDate: this.selectedDate, room: room, roomTypeId: roomTypeId, roomTypeName: roomTypeName, categoryIndex: this.categoryIndex, eventIndex: index, onAssignRoomEvent: this.handleAssignRoom }))))));
     }
     static get is() { return "igl-tba-category-view"; }
     static get encapsulation() { return "scoped"; }

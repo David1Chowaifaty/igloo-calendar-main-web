@@ -1,13 +1,13 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 var chart = require('./chart-CMmD0hzI.js');
-var t = require('./t-Bzpk4HGQ.js');
-var number = require('./number-C9q3F6tl.js');
-var utils = require('./utils-BDel6QVm.js');
-var ChannelLabel = require('./ChannelLabel-DR0os5UR.js');
-require('./locale-scope-Cch-vf1R.js');
-require('./ir-date-XPmSP1S5.js');
+var t = require('./t-DoQbzPaU.js');
+var number = require('./number-CWfTdHj1.js');
+var utils = require('./utils-DhqQ_UCM.js');
+var ChannelLabel = require('./ChannelLabel-BtZwibsC.js');
+require('./locales.store-CDGGdQYn.js');
+require('./ir-date-DcgU6GRB.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
@@ -147,7 +147,7 @@ const irRateParityAlertFiltersCss = () => `.sc-ir-rate-parity-alert-filters-h{di
 const IrRateParityAlertFilters = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.applyFilters = index.createEvent(this, "applyFilters");
+        this.applyFilters = index.createEvent(this, "applyFilters", 7);
     }
     /** The filters currently applied to the table. */
     filters = utils.DEFAULT_RATE_PARITY_FILTERS;
@@ -198,10 +198,10 @@ const IrRateParityAlertFilters = class {
         }
     };
     render() {
-        return (index.h("form", { key: '34ac74e7078a43e9bc8e6e43f799e51e78592a42', class: "filters-bar", onKeyDown: this.handleKeyDown, "data-testid": "rate-parity-filters", onSubmit: e => {
+        return (index.h("form", { key: '8cef3791fde6832993922063f2b008f84285dac9', class: "filters-bar", onKeyDown: this.handleKeyDown, "data-testid": "rate-parity-filters", onSubmit: e => {
                 e.preventDefault();
                 this.applyDraft();
-            } }, index.h("wa-select", { key: '6f764ddfab50f94d288c02da4f89f46e11a78ae6', class: "filters-bar__country-select", size: "s", "data-testid": "rate-parity-country", "aria-label": t.t('Lcz_Country', { fallback: 'Country' }), value: this.draft.country, withClear: this.draft.country !== 'all', onchange: e => this.updateDraft({ country: e.target.value?.toString() || 'all' }), "onwa-clear": () => this.updateDraft({ country: 'all' }) }, index.h("wa-option", { key: 'ca748c6fd5518cb4975bc34b818fd3e00234c888', value: "all" }, t.t('Lcz_AllCountries', { fallback: 'All countries' })), this.countries.map(country => (index.h("wa-option", { key: country, value: country }, country)))), index.h("ir-autocomplete", { key: '295a6defcc8bd2beedfa9bb683d79e3df2e2d63a', class: "filters-bar__search-input", "data-testid": "rate-parity-search", value: this.draft.search, placeholder: t.t('Lcz_SearchProperties', { fallback: 'Search properties' }), withClear: true, "onText-change": this.handleSearchText, "onCombobox-change": this.handlePropertyPicked }, index.h("wa-icon", { key: '1bfe516a0985ebef6bc8a7f285bbf2f939fed372', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" }), utils.filterRateParityItems(this.properties, this.draft).length === 0 && (index.h("div", { key: '2578238dfe33a21f6629a3b6969e569234b574bf', class: "filters-bar__no-results", role: "status" }, t.t('Lcz_NoResultsFound', { fallback: 'No results found' }))), this.suggestions.map(property => (index.h("ir-autocomplete-option", { key: property.ac_id, label: property.property_name, value: property.property_name }, property.property_name, index.h("span", { slot: "end", class: "filters-bar__option-code" }, property.aname))))), index.h("wa-tooltip", { key: '5841e0465b8b7f3b8f2238cafcb996750fa2547a', for: "rate-parity-search-button" }, t.t('Lcz_Search', { fallback: 'Search' })), index.h("ir-custom-button", { key: '6629f84a32440f6d1a35eca4c9f070fab47fa48a', id: "rate-parity-search-button", variant: "neutral", appearance: "outlined", type: "submit", "data-testid": "rate-parity-submit" }, index.h("wa-icon", { key: '78f914d2163c1a7029dfaa26af295ea1bf521c25', name: "magnifying-glass", label: t.t('Lcz_Search', { fallback: 'Search' }) }))));
+            } }, index.h("wa-select", { key: 'e5df154300601506f6ebd3f92f1532ed3c33a8e5', class: "filters-bar__country-select", size: "s", "data-testid": "rate-parity-country", "aria-label": t.t('Lcz_Country', { fallback: 'Country' }), value: this.draft.country, withClear: this.draft.country !== 'all', onchange: e => this.updateDraft({ country: e.target.value?.toString() || 'all' }), "onwa-clear": () => this.updateDraft({ country: 'all' }) }, index.h("wa-option", { key: '6c8988c63320ce4dfb4b34df50d250fc2bf721d5', value: "all" }, t.t('Lcz_AllCountries', { fallback: 'All countries' })), this.countries.map(country => (index.h("wa-option", { key: country, value: country }, country)))), index.h("ir-autocomplete", { key: '66625f0e2e254b5421a14bc223a533c62f3abe7c', class: "filters-bar__search-input", "data-testid": "rate-parity-search", value: this.draft.search, placeholder: t.t('Lcz_SearchProperties', { fallback: 'Search properties' }), withClear: true, "onText-change": this.handleSearchText, "onCombobox-change": this.handlePropertyPicked }, index.h("wa-icon", { key: 'ba0913a4a1e77ae2dbb3f61fff67832b9c63fae0', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" }), utils.filterRateParityItems(this.properties, this.draft).length === 0 && (index.h("div", { key: '31cb07953e04cd1df050aedbe580a2edf677105b', class: "filters-bar__no-results", role: "status" }, t.t('Lcz_NoResultsFound', { fallback: 'No results found' }))), this.suggestions.map(property => (index.h("ir-autocomplete-option", { key: property.ac_id, label: property.property_name, value: property.property_name }, property.property_name, index.h("span", { slot: "end", class: "filters-bar__option-code" }, property.aname))))), index.h("wa-tooltip", { key: 'ce18186d75c31d1251a5a9b995cfd3a1a4bc0144', for: "rate-parity-search-button" }, t.t('Lcz_Search', { fallback: 'Search' })), index.h("ir-custom-button", { key: '1a934740aea5afa7d41c30d69e188a5e9b69b343', id: "rate-parity-search-button", variant: "neutral", appearance: "outlined", type: "submit", "data-testid": "rate-parity-submit" }, index.h("wa-icon", { key: '0a950d0a97c638a1ac7f34b43d2a938a0d3433ce', name: "magnifying-glass", label: t.t('Lcz_Search', { fallback: 'Search' }) }))));
     }
     static get watchers() { return {
         "filters": [{
@@ -216,7 +216,7 @@ const irRateParityAlertTableCss = () => `.sc-ir-rate-parity-alert-table-h{--ir-c
 const IrRateParityAlertTable = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.openRateParityDetails = index.createEvent(this, "openRateParityDetails");
+        this.openRateParityDetails = index.createEvent(this, "openRateParityDetails", 7);
     }
     /** Rows to show, already filtered and sorted by the caller. */
     items = [];

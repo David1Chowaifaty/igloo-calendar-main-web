@@ -1,25 +1,25 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var t = require('./t-Bzpk4HGQ.js');
+var index = require('./index-DHtMR1k2.js');
+var t = require('./t-DoQbzPaU.js');
 var v4 = require('./v4-_2BfiRUa.js');
 var type = require('./type-CGs9vIqN.js');
 var agents_service = require('./agents.service-B1f3P6RS.js');
-var utils = require('./utils-Dizt-AFr.js');
-var calendarData = require('./calendar-data-ShS6b-Ns.js');
-var utils$1 = require('./utils-CowuLW9v.js');
-require('./locale-scope-Cch-vf1R.js');
+var utils = require('./utils-3PF0V9Qb.js');
+var calendarData = require('./calendar-data-CSznH-WR.js');
+var utils$1 = require('./utils-J4Rjh-X5.js');
+require('./locales.store-CDGGdQYn.js');
 require('./index-CLqkDPTC.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./moment-CdViwxPQ.js');
 require('./booking.dto-CoE7ybFw.js');
-require('./ir-date-XPmSP1S5.js');
+require('./ir-date-DcgU6GRB.js');
 require('./language-observer-DKp37LIu.js');
 require('./calendar-dates-BxDGM1ix.js');
 require('./IBooking-BT0vyd3Z.js');
-require('./commonSchemas-CU4-7trK.js');
-require('./locale.controller-CO5cJTJS.js');
+require('./commonSchemas-CiDP0A_z.js');
+require('./locale.controller-GX52Bkc5.js');
 require('./language-injector-BAyhgjk2.js');
 
 const irAgentEditorDrawerCss = () => `.sc-ir-agent-editor-drawer-h{display:block}.agent-form__tab-group.sc-ir-agent-editor-drawer::part(nav),.agent-form__tab-group.sc-ir-agent-editor-drawer [part~="nav"]{position:sticky;top:0;z-index:10;background-color:var(--wa-color-surface-default)}`;
@@ -27,7 +27,7 @@ const irAgentEditorDrawerCss = () => `.sc-ir-agent-editor-drawer-h{display:block
 const IrAgentEditorDrawer = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.agentEditorClose = index.createEvent(this, "agentEditorClose");
+        this.agentEditorClose = index.createEvent(this, "agentEditorClose", 7);
     }
     open = false;
     agent;
@@ -51,7 +51,7 @@ const IrAgentEditorDrawer = class {
     // }
     render() {
         const isEditMode = this.agent?.id !== -1;
-        return (index.h(index.Host, { key: '982cb99410c23016ce0c532b18d2537e0db5308c', "data-testid": "agent-editor-drawer" }, index.h("ir-drawer", { key: '1483011046e366ae4896033f24dd42722d47e2cf', class: "agent__drawer", style: { '--ir-drawer-width': '60rem' }, label: isEditMode ? t.t('Lcz_EditAgent', { fallback: 'Edit Agent' }) : t.t('Lcz_NewAgent', { fallback: 'New Agent' }), open: this.open, "data-testid": "agent-editor-drawer-container", onDrawerHide: e => this.handleDrawerClose(e) }, this.open && (
+        return (index.h(index.Host, { key: 'f0858265bbe0be57882e843fce2e08e9eec540ef', "data-testid": "agent-editor-drawer" }, index.h("ir-drawer", { key: 'a29f8256ff7851b34ede25649c5587e889d4a370', class: "agent__drawer", style: { '--ir-drawer-width': '60rem' }, label: isEditMode ? t.t('Lcz_EditAgent', { fallback: 'Edit Agent' }) : t.t('Lcz_NewAgent', { fallback: 'New Agent' }), open: this.open, "data-testid": "agent-editor-drawer-container", onDrawerHide: e => this.handleDrawerClose(e) }, this.open && (
         // <wa-tab-group class="agent-form__tab-group" activation='manual' active={this.currentTab.toString()} onwa-tab-show={e => this.handleTabChange(e)}>
         //   <wa-tab panel="profile" >Profile</wa-tab>
         //   <wa-tab disabled={!isEditMode} panel="contract">Contract</wa-tab>
@@ -62,7 +62,7 @@ const IrAgentEditorDrawer = class {
         //     {this.currentTab === 'contract' && <ir-agent-contract formId={formId} agent={this.agent}></ir-agent-contract>}
         //   </wa-tab-panel>
         // </wa-tab-group>
-        index.h("ir-agent-editor-form", { key: '37b949913006614d0763ec985896d7b0955b2b70', onCloseDrawer: e => {
+        index.h("ir-agent-editor-form", { key: 'c6e10a41eb7d86487cccd23d19733a280de70421', onCloseDrawer: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.agentEditorClose.emit();
@@ -70,7 +70,7 @@ const IrAgentEditorDrawer = class {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.loading = e.detail;
-            }, setupEntries: this.setupEntries, countries: this.countries, agent: this.agent, formId: this.baseId, "data-testid": "agent-editor-form" })), index.h("div", { key: 'd8c753396ee99feb26fb61bc721de6b642d3882c', slot: "footer", class: "ir__drawer-footer", "data-testid": "agent-editor-drawer-footer" }, index.h("ir-custom-button", { key: 'c0011f59a635e9e55dffbc468f36d1f7bf6a1759', size: "m", "data-drawer": "close", appearance: "filled", variant: "neutral", "data-testid": "agent-editor-cancel-button" }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '703da5581cc9a89a598b4bdc3694fc439fec3044', loading: this.loading === (this.agent?.id === -1 ? 'save&close' : 'save'), type: "submit", form: this.baseId, size: "m", value: this.agent?.id === -1 ? 'save&close' : 'save', appearance: this.agent?.id === -1 ? 'accent' : 'outlined', variant: "brand", "data-testid": "agent-editor-save-button" }, t.t('Lcz_Save', { fallback: 'Save' })), this.agent?.id !== -1 && (index.h("ir-custom-button", { key: '1289611ee36d1d03b69fd8f3982ca603f91fcfc9', loading: this.loading === 'save&close', type: "submit", form: this.baseId, size: "m", value: "save&close", appearance: "accent", variant: "brand", "data-testid": "agent-editor-save-button" }, t.t('Lcz_SaveAndClose', { fallback: 'Save & Close' })))))));
+            }, setupEntries: this.setupEntries, countries: this.countries, agent: this.agent, formId: this.baseId, "data-testid": "agent-editor-form" })), index.h("div", { key: '546b925b959744c770ec350d539f1b288a383adc', slot: "footer", class: "ir__drawer-footer", "data-testid": "agent-editor-drawer-footer" }, index.h("ir-custom-button", { key: '097b523763ed295b2f27d044b71bbb07836bdd0a', size: "m", "data-drawer": "close", appearance: "filled", variant: "neutral", "data-testid": "agent-editor-cancel-button" }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '2a60a31fd1eec3a127c5dbf9efd509262eaab9de', loading: this.loading === (this.agent?.id === -1 ? 'save&close' : 'save'), type: "submit", form: this.baseId, size: "m", value: this.agent?.id === -1 ? 'save&close' : 'save', appearance: this.agent?.id === -1 ? 'accent' : 'outlined', variant: "brand", "data-testid": "agent-editor-save-button" }, t.t('Lcz_Save', { fallback: 'Save' })), this.agent?.id !== -1 && (index.h("ir-custom-button", { key: 'a9421abcf9937e5f6fba9efcd8292a694ab994a2', loading: this.loading === 'save&close', type: "submit", form: this.baseId, size: "m", value: "save&close", appearance: "accent", variant: "brand", "data-testid": "agent-editor-save-button" }, t.t('Lcz_SaveAndClose', { fallback: 'Save & Close' })))))));
     }
 };
 IrAgentEditorDrawer.style = irAgentEditorDrawerCss();
@@ -80,9 +80,9 @@ const irAgentEditorFormCss = () => `.sc-ir-agent-editor-form-h{display:block}.ag
 const IrAgentEditorForm = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.upsertAgent = index.createEvent(this, "upsertAgent");
-        this.closeDrawer = index.createEvent(this, "closeDrawer");
-        this.loadingChanged = index.createEvent(this, "loadingChanged");
+        this.upsertAgent = index.createEvent(this, "upsertAgent", 7);
+        this.closeDrawer = index.createEvent(this, "closeDrawer", 7);
+        this.loadingChanged = index.createEvent(this, "loadingChanged", 7);
     }
     agent;
     formId;
@@ -116,12 +116,12 @@ const IrAgentEditorForm = class {
         }
     }
     render() {
-        return (index.h("form", { key: '3191d148069ffacb19031dd2e550a523a4d7f493', autoComplete: this.formId,
+        return (index.h("form", { key: '03fb27fe724b38305d0b1a0297f932090c49d059', autoComplete: this.formId,
             // autoComplete="off"
             id: this.formId, onSubmit: e => {
                 e.preventDefault();
                 this.saveOrEditAgent(utils.getFormSubmitter(e));
-            }, class: "agent-editor__content" }, index.h("ir-agent-profile", { key: '73613e1cd7fc2eb2b89e6fdafd11c53736e1f219', setupEntries: this.setupEntries, countries: this.countries, class: 'agent-editor__profile', agent: this.agent }), index.h("ir-agent-contract", { key: 'acd1815fa5832253ba7d3aae595c49a805286def', setupEntries: this.setupEntries, class: 'agent-editor__contract', agent: this.agent })));
+            }, class: "agent-editor__content" }, index.h("ir-agent-profile", { key: '835610b40f4a9044d4ae9f33a2df858055bb03aa', setupEntries: this.setupEntries, countries: this.countries, class: 'agent-editor__profile', agent: this.agent }), index.h("ir-agent-contract", { key: '4eaa2a83aee2261cf87d3f222085b7b11739d999', setupEntries: this.setupEntries, class: 'agent-editor__contract', agent: this.agent })));
     }
 };
 IrAgentEditorForm.style = irAgentEditorFormCss();
@@ -133,9 +133,9 @@ const tableCss = () => `.sc-ir-agents-table-h{--ir-cell-padding:0.5rem 1rem}.tab
 const IrAgentsTable = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.upsertAgent = index.createEvent(this, "upsertAgent");
-        this.deleteAgent = index.createEvent(this, "deleteAgent");
-        this.toggleAgentActive = index.createEvent(this, "toggleAgentActive");
+        this.upsertAgent = index.createEvent(this, "upsertAgent", 7);
+        this.deleteAgent = index.createEvent(this, "deleteAgent", 7);
+        this.toggleAgentActive = index.createEvent(this, "toggleAgentActive", 7);
     }
     agents = [];
     setupEntries;
@@ -201,11 +201,11 @@ const IrAgentsTable = class {
         });
     };
     render() {
-        return (index.h(index.Host, { key: 'e996fb09825912357a732742d29ad130d78f374f' }, index.h("div", { key: '9a259b0b8caaa87bdb728baad1cc86fda0fb5e67', class: "table--container" }, index.h("table", { key: 'c3a4b33255045d135d527c6c801c3d2ef111f4d1', class: "table" }, index.h("thead", { key: 'cfe162d8214cd287ea7d12878c0b4ecf6bb23c00' }, index.h("tr", { key: '3fe4f08eabe3545ddcd7a77c7e807ad0351013b4' }, index.h("th", { key: '5a2b965c5dd1227c18dc0ce389d0d3e83571165f', class: "agents-table__header" }, t.t('Lcz_Name', { fallback: 'Name' })), index.h("th", { key: '423eb63c477775d6c2a86e99afc62cfa2f8155ec', class: "agents-table__header" }, t.t('Lcz_Type', { fallback: 'Type' })), index.h("th", { key: '07eef49094e29bf983ee805546e23856bb47a6a2', class: "agents-table__header" }, t.t('Lcz_Email', { fallback: 'Email' })), index.h("th", { key: 'fb501ee72ff407fd20749d3f41eab65d72530e2f', class: "agents-table__header" }, t.t('Lcz_Phone', { fallback: 'Phone' })), index.h("th", { key: '9d0fe5b417392eb8f3e838f6a2198474d74fe754', class: "agents-table__header" }, t.t('Lcz_Active', { fallback: 'Active' })), index.h("th", { key: 'e8925a38bc7f17b36006e80d3f2c524aad34437c', class: "agents-table__header " }, index.h("div", { key: '6fd5558a05cc9d60f7ee03b9001dd53b106a9445', class: "agents-table__action" }, index.h("wa-tooltip", { key: '0d0f22e322ca37b0d6614ef884ea439b95829805', for: "create-agent-button" }, t.t('Lcz_NewAgent', { fallback: 'New Agent' })), index.h("ir-custom-button", { key: '6876faefdedb2285ab6259221aebb1f146825343', onClickHandler: this.createAgent, variant: "neutral", appearance: "plain", id: "create-agent-button", "data-testid": "create-agent-button" }, index.h("wa-icon", { key: 'febd3d9a4333d6b0b79958d6369934713d7a63b2', name: "plus", style: { fontSize: '1.2rem' }, label: t.t('Lcz_NewAgent', { fallback: 'New Agent' }) })))))), index.h("tbody", { key: 'bab284ea1352613fe953b08a15c9fcbc331ccb72' }, this.agents.map(agent => {
+        return (index.h(index.Host, { key: '2504c6b7c2ddbe6c0c70ee7ed98fef2a21b18ba8' }, index.h("div", { key: 'eca96b09811133a088bde990dde7b2b7ed494271', class: "table--container" }, index.h("table", { key: '69cb2df80e01c393a21f836f929d0b7d48e35719', class: "table" }, index.h("thead", { key: 'a363965e5267c19838c92e0580cd59e94758c8cc' }, index.h("tr", { key: '9a08c55d890b972789c4a2ea181387d35f6d3ce2' }, index.h("th", { key: 'e020242e381cba62a4b812d890e48c1cdce5d3f8', class: "agents-table__header" }, t.t('Lcz_Name', { fallback: 'Name' })), index.h("th", { key: 'b5dda1be55d537034c3dfc5f7fbfb362363f2387', class: "agents-table__header" }, t.t('Lcz_Type', { fallback: 'Type' })), index.h("th", { key: '532ce2dbc0c0ebfb61c627ac0e89108b0da88598', class: "agents-table__header" }, t.t('Lcz_Email', { fallback: 'Email' })), index.h("th", { key: '8d4d5523c27c496746ec47c04661a7fe61219a7b', class: "agents-table__header" }, t.t('Lcz_Phone', { fallback: 'Phone' })), index.h("th", { key: 'bb545b74cd593111b44eaed6006391da98b9b447', class: "agents-table__header" }, t.t('Lcz_Active', { fallback: 'Active' })), index.h("th", { key: '99739113224cdf3de07ffd86562819de9fc335ef', class: "agents-table__header " }, index.h("div", { key: '6cac749cb3d732212d1f9995b58f0ae08d0a8357', class: "agents-table__action" }, index.h("wa-tooltip", { key: 'c5b4946bb9a8be8dd9ae79030690d3bcf8ba47fb', for: "create-agent-button" }, t.t('Lcz_NewAgent', { fallback: 'New Agent' })), index.h("ir-custom-button", { key: '455ebb38b4124f3420ac2ec55a1ffe71e173b3d3', onClickHandler: this.createAgent, variant: "neutral", appearance: "plain", id: "create-agent-button", "data-testid": "create-agent-button" }, index.h("wa-icon", { key: '46a0ff1f1156953860d18890cf281f302845d064', name: "plus", style: { fontSize: '1.2rem' }, label: t.t('Lcz_NewAgent', { fallback: 'New Agent' }) })))))), index.h("tbody", { key: 'f6ed9c00edf0638c2532e51fd98f61f81dbb586a' }, this.agents.map(agent => {
             // const status = this.getStatusLabel(agent);
             const typeLabel = this.getAgentTypeLabel(agent);
             return (index.h("tr", { class: "ir-table-row", key: agent.id }, index.h("td", { class: "agents-table__name" }, index.h("div", { class: "d-flex flex-column" }, index.h("p", null, agent.name), index.h("p", { class: "agents-table__muted" }, agent.reference))), index.h("td", null, index.h("div", { class: "d-flex flex-column" }, index.h("p", null, typeLabel), index.h("p", { class: "agents-table__muted" }, agent.code))), index.h("td", null, agent.email || t.t('Lcz_NotAvailable', { fallback: 'N/A' })), index.h("td", null, this.getAgentPhoneNumber(agent) || t.t('Lcz_NotAvailable', { fallback: 'N/A' })), index.h("td", null, index.h("wa-switch", { onchange: e => this.toggleAgentActive.emit({ ...agent, is_active: e.target.checked }), defaultChecked: agent.is_active, checked: agent.is_active })), index.h("td", null, index.h("div", { class: "agents-table__action" }, index.h("ir-custom-button", { appearance: "plain", variant: "neutral", onClickHandler: () => this.upsertAgent.emit(agent) }, index.h("wa-icon", { name: "edit", "aria-hidden": "true", style: { fontSize: '1.2rem' } }))))));
-        }), this.agents?.length === 0 && (index.h("tr", { key: '2dcd2c7f416daa0c606e1d89ef6930483fc1aa65', class: "empty-row" }, index.h("td", { key: '15b81f2af7a4a70acd276774c9aaf53ac3e8fa85', colSpan: 6 }, index.h("ir-empty-state", { key: '52fa1d2501d8c7e81733fcc2858d61830c8d5f40' })))))))));
+        }), this.agents?.length === 0 && (index.h("tr", { key: 'ea742fb545692f3acc79582dc9d355a72b70b85d', class: "empty-row" }, index.h("td", { key: '43ec4a6ab0ab91bc68845066c9742e5f5ad77e32', colSpan: 6 }, index.h("ir-empty-state", { key: '293cebb2f8360e6525576e2cc28daf34a035da5a' })))))))));
     }
 };
 IrAgentsTable.style = irAgentsTableCss() + tableCss();

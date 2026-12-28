@@ -1,16 +1,16 @@
-import { r as registerInstance, h } from './index-DKZeCK8T.js';
-import { s as setArrivalsSearchTerm, a as arrivalsStore, b as setArrivalsReferenceDate } from './arrivals.store-BMJXpKab.js';
-import { i as isRequestPending } from './ir-interceptor.store-DjDNm9TC.js';
-import { t } from './t-kZ3CEDjP.js';
+import { r as registerInstance, h } from './index-CvsvRSZX.js';
+import { s as setArrivalsSearchTerm, a as arrivalsStore, b as setArrivalsReferenceDate } from './arrivals.store-BcHep2RA.js';
+import { i as isRequestPending } from './ir-interceptor.store-DLnkab_W.js';
+import { t } from './t-ubyOkpZ0.js';
 import './room-movement-time-DWm_ef3q.js';
 import './moment-Mki5YqAR.js';
-import './utils-plHF2IbQ.js';
+import './utils-BiLUlVzO.js';
 import './index-DeW5X45W.js';
-import './calendar-data-DWzivSW-.js';
-import './locale-scope-Jre4lb6k.js';
+import './calendar-data-C3JhmtqZ.js';
+import './locales.store-DmT3qA3j.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
-import './ir-date-BjMc0ZtI.js';
+import './ir-date-BOThxy6T.js';
 import './language-observer-CHgzsZkY.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './calendar-dates-D3hVfsrC.js';
@@ -25,7 +25,7 @@ const IrArrivalsFilters = class {
         setArrivalsSearchTerm(event.detail ?? '');
     };
     render() {
-        return (h("div", { key: '63f46274e90c80c25c4e974b121b3ac6d19398d0', class: "arrivals-filters__container" }, h("ir-date-select", { key: 'd6847878f6f94dfb209e65826b0cc39c32eea4d6', onDateChanged: e => setArrivalsReferenceDate(e.detail.start.format('YYYY-MM-DD')), date: arrivalsStore.today, class: "arrivals-filters__date-picker" }, h("wa-icon", { key: '98178ca5259636250a7b4c3f7b3b265d8e3e83b8', name: "calendar", slot: "start" }), isRequestPending('/Get_Rooms_To_Check_in') && h("wa-spinner", { key: '9aa0f055e099069c58066e6ebe29e9e52346bd51', slot: "end" })), h("ir-input", { key: '0bf42860058237e7cfafd5171aa4682e1886eee3', withClear: true, class: "arrivals-filters__search-bar", placeholder: t('Lcz_SearchGuestsOrBookings', { fallback: 'Search guests or bookings' }), value: arrivalsStore.searchTerm, "onText-change": this.handleSearchChange }, h("wa-icon", { key: 'cfda4630c7d3f34bb1a68ed5f65a3757696dcada', name: "magnifying-glass", slot: "start" }))));
+        return (h("div", { key: '2116bfb6ed527706228f67ccc4802a4c41390c5a', class: "arrivals-filters__container" }, h("ir-date-select", { key: '76b4f379c38ba4deafa82c1f2c981a936e74ca69', onDateChanged: e => setArrivalsReferenceDate(e.detail.start.format('YYYY-MM-DD')), date: arrivalsStore.today, class: "arrivals-filters__date-picker" }, h("wa-icon", { key: 'e5e3e33ace79777d81b570db0fb9dbfaf50021d8', name: "calendar", slot: "start" }), isRequestPending('/Get_Rooms_To_Check_in') && h("wa-spinner", { key: 'caa4e2b42374fc4997d13ebcf07177c9f008a4f2', slot: "end" })), h("ir-input", { key: '18d7ef6173b5aceddde73e7a06a733600b1a6566', withClear: true, class: "arrivals-filters__search-bar", placeholder: t('Lcz_SearchGuestsOrBookings', { fallback: 'Search guests or bookings' }), value: arrivalsStore.searchTerm, "onText-change": this.handleSearchChange }, h("wa-icon", { key: 'bef09425a28d68530ab2fbfc0273824707dedc59', name: "magnifying-glass", slot: "start" }))));
     }
 };
 IrArrivalsFilters.style = irArrivalsFiltersCss();

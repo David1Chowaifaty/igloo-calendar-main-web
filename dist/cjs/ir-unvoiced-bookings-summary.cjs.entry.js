@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 
 const irUnvoicedBookingsSummaryCss = () => `:host{display:block}`;
 
@@ -9,7 +9,7 @@ const IrUnvoicedBookingsSummary = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '70668d37f6bd7a7e592a445f3b1abbbb58e7792f' }, index.h("slot", { key: '9f5257a70b26d4720412f367a4f5fad9068cb459' })));
+        return (index.h(index.Host, { key: '6090ca02c825af99faf6ae361c702f3e6aa545e9' }, index.h("slot", { key: 'd10377b323e746c26767910c5308fc12ebaaebe5' })));
     }
 };
 IrUnvoicedBookingsSummary.style = irUnvoicedBookingsSummaryCss();

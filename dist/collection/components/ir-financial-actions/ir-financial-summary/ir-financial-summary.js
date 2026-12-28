@@ -1,7 +1,7 @@
 import { Host, h } from "@stencil/core";
 export class IrFinancialSummary {
     render() {
-        return (h(Host, { key: 'ede02dfb77d04909cdfed94183bba64867811f0c' }, h("slot", { key: 'f5bbff41959205d885b72d3594a5be18ea1a983a' })));
+        return (h(Host, { key: '4044d2091c9e542a294321fb5ecd9a821037768e' }, h("slot", { key: '798e99d070f779eb4d45a77df8a76e5241b9ec6d' })));
     }
     static get is() { return "ir-financial-summary"; }
     static get encapsulation() { return "scoped"; }

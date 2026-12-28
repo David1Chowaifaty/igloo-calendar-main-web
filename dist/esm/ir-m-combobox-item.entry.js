@@ -1,13 +1,13 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CvsvRSZX.js';
 
 const irMComboboxItemCss = () => `.sc-ir-m-combobox-item-h{display:block;cursor:pointer}[hidden].sc-ir-m-combobox-item-h{display:none !important}.active.sc-ir-m-combobox-item-h,.focused.sc-ir-m-combobox-item-h,.sc-ir-m-combobox-item-h:active{outline:none;background-color:var(--blue, #1e9ff2) !important;color:white !important}.dropdown-item.sc-ir-m-combobox-item-h{padding:0.5rem 1rem !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;
 
 const IrMComboboxItem = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.comboboxItemSelect = createEvent(this, "comboboxItemSelect");
-        this.comboboxItemRegister = createEvent(this, "comboboxItemRegister");
-        this.comboboxItemUnregister = createEvent(this, "comboboxItemUnregister");
+        this.comboboxItemSelect = createEvent(this, "comboboxItemSelect", 7);
+        this.comboboxItemRegister = createEvent(this, "comboboxItemRegister", 7);
+        this.comboboxItemUnregister = createEvent(this, "comboboxItemUnregister", 7);
     }
     get el() { return getElement(this); }
     /**
@@ -66,7 +66,7 @@ const IrMComboboxItem = class {
     };
     render() {
         // Render either provided html_content or the slotted content
-        return (h(Host, { key: 'f28bbdde4cdf40c264e2d2c09d7fb3d48a16e911', role: "option", tabindex: "-1", "aria-selected": "false", class: { 'dropdown-item': true }, onClick: this.handleClick }, this.html_content ? h("span", { innerHTML: this.html_content }) : h("slot", null)));
+        return (h(Host, { key: '367daec12b9b8cf9e4c0585b3fe2280c5e32157c', role: "option", tabindex: "-1", "aria-selected": "false", class: { 'dropdown-item': true }, onClick: this.handleClick }, this.html_content ? h("span", { innerHTML: this.html_content }) : h("slot", null)));
     }
 };
 IrMComboboxItem.style = irMComboboxItemCss();

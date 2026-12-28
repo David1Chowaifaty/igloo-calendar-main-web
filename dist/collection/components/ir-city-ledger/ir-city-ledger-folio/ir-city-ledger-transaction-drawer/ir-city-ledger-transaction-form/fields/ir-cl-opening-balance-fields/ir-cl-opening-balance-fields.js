@@ -5,9 +5,9 @@ export class IrClOpeningBalanceFields {
     entryType = '';
     fieldChange;
     render() {
-        return (h("div", { key: '24b38b310908a76890831f9a2d942b2e4d46a542', class: "field field--full-width" }, h("ir-validator", { key: '3d9abb169ba68310b050f9289fd88fd4680ace07', schema: entryTypeFieldSchema, value: this.entryType, valueEvent: "change" }, h("wa-radio-group", { key: 'f08077727fa39f177b32f2cdebe86fcbd7fd6aed', label: t('Lcz_EntryType', { fallback: 'Entry Type' }), orientation: "horizontal", size: "s", value: this.entryType, onchange: event => {
+        return (h("div", { key: 'd2a755f032042d0cbd9485df725f96e409af5b3d', class: "field field--full-width" }, h("ir-validator", { key: 'd255645d7357f115673e53f07504690b6a3be498', schema: entryTypeFieldSchema, value: this.entryType, valueEvent: "change" }, h("wa-radio-group", { key: '7912121b38792f5fdc3167bfa8abd3a2b11652f4', label: t('Lcz_EntryType', { fallback: 'Entry Type' }), orientation: "horizontal", size: "s", value: this.entryType, onchange: event => {
                 this.fieldChange.emit({ entryType: event.target.value });
-            } }, h("wa-radio", { key: '5c661c2ee28aa496e3d69a139dbf15ad15848ea6', value: "CR", appearance: "button", class: "entry-type --credit" }, t('Lcz_Credit', { fallback: 'Credit' })), h("wa-radio", { key: 'e2757c2cbcf6695d98f81a6629cebba639c076da', value: "DB", appearance: "button", class: "entry-type --debit" }, t('Lcz_Debit', { fallback: 'Debit' }))))));
+            } }, h("wa-radio", { key: 'e9322440d6b337fb3f58982a417536c490bc81f9', value: "CR", appearance: "button", class: "entry-type --credit" }, t('Lcz_Credit', { fallback: 'Credit' })), h("wa-radio", { key: 'ddf75751cbf84d5006f7e97c58c3fd40578c1ced', value: "DB", appearance: "button", class: "entry-type --debit" }, t('Lcz_Debit', { fallback: 'Debit' }))))));
     }
     static get is() { return "ir-cl-opening-balance-fields"; }
     static get encapsulation() { return "scoped"; }

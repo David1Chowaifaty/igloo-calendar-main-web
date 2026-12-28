@@ -1,13 +1,13 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 var index$1 = require('./index-DtKMs5Q4.js');
-var masks = require('./masks-BB3xWi7L.js');
+var masks = require('./masks-yxVgiI8A.js');
 var v4 = require('./v4-_2BfiRUa.js');
 require('./moment-CdViwxPQ.js');
-require('./number-C9q3F6tl.js');
-require('./ir-date-XPmSP1S5.js');
-require('./locale-scope-Cch-vf1R.js');
+require('./number-CWfTdHj1.js');
+require('./ir-date-DcgU6GRB.js');
+require('./locales.store-CDGGdQYn.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 
@@ -16,9 +16,9 @@ const irPriceInputCss = () => `.sc-ir-price-input-h{display:block;--ir-input-bor
 const IrPriceInput = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.textChange = index.createEvent(this, "textChange");
-        this.inputBlur = index.createEvent(this, "inputBlur");
-        this.inputFocus = index.createEvent(this, "inputFocus");
+        this.textChange = index.createEvent(this, "textChange", 7);
+        this.inputBlur = index.createEvent(this, "inputBlur", 7);
+        this.inputFocus = index.createEvent(this, "inputFocus", 7);
     }
     get el() { return index.getElement(this); }
     /** The label for the input, optional */
@@ -171,13 +171,13 @@ const IrPriceInput = class {
         this.inputFocus.emit();
     };
     render() {
-        return (index.h("fieldset", { key: 'a1f71871d2d35443e584bcdc7b839f19a5d9c162', class: `${this.containerClassname} input-group price-input-group m-0 p-0 ` }, this.label && (index.h("div", { key: 'ab98e34065d81b85a3430176d290306cbc764cf1', class: `input-group-prepend ${this.labelContainerClassname}` }, index.h("span", { key: '5a55667d67c8ed7ff2800088d56ca48b8a481694', class: `input-group-text 
+        return (index.h("fieldset", { key: 'e63671b7679cda95478258bcdf28315703f0ade1', class: `${this.containerClassname} input-group price-input-group m-0 p-0 ` }, this.label && (index.h("div", { key: '16a49848393717d5395a0051eaf50ca455794901', class: `input-group-prepend ${this.labelContainerClassname}` }, index.h("span", { key: 'c05dd05361d07b6c610f21aee7484970c830488c', class: `input-group-text 
                 ${this.labelStyle}
               ${this.hasSpecialClass('ir-bl-lbl-none') ? 'ir-bl-lbl-none' : ''}
               ${this.hasSpecialClass('ir-br-lbl-none') ? 'ir-br-lbl-none' : ''}
               ${this.hasSpecialClass('ir-br-none') ? 'ir-br-none' : ''} 
               ${this.hasSpecialClass('ir-bl-none') ? 'ir-bl-none' : ''} 
-              ` }, index.h("label", { key: 'bde7a804b7e80bdaf0edea1bebee7d084b11b0ab', class: 'p-0 m-0 ', htmlFor: this.id }, this.label)))), index.h("div", { key: '57aaaaece8b35a74ca8aa334e02f922b01fb28b0', class: "position-relative has-icon-left rate-input-container" }, this.currency && (index.h("div", { key: '37a5554581d4a13369513fb5ec96e7eef76c29bf' }, index.h("span", { key: '26fc7d977027e862bc6ab9d88164d625fea15274', class: `input-group-text ${this.disabled ? 'disabled' : ''} currency-label ${this.error ? 'error' : ''} ${this.label ? 'with-label' : ''}` }, this.currency))), index.h("input", { key: 'b80a83c89e07c87efa403b2287d6d9064c978e52', ref: el => (this.inputRef = el), "data-testid": this.testId, disabled: this.disabled, id: this.id, class: `form-control input-sm rate-input 
+              ` }, index.h("label", { key: '6ff44b95c4612bb159e4ac8d502f5e4baecd2a3b', class: 'p-0 m-0 ', htmlFor: this.id }, this.label)))), index.h("div", { key: '6a6d24bf1127d7d467ab60f748010ee78f034062', class: "position-relative has-icon-left rate-input-container" }, this.currency && (index.h("div", { key: '6ed0c95f684da5c98c61af0baf7e3491c0904285' }, index.h("span", { key: '70a02040be3d72e868d07736c4d93015ec7a741e', class: `input-group-text ${this.disabled ? 'disabled' : ''} currency-label ${this.error ? 'error' : ''} ${this.label ? 'with-label' : ''}` }, this.currency))), index.h("input", { key: '187e78d3b9ad095b5da68ec7e620c893b80168a0', ref: el => (this.inputRef = el), "data-testid": this.testId, disabled: this.disabled, id: this.id, class: `form-control input-sm rate-input 
               ${this.inputStyle}
               ${this.hasSpecialClass('ir-br-input-none') ? 'ir-br-input-none' : ''} 
               ${this.hasSpecialClass('ir-bl-input-none') ? 'ir-bl-input-none' : ''} 

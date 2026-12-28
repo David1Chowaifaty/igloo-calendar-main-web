@@ -1,13 +1,13 @@
-import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
-import { t } from './t-kZ3CEDjP.js';
-import './locale-scope-Jre4lb6k.js';
+import { r as registerInstance, c as createEvent, h, H as Host } from './index-CvsvRSZX.js';
+import { t } from './t-ubyOkpZ0.js';
+import './locales.store-DmT3qA3j.js';
 
 const irWeekdaySelectorCss = () => `.sc-ir-weekday-selector-h{display:block}.days-checkbox.sc-ir-weekday-selector{gap:0.5rem}`;
 
 const IrWeekdaySelector = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.weekdayChange = createEvent(this, "weekdayChange");
+        this.weekdayChange = createEvent(this, "weekdayChange", 7);
     }
     /**
      * Initial list of selected weekdays (numeric values).
@@ -76,7 +76,7 @@ const IrWeekdaySelector = class {
     }
     render() {
         const isLastSelected = this.required && this.selectedWeekdays.size === 1;
-        return (h(Host, { key: '964f07047ec0949372a7c0bc6e676b4fcac41696', class: "my-1 d-flex align-items-center", style: { gap: '1.1rem' } }, this._weekdays.map(w => (h("wa-checkbox", { checked: this.selectedWeekdays.has(w.value), defaultChecked: this.selectedWeekdays.has(w.value), disabled: isLastSelected && this.selectedWeekdays.has(w.value), onchange: e => this.toggleWeekDays({ checked: e.target.checked, weekDay: w.value }) }, w.label)))));
+        return (h(Host, { key: '318e3f5c6f2c65df0abca62a84fd7be5a226fdee', class: "my-1 d-flex align-items-center", style: { gap: '1.1rem' } }, this._weekdays.map(w => (h("wa-checkbox", { checked: this.selectedWeekdays.has(w.value), defaultChecked: this.selectedWeekdays.has(w.value), disabled: isLastSelected && this.selectedWeekdays.has(w.value), onchange: e => this.toggleWeekDays({ checked: e.target.checked, weekDay: w.value }) }, w.label)))));
     }
     static get watchers() { return {
         "weekdays": [{

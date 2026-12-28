@@ -1,0 +1,1 @@
+import{I as t,d as o}from"./ir-country-cities-table2.js";const r=t,s=o;export{r as IrCountryCitiesTable,s as defineCustomElement}

@@ -1,9 +1,9 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CvsvRSZX.js';
 import { a as axios } from './axios-B50ozOIF.js';
 import { D as Debounce } from './debounce-DF70NVXP.js';
-import { t } from './t-kZ3CEDjP.js';
+import { t } from './t-ubyOkpZ0.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './locale-scope-Jre4lb6k.js';
+import './locales.store-DmT3qA3j.js';
 
 const irPropertySwitcherDialogContentCss = () => `.sc-ir-property-switcher-dialog-content-h{display:block}.property-switcher__search-input.sc-ir-property-switcher-dialog-content{padding:1rem}.property-switcher__search-input.sc-ir-property-switcher-dialog-content::part(base),.property-switcher__search-input.sc-ir-property-switcher-dialog-content [part~="base"]{font-size:16px;height:32px}.property-switcher__status.sc-ir-property-switcher-dialog-content{padding:1rem;font-size:0.875rem;color:var(--ir-color-text-muted, #646464)}@media (min-width: 640px){.property-switcher__results.sc-ir-property-switcher-dialog-content{max-height:250px;min-height:150px;overflow-y:auto;padding-bottom:1rem}}`;
 
@@ -20,8 +20,8 @@ var __decorate = (undefined && undefined.__decorate) || function (decorators, ta
 const IrPropertySwitcherDialogContent = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.propertySelected = createEvent(this, "propertySelected");
-        this.linkedPropertyChange = createEvent(this, "linkedPropertyChange");
+        this.propertySelected = createEvent(this, "propertySelected", 7);
+        this.linkedPropertyChange = createEvent(this, "linkedPropertyChange", 7);
     }
     get el() { return getElement(this); }
     /** Whether the surrounding dialog is open. Used to focus and reset the search input as needed. */
@@ -159,7 +159,7 @@ const IrPropertySwitcherDialogContent = class {
         return h("div", { class: "property-switcher__status" }, text);
     }
     render() {
-        return (h(Host, { key: '85b53cb613925f4603557a818fe161b7175386a3' }, h("ir-input", { key: 'a97b6e63563413e18f21934fe41492f6a1511671', autofocus: true, ref: el => (this.inputRef = el), placeholder: t('Lcz_PropertyNameOrANumberPlaceholder', { fallback: 'Property name or A number' }), class: "property-switcher__search-input", value: this.searchTerm, "onText-change": this.handleSearchChange, onKeyDown: this.handleKeyDown, withClear: true }), h("div", { key: 'f2825a7b917582daf3c49fabad78d4f601896b6c', tabIndex: -1, class: "property-switcher__results" }, !this.searchTerm && this.properties?.length > 0 && (h("div", { key: '9cb740d61d7b91d685d7ac78c0e887a05d6ead23' }, h("p", { key: '57eebc1752fc5623ac07046fd91374086934efd1', style: { padding: '1rem', margin: '0', paddingTop: '0' } }, t('Lcz_LinkedProperties', { fallback: 'Linked Properties' })), this.properties.map(property => {
+        return (h(Host, { key: '56c3f7400e89be22e071a2e66208904ba642cee1' }, h("ir-input", { key: 'bf7ed42e99717e96d9b576fa36dd8905cd3f9cda', autofocus: true, ref: el => (this.inputRef = el), placeholder: t('Lcz_PropertyNameOrANumberPlaceholder', { fallback: 'Property name or A number' }), class: "property-switcher__search-input", value: this.searchTerm, "onText-change": this.handleSearchChange, onKeyDown: this.handleKeyDown, withClear: true }), h("div", { key: '9287b734f79a1853f00b0486f3adb445b9f8004c', tabIndex: -1, class: "property-switcher__results" }, !this.searchTerm && this.properties?.length > 0 && (h("div", { key: 'ce6a8e4b394ad9cf1307c8704e01960e20c28036' }, h("p", { key: 'f34287d14afa4d13b0b6eb16a371db38aa5e1439', style: { padding: '1rem', margin: '0', paddingTop: '0' } }, t('Lcz_LinkedProperties', { fallback: 'Linked Properties' })), this.properties.map(property => {
             const label = `${property.name}`;
             return (h("wa-option", { onClick: () => {
                     // this.selectProperty(property as any);

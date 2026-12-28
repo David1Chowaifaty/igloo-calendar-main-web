@@ -11,7 +11,7 @@ export class IglRoomType {
     validBookingTypes = ['PLUS_BOOKING', 'ADD_ROOM', 'EDIT_BOOKING', 'SPLIT_BOOKING'];
     render() {
         const isValidBookingType = this.validBookingTypes.includes(this.bookingType);
-        return (h(Host, { key: '245e06c451729a2aed8c0ebbd0e60343afcd2d32' }, isValidBookingType && this.roomType.rateplans?.length > 0 && h("h5", { key: '3f43d28ad01cfa54b52b93dbe9adfb6cc22bc183', class: "roomtype__name" }, this.roomType.name), this.roomType.rateplans?.map(ratePlan => {
+        return (h(Host, { key: '0ee04e6830338296980373e2d94a423dae393859' }, isValidBookingType && this.roomType.rateplans?.length > 0 && h("h5", { key: '89d0d0ac99ff5d860fcaffdc71ad9395e9067ee7', class: "roomtype__name" }, this.roomType.name), this.roomType.rateplans?.map(ratePlan => {
             if (!!ratePlan.variations) {
                 let shouldBeDisabled = this.roomTypeId === this.roomType.id;
                 const visibleInventory = getVisibleInventory(this.roomType.id, ratePlan.id);

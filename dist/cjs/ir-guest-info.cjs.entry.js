@@ -1,26 +1,26 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var booking_store = require('./booking.store-D-OnL6LS.js');
+var index = require('./index-DHtMR1k2.js');
+var booking_service = require('./booking.service-VyZSmUAc.js');
 var ApiClient = require('./ApiClient-C1DB9gUb.js');
-var irInterceptor_store = require('./ir-interceptor.store-GIfc0Pi9.js');
-var utils = require('./utils-Dizt-AFr.js');
-var locale_controller = require('./locale.controller-CO5cJTJS.js');
-var languageSync = require('./language-sync-BRcb3WMJ.js');
-var t = require('./t-Bzpk4HGQ.js');
+var irInterceptor_store = require('./ir-interceptor.store-DuPh9ip8.js');
+var utils = require('./utils-3PF0V9Qb.js');
+var locale_controller = require('./locale.controller-GX52Bkc5.js');
+var languageSync = require('./language-sync-DP2RUsxS.js');
+var t = require('./t-DoQbzPaU.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./index-CLqkDPTC.js');
 require('./calendar-dates-BxDGM1ix.js');
 require('./moment-CdViwxPQ.js');
-require('./booking-C4Rh9ZpG.js');
-require('./locale-scope-Cch-vf1R.js');
-require('./calendar-data-ShS6b-Ns.js');
-require('./functions-CszxqBYn.js');
-require('./ir-date-XPmSP1S5.js');
+require('./booking-GyRbvhaA.js');
+require('./locales.store-CDGGdQYn.js');
+require('./calendar-data-CSznH-WR.js');
+require('./functions-Ee24GcSd.js');
+require('./ir-date-DcgU6GRB.js');
 require('./language-observer-DKp37LIu.js');
-require('./commonSchemas-CU4-7trK.js');
+require('./commonSchemas-CiDP0A_z.js');
 require('./language-injector-BAyhgjk2.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
@@ -32,8 +32,8 @@ const sheetCss = () => `.sc-ir-guest-info-h{height:100%}.sheet-container.sc-ir-g
 const GuestInfo = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.closeSideBar = index.createEvent(this, "closeSideBar");
-        this.resetBookingEvt = index.createEvent(this, "resetBookingEvt");
+        this.closeSideBar = index.createEvent(this, "closeSideBar", 7);
+        this.resetBookingEvt = index.createEvent(this, "resetBookingEvt", 7);
     }
     language;
     headerShown;
@@ -48,7 +48,7 @@ const GuestInfo = class {
     autoValidate = false;
     closeSideBar;
     resetBookingEvt;
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     ApiClient = new ApiClient.ApiClient();
     /** Re-runs init when the language changes so server-localized data follows. */
     languageSync = new languageSync.LanguageSync(locale_controller.SCREEN_TABLES.guestInfo, () => this.init());

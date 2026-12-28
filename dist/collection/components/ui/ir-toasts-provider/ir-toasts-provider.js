@@ -130,7 +130,7 @@ export class IrToastsProvider {
         this.positionCache.clear();
     }
     render() {
-        return h(Host, { key: '75c0e941006dba222176744323b60a39b33b3560' });
+        return h(Host, { key: '8704f253e7612109237f31da07134ee77085c7aa' });
     }
     static get is() { return "ir-toasts-provider"; }
     static get encapsulation() { return "shadow"; }

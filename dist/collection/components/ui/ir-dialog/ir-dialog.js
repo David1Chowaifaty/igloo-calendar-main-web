@@ -9,7 +9,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
 import { OverflowAdd, OverflowRelease } from "../../../decorators/OverflowLock";
+import { focusAutofocusField } from "../../../utils/autofocus";
+import { SlotManager } from "../../../utils/slot";
 import { h } from "@stencil/core";
+const SLOT_NAMES = ['label', 'header-actions', 'footer'];
 export class IrDialog {
     el;
     /**
@@ -21,6 +24,7 @@ export class IrDialog {
     /**
      * Indicates whether or not the dialog is open.
      * Toggle this attribute to show and hide the dialog.
+     * It goes back to `false` by itself when the user dismisses the dialog.
      */
     open;
     /**
@@ -37,7 +41,7 @@ export class IrDialog {
      */
     irDialogShow;
     /**
-     * Emitted when the dialog is requested to close.
+     * Emitted once each time the dialog is requested to close.
      * Calling event.preventDefault() will prevent the dialog from closing.
      * You can inspect event.detail.source to see which element caused the dialog to close.
      * If the source is the dialog element itself, the user has pressed Escape or the dialog has been closed programmatically.
@@ -52,17 +56,21 @@ export class IrDialog {
      * Emitted after the dialog closes and all animations are complete.
      */
     irDialogAfterHide;
-    slotState = new Map();
-    slotObserver;
-    SLOT_NAMES = ['label', 'header-actions', 'footer'];
-    componentWillLoad() {
-        this.updateSlotState();
-    }
-    componentDidLoad() {
-        this.setupSlotListeners();
+    slotStateVersion = 0; // Trigger re-renders when slots change
+    slotManager;
+    dialogRef;
+    /** True from the moment `wa-dialog` requests to close until the close animation is over. */
+    isClosing = false;
+    // Slots are tracked per connection, so a dialog that is moved in the DOM keeps working.
+    connectedCallback() {
+        this.slotManager = new SlotManager(this.el, SLOT_NAMES, () => this.slotStateVersion++, { shallow: true });
+        this.slotManager.initialize();
+        this.slotManager.setupListeners();
+        this.slotStateVersion++;
     }
     disconnectedCallback() {
-        this.removeSlotListeners();
+        this.slotManager.destroy();
+        this.isClosing = false;
     }
     async openModal() {
         this.open = true;
@@ -70,6 +78,19 @@ export class IrDialog {
     async closeModal() {
         this.open = false;
     }
+    /**
+     * Pushes `open` to the native dialog by hand instead of through JSX. `wa-dialog` changes its own `open`, which a
+     * virtual DOM diff cannot see, and setting it to `false` while it is closing makes it request the close again.
+     */
+    syncOpen() {
+        if (this.dialogRef && !this.isClosing) {
+            this.dialogRef.open = !!this.open;
+        }
+    }
+    setDialogRef = (el) => {
+        this.dialogRef = el;
+        this.syncOpen();
+    };
     /**
      * Nested Web Awesome components (dropdowns, selects, tooltips) emit their own
      * composed `wa-show`/`wa-hide`, which bubble through the slot into these
@@ -79,62 +100,56 @@ export class IrDialog {
     isOwnEvent(e) {
         return e.target === e.currentTarget;
     }
-    handleWaHide(e) {
+    handleWaShow = (e) => {
+        if (this.isOwnEvent(e)) {
+            this.emitDialogShow(e);
+        }
+    };
+    handleWaHide = (e) => {
+        if (this.isOwnEvent(e)) {
+            this.emitDialogHide(e);
+        }
+    };
+    handleWaAfterShow = (e) => {
+        if (this.isOwnEvent(e)) {
+            e.stopImmediatePropagation();
+            this.irDialogAfterShow.emit();
+            focusAutofocusField(this.el, this.dialogRef);
+        }
+    };
+    handleWaAfterHide = async (e) => {
+        if (!this.isOwnEvent(e)) {
+            return;
+        }
         e.stopImmediatePropagation();
-        e.stopPropagation();
-        if (!e.detail) {
+        this.irDialogAfterHide.emit();
+        // Lets wa-dialog settle on closed first, otherwise it would not notice being reopened.
+        await this.dialogRef?.updateComplete;
+        this.isClosing = false;
+        this.syncOpen();
+    };
+    emitDialogShow(e) {
+        e.stopImmediatePropagation();
+        this.irDialogShow.emit();
+    }
+    emitDialogHide(e) {
+        e.stopImmediatePropagation();
+        // A second click on a close button during the animation requests the close again.
+        if (this.isClosing) {
+            return;
+        }
+        // Set before emitting, so a listener that turns `open` off does not request the close again either.
+        this.isClosing = true;
+        if (this.irDialogHide.emit(e.detail).defaultPrevented) {
+            e.preventDefault();
+            this.isClosing = false;
+            this.open = true;
             return;
         }
         this.open = false;
-        this.irDialogHide.emit(e.detail);
-    }
-    handleWaShow(e) {
-        e.stopImmediatePropagation();
-        e.stopPropagation();
-        this.open = true;
-        this.irDialogShow.emit();
-    }
-    handleWaAfterHide(e) {
-        e.stopImmediatePropagation();
-        e.stopPropagation();
-        this.irDialogAfterHide.emit();
-    }
-    handleWaAfterShow(e) {
-        e.stopImmediatePropagation();
-        e.stopPropagation();
-        this.irDialogAfterShow.emit();
-    }
-    setupSlotListeners() {
-        // Listen to slotchange events on the host element
-        this.el.addEventListener('slotchange', this.handleSlotChange);
-        // Also use MutationObserver as a fallback for browsers that don't fire slotchange reliably
-        this.slotObserver = new MutationObserver(this.handleSlotChange);
-        this.slotObserver.observe(this.el, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ['slot'],
-        });
-    }
-    removeSlotListeners() {
-        this.el.removeEventListener('slotchange', this.handleSlotChange);
-        this.slotObserver?.disconnect();
-    }
-    handleSlotChange = () => {
-        this.updateSlotState();
-    };
-    updateSlotState() {
-        const newState = new Map();
-        this.SLOT_NAMES.forEach(name => {
-            newState.set(name, this.hasSlot(name));
-        });
-        this.slotState = newState;
-    }
-    hasSlot(name) {
-        return !!this.el.querySelector(`[slot="${name}"]`);
     }
     render() {
-        return (h("wa-dialog", { key: '21788729fc62b4704c267ca05a345e1678a1aa2d', "onwa-hide": (e) => this.isOwnEvent(e) && this.handleWaHide(e), "onwa-show": (e) => this.isOwnEvent(e) && this.handleWaShow(e), "onwa-after-hide": (e) => this.isOwnEvent(e) && this.handleWaAfterHide(e), "onwa-after-show": (e) => this.isOwnEvent(e) && this.handleWaAfterShow(e), label: this.label, id: "dialog-overview", open: this.open, style: { '--width': 'var(--ir-dialog-width,31rem)' }, "without-header": this.withoutHeader, lightDismiss: this.lightDismiss, exportparts: "dialog, header, header-actions, title, close-button, close-button__base, body, footer" }, this.slotState.get('header-actions') && h("slot", { key: '66c6f918d2f255f00e0f3f9badffa6f70d0c2fbd', name: "header-actions", slot: "header-actions" }), this.slotState.get('label') && h("slot", { key: '1f44038292cb981390977ed2947ebee003c41d2e', name: "label", slot: "label" }), h("slot", { key: 'b6570ec35ec47d330c62e7a36434eaad588c41e3' }), this.slotState.get('footer') && h("slot", { key: '6d1f2d2fdf098a6839661c1303a03ad922573ca3', name: "footer", slot: "footer" })));
+        return (h("wa-dialog", { key: '0d2464651b09fde7c69c0773f0eed9919389fae5', ref: this.setDialogRef, "onwa-hide": this.handleWaHide, "onwa-show": this.handleWaShow, "onwa-after-hide": this.handleWaAfterHide, "onwa-after-show": this.handleWaAfterShow, label: this.label ?? '', id: "dialog-overview", style: { '--width': 'var(--ir-dialog-width,31rem)' }, "without-header": this.withoutHeader, lightDismiss: this.lightDismiss, exportparts: "dialog, header, header-actions, title, close-button, close-button__base, body, footer" }, this.slotManager.hasSlot('header-actions') && h("slot", { key: '7546cdba43546bc385f1142cd18da13b3511d8a7', name: "header-actions", slot: "header-actions" }), this.slotManager.hasSlot('label') && h("slot", { key: '95d9a200ff4b4e792d494366ead4c66b43f89846', name: "label", slot: "label" }), h("slot", { key: 'ae2e7641ceb72103825658d9c66a3af8723d63d0' }), this.slotManager.hasSlot('footer') && h("slot", { key: 'c53b25ab4c77c518f446e33ff2d178cd7a2b47a2', name: "footer", slot: "footer" })));
     }
     static get is() { return "ir-dialog"; }
     static get encapsulation() { return "shadow"; }
@@ -181,7 +196,7 @@ export class IrDialog {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "Indicates whether or not the dialog is open.\nToggle this attribute to show and hide the dialog."
+                    "text": "Indicates whether or not the dialog is open.\nToggle this attribute to show and hide the dialog.\nIt goes back to `false` by itself when the user dismisses the dialog."
                 },
                 "getter": false,
                 "setter": false,
@@ -231,7 +246,7 @@ export class IrDialog {
     }
     static get states() {
         return {
-            "slotState": {}
+            "slotStateVersion": {}
         };
     }
     static get events() {
@@ -258,7 +273,7 @@ export class IrDialog {
                 "composed": true,
                 "docs": {
                     "tags": [],
-                    "text": "Emitted when the dialog is requested to close.\nCalling event.preventDefault() will prevent the dialog from closing.\nYou can inspect event.detail.source to see which element caused the dialog to close.\nIf the source is the dialog element itself, the user has pressed Escape or the dialog has been closed programmatically.\nAvoid using this unless closing the dialog will result in destructive behavior such as data loss."
+                    "text": "Emitted once each time the dialog is requested to close.\nCalling event.preventDefault() will prevent the dialog from closing.\nYou can inspect event.detail.source to see which element caused the dialog to close.\nIf the source is the dialog element itself, the user has pressed Escape or the dialog has been closed programmatically.\nAvoid using this unless closing the dialog will result in destructive behavior such as data loss."
                 },
                 "complexType": {
                     "original": "{ source: Element }",
@@ -343,10 +358,16 @@ export class IrDialog {
         };
     }
     static get elementRef() { return "el"; }
+    static get watchers() {
+        return [{
+                "propName": "open",
+                "methodName": "syncOpen"
+            }];
+    }
 }
 __decorate([
-    OverflowRelease()
-], IrDialog.prototype, "handleWaHide", null);
-__decorate([
     OverflowAdd()
-], IrDialog.prototype, "handleWaShow", null);
+], IrDialog.prototype, "emitDialogShow", null);
+__decorate([
+    OverflowRelease()
+], IrDialog.prototype, "emitDialogHide", null);

@@ -1,6 +1,6 @@
-import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import { t } from './t-kZ3CEDjP.js';
-import './locale-scope-Jre4lb6k.js';
+import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
+import { t } from './t-ubyOkpZ0.js';
+import './locales.store-DmT3qA3j.js';
 
 const iglBulkOperationsCss = () => `.bulk-operations-sheet-container.sc-igl-bulk-operations{display:flex;flex-direction:column;height:auto !important;min-height:100vh;background:white !important}.animated-container.sc-igl-bulk-operations{transition:all 0.5s ease}.tabs.sc-igl-bulk-operations{position:sticky;top:var(--ir-tabs-top, 54px);background-color:white;z-index:9999999;padding-top:1rem;margin-bottom:1rem}`;
 
@@ -9,8 +9,8 @@ const sheetCss = () => `.sc-igl-bulk-operations-h{height:100%}.sheet-container.s
 const IglBulkOperations = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeModal = createEvent(this, "closeModal");
-        this.toast = createEvent(this, "toast");
+        this.closeModal = createEvent(this, "closeModal", 7);
+        this.toast = createEvent(this, "toast", 7);
     }
     maxDatesLength = 8;
     property_id;
@@ -33,7 +33,7 @@ const IglBulkOperations = class {
         this.tabsEl.style.setProperty('--ir-tabs-top', this.titleEl?.getBoundingClientRect()?.height?.toString() + 'px');
     }
     render() {
-        return (h("div", { key: 'c92e32d2bc664e68d6bb46c34cdddc6ded0daa03', class: 'bulk-operations-sheet-container' }, h("div", { key: '2bfb2b58b59ccebe0ea10c0757877648dee9d495', class: "sheet-header d-flex align-items-center" }, h("ir-title", { key: '216b903b7adeac322f7757f4e15f343207647742', ref: el => (this.titleEl = el), onCloseSideBar: e => {
+        return (h("div", { key: '8bec5df96bba497c8089a73b86fa78f19a0fe076', class: 'bulk-operations-sheet-container' }, h("div", { key: '7027195ba5b1fb1626bfdfb9fd0cdb00b0aecd9f', class: "sheet-header d-flex align-items-center" }, h("ir-title", { key: 'd4547c67e7c8c0e37b57b7d60bd0b24ba39b6cde', ref: el => (this.titleEl = el), onCloseSideBar: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 // if (this.isLoading) {
@@ -42,7 +42,7 @@ const IglBulkOperations = class {
                 this.closeModal.emit(null);
             }, class: "px-1 mb-0",
             // label={t('Lcz_BulkStopOpenSale')}
-            label: t('Lcz_BulkOperations', { fallback: 'Bulk Operations' }), displayContext: "sidebar" })), h("ir-tabs", { key: 'fcfd0986c4277f58987b31b42bda29e67f26f8ef', ref: el => (this.tabsEl = el), class: "tabs", tabs: this.tabs, onTabChanged: e => (this.selectedTab = e.detail) }), this.selectedTab?.id === 'stop-sale' ? (h("igl-bulk-stop-sale", { maxDatesLength: this.maxDatesLength, property_id: this.property_id })) : (h("igl-bulk-block", { maxDatesLength: this.maxDatesLength, property_id: this.property_id }))));
+            label: t('Lcz_BulkOperations', { fallback: 'Bulk Operations' }), displayContext: "sidebar" })), h("ir-tabs", { key: '50e6b2d4fa9a3475b340ef53d117432d56bf40e4', ref: el => (this.tabsEl = el), class: "tabs", tabs: this.tabs, onTabChanged: e => (this.selectedTab = e.detail) }), this.selectedTab?.id === 'stop-sale' ? (h("igl-bulk-stop-sale", { maxDatesLength: this.maxDatesLength, property_id: this.property_id })) : (h("igl-bulk-block", { maxDatesLength: this.maxDatesLength, property_id: this.property_id }))));
     }
 };
 IglBulkOperations.style = iglBulkOperationsCss() + sheetCss();

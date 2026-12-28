@@ -54,6 +54,7 @@ export declare const SCREEN_TABLES: {
     readonly channel: readonly ["_CHANNEL_FRONT", "_SETTINGS"];
     readonly cityLedger: readonly ["_FINANCIALS"];
     readonly cloneRates: readonly ["_SETTINGS"];
+    readonly countries: readonly ["_GUESTS", "_HK_FRONT"];
     readonly dailyRevenue: readonly ["_REPORTS"];
     readonly dashboard: readonly ["_FRONTDESK", "_BOOKING", "_REPORTS", "_CALENDAR", "_PMS"];
     readonly departures: readonly ["_BOOKING"];

@@ -4,7 +4,7 @@ export class IrClInvoiceVatAmountCell {
     currencySymbol;
     amount;
     render() {
-        return h(Host, { key: '9800a79a866c65d54f42aaa6322ddc95fad89526' }, formatAmount(this.currencySymbol, this.amount));
+        return h(Host, { key: '35d443db809b76c60bedec6505202f0882faa24a' }, formatAmount(this.currencySymbol, this.amount));
     }
     static get is() { return "ir-cl-invoice-vat-amount-cell"; }
     static get encapsulation() { return "scoped"; }

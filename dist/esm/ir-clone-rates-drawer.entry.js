@@ -1,7 +1,7 @@
-import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
-import './locale.controller-D7vzhOVC.js';
-import { t } from './t-kZ3CEDjP.js';
-import './locale-scope-Jre4lb6k.js';
+import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
+import './locale.controller-BZDK3XAs.js';
+import { t } from './t-ubyOkpZ0.js';
+import './locales.store-DmT3qA3j.js';
 import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
@@ -13,7 +13,7 @@ const irCloneRatesDrawerCss = () => `.sc-ir-clone-rates-drawer-h{display:block;-
 const IrCloneRatesDrawer = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.cloneRatesDrawerClosed = createEvent(this, "cloneRatesDrawerClosed");
+        this.cloneRatesDrawerClosed = createEvent(this, "cloneRatesDrawerClosed", 7);
     }
     open = false;
     ticket;
@@ -28,11 +28,11 @@ const IrCloneRatesDrawer = class {
         this.cloneRatesDrawerClosed.emit();
     };
     render() {
-        return (h("ir-drawer", { key: 'b6d3e2426c062c44721d82f00e0a08b2a0b53e27', open: this.open, label: t('Lcz_CopyRatesToFutureDates'), onDrawerHide: this.handleDrawerHide }, this.open && (h("ir-clone-rates", { key: 'f583b8b8a0656b0289cb67005905f3a29db2daab', mode: "drawer", ticket: this.ticket, p: this.p, language: this.language, propertyid: this.propertyid, onRatesCloned: e => {
+        return (h("ir-drawer", { key: 'be6774b347daecdbd226ebb608ed0309c2ef2341', open: this.open, label: t('Lcz_CopyRatesToFutureDates'), onDrawerHide: this.handleDrawerHide }, this.open && (h("ir-clone-rates", { key: '1aec1009645aa3a2ce548615bf6113f84359e59b', mode: "drawer", ticket: this.ticket, p: this.p, language: this.language, propertyid: this.propertyid, onRatesCloned: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.cloneRatesDrawerClosed.emit();
-            } })), h("div", { key: 'd6d4bc0e853f9872bc30b7f8ff1fd7fcd0195682', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '47db09f96613e69a3afb20d6a00e09c43ad32305', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel')), h("ir-custom-button", { key: '22c7d05e500d3fc2b9c5b33462227f7541538901', size: "m", variant: "brand", type: "submit", form: "clone-rates-form" }, t('Lcz_Review')))));
+            } })), h("div", { key: 'c43f18dc66371baf8a7f19eed9775934320499ae', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '01676471e895b55a59a24a2d7517038f068ef6e7', size: "m", appearance: "filled", variant: "neutral", "data-drawer": "close" }, t('Lcz_Cancel')), h("ir-custom-button", { key: 'bf342acd1123631119b698556e5d01bcbcca4fd3', size: "m", variant: "brand", type: "submit", form: "clone-rates-form" }, t('Lcz_Review')))));
     }
 };
 IrCloneRatesDrawer.style = irCloneRatesDrawerCss();

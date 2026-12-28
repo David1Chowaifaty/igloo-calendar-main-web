@@ -1,21 +1,21 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 var index$1 = require('./index-CLqkDPTC.js');
 var axios = require('./axios-EresIryl.js');
-var languageSync = require('./language-sync-BRcb3WMJ.js');
-var locale_controller = require('./locale.controller-CO5cJTJS.js');
-var t = require('./t-Bzpk4HGQ.js');
-var utils = require('./utils-Dizt-AFr.js');
+var languageSync = require('./language-sync-DP2RUsxS.js');
+var locale_controller = require('./locale.controller-GX52Bkc5.js');
+var t = require('./t-DoQbzPaU.js');
+var utils = require('./utils-3PF0V9Qb.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
-require('./locale-scope-Cch-vf1R.js');
+require('./locales.store-CDGGdQYn.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
-require('./calendar-data-ShS6b-Ns.js');
+require('./calendar-data-CSznH-WR.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./ir-date-XPmSP1S5.js');
+require('./ir-date-DcgU6GRB.js');
 require('./calendar-dates-BxDGM1ix.js');
 
 /** `ajaxHelper` retried a call this many times when the database reported a deadlock. */
@@ -116,8 +116,8 @@ const STARTUP_STORAGE_KEYS = {
 const IrAuth = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.authLanguageChange = index.createEvent(this, "authLanguageChange");
-        this.authFinish = index.createEvent(this, "authFinish");
+        this.authLanguageChange = index.createEvent(this, "authLanguageChange", 7);
+        this.authFinish = index.createEvent(this, "authFinish", 7);
     }
     get el() { return index.getElement(this); }
     /** The page's current language, e.g. `<%= CurrentLanguage %>`. */

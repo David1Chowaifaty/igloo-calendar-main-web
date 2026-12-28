@@ -1,0 +1,1 @@
+import{I as o,d as i}from"./ir-poi-editor-dialog2.js";const r=o,s=i;export{r as IrPoiEditorDialog,s as defineCustomElement}

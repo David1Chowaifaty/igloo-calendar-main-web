@@ -1,0 +1,1 @@
+import{I as r,d as o}from"./ir-city-editor-drawer2.js";const t=r,i=o;export{t as IrCityEditorDrawer,i as defineCustomElement}

@@ -1,0 +1,1 @@
+import{I as e,d as o}from"./ir-editable-cell2.js";const r=e,s=o;export{r as IrEditableCell,s as defineCustomElement}

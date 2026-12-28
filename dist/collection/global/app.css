@@ -1423,6 +1423,7 @@
 
 wa-input[aria-invalid='true']::part(base),
 wa-textarea[aria-invalid='true']::part(base),
+wa-time-input[aria-invalid='true']::part(base),
 wa-select[aria-invalid='true']::part(combobox) {
   border-color: var(--ir-color-border-error, var(--wa-color-danger-border-loud));
   outline-color: var(--ir-color-border-error, var(--wa-color-danger-border-loud));
@@ -1431,6 +1432,11 @@ wa-select[aria-invalid='true']::part(combobox) {
   border-inline-start-width: var(--error-border-width) !important;
   border-inline-end-width: var(--error-border-width) !important;
   border-bottom-width: var(--error-border-width) !important;
+}
+
+/* Its focus ring is always drawn, only transparent, so the error color above must not show it without focus. */
+wa-time-input[aria-invalid='true']:not(:focus-within)::part(base) {
+  outline-color: transparent;
 }
 
 /*
@@ -1477,6 +1483,24 @@ wa-select[aria-invalid='true']::part(combobox) {
   right: 0;
 }
 
+/* ── wa-time-input ───────────────────────────────────────────────────────────
+ * It lays the hour and minute out in the document direction, so 10:30 reads as 30:10.
+ * Usages set `dir="ltr"`, which keeps the time and its arrow keys left to right; the label,
+ * the clock icon and the alignment go back to following the page here.
+ */
+:dir(rtl) > wa-time-input {
+  direction: rtl;
+}
+
+:dir(rtl) > wa-time-input::part(input) {
+  direction: ltr;
+  justify-content: flex-end;
+}
+
+:dir(rtl) > wa-time-input::part(columns) {
+  direction: ltr;
+}
+
 .ir-dialog__footer {
   display: flex;
   align-items: center;
@@ -1500,6 +1524,7 @@ wa-select[aria-invalid='true']::part(combobox) {
 }
 
 .ir__drawer {
+  --size: var(--ir-drawer-width, 40rem);
   text-align: start !important;
 }
 

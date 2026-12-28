@@ -1,17 +1,17 @@
-import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, h, H as Host } from './index-CvsvRSZX.js';
 import { l as libExports } from './index-DeW5X45W.js';
-import { f as getEntryValue } from './utils-ZOAwZwP2.js';
-import { L as LocaleController } from './locale.controller-D7vzhOVC.js';
-import { t } from './t-kZ3CEDjP.js';
+import { f as getEntryValue } from './utils-T7pSupeS.js';
+import { L as LocaleController } from './locale.controller-BZDK3XAs.js';
+import { t } from './t-ubyOkpZ0.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-rjQNe9RC.js';
-import './locale-scope-Jre4lb6k.js';
+import './commonSchemas-D8h4CN7r.js';
+import './locales.store-DmT3qA3j.js';
 import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './language-observer-CHgzsZkY.js';
 
-const irTaxInputCss = () => `wa-input[aria-invalid='true']::part(base),wa-textarea[aria-invalid='true']::part(base),wa-select[aria-invalid='true']::part(combobox){border-color:var(--ir-color-border-error, var(--wa-color-danger-border-loud));outline-color:var(--ir-color-border-error, var(--wa-color-danger-border-loud));border-top-width:var(--error-border-width) !important;border-inline-start-width:var(--error-border-width) !important;border-inline-end-width:var(--error-border-width) !important;border-bottom-width:var(--error-border-width) !important}:host{display:flex;flex:1;gap:0;align-items:flex-end;}.ir-tax-input__percentage::part(base){border-start-end-radius:0;border-end-end-radius:0}.ir-tax-input__select::part(combobox){border-start-start-radius:0;border-end-start-radius:0;border-inline-start-width:0}.ir-tax-input__percentage-wrapper{z-index:4;}.ir-tax-input__select-wrapper{flex:1 1 0%}.ir-tax-input__percentage{z-index:5}.ir-tax-input__select{flex:1 1 0%}.ir-tax-input__select-wrapper{z-index:3}.ir-tax-input__select-wrapper:has(.ir-tax-input__select[open]),.ir-tax-input__select-wrapper:has(.ir-tax-input__select:focus-visible),.ir-tax-input__select-wrapper:has(.ir-tax-input__select:focus-within),.ir-tax-input__select[open],.ir-tax-input__select:focus-visible,.ir-tax-input__select:focus-within{z-index:4}`;
+const irTaxInputCss = () => `wa-input[aria-invalid='true']::part(base),wa-textarea[aria-invalid='true']::part(base),wa-time-input[aria-invalid='true']::part(base),wa-select[aria-invalid='true']::part(combobox){border-color:var(--ir-color-border-error, var(--wa-color-danger-border-loud));outline-color:var(--ir-color-border-error, var(--wa-color-danger-border-loud));border-top-width:var(--error-border-width) !important;border-inline-start-width:var(--error-border-width) !important;border-inline-end-width:var(--error-border-width) !important;border-bottom-width:var(--error-border-width) !important}wa-time-input[aria-invalid='true']:not(:focus-within)::part(base){outline-color:transparent}:host{display:flex;flex:1;gap:0;align-items:flex-end;}.ir-tax-input__percentage::part(base){border-start-end-radius:0;border-end-end-radius:0}.ir-tax-input__select::part(combobox){border-start-start-radius:0;border-end-start-radius:0;border-inline-start-width:0}.ir-tax-input__percentage-wrapper{z-index:4;}.ir-tax-input__select-wrapper{flex:1 1 0%}.ir-tax-input__percentage{z-index:5}.ir-tax-input__select{flex:1 1 0%}.ir-tax-input__select-wrapper{z-index:3}.ir-tax-input__select-wrapper:has(.ir-tax-input__select[open]),.ir-tax-input__select-wrapper:has(.ir-tax-input__select:focus-visible),.ir-tax-input__select-wrapper:has(.ir-tax-input__select:focus-within),.ir-tax-input__select[open],.ir-tax-input__select:focus-visible,.ir-tax-input__select:focus-within{z-index:4}`;
 
 // Lazy message: built at module load, before any locale is fetched.
 const taxSetupSchema = libExports.z.string({ errorMap: () => ({ message: t('Lcz_SelectASetupEntry', { fallback: 'Select a setup entry' }) }) }).min(1);
@@ -19,7 +19,7 @@ const MAX_TAX_PERCENTAGE = 30;
 const IrTaxInput = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.taxChange = createEvent(this, "taxChange");
+        this.taxChange = createEvent(this, "taxChange", 7);
     }
     /**
      * List of setup entries used to populate the tax mode select.
@@ -100,7 +100,7 @@ const IrTaxInput = class {
         this.tax = { ...(this.tax || {}), ...params };
     }
     render() {
-        return (h(Host, { key: 'de5ba28e37af4921dfaf932243ac3d9948b7e11f', class: "ir-tax-input" }, h("ir-validator", { key: '2fd5a267fd9409b68e6db026aeb71452cf65f987', form: "tax-service-categories__form", class: "ir-tax-input__percentage-wrapper", value: this.tax?.value ?? null, schema: this.isTaxInputDisabled ? libExports.z.number().nullable() : libExports.z.coerce.number().min(0).max(MAX_TAX_PERCENTAGE) }, h("ir-input", { key: '2d615e2677198189ea56da703722e2bfabcdce0c', disabled: this.isTaxInputDisabled, value: this.percentageText, mask: "percentage", max: MAX_TAX_PERCENTAGE, onChange: () => {
+        return (h(Host, { key: 'b439c2bdd129c7605d9f8a3d75b41a05a17ea917', class: "ir-tax-input" }, h("ir-validator", { key: 'f80cee216ba2c7266773f7236c2b68798d9986db', form: "tax-service-categories__form", class: "ir-tax-input__percentage-wrapper", value: this.tax?.value ?? null, schema: this.isTaxInputDisabled ? libExports.z.number().nullable() : libExports.z.coerce.number().min(0).max(MAX_TAX_PERCENTAGE) }, h("ir-input", { key: 'c1a0f91061c5cebb0b5c232d0c775dee3327cc85', disabled: this.isTaxInputDisabled, value: this.percentageText, mask: "percentage", max: MAX_TAX_PERCENTAGE, onChange: () => {
                 this.taxChange.emit({ value: this.tax?.value ?? this.chargeRule?.value ?? null, mode: this.tax?.mode ?? this.chargeRule?.mode ?? '' });
             }, part: "input", label: this.label, class: "ir-tax-input__percentage", size: "s", placeholder: this.placeholder, "onText-change": e => {
                 const inputValue = `${e.detail ?? ''}`.trim();
@@ -108,7 +108,7 @@ const IrTaxInput = class {
                 const value = inputValue === '' || inputValue === '.' ? null : Number(inputValue);
                 this.percentageText = inputValue;
                 this.updateTaxField({ value });
-            } }, h("span", { key: '1712baea8bcd9953ce113dafdf514a11cef643b6', slot: "end", class: "ir-tax-input__percentage-symbol" }, "%"))), h("ir-validator", { key: '34dab936a0657a5badf3ddcfeca960e4592314c2', form: "tax-service-categories__form", class: "ir-tax-input__select-wrapper", schema: taxSetupSchema, value: this.tax?.mode || '' }, h("wa-select", { key: '3f1c1236ea436d067e5d39749cfe7ea220a2309d', part: "select", class: "ir-tax-input__select", size: "s", value: this.tax?.mode, defaultValue: this.tax?.mode, onchange: e => {
+            } }, h("span", { key: 'fb6b004bf7adadcc19029feb4fbb8c47d7b7895e', slot: "end", class: "ir-tax-input__percentage-symbol" }, "%"))), h("ir-validator", { key: 'ca1741473d2e81acfee6c7d577b5c2e615e67280', form: "tax-service-categories__form", class: "ir-tax-input__select-wrapper", schema: taxSetupSchema, value: this.tax?.mode || '' }, h("wa-select", { key: '32a25952bde5c98ddecfa431f94b48593f52f0c7', part: "select", class: "ir-tax-input__select", size: "s", value: this.tax?.mode, defaultValue: this.tax?.mode, onchange: e => {
                 const mode = e.target.value.toString();
                 this.updateTaxField({ mode });
                 this.taxChange.emit({ value: this.tax?.value ?? this.chargeRule?.value ?? null, mode });

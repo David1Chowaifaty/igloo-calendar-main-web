@@ -21,7 +21,6 @@ export declare class IrOtpModal {
     timer: number;
     open: boolean;
     el: HTMLIrOtpModalElement;
-    private dialogRef;
     private timerInterval;
     private systemService;
     private apiClientService;
@@ -39,9 +38,9 @@ export declare class IrOtpModal {
     /** Hide & clear timer */
     closeModal(): Promise<void>;
     /**
-     * Keeps the dialog non-dismissible: Escape / outside-click / programmatic
-     * hide are ignored, so the flow can only be ended via the Cancel/Verify
-     * buttons (which call closeModal explicitly).
+     * Keeps the dialog non-dismissible: Escape / outside-click are ignored, so the
+     * flow can only be ended via the Cancel/Verify buttons. Those call closeModal,
+     * which turns `open` off first and so lets the dialog close.
      */
     private handleDialogHide;
     private fetchLocale;

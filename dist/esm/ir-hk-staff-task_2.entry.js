@@ -1,8 +1,8 @@
-import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
-import { b as formatCount } from './number-Dfshz0yr.js';
-import { t } from './t-kZ3CEDjP.js';
-import './ir-date-BjMc0ZtI.js';
-import './locale-scope-Jre4lb6k.js';
+import { r as registerInstance, c as createEvent, h, H as Host } from './index-CvsvRSZX.js';
+import { b as formatCount } from './number-Dit07nwU.js';
+import { t } from './t-ubyOkpZ0.js';
+import './ir-date-BOThxy6T.js';
+import './locales.store-DmT3qA3j.js';
 import './language-observer-CHgzsZkY.js';
 import './moment-Mki5YqAR.js';
 import './_commonjsHelpers-BFTU3MAI.js';
@@ -12,7 +12,7 @@ const irHkStaffTaskCss = () => `.sc-ir-hk-staff-task-h{display:block;cursor:poin
 const IrHkStaffTask = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.taskClick = createEvent(this, "taskClick");
+        this.taskClick = createEvent(this, "taskClick", 7);
     }
     task;
     future = false;
@@ -39,7 +39,7 @@ const IrHkStaffTask = class {
         ].filter(g => g.count > 0);
     }
     render() {
-        return (h(Host, { key: '435cd31ea475f0e649edb7a9c5481192027829bb', class: { 'staff-task--future': this.future } }, h("button", { key: '5acb018f7ee751adb999cf95928a33d453ed01f8', onClick: () => this.taskClick.emit(this.task), class: "staff-task__button", disabled: this.future }, h("wa-card", { key: '5f0b6ab9efe697566926b60ed78a3d61a3b156cd', class: "staff-task__card" }, h("div", { key: '4e41e39c099fec7419f77da10897df122cb7e3c7', class: "unit-label" }, h("span", { key: '919227b00abe76b7d201552fd5b72655859d69ca', class: `unit-label__name ${this.unitNameSizeClass(this.task.unit.name)}` }, this.task.unit.name)), h("div", { key: '65cce5fb65ea174bfd122c7ff6d9269a6cda6244', class: "task-content" }, !this.future && (h("div", { key: '070b52fa0afc62503d8f84e813ba31147586d270', class: "task-status" }, h("span", { key: 'c6685e2dfd815a906f4913765ad408299428f723', class: "task-status__label" }, this.task.status.description), h("span", { key: '45ba766df3467c2447542b699bec47ad161f0e91', class: "task-status__hint" }, this.task.hint))), h("div", { key: '0a62b83861d24bad4bcc85b548dd4100fb9ac652', class: "task-badges" }, [this.task, ...(this.task.extra_task ?? [])].map(t => (h("wa-badge", { key: t.task_type.code, variant: this.badgeVariant(t.task_type.code), appearance: "filled" }, t.task_type.description)))), !this.future && this.guests.length > 0 && (h("div", { key: 'fb5bdef5d3dedcc12f9b999db3ab2c3e8c03106e', class: "task-guests", style: { paddingInlineStart: '1px' } }, this.guests.map(g => (h("div", { key: g.label, class: "task-guest" }, h("span", { class: "task-guest__count" }, formatCount(g.count)), g.label === 'adults' ? (h("wa-icon", { name: "person", class: "task-guest__label" })) : g.label === 'children' ? (h("wa-icon", { name: "child", class: "task-guest__label" })) : (h("wa-icon", { name: "baby-carriage", class: "task-guest__label" })))))))), !this.future && (h("div", { key: '3290911d58311a5b4ba4ee300af91a1823104ba0', class: "task-action" }, h("wa-icon", { key: 'df6d6f64b338b264944ec4576d1e6c553f5305ea', name: "broom" })))))));
+        return (h(Host, { key: '94a9f921c01c4b5addb771be2fd6d73d0124ebd4', class: { 'staff-task--future': this.future } }, h("button", { key: '8dfc3de527d1864594b305c218e7b886a9259678', onClick: () => this.taskClick.emit(this.task), class: "staff-task__button", disabled: this.future }, h("wa-card", { key: '4315b52913d5b3fbe72e2d094aeb26d69df23b6e', class: "staff-task__card" }, h("div", { key: 'dda2802eec8cf77661c41a0f53f7afe3614a6937', class: "unit-label" }, h("span", { key: 'a5281ef2b07b14f1576b85e35f308bc62638f9c9', class: `unit-label__name ${this.unitNameSizeClass(this.task.unit.name)}` }, this.task.unit.name)), h("div", { key: 'd9f9e416145a186acf4f71c349d5881b64a09824', class: "task-content" }, !this.future && (h("div", { key: '4aa707249e47ff76f429beb328f8db4f4236b6df', class: "task-status" }, h("span", { key: '556f97894e92d8eb7bc2f4c97b5666b0c4511c63', class: "task-status__label" }, this.task.status.description), h("span", { key: '5ae0c21f4bc46129e5f99bfe84dc070c9f0d18ae', class: "task-status__hint" }, this.task.hint))), h("div", { key: '20bada94d41d7fd716cb42a947e3f9e6ab043da0', class: "task-badges" }, [this.task, ...(this.task.extra_task ?? [])].map(t => (h("wa-badge", { key: t.task_type.code, variant: this.badgeVariant(t.task_type.code), appearance: "filled" }, t.task_type.description)))), !this.future && this.guests.length > 0 && (h("div", { key: '703a3948dc06842b25239716bab326f0721070e6', class: "task-guests", style: { paddingInlineStart: '1px' } }, this.guests.map(g => (h("div", { key: g.label, class: "task-guest" }, h("span", { class: "task-guest__count" }, formatCount(g.count)), g.label === 'adults' ? (h("wa-icon", { name: "person", class: "task-guest__label" })) : g.label === 'children' ? (h("wa-icon", { name: "child", class: "task-guest__label" })) : (h("wa-icon", { name: "baby-carriage", class: "task-guest__label" })))))))), !this.future && (h("div", { key: '13529264cffab0f0f3c27b2fe4b32d6dd65049e1', class: "task-action" }, h("wa-icon", { key: '56b7a07daf6e2470e093bd2364a2a1a0b94e7d01', name: "broom" })))))));
     }
 };
 IrHkStaffTask.style = irHkStaffTaskCss();
@@ -54,7 +54,7 @@ const LANGUAGE_OPTIONS = [
 const IrHkStaffTasksHeader = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.languageChanged = createEvent(this, "languageChanged");
+        this.languageChanged = createEvent(this, "languageChanged", 7);
     }
     connectedHK;
     language = 'en';
@@ -64,7 +64,7 @@ const IrHkStaffTasksHeader = class {
         this.languageChanged.emit(lang);
     };
     render() {
-        return (h("header", { key: '5c9fe52d612c56b5c51243aef3e7af8e2931969c', class: "tasks-header" }, h("div", { key: '35a2b63bc98850ea51b4d0dde406720cdad4660b', class: "tasks-header__inner" }, h("div", { key: '39e635e60d69dd568acb0ebc3b2b9e85400cd76d', class: "tasks-header__brand" }, h("img", { key: '0a7951ee09ca0868c978ab0bca2c4e10c582088b', class: "tasks-header__logo", src: "https://x.igloorooms.com/app-assets/images/logo/logo-dark.png", alt: t('Lcz_IglooRoomsLogo', { fallback: 'IglooRooms logo' }) }), h("span", { key: '0ec7385080d475f4302a8da4b74e16140c5aac33', class: "tasks-header__name" }, this.connectedHK.NAME)), h("div", { key: '7ebfd094509b722316ebaa3f128283404d81e6f0', class: "tasks-header__actions" }, h("wa-select", { key: '8aa5fcbe7408898b914925addf88227c7e52b00a', onchange: this.handleWaChange, defaultValue: this.language, value: this.language, size: "s" }, LANGUAGE_OPTIONS.map(opt => (h("wa-option", { key: opt.value, value: opt.value }, opt.label)))), h("ir-custom-button", { key: 'bf47e96b32b952fec8349a36b0254782eb8a2d67', onClick: () => (window.location.href = 'Logout.aspx'), variant: "danger", appearance: "plain" }, h("wa-icon", { key: '90715b87219211ffdcc5a803359b546df3921d68', name: "arrow-right-from-bracket", style: { fontSize: '1.2rem' } }))))));
+        return (h("header", { key: 'd4a03c57d3e6e8624e386d351b38496c36c9ebf2', class: "tasks-header" }, h("div", { key: '96b3f8ffaa6c4a1b785be87b257b2e35efea4a49', class: "tasks-header__inner" }, h("div", { key: 'f109a683b30fb2c87c7346e3d902ee6c5f25058a', class: "tasks-header__brand" }, h("img", { key: 'bba0d75a0f62a7fe9ed66082096afe14e1e3d82b', class: "tasks-header__logo", src: "https://x.igloorooms.com/app-assets/images/logo/logo-dark.png", alt: t('Lcz_IglooRoomsLogo', { fallback: 'IglooRooms logo' }) }), h("span", { key: '391dab55d901ad3abbec2eb5e61276728fb3c0f1', class: "tasks-header__name" }, this.connectedHK.NAME)), h("div", { key: 'b0335dc7ff7c26b1840f0647204f620514aaa877', class: "tasks-header__actions" }, h("wa-select", { key: 'b05e76e5260071fd5afe48f09b81a5469b3bf98a', onchange: this.handleWaChange, defaultValue: this.language, value: this.language, size: "s" }, LANGUAGE_OPTIONS.map(opt => (h("wa-option", { key: opt.value, value: opt.value }, opt.label)))), h("ir-custom-button", { key: 'dcd3619d6b1136edfd5b676de955dd48366da2b0', onClick: () => (window.location.href = 'Logout.aspx'), variant: "danger", appearance: "plain" }, h("wa-icon", { key: '57904d5a97c9422c86e0c0d8055d1dddcdd43c33', name: "arrow-right-from-bracket", style: { fontSize: '1.2rem' } }))))));
     }
 };
 IrHkStaffTasksHeader.style = irHkStaffTasksHeaderCss();

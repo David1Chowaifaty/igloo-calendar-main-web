@@ -1,0 +1,1 @@
+import{I as o,d as r}from"./ir-coordinate-fields2.js";const s=o,i=r;export{s as IrCoordinateFields,i as defineCustomElement}

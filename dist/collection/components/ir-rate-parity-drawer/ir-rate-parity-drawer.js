@@ -61,7 +61,7 @@ export class IrRateParityDrawer {
         return Math.round((value / max) * 10000) / 100;
     }
     render() {
-        return (h("ir-drawer", { key: '4bcf47634659818db61df5306704d92b816a980e', open: this.open, label: this.item?.property_name ?? '', onDrawerHide: this.handleDrawerHide, style: {
+        return (h("ir-drawer", { key: '5d835b33b85ec5f33c6b50dd83eafd4d80d04369', open: this.open, label: this.item?.property_name ?? '', onDrawerHide: this.handleDrawerHide, style: {
                 '--ir-drawer-width': '40rem',
                 '--ir-drawer-background-color': 'var(--wa-color-surface-default)',
             } }, this.item && this.renderGoogleHotelsLink(), this.item && this.renderContent()));

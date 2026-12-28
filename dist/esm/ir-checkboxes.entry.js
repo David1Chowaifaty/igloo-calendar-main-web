@@ -1,9 +1,9 @@
-import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
 
 const IrCheckBoxes = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.checkboxesChange = createEvent(this, "checkboxesChange");
+        this.checkboxesChange = createEvent(this, "checkboxesChange", 7);
     }
     checkboxes = [];
     checkedCheckboxes = [];
@@ -24,7 +24,7 @@ const IrCheckBoxes = class {
         }
     }
     render() {
-        return (h("div", { key: '574c1bc453d68f7e858953f55ec20d72dfcf60ad' }, this.checkboxes.map((checkbox, index) => (h("ir-checkbox", { name: index.toString(), label: checkbox.text, checked: checkbox.checked || false })))));
+        return (h("div", { key: 'fa650be4b70e092ddb80e88b4132d65177e44051' }, this.checkboxes.map((checkbox, index) => (h("ir-checkbox", { name: index.toString(), label: checkbox.text, checked: checkbox.checked || false })))));
     }
 };
 

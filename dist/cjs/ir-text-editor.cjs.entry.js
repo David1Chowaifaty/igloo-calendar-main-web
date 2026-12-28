@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var t = require('./t-Bzpk4HGQ.js');
+var index = require('./index-DHtMR1k2.js');
+var t = require('./t-DoQbzPaU.js');
 var _commonjsHelpers = require('./_commonjsHelpers-BJu3ubxk.js');
-require('./locale-scope-Cch-vf1R.js');
+require('./locales.store-CDGGdQYn.js');
 
 /** Detect free variable `global` from Node.js. */
 var freeGlobal = typeof global == 'object' && global && global.Object === Object && global;
@@ -16502,7 +16502,7 @@ let editorIdCounter = 0;
 const IrTextEditor = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.textChange = index.createEvent(this, "textChange");
+        this.textChange = index.createEvent(this, "textChange", 7);
         if (hostRef.$hostElement$["s-ei"]) {
             this.internals = hostRef.$hostElement$["s-ei"];
         }
@@ -16778,7 +16778,7 @@ const IrTextEditor = class {
     render() {
         const hasLabel = !!this.label || this.hasLabelSlot;
         const hasHint = !!this.hint || this.hasHintSlot;
-        return (index.h(index.Host, { key: '856ad662770ec9a712513892bc72a4c3f4a28c41', style: this.tooltipLabelVars }, index.h("div", { key: '5c4cc2877971eec7b4ec291fc72afde95c724f63', class: "field" }, hasLabel && (index.h("label", { key: 'b1133eca9ca80de3ff41470d9cb74482d1324229', id: this.labelId, class: "label has-label ", part: "form-control-label label", onClick: () => this.editor?.focus() }, index.h("slot", { key: '3dd9a3909b3d0030eec66d8bbc655e210812b334', name: "label" }, this.label))), index.h("div", { key: '6958999baf6b5268b170abbd24af5ce1af1d0b93', class: { 'editor-wrapper': true, 'error': this.error }, part: "base" }, index.h("div", { key: '1a86e6f28aff33442e231f5f3a2b8a96887d5e09', ref: el => (this.editorContainer = el), class: "editor-container" })), hasHint && (index.h("div", { key: '3fcf1726547ca454de47842bcdeeaa9f430cb799', id: this.hintId, class: "field__hint has-hint", part: "hint" }, index.h("slot", { key: '5fbe9285bc7c79294b5416709d75f41f90327f48', name: "hint" }, this.hint))))));
+        return (index.h(index.Host, { key: '6070d85e228ad9c703111406323bdf89a04e83a9', style: this.tooltipLabelVars }, index.h("div", { key: '2a3a3f4531a6f68b7e5580473cd0a9d58725614f', class: "field" }, hasLabel && (index.h("label", { key: '536018e338b212015b14f50aea944620b2b28d30', id: this.labelId, class: "label has-label ", part: "form-control-label label", onClick: () => this.editor?.focus() }, index.h("slot", { key: 'f2408ea2ddccf813ecc339f341a07640f78a40ec', name: "label" }, this.label))), index.h("div", { key: 'c4eef84bb66a321ca9b234b2e2072d5cbc5e58e2', class: { 'editor-wrapper': true, 'error': this.error }, part: "base" }, index.h("div", { key: '53e440ed5b30d98d3a26de7967d9678229f58783', ref: el => (this.editorContainer = el), class: "editor-container" })), hasHint && (index.h("div", { key: '541f936f793051622d337103deaf6b741aac07ad', id: this.hintId, class: "field__hint has-hint", part: "hint" }, index.h("slot", { key: '992a6ab4f9149cccf4a3cee411cc1e80892dcee0', name: "hint" }, this.hint))))));
     }
     static get delegatesFocus() { return true; }
     static get formAssociated() { return true; }

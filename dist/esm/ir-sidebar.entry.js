@@ -1,24 +1,24 @@
-import { r as registerInstance, c as createEvent, a as getElement, h } from './index-DKZeCK8T.js';
-import { l as handleBodyOverflow } from './utils-plHF2IbQ.js';
+import { r as registerInstance, c as createEvent, a as getElement, h } from './index-CvsvRSZX.js';
+import { l as handleBodyOverflow } from './utils-BiLUlVzO.js';
 import './moment-Mki5YqAR.js';
 import './index-DeW5X45W.js';
-import './calendar-data-DWzivSW-.js';
-import './locale-scope-Jre4lb6k.js';
+import './calendar-data-C3JhmtqZ.js';
+import './locales.store-DmT3qA3j.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
-import './ir-date-BjMc0ZtI.js';
+import './ir-date-BOThxy6T.js';
 import './language-observer-CHgzsZkY.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './calendar-dates-D3hVfsrC.js';
-import './t-kZ3CEDjP.js';
+import './t-ubyOkpZ0.js';
 
 const irSidebarCss = () => `.backdrop{position:fixed;top:0;inset-inline-start:0;width:100%;height:100vh;cursor:pointer;background:rgba(0, 0, 0, 0.5);z-index:99;transition:all 0.5s;opacity:0;pointer-events:none;transition:all 0.5s}.backdrop.active{opacity:1;pointer-events:all}.sidebar-right{position:fixed;top:0;inset-inline-end:-120%;bottom:0;width:var(--sidebar-width, 40rem);max-width:100%;box-shadow:0 0 10px rgba(0, 0, 0, 0.1);transition:all 0.5s;z-index:100;overflow-y:hidden;color:var(--sidebar-color, #000);background-color:var(--sidebar-backgound, #fff);padding-block:var(--ir-sidebar-padding-block, 0);padding-inline:var(--ir-sidebar-padding-inline, 0.5rem);padding-top:var(--ir-sidebar-padding-top, unset);padding-bottom:var(--ir-sidebar-padding-bottom, unset);padding-inline-start:var(--ir-sidebar-padding-inline-start, var(--ir-sidebar-padding-left, unset));padding-inline-end:var(--ir-sidebar-padding-inline-end, var(--ir-sidebar-padding-right, unset))}.sidebar-right.active{inset-inline-end:0;overflow-y:auto}.sidebar-left{position:fixed;top:0;inset-inline-start:-120%;bottom:0;width:var(--sidebar-width, 40rem);max-width:100%;box-shadow:0 0 10px rgba(0, 0, 0, 0.1);transition:all 0.5s;z-index:100;overflow-y:hidden;color:var(--sidebar-color, #000);background-color:var(--sidebar-backgound, #fff);padding-block:var(--ir-sidebar-padding-block, 0);padding-inline:var(--ir-sidebar-padding-inline, 0.5rem);padding-top:var(--ir-sidebar-padding-top, unset);padding-bottom:var(--ir-sidebar-padding-bottom, unset);padding-inline-start:var(--ir-sidebar-padding-inline-start, var(--ir-sidebar-padding-left, unset));padding-inline-end:var(--ir-sidebar-padding-inline-end, var(--ir-sidebar-padding-right, unset))}.sidebar-title{display:flex;align-items:center;justify-content:space-between;padding:0 1rem;border-bottom:1px solid #e4e5ec}.sidebar-title p{font-weight:500;font-size:1.2rem}.sidebar-left.active{inset-inline-start:0;overflow-y:auto}.close{position:absolute;top:0.5rem;inset-inline-end:1rem;width:1rem;height:1rem;cursor:pointer}`;
 
 const IrSidebar = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.irSidebarToggle = createEvent(this, "irSidebarToggle");
-        this.beforeSidebarClose = createEvent(this, "beforeSidebarClose");
+        this.irSidebarToggle = createEvent(this, "irSidebarToggle", 7);
+        this.beforeSidebarClose = createEvent(this, "beforeSidebarClose", 7);
     }
     get el() { return getElement(this); }
     /**
@@ -122,12 +122,12 @@ const IrSidebar = class {
             className = '';
         }
         return [
-            h("div", { key: 'f65fd082b74f2724460e873e78e147ad9a5b42a5', class: `backdrop ${className}`, onClick: () => {
+            h("div", { key: 'b6d7f36dd9d8d0080839b6d848be031dc786151c', class: `backdrop ${className}`, onClick: () => {
                     this.toggleSidebar();
                 } }),
-            h("div", { key: '7d88e75a9a7abba84a3d429ce4ea23b0b7211746', ref: el => (this.sidebarRef = el), class: `sidebar-${this.side} ${className}` }, this.showCloseButton && (h("div", { key: '49f9d1a9aa5ede747b0e87106a69a347739f3303', class: 'sidebar-title' }, h("p", { key: '7192f526678a38156b8549401012713f9387142f', class: 'p-0 m-0' }, this.label), h("div", { key: '12fdc0c49b8a84d7d30fc2c5f66fc814b9f47596', class: 'p-0 m-0 sidebar-icon-container' }, h("ir-icon", { key: '5974d500d9889feba3988a2380eb11daa93b3c7f', class: "", onIconClickHandler: () => {
+            h("div", { key: 'ccf6a383269ae9c0cd56bf17749a5527d1da19a0', ref: el => (this.sidebarRef = el), class: `sidebar-${this.side} ${className}` }, this.showCloseButton && (h("div", { key: 'a00d21961cb08d9cbfdbf031c3085c274329cea7', class: 'sidebar-title' }, h("p", { key: '3ac57856a72f1b815888d5dc02918dfecb55f62c', class: 'p-0 m-0' }, this.label), h("div", { key: '4b4baf2a7e5c841fd2000b8fe0708fd1c21ee195', class: 'p-0 m-0 sidebar-icon-container' }, h("ir-icon", { key: 'da1547b92b452dad2d2c3b41c35cc86797862a45', class: "", onIconClickHandler: () => {
                     this.toggleSidebar();
-                } }, h("svg", { key: '68b5516beecd743e88003caae205ed8350de9c89', slot: "icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 384 512", height: 20, width: 20 }, h("path", { key: 'afc163e48b132b640cd57f339c0c9a348623614b', fill: "#6b6f82", d: "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" })))))), h("slot", { key: '4b37125425d0d3c667d07e1f65011db84d13a305', name: "sidebar-body" })),
+                } }, h("svg", { key: 'ac4260a22e452f5f8c76a16c6b854c8a0ce76a54', slot: "icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 384 512", height: 20, width: 20 }, h("path", { key: 'c49c0af3fbc2d5597aef0f61558adca7b139779d', fill: "#6b6f82", d: "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" })))))), h("slot", { key: '019698ba4ababc5ff86e7c1143e252acf1b1ed1d', name: "sidebar-body" })),
         ];
     }
     static get watchers() { return {

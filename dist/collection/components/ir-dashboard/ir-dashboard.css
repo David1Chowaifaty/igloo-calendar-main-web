@@ -623,11 +623,9 @@ ir-page::part(header) {
 }
 
 /*
- * Dashboard alerts (availability first, then rate parity): danger wa-callouts (the theme's gentle red) at the top of the layout,
- * side by side in .dashboard-alerts, each only as wide as its content, wrapping to a new line when they don't fit, so
- * the page never scrolls sideways. On desktop they sit in the main column, level with the date picker at the top of
- * the rail and above the summary cards; the rail keeps spanning the full height beside them. On phones they lead the
- * column, full width and one under the other.
+ * The availability alert: a danger wa-callout (the theme's gentle red) at the top of the layout, only as wide as its
+ * content. On desktop it sits in the main column, level with the date picker at the top of the rail and above the
+ * summary cards; the rail keeps spanning the full height beside it. On phones it leads the column, full width.
  */
 .dashboard-alerts {
   display: flex;
@@ -638,12 +636,7 @@ ir-page::part(header) {
   min-inline-size: 0;
 }
 
-/* Out of the flow while no alert shows, so the layout's gap doesn't leave an empty line above the cards. */
-.dashboard-layout:not(.dashboard-layout--alert) > .dashboard-alerts {
-  position: absolute;
-}
-
-/* Phones: full width, one under the other. */
+/* Phones: full width. */
 @media (max-width: 767.98px) {
   .dashboard-alerts {
     flex-direction: column;

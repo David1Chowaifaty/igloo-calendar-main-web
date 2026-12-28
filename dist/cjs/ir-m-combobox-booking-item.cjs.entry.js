@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var number = require('./number-C9q3F6tl.js');
-require('./ir-date-XPmSP1S5.js');
-require('./locale-scope-Cch-vf1R.js');
+var index = require('./index-DHtMR1k2.js');
+var number = require('./number-CWfTdHj1.js');
+require('./ir-date-DcgU6GRB.js');
+require('./locales.store-CDGGdQYn.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
@@ -16,7 +16,7 @@ const IrMComboboxBookingItem = class {
     }
     booking;
     render() {
-        return (index.h(index.Host, { key: 'e19c2419a169c0f7520719aa713fd31bdadf09c4', class: "pe-1" }, index.h("img", { key: '005b98638726eefb9bcc4fb2421ff5547c644519', src: this.booking.origin.Icon, alt: this.booking.origin.Label, class: "origin-icon" }), index.h("div", { key: 'd81fc769a089d8bd356f904c2d1e199e545ef154' }, index.h("p", { key: '3f929385891251eeb53c9c9a32c02c2c63a4b66b', class: "p-0 m-0" }, number.formatBookingNumber(this.booking.booking_nbr)), !this.booking.is_direct && index.h("p", { key: 'bae2b619e75064cb546e74082bb8b8fa8bd7f34f', class: "small p-0 m-0" }, number.formatBookingNumber(this.booking.channel_booking_nbr))), index.h("p", { key: '7f8ad27cfab3ff43a92f5d2b3b8aa8b257b75bd6', class: "p-0 m-0" }, this.booking.guest.first_name, " ", this.booking.guest.last_name)));
+        return (index.h(index.Host, { key: '9742cc1f1dca60cdf8685ddf6565e871ceb4f4a3', class: "pe-1" }, index.h("img", { key: 'b473a1f78caf6d9837a7a571b087b67c8ec44d1b', src: this.booking.origin.Icon, alt: this.booking.origin.Label, class: "origin-icon" }), index.h("div", { key: '990b2ea70f39148332ab96192aab39abd033edd9' }, index.h("p", { key: '1946c58a6092c2d814e0a41894798d589721bba7', class: "p-0 m-0" }, number.formatBookingNumber(this.booking.booking_nbr)), !this.booking.is_direct && index.h("p", { key: '352b4d5355d6ca5787f9f61230f325dea6515849', class: "small p-0 m-0" }, number.formatBookingNumber(this.booking.channel_booking_nbr))), index.h("p", { key: 'c34634a970d8511f9af05e4903037f60c8878b79', class: "p-0 m-0" }, this.booking.guest.first_name, " ", this.booking.guest.last_name)));
     }
 };
 IrMComboboxBookingItem.style = irMComboboxBookingItemCss();

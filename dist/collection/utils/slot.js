@@ -12,13 +12,15 @@ export class SlotManager {
     hostElement;
     slotNames;
     onStateChange;
+    options;
     slotState = new Map();
-    slotObserver = null;
+    slotObservers = [];
     isInitialized = false;
-    constructor(hostElement, slotNames, onStateChange) {
+    constructor(hostElement, slotNames, onStateChange, options = {}) {
         this.hostElement = hostElement;
         this.slotNames = slotNames;
         this.onStateChange = onStateChange;
+        this.options = options;
     }
     /**
      * Initialize the slot state. Call this in componentWillLoad()
@@ -38,21 +40,27 @@ export class SlotManager {
         // Listen to slotchange events
         this.hostElement.addEventListener('slotchange', this.handleSlotChange);
         // Use MutationObserver as a fallback for browsers that don't fire slotchange reliably
-        this.slotObserver = new MutationObserver(this.handleSlotChange);
-        this.slotObserver.observe(this.hostElement, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ['slot'],
-        });
+        if (this.options.shallow) {
+            // Two observers, because one cannot watch children shallowly and their attributes at the same time.
+            this.observe({ childList: true });
+            this.observe({ subtree: true, attributeFilter: ['slot'] });
+        }
+        else {
+            this.observe({ childList: true, subtree: true, attributeFilter: ['slot'] });
+        }
+    }
+    observe(init) {
+        const observer = new MutationObserver(this.handleSlotChange);
+        observer.observe(this.hostElement, init);
+        this.slotObservers.push(observer);
     }
     /**
      * Remove all listeners and cleanup. Call this in disconnectedCallback()
      */
     destroy() {
         this.hostElement.removeEventListener('slotchange', this.handleSlotChange);
-        this.slotObserver?.disconnect();
-        this.slotObserver = null;
+        this.slotObservers.forEach(observer => observer.disconnect());
+        this.slotObservers = [];
         this.slotState.clear();
         this.isInitialized = false;
     }
@@ -83,7 +91,11 @@ export class SlotManager {
         this.updateSlotState();
     }
     handleSlotChange = () => {
+        const previous = this.slotState;
         this.updateSlotState();
+        if (this.options.shallow && this.slotNames.every(name => previous.get(name) === this.slotState.get(name))) {
+            return;
+        }
         this.onStateChange?.();
     };
     updateSlotState() {
@@ -101,8 +113,8 @@ export class SlotManager {
  * Convenience function to create a SlotManager with automatic lifecycle management
  * Returns helper methods that can be called directly in lifecycle hooks
  */
-export function createSlotManager(hostElement, slotNames, onStateChange) {
-    const manager = new SlotManager(hostElement, slotNames, onStateChange);
+export function createSlotManager(hostElement, slotNames, onStateChange, options) {
+    const manager = new SlotManager(hostElement, slotNames, onStateChange, options);
     return {
         manager,
         // Lifecycle hooks

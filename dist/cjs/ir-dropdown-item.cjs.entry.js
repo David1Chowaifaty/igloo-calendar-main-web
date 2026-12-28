@@ -1,15 +1,15 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 
 const irDropdownItemCss = () => `.sc-ir-dropdown-item-h{display:block;cursor:pointer}[hidden].sc-ir-dropdown-item-h{display:none !important}.focused.sc-ir-dropdown-item-h{background:#f4f5fa !important}.active.sc-ir-dropdown-item-h,[aria-selected='true'].sc-ir-dropdown-item-h,.sc-ir-dropdown-item-h:active{outline:none;background-color:var(--blue, #1e9ff2) !important;color:white !important}.dropdown-item.sc-ir-dropdown-item-h{padding:0.25rem 1rem !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;
 
 const IrDropdownItem = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.dropdownItemSelect = index.createEvent(this, "dropdownItemSelect");
-        this.dropdownItemRegister = index.createEvent(this, "dropdownItemRegister");
-        this.dropdownItemUnregister = index.createEvent(this, "dropdownItemUnregister");
+        this.dropdownItemSelect = index.createEvent(this, "dropdownItemSelect", 7);
+        this.dropdownItemRegister = index.createEvent(this, "dropdownItemRegister", 7);
+        this.dropdownItemUnregister = index.createEvent(this, "dropdownItemUnregister", 7);
     }
     get el() { return index.getElement(this); }
     isComponentConnected = true;
@@ -85,7 +85,7 @@ const IrDropdownItem = class {
         this.dropdownItemSelect.emit(this.value);
     };
     render() {
-        return (index.h(index.Host, { key: 'b5e19e9601a6de5f2cfd4ef40ce4aefdcd896a08', role: "option", tabindex: "-1", "aria-selected": "false", class: { 'dropdown-item': true, 'hidden': this.hidden }, onClick: this.handleClick, "data-value": this.value }, this.html_content ? index.h("span", { innerHTML: this.html_content }) : index.h("slot", null)));
+        return (index.h(index.Host, { key: 'ae732c8fb238a196507f45200e055f3d537bf04a', role: "option", tabindex: "-1", "aria-selected": "false", class: { 'dropdown-item': true, 'hidden': this.hidden }, onClick: this.handleClick, "data-value": this.value }, this.html_content ? index.h("span", { innerHTML: this.html_content }) : index.h("slot", null)));
     }
 };
 IrDropdownItem.style = irDropdownItemCss();

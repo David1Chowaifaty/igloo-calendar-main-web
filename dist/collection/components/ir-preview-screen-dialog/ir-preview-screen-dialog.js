@@ -193,11 +193,11 @@ export class IrPreviewScreenDialog {
         this.restorePrintLayout();
     }
     render() {
-        return (h("ir-dialog", { key: '3ca2d9cd64870ff8274be1cb935a3ebdcd67bce1', onIrDialogHide: e => {
+        return (h("ir-dialog", { key: '31ecead8dd83998f1707edea528fc0ad36795c5f', onIrDialogHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.openChanged.emit(false);
-            }, label: this.label || t('Lcz_Preview', { fallback: 'Preview' }), open: this.open, class: "ir-fullscreen-dialog" }, h("div", { key: 'a10cdc0ab099f576ea76a2b6fac817d26f9f3f49', slot: "header-actions", class: "ir-fullscreen-dialog__header-actions" }, h("slot", { key: '9ed1c69fb04340796ca7bbfcc6f529af9312f6dc', name: "header-actions" }), !this.hideDefaultAction && (h(Fragment, { key: '33b6d3d86fc447c084f62758c68ec3a9732dfcf3' }, h("wa-tooltip", { key: '37bbb1a29eb98474810b649065fedaa8dbd02b0a', for: this._id }, t('Lcz_PrintPdf', { fallback: 'Print PDF' })), h("ir-custom-button", { key: '1e7beb0db71c6d8287f467da3b11c18cf57ba9ee', id: this._id, size: "m", variant: "neutral", appearance: "plain", onClickHandler: this.handleActionButtonClick.bind(this), disabled: this.shouldDisableActionButton() }, h("wa-icon", { key: '87ba196f887943e6fcadbaee8aced61c23ee6e30', name: this.actionIconByType[this.action], label: this.getActionLabel(), "aria-label": this.getActionLabel() }))))), h("slot", { key: '22ddfda9a54bce5610b34f45659c78b5b1a97a47' })));
+            }, label: this.label || t('Lcz_Preview', { fallback: 'Preview' }), open: this.open, class: "ir-fullscreen-dialog" }, h("div", { key: '95b058c1dc59fabf434adf1f3a2a916b59eefd4b', slot: "header-actions", class: "ir-fullscreen-dialog__header-actions" }, h("slot", { key: '2030b6ec5ee3334d44fb71f242e2998b59750121', name: "header-actions" }), !this.hideDefaultAction && (h(Fragment, { key: '789ada9614ba990e472fc26414590c2b7634fb8b' }, h("wa-tooltip", { key: 'c7674dde4a7bd30da93b27f2232629798090bfed', for: this._id }, t('Lcz_PrintPdf', { fallback: 'Print PDF' })), h("ir-custom-button", { key: '5c1a727e9d3575c5cb7ca261d131b85d65d3420f', id: this._id, size: "m", variant: "neutral", appearance: "plain", onClickHandler: this.handleActionButtonClick.bind(this), disabled: this.shouldDisableActionButton() }, h("wa-icon", { key: '286b2680b049293343d6e2cbe6d5e73125bafbe2', name: this.actionIconByType[this.action], label: this.getActionLabel(), "aria-label": this.getActionLabel() }))))), h("slot", { key: '1c070e34191eadc1ef45935b7f4cb2a601b8b5b5' })));
     }
     static get is() { return "ir-preview-screen-dialog"; }
     static get encapsulation() { return "shadow"; }

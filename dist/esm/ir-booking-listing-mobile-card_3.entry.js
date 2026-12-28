@@ -1,21 +1,21 @@
-import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
-import { b as booking_listing, B as BookingListingService, u as updateUserSelection, i as initializeUserSelection } from './index-CmI799Yt.js';
-import { e as getPrivateNote } from './booking-Sigo-RL1.js';
-import { q as isBookingModified, n as isPrivilegedUser, h as downloadFile } from './utils-plHF2IbQ.js';
-import { t } from './t-kZ3CEDjP.js';
-import { a as formatBookingNumber } from './number-Dfshz0yr.js';
+import { r as registerInstance, c as createEvent, h, H as Host } from './index-CvsvRSZX.js';
+import { b as booking_listing, B as BookingListingService, u as updateUserSelection, i as initializeUserSelection } from './index-CvnQv-m-.js';
+import { e as getPrivateNote } from './booking-DLz5akxH.js';
+import { q as isBookingModified, n as isPrivilegedUser, h as downloadFile } from './utils-BiLUlVzO.js';
+import { t } from './t-ubyOkpZ0.js';
+import { a as formatBookingNumber } from './number-Dit07nwU.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
-import './locale-scope-Jre4lb6k.js';
-import './commonSchemas-rjQNe9RC.js';
+import './locales.store-DmT3qA3j.js';
+import './commonSchemas-D8h4CN7r.js';
 import './index-DeW5X45W.js';
-import './locale.controller-D7vzhOVC.js';
+import './locale.controller-BZDK3XAs.js';
 import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './language-observer-CHgzsZkY.js';
-import './calendar-data-DWzivSW-.js';
-import './functions-B4Jt0CKd.js';
-import './ir-date-BjMc0ZtI.js';
+import './calendar-data-C3JhmtqZ.js';
+import './functions-vGg5dVUW.js';
+import './ir-date-BOThxy6T.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
 import './calendar-dates-D3hVfsrC.js';
@@ -25,7 +25,7 @@ const irBookingListingMobileCardCss = () => `.sc-ir-booking-listing-mobile-card-
 const IrBookingListingMobileCard = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.irBookingCardAction = createEvent(this, "irBookingCardAction");
+        this.irBookingCardAction = createEvent(this, "irBookingCardAction", 7);
     }
     booking;
     totalPersons;
@@ -61,9 +61,9 @@ const tableCss = () => `.sc-ir-booking-listing-table-h{--ir-cell-padding:0.5rem 
 const IrBookingListingTable = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.openBookingDetails = createEvent(this, "openBookingDetails");
-        this.requestPageChange = createEvent(this, "requestPageChange");
-        this.requestPageSizeChange = createEvent(this, "requestPageSizeChange");
+        this.openBookingDetails = createEvent(this, "openBookingDetails", 7);
+        this.requestPageChange = createEvent(this, "requestPageChange", 7);
+        this.requestPageSizeChange = createEvent(this, "requestPageSizeChange", 7);
     }
     booking_nbr;
     isLoading;
@@ -159,7 +159,7 @@ const IrBookingListingTable = class {
     render() {
         const pagination = booking_listing.pagination;
         const canLoadMore = booking_listing.bookings.length > 0 && booking_listing.bookings.length < pagination.totalRecords;
-        return (h(Host, { key: '369a7e423bf225782f352c2675e1eeed97476702' }, h("div", { key: '92e40bfcde3dc63e9568c9099d3f7b628d376fc6', class: "table--container" }, h("table", { key: 'ab084654d92b380708acf8e3412fc7fdae46cd6b', class: "table data-table" }, h("thead", { key: 'b5a8e2a6a91d51b90011ab7766431c335d9ae480' }, h("tr", { key: 'f8f149638d91a220f6829185cc45be1b50886a5d' }, isPrivilegedUser(booking_listing.userSelection.userTypeCode) && h("th", { key: '63a89c085e930ab15d9f324fff7c3e299a514ad4', class: "ir-text-start" }, t('Lcz_Property', { fallback: 'Property' })), h("th", { key: 'd393d54520508ba7f5f9ed42a98cee3a98cbcbfa' }, h("span", { key: '6d84e4ef08db4cfe007957a3c88e6573de752549', class: 'arrivals-table__departure__cell' }, t('Lcz_BookingHash', { fallback: 'Booking#' }))), h("th", { key: '2675b6e5cb617d75db1a3f2cbff4b37e3901d7f3' }, t('Lcz_BookedOn', { fallback: 'Booked on' })), h("th", { key: '7f789b089a2dad58e9d9e811274a40219c98b2cb' }, h("div", { key: 'acf7a0e932c26e9404bec9dc78b3787d9f978ea9' }, h("p", { key: 'e58abab8e3289a3952f92d8659d8a50cc1a4e688' }, t('Lcz_BookedBy', { fallback: 'Booked by' })))), h("th", { key: 'a4b2797ab55719e7d9cc83db2e39e730b66b2ba0' }, t('Lcz_Dates', { fallback: 'Dates' })), booking_listing.userSelection?.filter_type === '2' && h("th", { key: '6f2c51b540c478aff47c8c761584f226d857b180' }, t('Lcz_ArrivalTime', { fallback: 'Arrival time' })), h("th", { key: '94df00822b22193c5a105c9f390d1ae657424b9e' }, t('Lcz_Services', { fallback: 'Services' })), h("th", { key: 'fb69a0830a70f8d956ab6e0e2afd31d2c5fe107d', class: "text-center" }, h("p", { key: '76071e82193ac3c85e42933c3a7fe69d429e03f7' }, t('Lcz_Amount', { fallback: 'Amount' }), " "), h("wa-tooltip", { key: 'dc625b56d09ec6af6d300c101dfb2a30f9093496', for: "balance-info" }, t('Lcz_BookingBalanceClickToSettle', { fallback: 'Booking balance click to settle.' })), h("div", { key: 'b43285b636927941073dc96bf226adb6eb8a884a', style: { width: 'fit-content', marginInline: 'auto' } }, h("ir-custom-button", { key: 'e0eeefc54042d1aa3adb24588c39ec43a1149404', id: "balance-info", style: { '--ir-c-btn-height': 'fit-content', '--ir-c-btn-padding': '0.25rem', '--ir-c-btn-font-size': '0.725rem' }, size: "s", variant: "danger", appearance: "outlined" }, t('Lcz_GuestBalance', { fallback: 'Guest Balance' })))), h("th", { key: '5a66ad8efed93fc930fdbb9555d0cce03379cf89', class: "text-center" }, t('Lcz_Status', { fallback: 'Status' })), h("th", { key: 'b5296ab0c1616a4229f5a8a2d0dcba6a95d1f14c' }))), h("tbody", { key: '096b7a6eeabb785717cdfcb514453695a8bc51a5' }, booking_listing.bookings.length === 0 && (h("tr", { key: '0d8378d842d26583e86195077b76999b40b1fea2' }, h("td", { key: '23438aac9e402546278f54c24ad1a7090f7d3907', colSpan: isPrivilegedUser(booking_listing.userSelection.userTypeCode) ? 9 : 8, class: "empty-row" }, t('Lcz_NoBookingsFound', { fallback: 'No bookings found' })))), booking_listing.bookings?.map(booking => this.renderRow(booking))))), h("div", { key: 'fa3f8b51290a626f2eb708489f11281627378687', class: "card--container" }, booking_listing.bookings.map(booking => {
+        return (h(Host, { key: 'dea7797e87af96e0418d7d3119d9d9bb492f11a2' }, h("div", { key: '605334d7518f962f2e7acfff4be70ad963d7dab2', class: "table--container" }, h("table", { key: '3bb945fd969e3f219eefb7a7a1d67a2edabd30d3', class: "table data-table" }, h("thead", { key: 'cab3b041b3818b9d7f952189da1197e347ce8d79' }, h("tr", { key: '59db1692eee191847f52b544f3dafc8f41d70220' }, isPrivilegedUser(booking_listing.userSelection.userTypeCode) && h("th", { key: 'd9b5861c2108762bab0736dbec42074064da5aef', class: "ir-text-start" }, t('Lcz_Property', { fallback: 'Property' })), h("th", { key: '1bb7eed323abcfb51647d262a4a7e2d66ebcd6e9' }, h("span", { key: '5ffb2b57b90d88b097a11c1d73d1f8cf44a2d954', class: 'arrivals-table__departure__cell' }, t('Lcz_BookingHash', { fallback: 'Booking#' }))), h("th", { key: '34697cace4189400c06a3e7df445856039e5e5d2' }, t('Lcz_BookedOn', { fallback: 'Booked on' })), h("th", { key: 'b924352fa5b1f433dc800f9ed81e773c11269a73' }, h("div", { key: 'a304c8b01816d50d20865782ce23402c9aa3110c' }, h("p", { key: '098bbe74ee61ea7311697d17f4bcf92ca8481461' }, t('Lcz_BookedBy', { fallback: 'Booked by' })))), h("th", { key: 'ffb822f1f27a4801f736b4750acca4778a5a1ab2' }, t('Lcz_Dates', { fallback: 'Dates' })), booking_listing.userSelection?.filter_type === '2' && h("th", { key: '8f48d3377671c5fe14b3569968558a06a68ae353' }, t('Lcz_ArrivalTime', { fallback: 'Arrival time' })), h("th", { key: '6af560870d2713bda9209e9f817119aa5467d9fa' }, t('Lcz_Services', { fallback: 'Services' })), h("th", { key: '77d3f48e76b1ca52658c3a98fb8db430a6ce9e95', class: "text-center" }, h("p", { key: '584e34999004297359e7e399c10ed9c83864bd4d' }, t('Lcz_Amount', { fallback: 'Amount' }), " "), h("wa-tooltip", { key: 'fe4a79c7966831bc2a3e4b06292cf0cf416c9b51', for: "balance-info" }, t('Lcz_BookingBalanceClickToSettle', { fallback: 'Booking balance click to settle.' })), h("div", { key: '6b55574ad647161bc7fa3084b998edb6c730d5df', style: { width: 'fit-content', marginInline: 'auto' } }, h("ir-custom-button", { key: 'bec140b2d9f02368235cd516abfbbe62ca0daddd', id: "balance-info", style: { '--ir-c-btn-height': 'fit-content', '--ir-c-btn-padding': '0.25rem', '--ir-c-btn-font-size': '0.725rem' }, size: "s", variant: "danger", appearance: "outlined" }, t('Lcz_GuestBalance', { fallback: 'Guest Balance' })))), h("th", { key: 'c7a7b95d8fb1ed8a164c25e486703d06e14f1022', class: "text-center" }, t('Lcz_Status', { fallback: 'Status' })), h("th", { key: 'e57e7619777d25a06cbe833e96c408af2d6d1740' }))), h("tbody", { key: 'ae1e68753cc6ef6455f6661d897f2ecb89b7a8e7' }, booking_listing.bookings.length === 0 && (h("tr", { key: 'ac588a7ca5d2bd8467053d4706a47df9aca067c9' }, h("td", { key: '6c584e189fd0cb715c36c9dea1122dea27ac8722', colSpan: isPrivilegedUser(booking_listing.userSelection.userTypeCode) ? 9 : 8, class: "empty-row" }, t('Lcz_NoBookingsFound', { fallback: 'No bookings found' })))), booking_listing.bookings?.map(booking => this.renderRow(booking))))), h("div", { key: '2119eb5cf036d2ce5868f81b047692cfc5d5ab47', class: "card--container" }, booking_listing.bookings.map(booking => {
             const rowKey = `mobile--${booking.booking_nbr}`;
             const totalPersons = this.calculateTotalPersons(booking);
             return (h("ir-booking-listing-mobile-card", { key: rowKey, booking: booking, totalPersons: totalPersons, extraServicesLabel: t('Lcz_ExtraServicesTitle', { fallback: 'Extra Services' }), onIrBookingCardAction: event => {
@@ -167,18 +167,18 @@ const IrBookingListingTable = class {
                     event.stopPropagation();
                     this.handleIrActions({ action: event.detail.action, booking: event.detail.booking });
                 } }));
-        })), pagination.totalRecords > 0 && (h("ir-pagination", { key: '6d69901c722a447bd63c4a40e204e18f11863177', class: "data-table--pagination", showing: pagination.showing, total: pagination.totalRecords, pages: pagination.totalPages, pageSize: pagination.pageSize, currentPage: pagination.currentPage, allowPageSizeChange: false, pageSizes: [pagination.pageSize], recordLabel: t('Lcz_Bookings', { fallback: 'bookings' }), onPageChange: event => this.handlePageChange(event), onPageSizeChange: event => this.handlePageSizeChange(event) })), canLoadMore && (h("ir-custom-button", { key: '4a3caea84af311dac5c63e6eedf647615bb6c3ce', class: "booking-listing__load-more", variant: "brand", appearance: "outlined", loading: this.isLoadMoreLoading, disabled: this.isLoadMoreLoading, onClickHandler: e => {
+        })), pagination.totalRecords > 0 && (h("ir-pagination", { key: 'c8cc095b5c066eea84c4f9848ab7bc697cc467ea', class: "data-table--pagination", showing: pagination.showing, total: pagination.totalRecords, pages: pagination.totalPages, pageSize: pagination.pageSize, currentPage: pagination.currentPage, allowPageSizeChange: false, pageSizes: [pagination.pageSize], recordLabel: t('Lcz_Bookings', { fallback: 'bookings' }), onPageChange: event => this.handlePageChange(event), onPageSizeChange: event => this.handlePageSizeChange(event) })), canLoadMore && (h("ir-custom-button", { key: '9173d2eef03b505465c50b5e06bf44326a19a137', class: "booking-listing__load-more", variant: "brand", appearance: "outlined", loading: this.isLoadMoreLoading, disabled: this.isLoadMoreLoading, onClickHandler: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.loadMoreBookings();
-            } }, t('Lcz_LoadMore', { fallback: 'Load more' }))), h("ir-dialog", { key: '4dc44646505d57bd214a31cc66951fbae7f04b39', label: t('Lcz_Delete', { fallback: 'Delete' }), open: !!this.booking_nbr, onIrDialogHide: e => {
+            } }, t('Lcz_LoadMore', { fallback: 'Load more' }))), h("ir-dialog", { key: '70fe22fe552e55362afabe6d4f57314574682725', label: t('Lcz_Delete', { fallback: 'Delete' }), open: !!this.booking_nbr, onIrDialogHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
             }, onIrDialogAfterHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.booking_nbr = null;
-            }, lightDismiss: false }, h("span", { key: '95e2fc89ea51f41a01fc685aeb1fbafdf2fe7f81' }, t('Lcz_SureYouWantToDeleteBookingNbr') + formatBookingNumber(this.booking_nbr)), h("div", { key: '16da524f61623af05a953e3affe97fb2be3bc531', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '93c2b80eda7c60a8d2d649fdd6a1505140c4cd70', "data-dialog": "close", size: "m", variant: "neutral", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '2c6fcfd1355f9ce816b5c306656b471b687d99b7', onClickHandler: e => {
+            }, lightDismiss: false }, h("span", { key: '493b186ad433a51a799e16098b4698cbfdd1c7b9' }, t('Lcz_SureYouWantToDeleteBookingNbr') + formatBookingNumber(this.booking_nbr)), h("div", { key: '0aa48c2c2e2ad27ce9bdfcdc27bd12460f09e395', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'd5f3ba3ec4317acf84de6c522b8d84660c948f66', "data-dialog": "close", size: "m", variant: "neutral", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '92461b3aff3de7985e00da607838ed37e78316cb', onClickHandler: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.deleteBooking();
@@ -192,7 +192,7 @@ const irListingHeaderCss = () => `.sc-ir-listing-header-h{display:block;margin:0
 const IrListingHeader = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.preventPageLoad = createEvent(this, "preventPageLoad");
+        this.preventPageLoad = createEvent(this, "preventPageLoad", 7);
     }
     propertyId;
     language;
@@ -247,9 +247,9 @@ const IrListingHeader = class {
     }
     render() {
         //const havePrivilege = isPrivilegedUser(booking_listing.userSelection.userTypeCode);
-        return (h(Host, { key: '5d45a93086645639e3743876099e2f383c9a7ecd' }, h("section", { key: 'd58ff821e882c64cd3b0050fc77974d33cfcdae8', class: "d-flex flex-column align-items-sm-center flex-sm-row flex-sm-wrap filters-container justify-content-lg-start mt-1" }, h("wa-select", { key: 'e75d75bd9ecc5a267b902bd8806abbc6e79c2e87', onchange: e => {
+        return (h(Host, { key: 'ac144130c22385ca569c76e9c34f055a0f408fe7' }, h("section", { key: '4e52440c5c650a272cea71e33f6bb63ee03411a5', class: "d-flex flex-column align-items-sm-center flex-sm-row flex-sm-wrap filters-container justify-content-lg-start mt-1" }, h("wa-select", { key: 'e91cef0a05d36b45f10a9477c74dd1078a6ba32e', onchange: e => {
                 updateUserSelection('filter_type', e.target.value);
-            }, value: booking_listing.userSelection.filter_type?.toString(), size: "s", defaultValue: booking_listing?.types[0]?.id?.toString() }, booking_listing?.types.map(b => (h("wa-option", { key: b.id, value: b.id?.toString() }, b.name)))), h("ir-date-range-filter", { key: '39da128036eda6bfdf1b0f1b2ae015b98b43ee39', class: "filters-bar__date_picker", showQuickActions: false, fromDate: booking_listing.userSelection.from, toDate: booking_listing.userSelection.to, withClear: false, selectionMode: "auto", onDatesChanged: e => {
+            }, value: booking_listing.userSelection.filter_type?.toString(), size: "s", defaultValue: booking_listing?.types[0]?.id?.toString() }, booking_listing?.types.map(b => (h("wa-option", { key: b.id, value: b.id?.toString() }, b.name)))), h("ir-date-range-filter", { key: '317ae2a1cb209bf58c47148acd4f42eecebcbc47', class: "filters-bar__date_picker", showQuickActions: false, fromDate: booking_listing.userSelection.from, toDate: booking_listing.userSelection.to, withClear: false, selectionMode: "auto", onDatesChanged: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 const { from, to } = e.detail;
@@ -261,13 +261,13 @@ const IrListingHeader = class {
                     to_date = booking_listing.userSelection.to;
                 }
                 booking_listing.userSelection = { ...booking_listing.userSelection, to: to_date, from: fromDate.format('YYYY-MM-DD') };
-            } }), h("wa-select", { key: '7d1425737ad747362a31a53b0efa739870845d7e', onchange: e => {
+            } }), h("wa-select", { key: 'b82751ac9a53ba35a637cf8168b42eec51e0bf2c', onchange: e => {
                 updateUserSelection('booking_status', e.target.value);
-            }, value: booking_listing.userSelection.booking_status, size: "s", defaultValue: booking_listing?.statuses[0]?.code }, booking_listing?.statuses.map(b => (h("wa-option", { key: b.code, value: b.code }, b.name)))), !isPrivilegedUser(booking_listing.userSelection.userTypeCode) && (h("wa-select", { key: '75b9d355f6e0cd8046a62ef35e6130a28d93e544', onchange: e => {
+            }, value: booking_listing.userSelection.booking_status, size: "s", defaultValue: booking_listing?.statuses[0]?.code }, booking_listing?.statuses.map(b => (h("wa-option", { key: b.code, value: b.code }, b.name)))), !isPrivilegedUser(booking_listing.userSelection.userTypeCode) && (h("wa-select", { key: 'bc95e7e7028bcf0fe67713cc9767a1ecf18e15a3', onchange: e => {
                 updateUserSelection('channel', e.target.value);
-            }, value: booking_listing.userSelection.channel, size: "s", defaultValue: booking_listing.userSelection.channel }, h("wa-option", { key: '78070d2ac6a7d0cb04ef4c10f117f4db081818f8', value: "" }, t('Lcz_AllChannels', { fallback: 'All channels' })), booking_listing?.channels.map(b => (h("wa-option", { key: b.value, value: b.value }, b.name))))), h("wa-select", { key: '066e4297088bf6187ed1e1f1dde08d73339762f7', onchange: e => {
+            }, value: booking_listing.userSelection.channel, size: "s", defaultValue: booking_listing.userSelection.channel }, h("wa-option", { key: '143251277ee290aa96379d7a020172b523cec242', value: "" }, t('Lcz_AllChannels', { fallback: 'All channels' })), booking_listing?.channels.map(b => (h("wa-option", { key: b.value, value: b.value }, b.name))))), h("wa-select", { key: 'd5b2178c617716e962b5188b07b1f64565e40cc9', onchange: e => {
                 updateUserSelection('balance_filter', e.target.value);
-            }, value: booking_listing.userSelection.balance_filter, size: "s", defaultValue: booking_listing?.balance_filter[0]?.value }, booking_listing?.balance_filter.map(b => (h("wa-option", { key: b.value, value: b.value }, b.name)))), h("div", { key: 'd0df8f5c5a569211328cdb3d0bed0fe12cd59af0', class: "d-flex flex-fill align-items-end m-0", style: { gap: '10px' } }, h("wa-tooltip", { key: '12d0409abd5f9089ec00dbd43f5cde6a3b2a36c6', for: "search-btn" }, t('Lcz_Search', { fallback: 'Search' })), h("ir-custom-button", { key: '2a8fa2f39d54e38cd2fb46f6a2ff6052508dadb2', id: "search-btn", loading: this.isLoading === 'search', onClickHandler: () => this.handleSearchClicked(false), variant: "neutral", appearance: "outlined" }, h("wa-icon", { key: '9a0b7f600dee7df796df2522ebfa0e0eab81f779', name: "magnifying-glass" })), h("wa-tooltip", { key: '22ee4bad99d7dafa21680cd462a05445f9e743ad', for: "clear-btn" }, t('Lcz_Clear', { fallback: 'Clear' })), h("ir-custom-button", { key: '024f314d5525462d107188fcdf445276017ca9cd', id: "clear-btn", variant: "neutral", appearance: "outlined", onClickHandler: () => this.handleClearUserField() }, h("wa-icon", { key: 'b1ee99434f54b13490c4cff0a0a35675bcfdbc76', name: "eraser" })), h("wa-tooltip", { key: 'a5e52582ab175820a0c095518f2b27e4b556398c', for: "excel-btn" }, t('Lcz_ExportToExcel', { fallback: 'Export to excel' })), h("ir-custom-button", { key: 'eb18f6a9df70e6c755efab4174c3446d94cf6ef8', loading: this.isLoading === 'excel', id: "excel-btn", variant: "neutral", appearance: "outlined", onClickHandler: () => this.handleSearchClicked(true) }, h("wa-icon", { key: '89f2819b1bb57940c92d42208b8cfa721cca8bd5', name: "file-excel", variant: "regular" }))))));
+            }, value: booking_listing.userSelection.balance_filter, size: "s", defaultValue: booking_listing?.balance_filter[0]?.value }, booking_listing?.balance_filter.map(b => (h("wa-option", { key: b.value, value: b.value }, b.name)))), h("div", { key: '5d80fe92c9c7b9661de1eaf8b3fee0a1b1ea9715', class: "d-flex flex-fill align-items-end m-0", style: { gap: '10px' } }, h("wa-tooltip", { key: 'fccb04e2b8e0cda0defdcf396051ec163a77cd3b', for: "search-btn" }, t('Lcz_Search', { fallback: 'Search' })), h("ir-custom-button", { key: '680a1c4d290d632eac677c1a0412c23ffdced96c', id: "search-btn", loading: this.isLoading === 'search', onClickHandler: () => this.handleSearchClicked(false), variant: "neutral", appearance: "outlined" }, h("wa-icon", { key: '337373ac322507819a2514b0c32f866c5e46dfcd', name: "magnifying-glass" })), h("wa-tooltip", { key: '1e523b05f97a47cead8f20d243db5bddc3873f4b', for: "clear-btn" }, t('Lcz_Clear', { fallback: 'Clear' })), h("ir-custom-button", { key: 'f69c7c1b8e32d41bacaf61b225575f45c4fc26b3', id: "clear-btn", variant: "neutral", appearance: "outlined", onClickHandler: () => this.handleClearUserField() }, h("wa-icon", { key: '785784109796f89c9642ede48a0fc7ef5e1536c4', name: "eraser" })), h("wa-tooltip", { key: '11dee828d9e62bdcf802110289b2f22fd628426b', for: "excel-btn" }, t('Lcz_ExportToExcel', { fallback: 'Export to excel' })), h("ir-custom-button", { key: '243c21021a57e765520b64121c2d2af95a4a03b9', loading: this.isLoading === 'excel', id: "excel-btn", variant: "neutral", appearance: "outlined", onClickHandler: () => this.handleSearchClicked(true) }, h("wa-icon", { key: '2b8d9cf4d06fe88e738a49c85ada635d1341e7d5', name: "file-excel", variant: "regular" }))))));
     }
 };
 IrListingHeader.style = irListingHeaderCss();

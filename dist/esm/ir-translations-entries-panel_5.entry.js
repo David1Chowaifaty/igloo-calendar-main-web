@@ -1,23 +1,23 @@
-import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
 import { k as countMissing } from './utils-C08rOa1G.js';
-import { t } from './t-kZ3CEDjP.js';
-import { S as SetupService } from './index-BNZ5fZ49.js';
-import { j as showToast } from './utils-plHF2IbQ.js';
-import './locale-scope-Jre4lb6k.js';
+import { t } from './t-ubyOkpZ0.js';
+import { S as SetupService } from './index-DQ-PH3gl.js';
+import { j as showToast } from './utils-BiLUlVzO.js';
+import './locales.store-DmT3qA3j.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './index-DeW5X45W.js';
-import './utils-ZOAwZwP2.js';
+import './utils-T7pSupeS.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-rjQNe9RC.js';
-import './locale.controller-D7vzhOVC.js';
+import './commonSchemas-D8h4CN7r.js';
+import './locale.controller-BZDK3XAs.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
 import './moment-Mki5YqAR.js';
-import './calendar-data-DWzivSW-.js';
+import './calendar-data-C3JhmtqZ.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
-import './ir-date-BjMc0ZtI.js';
+import './ir-date-BOThxy6T.js';
 import './calendar-dates-D3hVfsrC.js';
 
 const irTranslationsEntriesPanelCss = () => `.sc-ir-translations-entries-panel-h{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;min-height:0}.entries-panel__card.sc-ir-translations-entries-panel{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;background:var(--wa-color-surface-default);border:1px solid var(--wa-color-neutral-border-quiet, #e2e8f0);border-radius:var(--wa-border-radius-l, 0.75rem);overflow:hidden}.entries-panel__toolbar.sc-ir-translations-entries-panel{display:flex;align-items:flex-end;gap:0.5rem;padding:0.75rem 1rem}.entries-panel__search.sc-ir-translations-entries-panel{flex:1 1 12rem;min-width:0;max-width:350px}.entries-panel__status.sc-ir-translations-entries-panel{flex:0 0 11rem}.entries-panel__table-filter.sc-ir-translations-entries-panel{flex:0 0 12rem;min-width:0}.entries-panel__missing-filter.sc-ir-translations-entries-panel{flex:0 1 14rem;min-width:0;--tag-max-size:8ch}.entries-panel__search.sc-ir-translations-entries-panel::part(label),.entries-panel__search.sc-ir-translations-entries-panel [part~="label"],.entries-panel__status.sc-ir-translations-entries-panel::part(label),.entries-panel__status.sc-ir-translations-entries-panel [part~="label"],.entries-panel__table-filter.sc-ir-translations-entries-panel::part(label),.entries-panel__table-filter.sc-ir-translations-entries-panel [part~="label"],.entries-panel__missing-filter.sc-ir-translations-entries-panel::part(label),.entries-panel__missing-filter.sc-ir-translations-entries-panel [part~="label"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}.entries-panel__search-hint.sc-ir-translations-entries-panel{display:inline-flex;align-items:center;padding:0.05rem 0.4rem;font-size:var(--wa-font-size-xs, 0.75rem);color:var(--wa-color-text-quiet);background:var(--wa-color-neutral-fill-quiet);border:1px solid var(--wa-color-neutral-border-quiet, #e2e8f0);border-radius:var(--wa-border-radius-s)}@media (max-width: 575px){.entries-panel__toolbar.sc-ir-translations-entries-panel{flex-wrap:wrap}.entries-panel__status.sc-ir-translations-entries-panel,.entries-panel__table-filter.sc-ir-translations-entries-panel,.entries-panel__missing-filter.sc-ir-translations-entries-panel{flex:1 1 8rem}}.entries-panel__loader-container.sc-ir-translations-entries-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;padding:3rem 1rem;color:var(--wa-color-text-quiet);font-size:var(--wa-font-size-s)}.entries-panel__loader-container.sc-ir-translations-entries-panel p.sc-ir-translations-entries-panel{margin:0}.entries-panel__footer.sc-ir-translations-entries-panel{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.5rem 1rem;font-size:var(--wa-font-size-xs, 0.75rem);font-variant-numeric:tabular-nums;color:var(--wa-color-text-quiet);border-top:1px solid var(--wa-color-neutral-border-quiet, #e2e8f0)}.entries-panel__missing-link.sc-ir-translations-entries-panel{border:none;background:transparent;padding:0;font:inherit;color:var(--wa-color-warning-on-quiet, #92400e);cursor:pointer}.entries-panel__missing-link.sc-ir-translations-entries-panel:hover,.entries-panel__missing-link.sc-ir-translations-entries-panel:focus-visible{text-decoration:underline}`;
@@ -25,16 +25,16 @@ const irTranslationsEntriesPanelCss = () => `.sc-ir-translations-entries-panel-h
 const IrTranslationsEntriesPanel = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.createEntry = createEvent(this, "createEntry");
-        this.editEntry = createEvent(this, "editEntry");
-        this.duplicateEntry = createEvent(this, "duplicateEntry");
-        this.moveEntry = createEvent(this, "moveEntry");
-        this.deleteEntry = createEvent(this, "deleteEntry");
-        this.entryChange = createEvent(this, "entryChange");
-        this.reorderEntries = createEvent(this, "reorderEntries");
-        this.toggleVisibility = createEvent(this, "toggleVisibility");
-        this.saveOrder = createEvent(this, "saveOrder");
-        this.discardOrder = createEvent(this, "discardOrder");
+        this.createEntry = createEvent(this, "createEntry", 7);
+        this.editEntry = createEvent(this, "editEntry", 7);
+        this.duplicateEntry = createEvent(this, "duplicateEntry", 7);
+        this.moveEntry = createEvent(this, "moveEntry", 7);
+        this.deleteEntry = createEvent(this, "deleteEntry", 7);
+        this.entryChange = createEvent(this, "entryChange", 7);
+        this.reorderEntries = createEvent(this, "reorderEntries", 7);
+        this.toggleVisibility = createEvent(this, "toggleVisibility", 7);
+        this.saveOrder = createEvent(this, "saveOrder", 7);
+        this.discardOrder = createEvent(this, "discardOrder", 7);
     }
     /** The active table's unfiltered entries — filtered internally for display. */
     entries = [];
@@ -169,7 +169,7 @@ const IrTranslationsEntriesPanel = class {
         const total = this.entries.length;
         const missing = this.entries.filter(entry => countMissing(entry, this.languages) > 0).length;
         const shownTables = new Set(filteredEntries.map(entry => entry.tableName)).size;
-        return (h("div", { key: '1d420f40638fc321bb26c2106c49846d2c93e170', class: "entries-panel__card" }, this.renderToolbar(), this.isLoading ? (h("div", { class: "entries-panel__loader-container" }, h("ir-spinner", null), h("p", null, "Loading keys\u2026"))) : (h("ir-translations-entries-table", { entries: filteredEntries, languages: this.languages, sourceCode: this.sourceCode, compact: false, filtered: this.hasActiveFilters, groupByTable: this.groupByTable, reorderEnabled: !this.hasActiveFilters && !this.groupByTable, changedEntryIds: this.changedEntryIds, duplicates: this.duplicates, showNotes: this.showNotes, onEntryChange: (e) => {
+        return (h("div", { key: '87b0fbf2552d555788557b8cc6438a81cf3d8277', class: "entries-panel__card" }, this.renderToolbar(), this.isLoading ? (h("div", { class: "entries-panel__loader-container" }, h("ir-spinner", null), h("p", null, "Loading keys\u2026"))) : (h("ir-translations-entries-table", { entries: filteredEntries, languages: this.languages, sourceCode: this.sourceCode, compact: false, filtered: this.hasActiveFilters, groupByTable: this.groupByTable, reorderEnabled: !this.hasActiveFilters && !this.groupByTable, changedEntryIds: this.changedEntryIds, duplicates: this.duplicates, showNotes: this.showNotes, onEntryChange: (e) => {
                 this.stopPropagation(e);
                 this.entryChange.emit(e.detail);
             }, onEditEntry: (e) => {
@@ -208,8 +208,8 @@ const irTranslationsEntryDrawerCss = () => `.sc-ir-translations-entry-drawer-h{-
 const IrTranslationsEntryDrawer = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeDrawer = createEvent(this, "closeDrawer");
-        this.entrySaved = createEvent(this, "entrySaved");
+        this.closeDrawer = createEvent(this, "closeDrawer", 7);
+        this.entrySaved = createEvent(this, "entrySaved", 7);
     }
     open = false;
     formId = 'translations-entry-form';
@@ -231,12 +231,12 @@ const IrTranslationsEntryDrawer = class {
     isSubmitting = false;
     render() {
         const isEditing = !!this.entry;
-        return (h("ir-drawer", { key: 'cfee90995caa99343cfa6ff2f424b14cfa4ea97e', label: isEditing ? 'Edit key' : 'New key', open: this.open, onDrawerHide: () => this.closeDrawer.emit() }, this.open && (h("ir-translations-entry-form", { key: '3b77d51152b7f42ce4a097864e9b0d1bd5c0c92e', formId: this.formId, languages: this.languages, entry: this.entry, existingKeys: this.existingKeys, nextDisplayOrder: this.nextDisplayOrder, tableName: this.tableName, ownerId: this.ownerId, entryUserId: this.entryUserId, duplicateSiblings: this.duplicateSiblings, onSubmitDisabledChange: (e) => (this.saveDisabled = e.detail), onIsSubmittingChange: (e) => (this.isSubmitting = e.detail), onEntrySaved: (e) => {
+        return (h("ir-drawer", { key: '203e6da161896ad8c72bfa9f6b7198b7d564fa75', label: isEditing ? 'Edit key' : 'New key', open: this.open, onDrawerHide: () => this.closeDrawer.emit() }, this.open && (h("ir-translations-entry-form", { key: 'bd86f32fdf62c41d06b8e4296a5224f783265e1d', formId: this.formId, languages: this.languages, entry: this.entry, existingKeys: this.existingKeys, nextDisplayOrder: this.nextDisplayOrder, tableName: this.tableName, ownerId: this.ownerId, entryUserId: this.entryUserId, duplicateSiblings: this.duplicateSiblings, onSubmitDisabledChange: (e) => (this.saveDisabled = e.detail), onIsSubmittingChange: (e) => (this.isSubmitting = e.detail), onEntrySaved: (e) => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.entrySaved.emit(e.detail);
                 this.closeDrawer.emit();
-            } })), h("div", { key: '21decb9578a2c46506be2f2b8663e1659a9d1b09', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'f0cefb6db7bd3a897f140d270936f870d887a39c', size: "m", appearance: "outlined", variant: "neutral", disabled: this.isSubmitting, onClickHandler: () => this.closeDrawer.emit() }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'a399db0f1d9f7bb4fe4e832e50257e8e690b5002', size: "m", appearance: "accent", variant: "brand", form: this.formId, type: "submit", disabled: this.saveDisabled || this.isSubmitting, loading: this.isSubmitting }, t('Lcz_Save', { fallback: 'Save' })))));
+            } })), h("div", { key: '9f5d49e5cb6076f34c491d45c2be94591ba9683b', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '8e58c0d85d59fd4dfb36d3208feb88f332714179', size: "m", appearance: "outlined", variant: "neutral", disabled: this.isSubmitting, onClickHandler: () => this.closeDrawer.emit() }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'b27e973d0efea9ca756b13f2127ac92463077ec6', size: "m", appearance: "accent", variant: "brand", form: this.formId, type: "submit", disabled: this.saveDisabled || this.isSubmitting, loading: this.isSubmitting }, t('Lcz_Save', { fallback: 'Save' })))));
     }
 };
 IrTranslationsEntryDrawer.style = irTranslationsEntryDrawerCss();
@@ -246,8 +246,8 @@ const irTranslationsMoveDialogCss = () => `.sc-ir-translations-move-dialog-h{--i
 const IrTranslationsMoveDialog = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeDialog = createEvent(this, "closeDialog");
-        this.entryMoved = createEvent(this, "entryMoved");
+        this.closeDialog = createEvent(this, "closeDialog", 7);
+        this.entryMoved = createEvent(this, "entryMoved", 7);
     }
     open = false;
     /** The row being moved. Its `tableName` is the source table. */
@@ -316,7 +316,7 @@ const IrTranslationsMoveDialog = class {
         return (h("section", { class: "move-dialog__tables" }, h("wa-input", { class: "move-dialog__search", size: "s", "with-clear": true, label: "Move to", placeholder: "Search tables\u2026", autocomplete: "off", spellcheck: false, oninput: (e) => (this.query = e.target.value ?? '') }, h("wa-icon", { name: "magnifying-glass", slot: "start", "aria-hidden": "true" })), tables.length === 0 ? (h("p", { class: "move-dialog__empty" }, "No tables match.")) : (h("wa-radio-group", { class: "move-dialog__list", size: "s", orientation: "vertical", value: this.targetId ?? '', onchange: (e) => (this.targetId = e.target.value || null) }, tables.map(table => (h("wa-radio", { key: table.id, value: table.id }, table.name)))))));
     }
     render() {
-        return (h("ir-dialog", { key: '803a2409366546a62531247851c82a4b7bfc015d', label: "Move key", ref: el => (this.dialogRef = el), onIrDialogHide: () => this.closeDialog.emit() }, this.open && (h("div", { key: '532b6d1dac213ac7e009252557e25193207287ab', class: "move-dialog__body" }, this.renderSummary(), this.renderTableList())), h("div", { key: '237dc3baa0268c70510792ac2ab028407993ca77', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'f662c75a41e21303e3244b2eba644e465afee14f', size: "m", appearance: "outlined", variant: "neutral", disabled: this.isSubmitting, onClickHandler: () => this.closeDialog.emit() }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '7b7837dce5c4e93d117ad957a71f35b6cf8d509e', size: "m", appearance: "accent", variant: "brand", disabled: !this.targetId || this.isLocked || this.isSubmitting, loading: this.isSubmitting, onClickHandler: this.handleMove }, "Move"))));
+        return (h("ir-dialog", { key: 'e7398202d08ef956f259ed73ee60ce1aad6f477d', label: "Move key", ref: el => (this.dialogRef = el), onIrDialogHide: () => this.closeDialog.emit() }, this.open && (h("div", { key: '319d05bcb87265cb7bf81179f91461b02740bc36', class: "move-dialog__body" }, this.renderSummary(), this.renderTableList())), h("div", { key: '04a527563a1faceecb06e75cc5fdadfcbe4c4a04', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'ae0ece45dba991e7ba22b16788bf30193263897f', size: "m", appearance: "outlined", variant: "neutral", disabled: this.isSubmitting, onClickHandler: () => this.closeDialog.emit() }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'ec69d42fb01d00693e87b603b1f0bdf1f9c98720', size: "m", appearance: "accent", variant: "brand", disabled: !this.targetId || this.isLocked || this.isSubmitting, loading: this.isSubmitting, onClickHandler: this.handleMove }, "Move"))));
     }
     static get watchers() { return {
         "open": [{
@@ -331,8 +331,8 @@ const irTranslationsSettingsDialogCss = () => `.sc-ir-translations-settings-dial
 const IrTranslationsSettingsDialog = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.saveSettings = createEvent(this, "saveSettings");
-        this.closeDialog = createEvent(this, "closeDialog");
+        this.saveSettings = createEvent(this, "saveSettings", 7);
+        this.closeDialog = createEvent(this, "closeDialog", 7);
     }
     open = false;
     /** Hides setup tables nothing in this codebase reads — the same filter the table pickers apply. */
@@ -395,7 +395,7 @@ const IrTranslationsSettingsDialog = class {
         return (h("section", { class: "settings-dialog__section" }, h("wa-checkbox", { defaultChecked: this.draftShowNotes, checked: this.draftShowNotes, onchange: (e) => (this.draftShowNotes = e.target.checked) }, "Show the notes column")));
     }
     render() {
-        return (h("ir-dialog", { key: 'bbadb6f2ec3629800dfbec445701a4454fcf6353', label: "Table settings", ref: el => (this.dialogRef = el), onIrDialogHide: () => this.closeDialog.emit() }, h("div", { key: '4bf4be9ec4e00395c6ac6f1753ef45bd6dc28fbe', class: "settings-dialog__body" }, this.renderUsedTablesSection(), this.renderLanguagesSection(), this.renderNotesSection()), h("div", { key: '39ad52551a1824f3833082f8b6b6bc6ddeb6182e', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '38126349b616b9fc4d6cd01e2e4a9aa1e68e8d66', appearance: "filled", size: "m", variant: "neutral", onClickHandler: () => this.closeDialog.emit() }, "Cancel"), h("ir-custom-button", { key: '67876eb9d56795db015484aa84622332af3a39ff', appearance: "accent", size: "m", variant: "brand", onClickHandler: this.handleSave }, "Save"))));
+        return (h("ir-dialog", { key: 'e34c95a94cb0062481de72d4837dd46f36eebebb', label: "Table settings", ref: el => (this.dialogRef = el), onIrDialogHide: () => this.closeDialog.emit() }, h("div", { key: 'ccd9deb5e602b03c04ed57dd9d6c555e2f622913', class: "settings-dialog__body" }, this.renderUsedTablesSection(), this.renderLanguagesSection(), this.renderNotesSection()), h("div", { key: '394ae2ba06d1b96635d3311187dcec67bba8254d', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '49e1de1d567ac230e87e871a18e410debf8e6092', appearance: "filled", size: "m", variant: "neutral", onClickHandler: () => this.closeDialog.emit() }, "Cancel"), h("ir-custom-button", { key: '37d461257cc4a5855318da25725ab9c9d28ef064', appearance: "accent", size: "m", variant: "brand", onClickHandler: this.handleSave }, "Save"))));
     }
     static get watchers() { return {
         "open": [{
@@ -410,9 +410,9 @@ const irTranslationsTableDialogCss = () => `.sc-ir-translations-table-dialog-h{-
 const IrTranslationsTableDialog = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.closeDialog = createEvent(this, "closeDialog");
-        this.tableSaved = createEvent(this, "tableSaved");
-        this.tableSaveFailed = createEvent(this, "tableSaveFailed");
+        this.closeDialog = createEvent(this, "closeDialog", 7);
+        this.tableSaved = createEvent(this, "tableSaved", 7);
+        this.tableSaveFailed = createEvent(this, "tableSaveFailed", 7);
     }
     open = false;
     formId = 'translations-table-form';
@@ -438,7 +438,7 @@ const IrTranslationsTableDialog = class {
     }
     render() {
         const isEditing = this.mode === 'edit';
-        return (h("ir-dialog", { key: 'f7f875de7f7db0da9ba1eb1baa5f7cef37e5b971', label: isEditing ? 'Table details' : 'New table', ref: el => (this.dialogRef = el), onIrDialogHide: () => this.closeDialog.emit() }, this.open && (h("ir-translations-table-form", { key: 'bcb192e638cf2291dc070d22828e8e0a75ec5634', formId: this.formId, mode: this.mode, table: this.table, existingNames: this.existingNames, ownerId: this.ownerId, entryUserId: this.entryUserId, onSubmitDisabledChange: (e) => (this.saveDisabled = e.detail), onIsSubmittingChange: (e) => (this.isSubmitting = e.detail), onTableSaved: (e) => {
+        return (h("ir-dialog", { key: '985a4b1e6f9c7e94e450d5ffce5b421585b6fa55', label: isEditing ? 'Table details' : 'New table', ref: el => (this.dialogRef = el), onIrDialogHide: () => this.closeDialog.emit() }, this.open && (h("ir-translations-table-form", { key: '892b44ab17d4326d18fddc517bedabc4d6ad065e', formId: this.formId, mode: this.mode, table: this.table, existingNames: this.existingNames, ownerId: this.ownerId, entryUserId: this.entryUserId, onSubmitDisabledChange: (e) => (this.saveDisabled = e.detail), onIsSubmittingChange: (e) => (this.isSubmitting = e.detail), onTableSaved: (e) => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.tableSaved.emit(e.detail);
@@ -448,7 +448,7 @@ const IrTranslationsTableDialog = class {
                 e.stopPropagation();
                 this.tableSaveFailed.emit();
                 this.dialogRef?.closeModal();
-            } })), h("div", { key: '0195148d46582947a2077dbc0ededab0d3a819fd', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'b983d906e8c684c296664075ca5da3d9948f3c0c', size: "m", appearance: "outlined", variant: "neutral", disabled: this.isSubmitting, onClickHandler: () => this.closeDialog.emit() }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'ccf1677c0ab60c342f902536dbb29a4f4706e371', size: "m", appearance: "accent", variant: "brand", form: this.formId, type: "submit", disabled: this.saveDisabled || this.isSubmitting, loading: this.isSubmitting }, t('Lcz_Save', { fallback: 'Save' })))));
+            } })), h("div", { key: '09d8ac435a24d994675f555f5abd6572adf594eb', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'b4134917bf27b46e5a35a698842e607f10b4039f', size: "m", appearance: "outlined", variant: "neutral", disabled: this.isSubmitting, onClickHandler: () => this.closeDialog.emit() }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '9130c8c1a77076a083b6d092219043a9406002ef', size: "m", appearance: "accent", variant: "brand", form: this.formId, type: "submit", disabled: this.saveDisabled || this.isSubmitting, loading: this.isSubmitting }, t('Lcz_Save', { fallback: 'Save' })))));
     }
     static get watchers() { return {
         "open": [{

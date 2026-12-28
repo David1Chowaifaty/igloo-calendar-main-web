@@ -60,7 +60,7 @@ export class IrSpinner {
         this.el.style.setProperty(key, value);
     }
     render() {
-        return (h(Host, { key: '1853939bbfe66f81ecad9ae3a462a4ab1f3040ac' }, h("wa-spinner", { key: '7df4bcd76b57e8a382d57050cbbe5bfad82097c5', style: { 'fontSize': '2rem', '--track-width': '3px' } })));
+        return (h(Host, { key: '4a4ccec1cbee333eba0103083a930b2bde86dd01' }, h("wa-spinner", { key: 'fab1da27800d8467ad36bd447f99740c0b18bcb7', style: { 'fontSize': '2rem', '--track-width': '3px' } })));
     }
     static get is() { return "ir-spinner"; }
     static get encapsulation() { return "shadow"; }

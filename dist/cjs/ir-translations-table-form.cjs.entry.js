@@ -1,25 +1,25 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var index$1 = require('./index-DuxIlSBw.js');
-var utils = require('./utils-Dizt-AFr.js');
+var index = require('./index-DHtMR1k2.js');
+var index$1 = require('./index-Cu36clCu.js');
+var utils = require('./utils-3PF0V9Qb.js');
 var setupMapping = require('./setup-mapping-D72fId4a.js');
-var t = require('./t-Bzpk4HGQ.js');
+var t = require('./t-DoQbzPaU.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./index-CLqkDPTC.js');
-require('./utils-CowuLW9v.js');
+require('./utils-J4Rjh-X5.js');
 require('./IBooking-BT0vyd3Z.js');
-require('./commonSchemas-CU4-7trK.js');
-require('./locale.controller-CO5cJTJS.js');
-require('./locale-scope-Cch-vf1R.js');
+require('./commonSchemas-CiDP0A_z.js');
+require('./locale.controller-GX52Bkc5.js');
+require('./locales.store-CDGGdQYn.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
-require('./calendar-data-ShS6b-Ns.js');
+require('./calendar-data-CSznH-WR.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./ir-date-XPmSP1S5.js');
+require('./ir-date-DcgU6GRB.js');
 require('./calendar-dates-BxDGM1ix.js');
 
 const irTranslationsTableFormCss = () => `.sc-ir-translations-table-form-h{display:block}.table-form__body.sc-ir-translations-table-form{display:flex;flex-direction:column;gap:1rem}.table-form__error.sc-ir-translations-table-form{margin:-0.75rem 0 0;font-size:var(--wa-font-size-xs, 0.75rem);color:var(--wa-color-danger-on-quiet, #991b1b)}`;
@@ -27,10 +27,10 @@ const irTranslationsTableFormCss = () => `.sc-ir-translations-table-form-h{displ
 const IrTranslationsTableForm = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.tableSaved = index.createEvent(this, "tableSaved");
-        this.tableSaveFailed = index.createEvent(this, "tableSaveFailed");
-        this.submitDisabledChange = index.createEvent(this, "submitDisabledChange");
-        this.isSubmittingChange = index.createEvent(this, "isSubmittingChange");
+        this.tableSaved = index.createEvent(this, "tableSaved", 7);
+        this.tableSaveFailed = index.createEvent(this, "tableSaveFailed", 7);
+        this.submitDisabledChange = index.createEvent(this, "submitDisabledChange", 7);
+        this.isSubmittingChange = index.createEvent(this, "isSubmittingChange", 7);
     }
     formId;
     mode = 'create';
@@ -104,7 +104,7 @@ const IrTranslationsTableForm = class {
         }
     };
     render() {
-        return (index.h("form", { key: '23110abc39cdde6e9c276039bd16d546f73dab8b', id: this.formId, class: "table-form__body", onSubmit: this.handleSubmit, novalidate: true }, index.h("ir-input", { key: '05c8177d25abb5f43174bddc151529864d3899ef', label: t.t('Lcz_Name', { fallback: 'Name' }), autocomplete: "off", value: this.name, placeholder: "e.g. Booking emails", "onText-change": e => this.handleNameChange(e.detail), ref: el => (this.nameInputRef = el) }), this.isDuplicateName && (index.h("p", { key: 'b8b6470ec5436382c3af297076b1e15ba803da21', class: "table-form__error", role: "alert" }, "A table with this name already exists."))));
+        return (index.h("form", { key: 'faa09543b4fb02413031ffdd3740bbbd3c8d565c', id: this.formId, class: "table-form__body", onSubmit: this.handleSubmit, novalidate: true }, index.h("ir-input", { key: '66ad42fee99bd116df32cd2414d6d15b15ad274e', label: t.t('Lcz_Name', { fallback: 'Name' }), autocomplete: "off", value: this.name, placeholder: "e.g. Booking emails", "onText-change": e => this.handleNameChange(e.detail), ref: el => (this.nameInputRef = el) }), this.isDuplicateName && (index.h("p", { key: '88ee391ccaed79fdb5155e35a0dd58e879805124', class: "table-form__error", role: "alert" }, "A table with this name already exists."))));
     }
 };
 IrTranslationsTableForm.style = irTranslationsTableFormCss();

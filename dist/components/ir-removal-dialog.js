@@ -1,0 +1,1 @@
+import{I as o,d as r}from"./ir-removal-dialog2.js";const a=o,s=r;export{a as IrRemovalDialog,s as defineCustomElement}

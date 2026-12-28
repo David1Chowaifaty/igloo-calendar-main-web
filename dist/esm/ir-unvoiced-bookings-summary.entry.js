@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-DKZeCK8T.js';
+import { r as registerInstance, h, H as Host } from './index-CvsvRSZX.js';
 
 const irUnvoicedBookingsSummaryCss = () => `:host{display:block}`;
 
@@ -7,7 +7,7 @@ const IrUnvoicedBookingsSummary = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: '70668d37f6bd7a7e592a445f3b1abbbb58e7792f' }, h("slot", { key: '9f5257a70b26d4720412f367a4f5fad9068cb459' })));
+        return (h(Host, { key: '6090ca02c825af99faf6ae361c702f3e6aa545e9' }, h("slot", { key: 'd10377b323e746c26767910c5308fc12ebaaebe5' })));
     }
 };
 IrUnvoicedBookingsSummary.style = irUnvoicedBookingsSummaryCss();

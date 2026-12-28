@@ -1,28 +1,28 @@
-import { r as registerInstance, c as createEvent, h, H as Host } from './index-DKZeCK8T.js';
-import { C as ClFiscalDocumentService } from './cl-fiscal-document.service-B2uFxfoF.js';
+import { r as registerInstance, c as createEvent, h, H as Host } from './index-CvsvRSZX.js';
+import { C as ClFiscalDocumentService } from './cl-fiscal-document.service-CAFrsEWD.js';
 import './moment-Mki5YqAR.js';
-import './calendar-data-DWzivSW-.js';
+import './calendar-data-C3JhmtqZ.js';
 import './booking.dto-Ck0tMxK6.js';
-import './ir-date-BjMc0ZtI.js';
-import './locale-scope-Jre4lb6k.js';
-import { t } from './t-kZ3CEDjP.js';
-import { f as formatAmount } from './number-Dfshz0yr.js';
-import { C as CityLedgerService } from './index-DLeIKeBl.js';
-import { S as SetupService } from './index-BNZ5fZ49.js';
-import { e as getSetupEntryLabel } from './utils-ZOAwZwP2.js';
+import './ir-date-BOThxy6T.js';
+import './locales.store-DmT3qA3j.js';
+import { t } from './t-ubyOkpZ0.js';
+import { f as formatAmount } from './number-Dit07nwU.js';
+import { C as CityLedgerService } from './index-Bqtsfe1E.js';
+import { S as SetupService } from './index-DQ-PH3gl.js';
+import { e as getSetupEntryLabel } from './utils-T7pSupeS.js';
 import './ApiClient-BYbsgUTm.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './language-injector-CNdaG-6c.js';
-import './index-D5eBGlcI.js';
+import './index-Dh2df-cO.js';
 import './index-DeW5X45W.js';
-import './utils-plHF2IbQ.js';
+import './utils-BiLUlVzO.js';
 import './calendar-dates-D3hVfsrC.js';
-import './commonSchemas-rjQNe9RC.js';
-import './locale.controller-D7vzhOVC.js';
+import './commonSchemas-D8h4CN7r.js';
+import './locale.controller-BZDK3XAs.js';
 import './language-observer-CHgzsZkY.js';
 import './type-B558UoTO.js';
-import './enums-BfeeD3iT.js';
+import './enums-BPejnXUt.js';
 import './IBooking-CTtD1rpE.js';
 
 const irClReceiptPreviewCss = () => `:host{display:block;font-family:system-ui,     -apple-system,     sans-serif;color:#1a1a1a}.document-state{display:flex;align-items:center;justify-content:center;min-height:200px;font-size:0.875rem;color:#6b7280}.document-state--error{color:#dc2626}.document{max-width:900px;margin:0 auto;padding:2.5rem;background:#fff;box-shadow:0 1px 4px rgba(0, 0, 0, 0.08);border-radius:8px}.receipt-body{display:flex;flex-direction:column;gap:1.75rem}.receipt-section__title{margin:0 0 0.625rem;padding-bottom:0.375rem;font-size:0.6875rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;border-bottom:1px solid #e5e7eb}.receipt-rows{display:flex;flex-direction:column;gap:0.35rem}.receipt-row{display:flex;align-items:baseline;gap:0.375rem;font-size:0.875rem}.receipt-row__label{color:#6b7280;font-weight:400;flex-shrink:0}.receipt-row__label::after{content:':'}.receipt-row__value{color:#111827;font-weight:500}@media print{:host{display:block;width:100%}.document{box-shadow:none;width:100%;max-width:100%;padding:0;border-radius:0}.receipt-section__title{color:#374151}.receipt-row__label{color:#374151}}`;
@@ -30,7 +30,7 @@ const irClReceiptPreviewCss = () => `:host{display:block;font-family:system-ui, 
 const IrClReceiptPreview = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.clPreviewReady = createEvent(this, "clPreviewReady");
+        this.clPreviewReady = createEvent(this, "clPreviewReady", 7);
     }
     propertyId;
     ticket;

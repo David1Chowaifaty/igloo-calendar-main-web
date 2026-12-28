@@ -184,7 +184,7 @@ export class IrTranslatableTextarea {
         }
         this.closeEditor();
     };
-    /** ir-dialog closes itself (Escape, close button) and cannot be vetoed — unsaved edits are discarded. */
+    /** ir-dialog closes itself (Escape, close button) — unsaved edits are discarded. */
     handleDialogHide = (event) => {
         if (event.target !== this.dialogEl)
             return;
@@ -208,7 +208,7 @@ export class IrTranslatableTextarea {
     render() {
         const defaultName = this.languageName(this.defaultLanguage);
         const errorMessage = this.showError ? format(this.text.required, { language: defaultName }) : null;
-        return (h(Host, { key: 'e015f834d1204d9079af2acf5e697a590210c071' }, h("div", { key: '4f52fe201864b76491ed9df261feb42ab47c540a', class: { 'field': true, 'field--invalid': this.showError } }, h("div", { key: '216c0ecd4c5407d3e47cd8c211fdbc5e8a64cdcb', class: "field__header" }, h("span", { key: '603dd9c6f0a768e3b67cbd6b72ea46e55e5df0f0', id: "field-label", class: "field__label", part: "label" }, this.label, h("span", { key: 'ecfcbe21c12dbfce9d613e11af5475aff4db2a20', class: "field__required", "aria-hidden": "true" }, "*")), this.targets.length > 0 && (h("wa-button", { key: 'e0bb952e12df16b45d4638a4617e9c61aae2bf03', class: "translate-trigger", size: "s", appearance: "plain", variant: "neutral", disabled: this.disabled, onClick: () => this.openEditor() }, h("wa-icon", { key: '4c82038dbb636aaea3edd5a6ba8d31bde43e469d', slot: "start", name: "language" }), this.text.translate))), h("wa-textarea", { key: '0ae9cc02361f667edf88661fc853e6c38c84c0b6', ref: el => {
+        return (h(Host, { key: '27d672c3a487aa18d0f0cdd55765db65792fbbb2' }, h("div", { key: 'd891504539b0a66f91dd71f453534b9abdca4ff3', class: { 'field': true, 'field--invalid': this.showError } }, h("div", { key: '3882213bd8595958bd4650528a96eed32d025cdd', class: "field__header" }, h("span", { key: '4379d8b125d1ecbc519cb985c0469eee7b3c4efb', id: "field-label", class: "field__label", part: "label" }, this.label, h("span", { key: '054accbea807a16a11734454d983159acd69da97', class: "field__required", "aria-hidden": "true" }, "*")), this.targets.length > 0 && (h("wa-button", { key: '77518164b65670e86d009481f8ac353c44e2d82b', class: "translate-trigger", size: "s", appearance: "plain", variant: "neutral", disabled: this.disabled, onClick: () => this.openEditor() }, h("wa-icon", { key: '91ec9717e23a37cfd0cd87593ff3bfa334f83a35', slot: "start", name: "language" }), this.text.translate))), h("wa-textarea", { key: '975c1f47da3710fe42792595e1ed336cff6cd94b', ref: el => {
                 this.sourceTextareaEl = el;
                 applyLanguageAttributes(el, this.defaultLanguage, resolveDir(this.defaultLanguage, findLanguage(this.languages, this.defaultLanguage).dir));
             }, class: errorMessage ? 'textarea textarea--source textarea--invalid' : 'textarea textarea--source', label: this.label || defaultName, hint: errorMessage ?? this.hint ?? '', value: this.value?.[this.defaultLanguage] ?? '', placeholder: this.placeholder, rows: this.rows, maxlength: this.maxlength, withCount: this.withCount, resize: this.resize, size: this.size, appearance: this.appearance, disabled: this.disabled, readonly: this.readonly, onInput: this.handleSourceInput, onBlur: this.handleSourceBlur })), this.renderEditor()));

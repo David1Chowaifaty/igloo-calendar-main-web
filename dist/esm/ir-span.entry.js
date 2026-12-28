@@ -1,4 +1,4 @@
-import { r as registerInstance, h } from './index-DKZeCK8T.js';
+import { r as registerInstance, h } from './index-CvsvRSZX.js';
 
 const IrSpan = class {
     constructor(hostRef) {
@@ -8,7 +8,7 @@ const IrSpan = class {
     connectedCallback() { }
     disconnectedCallback() { }
     render() {
-        return (h("span", { key: 'c036b975756b405fe14aad4eed634711fa054c7e' }, this.text));
+        return (h("span", { key: 'ac3ada067af0633dfc0101302c91a2a4fab6ab43' }, this.text));
     }
 };
 

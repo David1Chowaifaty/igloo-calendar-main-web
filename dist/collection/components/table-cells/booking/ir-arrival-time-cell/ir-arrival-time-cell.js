@@ -4,7 +4,7 @@ export class IrArrivalTimeCell {
     arrival;
     arrivalTimeLabel;
     render() {
-        return (h(Host, { key: 'fc5bd072e472dec3314c37b160217fad8a01ecff' }, h("div", { key: '7be62d36f6d088261306f11d4080d14276aadebf', class: "arrival-time-cell__container" }, this.arrivalTimeLabel && h("span", { key: 'c4ce1c1be2be1bd4558a4fbdb3736c4dad4c5085', class: "arrival-time-cell__label" }, this.arrivalTimeLabel, ": "), h("p", { key: 'e64fdc94d710c7a6e47e322477ec181ca1befc5c' }, this.arrival?.description))));
+        return (h(Host, { key: 'caf8471ee7b408fded1452ea296836c352ff8382' }, h("div", { key: 'a27973e5097653984294b43ccf4f65a9d3b70451', class: "arrival-time-cell__container" }, this.arrivalTimeLabel && h("span", { key: 'b5a5dcc2beebf5d4cd2ef013f71a1cb7f75f778d', class: "arrival-time-cell__label" }, this.arrivalTimeLabel, ": "), h("p", { key: '72dccc21433718019a2f870f3bdda6508ffac0d7' }, this.arrival?.description))));
     }
     static get is() { return "ir-arrival-time-cell"; }
     static get encapsulation() { return "shadow"; }

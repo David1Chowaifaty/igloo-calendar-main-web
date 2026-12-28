@@ -1,4 +1,4 @@
-import { r as registerInstance, a as getElement, h, H as Host } from './index-DKZeCK8T.js';
+import { r as registerInstance, a as getElement, h, H as Host } from './index-CvsvRSZX.js';
 
 const irToastsProviderCss = () => `:host{display:none}`;
 
@@ -136,7 +136,7 @@ const IrToastsProvider = class {
         this.positionCache.clear();
     }
     render() {
-        return h(Host, { key: '75c0e941006dba222176744323b60a39b33b3560' });
+        return h(Host, { key: '8704f253e7612109237f31da07134ee77085c7aa' });
     }
 };
 IrToastsProvider.style = irToastsProviderCss();

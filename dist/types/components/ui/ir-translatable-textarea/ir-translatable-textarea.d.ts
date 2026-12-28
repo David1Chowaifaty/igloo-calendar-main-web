@@ -80,7 +80,7 @@ export declare class IrTranslatableTextarea {
     private openEditor;
     private closeEditor;
     private save;
-    /** ir-dialog closes itself (Escape, close button) and cannot be vetoed — unsaved edits are discarded. */
+    /** ir-dialog closes itself (Escape, close button) — unsaved edits are discarded. */
     private handleDialogHide;
     private handleDialogAfterShow;
     private handleTranslationInput;

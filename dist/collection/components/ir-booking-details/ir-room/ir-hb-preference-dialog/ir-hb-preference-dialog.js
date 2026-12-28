@@ -52,8 +52,7 @@ export class IrHbPreferenceDialog {
         }
     }
     render() {
-        return (h("ir-dialog", { key: '2a04fbef4f49126ca5d56a3ed5aafe3d6fb0c07b', open: this.open, label: t('Lcz_HalfBoard2ndMealPreference', { fallback: 'Half-board 2nd Meal Preference' }), ref: el => (this.dialogRef = el), onIrDialogHide: e => {
-                e.preventDefault();
+        return (h("ir-dialog", { key: '3936164ad1744fcd0ae3ea56edd2d7188a2c6ea9', open: this.open, label: t('Lcz_HalfBoard2ndMealPreference', { fallback: 'Half-board 2nd Meal Preference' }), ref: el => (this.dialogRef = el), onIrDialogHide: () => {
                 const saved = this.closedBySave;
                 this.hbPreferenceClose.emit({ saved });
             }, onIrDialogAfterHide: e => {
@@ -61,7 +60,7 @@ export class IrHbPreferenceDialog {
                 e.stopPropagation();
                 this.closedBySave = false;
                 this.selectedValue = null;
-            } }, h("wa-radio-group", { key: '1577bc09efad9f8fed3d0e590929f6227fac630e', value: this.selectedValue ?? '', onchange: e => (this.selectedValue = e.target.value) }, h("wa-radio", { key: '29c5bb736e0ec4e3fc89b95e0f53b4f335e4cfa1', value: HbPreference.Lunch }, t('Lcz_Lunch', { fallback: 'Lunch' })), h("wa-radio", { key: 'd3e830f952b8f8e47dd2a15c24f288c839148280', value: HbPreference.Dinner }, t('Lcz_Dinner', { fallback: 'Dinner' }))), h("div", { key: '63e6c9ccdde35ad5be58d02b508f87b8a6fb8697', slot: "footer", class: 'ir-dialog__footer' }, h("ir-custom-button", { key: '5b9a42d721b82877ba14bc906478f513b62bd4aa', size: "m", variant: "neutral", appearance: "filled", "data-dialog": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'fcf131fc7fc7aed8e248b4827d788138cdd0e83d', size: "m", variant: "brand", loading: this.isLoading, disabled: !this.selectedValue, onClickHandler: e => this.handleConfirm(e), appearance: "accent" }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
+            } }, h("wa-radio-group", { key: '2c174c79f5fbc9753b5592f4ea0f885897d4f18a', value: this.selectedValue ?? '', onchange: e => (this.selectedValue = e.target.value) }, h("wa-radio", { key: '951713cfcef1f1e3b80b9d23c5623714e9fa3a01', value: HbPreference.Lunch }, t('Lcz_Lunch', { fallback: 'Lunch' })), h("wa-radio", { key: 'dd1d76aba33fcc9e76e7358bc9cd965ec2e42954', value: HbPreference.Dinner }, t('Lcz_Dinner', { fallback: 'Dinner' }))), h("div", { key: '26e1064b4b1168596129b4742333cffb293abb24', slot: "footer", class: 'ir-dialog__footer' }, h("ir-custom-button", { key: '7efba1e782af9abd169638c2d89291df061663ff', size: "m", variant: "neutral", appearance: "filled", "data-dialog": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'b2999395540decd59619dea31aabebe2a4cc3fca', size: "m", variant: "brand", loading: this.isLoading, disabled: !this.selectedValue, onClickHandler: e => this.handleConfirm(e), appearance: "accent" }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
     }
     static get is() { return "ir-hb-preference-dialog"; }
     static get encapsulation() { return "scoped"; }

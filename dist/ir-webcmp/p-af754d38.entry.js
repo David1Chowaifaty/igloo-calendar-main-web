@@ -1,0 +1,1 @@
+import{r as a,h as s,H as e}from"./p-CvsvRSZX.js";const r=class{constructor(s){a(this,s)}render(){return s(e,{key:"ff95000d397982f44a2bd6009985737079a6d516"},s("slot",{key:"5eae20b8adf695a7d65518cf18f2a04c111fab75"}))}};r.style=".sc-ir-agent-assignment-dialog-h{display:block}";export{r as ir_agent_assignment_dialog}

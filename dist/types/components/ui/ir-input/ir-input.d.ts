@@ -112,6 +112,8 @@ export declare class IrInput {
     private isValid;
     private slotState;
     private _mask?;
+    /** Settles once the mask, if any, is attached. */
+    private maskReady?;
     private inputRef;
     private animationFrame;
     private slotObserver;

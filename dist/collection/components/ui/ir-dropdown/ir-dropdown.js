@@ -256,7 +256,7 @@ export class IrDropdown {
         this.closeDropdown();
     }
     render() {
-        return (h(Host, { key: '7177dedd8ff779ce5831ab97b53b7f804afcb740', class: `dropdown ${this.isOpen ? 'show' : ''}` }, h("div", { key: '240743b4b0b1e4305ef0cec454e8430226727c7d', onClick: () => {
+        return (h(Host, { key: '4a7ce5daac47a6c08a24bf10a9a5fc1c2946fc04', class: `dropdown ${this.isOpen ? 'show' : ''}` }, h("div", { key: '0d13225252d975582efaf05dac3f9f58dc808432', onClick: () => {
                 if (this.disabled)
                     return;
                 if (this.isOpen) {
@@ -265,7 +265,7 @@ export class IrDropdown {
                 else {
                     this.openDropdown();
                 }
-            }, "aria-disabled": String(this.disabled), class: `dropdown-trigger ${this.disabled ? 'disabled' : ''}`, onKeyDown: this.handleKeyDown, tabindex: "0" }, h("slot", { key: '204b8bdd036f82d477307d2a18e3373fce545e73', name: "trigger" }), this.caret && (h("div", { key: 'e021dc05c8583d8a43afee6102fa0560fec0099a', class: `caret-icon ${this.disabled ? 'disabled' : ''}` }, h("ir-icons", { key: '34f2cc415029407ac49f03935856d3c6d3ea4dfa', name: !this.isOpen ? 'angle-down' : 'angle-up' })))), h("div", { key: '85f61e0a9c07d2367730b3106860bf1eb768ad65', class: "dropdown-menu", role: "listbox", "aria-expanded": this.isOpen.toString() }, h("slot", { key: '86e21585c33a9a058c54ffa06593523ffdc53d38' }))));
+            }, "aria-disabled": String(this.disabled), class: `dropdown-trigger ${this.disabled ? 'disabled' : ''}`, onKeyDown: this.handleKeyDown, tabindex: "0" }, h("slot", { key: '2d102967a56315d793f39c1d957dfbb9ac8603a3', name: "trigger" }), this.caret && (h("div", { key: '78fbef954c93c13d01a20fc821b1224bf95a0d31', class: `caret-icon ${this.disabled ? 'disabled' : ''}` }, h("ir-icons", { key: '64241b96db87e0e0428839f190e7f0554db0a2ab', name: !this.isOpen ? 'angle-down' : 'angle-up' })))), h("div", { key: '45f5aebb70e9118d7652793041e7064566df5436', class: "dropdown-menu", role: "listbox", "aria-expanded": this.isOpen.toString() }, h("slot", { key: '8d272cbbb5fdd1dc445e6ba95c0c75c721a6f9c2' }))));
     }
     static get is() { return "ir-dropdown"; }
     static get encapsulation() { return "scoped"; }

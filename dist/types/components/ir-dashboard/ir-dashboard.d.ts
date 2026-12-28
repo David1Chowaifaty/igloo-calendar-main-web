@@ -16,10 +16,8 @@ import type { DashboardTab, RailDensity } from './types';
  *    pending bookings when the property's criteria list the pending status);
  * 3. every remaining tab, in the background, so each card's count fills in.
  *
- * ir-rate-parity-banner, on top, warns a property whose direct rate an OTA undercuts. It loads on its own.
- *
  * When at least one room type can't be booked for 14 nights in a row within the next 2 months, a danger banner
- * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
+ * on top links to the Availability Alert report. It can't be hidden.
  *
  * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
  * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
@@ -65,7 +63,6 @@ export declare class IrDashboard {
     checkoutRoomIdentifier: string;
     booking: Booking;
     payment: Payment;
-    isRateParityBannerVisible: boolean;
     /** Room types that can't be booked for `AVAILABILITY_ALERT_NIGHTS` nights in a row in the coming months. */
     unbookableRoomTypes: number;
     private apiClientService;
@@ -179,15 +176,14 @@ export declare class IrDashboard {
     private renderPanel;
     private get showsAvailabilityBanner();
     /**
-     * The availability alert: the same danger wa-callout as ir-rate-parity-banner, without its animation, that opens the
-     * Availability Alert report. It has no X: it shows as long as a room type can't be booked.
+     * The availability alert: a danger wa-callout that opens the Availability Alert report. It has no X: it shows as long as a room type can't be booked.
      */
     private renderAvailabilityBanner;
-    /** The alerts' only visible action: an arrow, named for screen readers, that slides forward while the alert is pointed at. */
+    /** The alert's only visible action: an arrow, named for screen readers, that slides forward while the alert is pointed at. */
     private renderAlertArrow;
     /**
-     * A click anywhere on an alert does what its arrow does. Clicks on the arrow or the X are left to those buttons, so
-     * the arrow doesn't act twice and hiding the alert doesn't also open it.
+     * A click anywhere on the alert does what its arrow does. Clicks on the arrow are left to that button, so it doesn't
+     * act twice.
      */
     private handleAlertClick;
     render(): any;

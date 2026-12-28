@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 var airDatepicker = require('./air-datepicker-DE2VSLja.js');
 var en = require('./en-DgGChApB.js');
 var moment = require('./moment-CdViwxPQ.js');
@@ -1800,9 +1800,9 @@ const irDatePickerCss = () => `.air-datepicker-cell.-year-.-other-decade-,.air-d
 const IrDatePicker = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.dateChanged = index.createEvent(this, "dateChanged");
-        this.datePickerFocus = index.createEvent(this, "datePickerFocus");
-        this.datePickerBlur = index.createEvent(this, "datePickerBlur");
+        this.dateChanged = index.createEvent(this, "dateChanged", 7);
+        this.datePickerFocus = index.createEvent(this, "datePickerFocus", 7);
+        this.datePickerBlur = index.createEvent(this, "datePickerBlur", 7);
     }
     get el() { return index.getElement(this); }
     /**
@@ -2081,7 +2081,7 @@ const IrDatePicker = class {
         this.datePicker?.destroy?.();
     }
     render() {
-        return (index.h("div", { key: 'a3dc31dff2f84a20c7988f9090175f98c42181c5', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && index.h("slot", { key: 'f7668f817303c177e45daa3ea7132167febecf96', name: "trigger" }), index.h("input", { key: '1ba248db39eb76bd5e70bacae157bc6190f94ba6', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
+        return (index.h("div", { key: '7437172aa9f94d63141b44f901f9db00465055a7', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && index.h("slot", { key: '93deac3a22ba21c75c3afa50275cbbe32c0f3c85', name: "trigger" }), index.h("input", { key: 'ce767d5f1fdf8df39a40f021c79c2d0e99fa2dbc', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
     }
     static get watchers() { return {
         "date": [{

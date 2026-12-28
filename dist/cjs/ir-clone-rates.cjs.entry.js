@@ -1,24 +1,24 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
+var index = require('./index-DHtMR1k2.js');
 var ApiClient = require('./ApiClient-C1DB9gUb.js');
-var languageSync = require('./language-sync-BRcb3WMJ.js');
-var locale_controller = require('./locale.controller-CO5cJTJS.js');
-var t = require('./t-Bzpk4HGQ.js');
-var index$1 = require('./index-DbT1W8iG.js');
-var room_service = require('./room.service-DUm7ooq3.js');
-var number = require('./number-C9q3F6tl.js');
-var utils = require('./utils-Dizt-AFr.js');
+var languageSync = require('./language-sync-DP2RUsxS.js');
+var locale_controller = require('./locale.controller-GX52Bkc5.js');
+var t = require('./t-DoQbzPaU.js');
+var index$1 = require('./index-CdHP_BpI.js');
+var room_service = require('./room.service-yiGmYag4.js');
+var number = require('./number-CWfTdHj1.js');
+var utils = require('./utils-3PF0V9Qb.js');
 var moment = require('./moment-CdViwxPQ.js');
-var irDate = require('./ir-date-XPmSP1S5.js');
+var irDate = require('./ir-date-DcgU6GRB.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./language-injector-BAyhgjk2.js');
-require('./locale-scope-Cch-vf1R.js');
+require('./locales.store-CDGGdQYn.js');
 require('./language-observer-DKp37LIu.js');
 require('./index-CLqkDPTC.js');
-require('./calendar-data-ShS6b-Ns.js');
-require('./commonSchemas-CU4-7trK.js');
+require('./calendar-data-CSznH-WR.js');
+require('./commonSchemas-CiDP0A_z.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
 require('./calendar-dates-BxDGM1ix.js');
@@ -156,7 +156,7 @@ const irCloneRatesCss = () => `.sc-ir-clone-rates-h{display:block;--clone-rates-
 const IrCloneRates = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.ratesCloned = index.createEvent(this, "ratesCloned");
+        this.ratesCloned = index.createEvent(this, "ratesCloned", 7);
     }
     get el() { return index.getElement(this); }
     ticket;

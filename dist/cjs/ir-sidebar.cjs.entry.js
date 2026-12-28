@@ -1,26 +1,26 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var utils = require('./utils-Dizt-AFr.js');
+var index = require('./index-DHtMR1k2.js');
+var utils = require('./utils-3PF0V9Qb.js');
 require('./moment-CdViwxPQ.js');
 require('./index-CLqkDPTC.js');
-require('./calendar-data-ShS6b-Ns.js');
-require('./locale-scope-Cch-vf1R.js');
+require('./calendar-data-CSznH-WR.js');
+require('./locales.store-CDGGdQYn.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./ir-date-XPmSP1S5.js');
+require('./ir-date-DcgU6GRB.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./t-Bzpk4HGQ.js');
+require('./t-DoQbzPaU.js');
 
 const irSidebarCss = () => `.backdrop{position:fixed;top:0;inset-inline-start:0;width:100%;height:100vh;cursor:pointer;background:rgba(0, 0, 0, 0.5);z-index:99;transition:all 0.5s;opacity:0;pointer-events:none;transition:all 0.5s}.backdrop.active{opacity:1;pointer-events:all}.sidebar-right{position:fixed;top:0;inset-inline-end:-120%;bottom:0;width:var(--sidebar-width, 40rem);max-width:100%;box-shadow:0 0 10px rgba(0, 0, 0, 0.1);transition:all 0.5s;z-index:100;overflow-y:hidden;color:var(--sidebar-color, #000);background-color:var(--sidebar-backgound, #fff);padding-block:var(--ir-sidebar-padding-block, 0);padding-inline:var(--ir-sidebar-padding-inline, 0.5rem);padding-top:var(--ir-sidebar-padding-top, unset);padding-bottom:var(--ir-sidebar-padding-bottom, unset);padding-inline-start:var(--ir-sidebar-padding-inline-start, var(--ir-sidebar-padding-left, unset));padding-inline-end:var(--ir-sidebar-padding-inline-end, var(--ir-sidebar-padding-right, unset))}.sidebar-right.active{inset-inline-end:0;overflow-y:auto}.sidebar-left{position:fixed;top:0;inset-inline-start:-120%;bottom:0;width:var(--sidebar-width, 40rem);max-width:100%;box-shadow:0 0 10px rgba(0, 0, 0, 0.1);transition:all 0.5s;z-index:100;overflow-y:hidden;color:var(--sidebar-color, #000);background-color:var(--sidebar-backgound, #fff);padding-block:var(--ir-sidebar-padding-block, 0);padding-inline:var(--ir-sidebar-padding-inline, 0.5rem);padding-top:var(--ir-sidebar-padding-top, unset);padding-bottom:var(--ir-sidebar-padding-bottom, unset);padding-inline-start:var(--ir-sidebar-padding-inline-start, var(--ir-sidebar-padding-left, unset));padding-inline-end:var(--ir-sidebar-padding-inline-end, var(--ir-sidebar-padding-right, unset))}.sidebar-title{display:flex;align-items:center;justify-content:space-between;padding:0 1rem;border-bottom:1px solid #e4e5ec}.sidebar-title p{font-weight:500;font-size:1.2rem}.sidebar-left.active{inset-inline-start:0;overflow-y:auto}.close{position:absolute;top:0.5rem;inset-inline-end:1rem;width:1rem;height:1rem;cursor:pointer}`;
 
 const IrSidebar = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.irSidebarToggle = index.createEvent(this, "irSidebarToggle");
-        this.beforeSidebarClose = index.createEvent(this, "beforeSidebarClose");
+        this.irSidebarToggle = index.createEvent(this, "irSidebarToggle", 7);
+        this.beforeSidebarClose = index.createEvent(this, "beforeSidebarClose", 7);
     }
     get el() { return index.getElement(this); }
     /**
@@ -124,12 +124,12 @@ const IrSidebar = class {
             className = '';
         }
         return [
-            index.h("div", { key: 'f65fd082b74f2724460e873e78e147ad9a5b42a5', class: `backdrop ${className}`, onClick: () => {
+            index.h("div", { key: 'b6d7f36dd9d8d0080839b6d848be031dc786151c', class: `backdrop ${className}`, onClick: () => {
                     this.toggleSidebar();
                 } }),
-            index.h("div", { key: '7d88e75a9a7abba84a3d429ce4ea23b0b7211746', ref: el => (this.sidebarRef = el), class: `sidebar-${this.side} ${className}` }, this.showCloseButton && (index.h("div", { key: '49f9d1a9aa5ede747b0e87106a69a347739f3303', class: 'sidebar-title' }, index.h("p", { key: '7192f526678a38156b8549401012713f9387142f', class: 'p-0 m-0' }, this.label), index.h("div", { key: '12fdc0c49b8a84d7d30fc2c5f66fc814b9f47596', class: 'p-0 m-0 sidebar-icon-container' }, index.h("ir-icon", { key: '5974d500d9889feba3988a2380eb11daa93b3c7f', class: "", onIconClickHandler: () => {
+            index.h("div", { key: 'ccf6a383269ae9c0cd56bf17749a5527d1da19a0', ref: el => (this.sidebarRef = el), class: `sidebar-${this.side} ${className}` }, this.showCloseButton && (index.h("div", { key: 'a00d21961cb08d9cbfdbf031c3085c274329cea7', class: 'sidebar-title' }, index.h("p", { key: '3ac57856a72f1b815888d5dc02918dfecb55f62c', class: 'p-0 m-0' }, this.label), index.h("div", { key: '4b4baf2a7e5c841fd2000b8fe0708fd1c21ee195', class: 'p-0 m-0 sidebar-icon-container' }, index.h("ir-icon", { key: 'da1547b92b452dad2d2c3b41c35cc86797862a45', class: "", onIconClickHandler: () => {
                     this.toggleSidebar();
-                } }, index.h("svg", { key: '68b5516beecd743e88003caae205ed8350de9c89', slot: "icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 384 512", height: 20, width: 20 }, index.h("path", { key: 'afc163e48b132b640cd57f339c0c9a348623614b', fill: "#6b6f82", d: "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" })))))), index.h("slot", { key: '4b37125425d0d3c667d07e1f65011db84d13a305', name: "sidebar-body" })),
+                } }, index.h("svg", { key: 'ac4260a22e452f5f8c76a16c6b854c8a0ce76a54', slot: "icon", xmlns: "http://www.w3.org/2000/svg", viewBox: "0 0 384 512", height: 20, width: 20 }, index.h("path", { key: 'c49c0af3fbc2d5597aef0f61558adca7b139779d', fill: "#6b6f82", d: "M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" })))))), index.h("slot", { key: '019698ba4ababc5ff86e7c1143e252acf1b1ed1d', name: "sidebar-body" })),
         ];
     }
     static get watchers() { return {

@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-DKZeCK8T.js';
+import { r as registerInstance, h, H as Host } from './index-CvsvRSZX.js';
 
 const irAgentAssignmentDialogCss = () => `.sc-ir-agent-assignment-dialog-h{display:block}`;
 
@@ -7,7 +7,7 @@ const IrAgentAssignmentDialog = class {
         registerInstance(this, hostRef);
     }
     render() {
-        return (h(Host, { key: 'fb89724289aad0b413c038892d27dfe06f912a64' }, h("slot", { key: 'f7bd644b3daa0b2fb93175b775ba000ff4c69ffb' })));
+        return (h(Host, { key: 'ff95000d397982f44a2bd6009985737079a6d516' }, h("slot", { key: '5eae20b8adf695a7d65518cf18f2a04c111fab75' })));
     }
 };
 IrAgentAssignmentDialog.style = irAgentAssignmentDialogCss();

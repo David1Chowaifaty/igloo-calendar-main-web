@@ -1,23 +1,23 @@
 'use strict';
 
-var index = require('./index-IDeZZwEK.js');
-var booking_store = require('./booking.store-D-OnL6LS.js');
-var utils = require('./utils-Dizt-AFr.js');
-var irDate = require('./ir-date-XPmSP1S5.js');
+var index = require('./index-DHtMR1k2.js');
+var booking_service = require('./booking.service-VyZSmUAc.js');
+var utils = require('./utils-3PF0V9Qb.js');
+var irDate = require('./ir-date-DcgU6GRB.js');
 var moment = require('./moment-CdViwxPQ.js');
-var calendarData = require('./calendar-data-ShS6b-Ns.js');
-var number = require('./number-C9q3F6tl.js');
-var locale_controller = require('./locale.controller-CO5cJTJS.js');
-var t = require('./t-Bzpk4HGQ.js');
+var calendarData = require('./calendar-data-CSznH-WR.js');
+var number = require('./number-CWfTdHj1.js');
+var locale_controller = require('./locale.controller-GX52Bkc5.js');
+var t = require('./t-DoQbzPaU.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./index-CLqkDPTC.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./booking-C4Rh9ZpG.js');
-require('./locale-scope-Cch-vf1R.js');
-require('./functions-CszxqBYn.js');
-require('./commonSchemas-CU4-7trK.js');
+require('./booking-GyRbvhaA.js');
+require('./locales.store-CDGGdQYn.js');
+require('./functions-Ee24GcSd.js');
+require('./commonSchemas-CiDP0A_z.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
 require('./language-observer-DKp37LIu.js');
@@ -30,7 +30,7 @@ const sheetCss = () => `.sc-ir-room-nights-h{height:100%}.sheet-container.sc-ir-
 const IrRoomNights = class {
     constructor(hostRef) {
         index.registerInstance(this, hostRef);
-        this.closeRoomNightsDialog = index.createEvent(this, "closeRoomNightsDialog");
+        this.closeRoomNightsDialog = index.createEvent(this, "closeRoomNightsDialog", 7);
     }
     bookingNumber;
     propertyId;
@@ -53,7 +53,7 @@ const IrRoomNights = class {
     /** `YYYY-MM-DD` */
     dates = { from_date: '', to_date: '' };
     closeRoomNightsDialog;
-    bookingService = new booking_store.BookingService();
+    bookingService = new booking_service.BookingService();
     componentWillLoad() {
         this.dates = { from_date: this.fromDate, to_date: this.toDate };
         this.init();
@@ -229,7 +229,7 @@ const IrRoomNights = class {
         if (!this.bookingEvent) {
             return (index.h("div", { class: "loading-container" }, index.h("ir-loading-screen", null)));
         }
-        return (index.h("div", { class: "sheet-container" }, index.h("ir-title", { class: "p-1 sheet-header", onCloseSideBar: () => this.closeRoomNightsDialog.emit({ type: 'cancel', pool: this.pool }), label: `${t.t('Lcz_AddingRoomNightsTo')} ${this.selectedRoom?.roomtype?.name} ${(this.selectedRoom?.unit).name}`, displayContext: "sidebar" }), index.h("section", { class: 'ir-text-start px-1 pt-0 sheet-body' }, index.h("p", { class: 'font-medium-1' }, `${t.t('Lcz_Booking', { fallback: 'Booking' })}#`, " ", number.formatBookingNumber(this.bookingNumber)), this.initialLoading ? (index.h("p", { class: 'mt-2 text-secondary' }, t.t('Lcz_CheckingRoomAvailability '))) : (index.h(index.Fragment, null, index.h("p", { class: 'font-weight-bold font-medium-1' }, `${irDate.formatDate(this.dates.from_date, 'ddd, DD MMM YYYY')} - ${irDate.formatDate(this.dates.to_date, 'ddd, DD MMM YYYY')}`), index.h("p", { class: 'font-medium-1 mb-0' }, `${this.selectedRoom.rateplan.name}`, ' ', this.selectedRoom.rateplan.is_non_refundable && index.h("span", { class: 'irfontgreen' }, t.t('Lcz_NonRefundable', { fallback: 'Non-refundable' }))), (this.inventory === 0 || this.inventory === null) && index.h("p", { class: "font-medium-1 text danger" }, t.t('Lcz_NoAvailabilityForAdditionalNights')), this.selectedRoom.rateplan.custom_text && index.h("p", { class: 'text-secondary mt-0' }, this.selectedRoom.rateplan.custom_text), booking_store.booking_store.roomTypes?.length > 0 && calendarData.calendar_data.tax_statement && (index.h("wa-callout", { size: "s", variant: "neutral", appearance: "filled", class: "mt-1 booking-editor-header__tax_statement" }, calendarData.calendar_data.tax_statement)), this.renderDates()))), index.h("section", { class: 'sheet-footer' }, index.h("ir-button", { btn_color: "secondary", btn_disabled: this.isLoading, text: t.t('Lcz_Cancel', { fallback: 'Cancel' }), class: "full-width", btn_styles: "justify-content-center", onClickHandler: () => this.closeRoomNightsDialog.emit({ type: 'cancel', pool: this.pool }) }), this.inventory > 0 && this.inventory !== null && (index.h("ir-button", { isLoading: this.isLoading, text: t.t('Lcz_Confirm', { fallback: 'Confirm' }), btn_disabled: this.isButtonDisabled(), class: "full-width", btn_styles: "justify-content-center", onClickHandler: this.handleRoomConfirmation.bind(this) })))));
+        return (index.h("div", { class: "sheet-container" }, index.h("ir-title", { class: "p-1 sheet-header", onCloseSideBar: () => this.closeRoomNightsDialog.emit({ type: 'cancel', pool: this.pool }), label: `${t.t('Lcz_AddingRoomNightsTo')} ${this.selectedRoom?.roomtype?.name} ${(this.selectedRoom?.unit).name}`, displayContext: "sidebar" }), index.h("section", { class: 'ir-text-start px-1 pt-0 sheet-body' }, index.h("p", { class: 'font-medium-1' }, `${t.t('Lcz_Booking', { fallback: 'Booking' })}#`, " ", number.formatBookingNumber(this.bookingNumber)), this.initialLoading ? (index.h("p", { class: 'mt-2 text-secondary' }, t.t('Lcz_CheckingRoomAvailability '))) : (index.h(index.Fragment, null, index.h("p", { class: 'font-weight-bold font-medium-1' }, `${irDate.formatDate(this.dates.from_date, 'ddd, DD MMM YYYY')} - ${irDate.formatDate(this.dates.to_date, 'ddd, DD MMM YYYY')}`), index.h("p", { class: 'font-medium-1 mb-0' }, `${this.selectedRoom.rateplan.name}`, ' ', this.selectedRoom.rateplan.is_non_refundable && index.h("span", { class: 'irfontgreen' }, t.t('Lcz_NonRefundable', { fallback: 'Non-refundable' }))), (this.inventory === 0 || this.inventory === null) && index.h("p", { class: "font-medium-1 text danger" }, t.t('Lcz_NoAvailabilityForAdditionalNights')), this.selectedRoom.rateplan.custom_text && index.h("p", { class: 'text-secondary mt-0' }, this.selectedRoom.rateplan.custom_text), booking_service.booking_store.roomTypes?.length > 0 && calendarData.calendar_data.tax_statement && (index.h("wa-callout", { size: "s", variant: "neutral", appearance: "filled", class: "mt-1 booking-editor-header__tax_statement" }, calendarData.calendar_data.tax_statement)), this.renderDates()))), index.h("section", { class: 'sheet-footer' }, index.h("ir-button", { btn_color: "secondary", btn_disabled: this.isLoading, text: t.t('Lcz_Cancel', { fallback: 'Cancel' }), class: "full-width", btn_styles: "justify-content-center", onClickHandler: () => this.closeRoomNightsDialog.emit({ type: 'cancel', pool: this.pool }) }), this.inventory > 0 && this.inventory !== null && (index.h("ir-button", { isLoading: this.isLoading, text: t.t('Lcz_Confirm', { fallback: 'Confirm' }), btn_disabled: this.isButtonDisabled(), class: "full-width", btn_styles: "justify-content-center", onClickHandler: this.handleRoomConfirmation.bind(this) })))));
     }
 };
 IrRoomNights.style = irRoomNightsCss() + sheetCss();

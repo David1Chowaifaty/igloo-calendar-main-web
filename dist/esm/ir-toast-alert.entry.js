@@ -1,13 +1,13 @@
-import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js';
+import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
 
 const irToastAlertCss = () => `:host{--toast-shadow:var(--wa-shadow-l);--toast-translate:16px;--toast-accent-fg:#0f172a;display:block;box-sizing:border-box;max-width:min(420px, calc(100vw - 32px));pointer-events:auto;font-family:inherit}:host([data-position*='left']){--toast-translate:-16px}.toast{box-shadow:var(--toast-shadow);animation:toast-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;border-radius:var(--wa-panel-border-radius)}:host([data-leaving='true']) .toast{animation:toast-exit 200ms ease forwards}:host(:focus-within) .toast{box-shadow:0 0 0 2px #93c5fd, var(--toast-shadow)}.toast__leading{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:var(--toast-accent-fg)}.toast__icon{width:20px;height:20px;fill:currentColor}.toast__body{flex:1 1 0%;min-width:0;display:flex;flex-direction:column;gap:0.25rem}.toast__title{margin:0;font-weight:600;font-size:0.95rem}.toast__description{margin:0;font-size:0.85rem;line-height:1.35;opacity:0.85}@keyframes toast-enter{from{opacity:0;transform:translateX(var(--toast-translate)) translateY(6px)}to{opacity:1;transform:translateX(0) translateY(0)}}@keyframes toast-exit{from{opacity:1;transform:translateX(0) translateY(0)}to{opacity:0;transform:translateX(calc(var(--toast-translate) * 1.25)) translateY(-4px)}}@media (prefers-reduced-motion: reduce){.toast{animation:none}:host([data-leaving='true']) .toast{animation:none}}:host([variant='success']){--toast-accent-fg:#047857}:host([variant='warning']){--toast-accent-fg:#92400e}:host([variant='danger']){--toast-accent-fg:#b91c1c}`;
 
 const IrToastAlert = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.irToastDismiss = createEvent(this, "irToastDismiss");
-        this.irToastAction = createEvent(this, "irToastAction");
-        this.irToastInteractionChange = createEvent(this, "irToastInteractionChange");
+        this.irToastDismiss = createEvent(this, "irToastDismiss", 7);
+        this.irToastAction = createEvent(this, "irToastAction", 7);
+        this.irToastInteractionChange = createEvent(this, "irToastInteractionChange", 7);
     }
     /** Unique identifier passed back to the provider when interacting with the toast */
     toastId;
@@ -61,7 +61,7 @@ const IrToastAlert = class {
         }
     }
     render() {
-        return (h("div", { key: '4c8df1dfed67175477175ac68ccaea4031c63a3b', class: "toast", "data-position": this.position, "data-leaving": this.leaving, onMouseEnter: () => this.setInteracting(true), onMouseLeave: () => this.setInteracting(false), onFocusin: () => this.setInteracting(true), onFocusout: () => this.setInteracting(false) }, h("wa-callout", { key: '62e14837e78e5ee2a8582daef5400168b2a697ee', variant: this.calloutVariant }, this.getIcon(), h("div", { key: '0316b81859fa7a0060571f7e164f7204d446f221', class: "toast__body" }, this.label && h("h3", { key: '9760cf3f33191085e68feb6c5651aa3d5e7dabad', class: "toast__title" }, this.label), this.description && h("p", { key: 'c0572b56036abeef181dfcb7a8ae3d8b5a32271d', class: "toast__description" }, this.description)))));
+        return (h("div", { key: '42d54299c3fa0516d089fc83866739fe7225597a', class: "toast", "data-position": this.position, "data-leaving": this.leaving, onMouseEnter: () => this.setInteracting(true), onMouseLeave: () => this.setInteracting(false), onFocusin: () => this.setInteracting(true), onFocusout: () => this.setInteracting(false) }, h("wa-callout", { key: '556013e4f92371eeb50349421b9610cc3a6f09c7', variant: this.calloutVariant }, this.getIcon(), h("div", { key: '118cb242e63eeff5545b5c8746600944288ab5f0', class: "toast__body" }, this.label && h("h3", { key: '6a34423e44c05e6eaf1a4711c01e2c675f15eb1c', class: "toast__title" }, this.label), this.description && h("p", { key: '752a6f0638adcfcc020d72f24110617d6c03c421', class: "toast__description" }, this.description)))));
     }
 };
 IrToastAlert.style = irToastAlertCss();

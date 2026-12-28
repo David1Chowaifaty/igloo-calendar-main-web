@@ -17,12 +17,12 @@ export class IrFiscalDocumentPreview {
     render() {
         const showAgent = this.mode === 'agent' || this.mode === 'all';
         const showGuest = this.mode === 'guest' || this.mode === 'all';
-        return (h(Host, { key: '63e120a074a515dade43eeadca49439a0c0369ea' }, showAgent && (h("ir-cl-fiscal-document-preview", { key: 'c8632858a729c12c1c99767823487bf7e126c586', ticket: this.ticket, propertyId: this.propertyId, onDocumentConverted: (e) => {
+        return (h(Host, { key: 'fcf6fddcdd54b53a30c08e008ad2a771a21f1b4a' }, showAgent && (h("ir-cl-fiscal-document-preview", { key: '7261a7137badaa9f9f44982e8aad3f636293b218', ticket: this.ticket, propertyId: this.propertyId, onDocumentConverted: (e) => {
                 // Stop the inner (bubbling) event and re-emit from the wrapper so
                 // the host only sees a single, typed `documentConverted`.
                 e.stopPropagation();
                 this.documentConverted.emit();
-            } })), showGuest && h("ir-guest-document-preview", { key: 'e4b03951398503537acd5ae7318c5937543a666d', ticket: this.ticket, propertyId: this.propertyId })));
+            } })), showGuest && h("ir-guest-document-preview", { key: '97b4167dc5cb8486936b7c79e656672606da0939', ticket: this.ticket, propertyId: this.propertyId })));
     }
     static get is() { return "ir-fiscal-document-preview"; }
     static get encapsulation() { return "scoped"; }

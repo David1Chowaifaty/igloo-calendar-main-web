@@ -1,0 +1,1 @@
+import{I as r,d as o}from"./ir-country-editor-drawer2.js";const t=r,s=o;export{t as IrCountryEditorDrawer,s as defineCustomElement}

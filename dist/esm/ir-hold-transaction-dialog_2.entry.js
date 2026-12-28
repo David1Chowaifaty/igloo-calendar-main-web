@@ -1,20 +1,20 @@
-import { r as registerInstance, c as createEvent, h, H as Host, a as getElement } from './index-DKZeCK8T.js';
-import { C as CityLedgerService } from './index-DLeIKeBl.js';
-import { t } from './t-kZ3CEDjP.js';
+import { r as registerInstance, c as createEvent, h, H as Host, a as getElement } from './index-CvsvRSZX.js';
+import { C as CityLedgerService } from './index-Bqtsfe1E.js';
+import { t } from './t-ubyOkpZ0.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './enums-BfeeD3iT.js';
+import './enums-BPejnXUt.js';
 import './moment-Mki5YqAR.js';
 import './index-DeW5X45W.js';
-import './locale.controller-D7vzhOVC.js';
-import './locale-scope-Jre4lb6k.js';
+import './locale.controller-BZDK3XAs.js';
+import './locales.store-DmT3qA3j.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
-import './utils-plHF2IbQ.js';
-import './calendar-data-DWzivSW-.js';
+import './utils-BiLUlVzO.js';
+import './calendar-data-C3JhmtqZ.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
-import './ir-date-BjMc0ZtI.js';
+import './ir-date-BOThxy6T.js';
 import './calendar-dates-D3hVfsrC.js';
 
 const irHoldTransactionDialogCss = () => `.sc-ir-hold-transaction-dialog-h{display:contents}.hold-dialog__body.sc-ir-hold-transaction-dialog{display:flex;flex-direction:column;gap:0.875rem;font-size:0.875rem}.hold-dialog__details.sc-ir-hold-transaction-dialog{background:var(--wa-color-neutral-fill-quiet, #f9fafb);border:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb);border-radius:0.5rem;overflow:hidden}.hold-dialog__detail-row.sc-ir-hold-transaction-dialog{display:flex;justify-content:space-between;padding:0.5rem 0.75rem;font-size:0.8125rem;border-bottom:1px solid var(--wa-color-neutral-border-quiet, #e5e7eb)}.hold-dialog__detail-row.sc-ir-hold-transaction-dialog:last-child{border-bottom:0}.hold-dialog__detail-row.sc-ir-hold-transaction-dialog span.sc-ir-hold-transaction-dialog:first-child{color:var(--wa-color-text-quiet, #6b7280)}.hold-dialog__detail-row.sc-ir-hold-transaction-dialog span.sc-ir-hold-transaction-dialog:last-child{font-weight:500}`;
@@ -22,7 +22,7 @@ const irHoldTransactionDialogCss = () => `.sc-ir-hold-transaction-dialog-h{displ
 const IrHoldTransactionDialog = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.holdToggled = createEvent(this, "holdToggled");
+        this.holdToggled = createEvent(this, "holdToggled", 7);
     }
     row = null;
     currencySymbol = '$';
@@ -58,7 +58,7 @@ const IrHoldTransactionDialog = class {
     }
     render() {
         const isHeld = this.row?.status?.id === 'held';
-        return (h(Host, { key: '28d6ed195d568d005c0844abb376a5eadc322908' }, h("ir-dialog", { key: '0ceae5d1038141de60cba3256767ef38c4db7331', label: isHeld ? t('Lcz_RevertTransactionTitle', { fallback: 'Revert Transaction' }) : t('Lcz_HoldTransactionTitle', { fallback: 'Hold Transaction' }), ref: el => (this.dialogRef = el) }, h("div", { key: '63e9c746361a52b955856360e8a2e51f30595d76', class: "hold-dialog__body" }, isHeld ? (h("p", null, t('Lcz_RevertToUnbilledConfirmMessage', { fallback: 'Revert this transaction back to Unbilled status? It will re-enter the billing queue.' }))) : (h("p", null, t('Lcz_HoldConfirmMessage', { fallback: 'Place this transaction on Hold? It will be excluded from invoicing until released.' })))), h("div", { key: '70fb3c6d90e356e79add7705b4c39a938b28437d', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '1437bbc704af8087f95c345a609b9712377fd380', size: "m", appearance: "filled", variant: "neutral", "data-dialog": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '7d01c10e94709c15fcfc51578ec74a7f4bce8eda', size: "m", loading: this.isLoading, onClickHandler: () => this.handleConfirm(), appearance: "accent", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
+        return (h(Host, { key: '82b9f7100cf8b0877927532ead739fe92812aa14' }, h("ir-dialog", { key: 'a1a508b2c829e0e54a587b082b1cfbd480954084', label: isHeld ? t('Lcz_RevertTransactionTitle', { fallback: 'Revert Transaction' }) : t('Lcz_HoldTransactionTitle', { fallback: 'Hold Transaction' }), ref: el => (this.dialogRef = el) }, h("div", { key: '001c59caff3c9f6f17384b6e36e1219888d50362', class: "hold-dialog__body" }, isHeld ? (h("p", null, t('Lcz_RevertToUnbilledConfirmMessage', { fallback: 'Revert this transaction back to Unbilled status? It will re-enter the billing queue.' }))) : (h("p", null, t('Lcz_HoldConfirmMessage', { fallback: 'Place this transaction on Hold? It will be excluded from invoicing until released.' })))), h("div", { key: '0de4f5066d224b4309e63d944f85e554ea6984bd', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'f69447a3086454f1445412c1f7f4901be2771773', size: "m", appearance: "filled", variant: "neutral", "data-dialog": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '7d0f701bdf6708ae401bb332553d920ba77780ef', size: "m", loading: this.isLoading, onClickHandler: () => this.handleConfirm(), appearance: "accent", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' }))))));
     }
 };
 IrHoldTransactionDialog.style = irHoldTransactionDialogCss();
@@ -68,7 +68,7 @@ const irInputCellCss = () => `:host{display:block;height:100%;width:100%}.cell-i
 const IrInputCell = class {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.cellValueChange = createEvent(this, "cellValueChange");
+        this.cellValueChange = createEvent(this, "cellValueChange", 7);
     }
     get el() { return getElement(this); }
     /** The value of the input. */
@@ -129,7 +129,7 @@ const IrInputCell = class {
         this.slotState = newState;
     }
     render() {
-        return (h("div", { key: '155e1c56bf7062c94ab8a40fb03bd298a36199e9', onDblClick: () => {
+        return (h("div", { key: '623d2f4168e653211d96691dab027fd1ac9e348c', onDblClick: () => {
                 if (this.disabled) {
                     return;
                 }

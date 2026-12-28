@@ -54,6 +54,7 @@ export const SCREEN_TABLES = {
     channel: ['_CHANNEL_FRONT', '_SETTINGS'],
     cityLedger: ['_FINANCIALS'],
     cloneRates: ['_SETTINGS'],
+    countries: ['_GUESTS', '_HK_FRONT'],
     dailyRevenue: ['_REPORTS'],
     dashboard: ['_FRONTDESK', '_BOOKING', '_REPORTS', '_CALENDAR', '_PMS'],
     departures: ['_BOOKING'],
