@@ -3067,11 +3067,9 @@ export namespace Components {
      * 2. the visible tab plus the day's stats (Get_Monthly_Stats, Get_Exposed_Calendar with the front desk only, and
      *    pending bookings when the property's criteria list the pending status);
      * 3. every remaining tab, in the background, so each card's count fills in.
-     * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
-     * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
-     * the next Thursday run (see rate-parity-dismissal.ts).
-     * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
-     * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+     * ir-rate-parity-banner, on top, warns a property whose direct rate an OTA undercuts. It loads on its own.
+     * When at least one room type can't be booked for 14 nights in a row within the next 2 months, a danger banner
+     * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
      * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
      * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
      * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -6388,6 +6386,33 @@ export namespace Components {
         "items": RateParityAlertItem[];
     }
     /**
+     * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
+     * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
+     * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
+     * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
+     * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
+     * else on the page provides them (see page-services.store.ts).
+     */
+    interface IrRateParityBanner {
+        /**
+          * API base URL override.
+         */
+        "baseurl": string;
+        /**
+          * Two-letter language code used for translations and API locale.
+          * @default ''
+         */
+        "language": string;
+        /**
+          * ID of the property (hotel) to check.
+         */
+        "propertyid": number;
+        /**
+          * Authentication token issued by the PMS backend.
+         */
+        "ticket": string;
+    }
+    /**
      * Google Hotels rate parity details for one property: the official website rate against the
      * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
      */
@@ -8926,6 +8951,10 @@ export interface IrRateParityAlertFiltersCustomEvent<T> extends CustomEvent<T> {
 export interface IrRateParityAlertTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrRateParityAlertTableElement;
+}
+export interface IrRateParityBannerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrRateParityBannerElement;
 }
 export interface IrRateParityDrawerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11566,11 +11595,9 @@ declare global {
      * 2. the visible tab plus the day's stats (Get_Monthly_Stats, Get_Exposed_Calendar with the front desk only, and
      *    pending bookings when the property's criteria list the pending status);
      * 3. every remaining tab, in the background, so each card's count fills in.
-     * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
-     * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
-     * the next Thursday run (see rate-parity-dismissal.ts).
-     * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
-     * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+     * ir-rate-parity-banner, on top, warns a property whose direct rate an OTA undercuts. It loads on its own.
+     * When at least one room type can't be booked for 14 nights in a row within the next 2 months, a danger banner
+     * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
      * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
      * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
      * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -13875,6 +13902,31 @@ declare global {
         prototype: HTMLIrRateParityAlertTableElement;
         new (): HTMLIrRateParityAlertTableElement;
     };
+    interface HTMLIrRateParityBannerElementEventMap {
+        "rateParityBannerVisibilityChange": boolean;
+    }
+    /**
+     * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
+     * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
+     * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
+     * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
+     * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
+     * else on the page provides them (see page-services.store.ts).
+     */
+    interface HTMLIrRateParityBannerElement extends Components.IrRateParityBanner, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrRateParityBannerElementEventMap>(type: K, listener: (this: HTMLIrRateParityBannerElement, ev: IrRateParityBannerCustomEvent<HTMLIrRateParityBannerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrRateParityBannerElementEventMap>(type: K, listener: (this: HTMLIrRateParityBannerElement, ev: IrRateParityBannerCustomEvent<HTMLIrRateParityBannerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrRateParityBannerElement: {
+        prototype: HTMLIrRateParityBannerElement;
+        new (): HTMLIrRateParityBannerElement;
+    };
     interface HTMLIrRateParityDrawerElementEventMap {
         "rateParityDrawerClosed": { source: Element };
     }
@@ -15451,6 +15503,7 @@ declare global {
         "ir-rate-parity-alert-chart": HTMLIrRateParityAlertChartElement;
         "ir-rate-parity-alert-filters": HTMLIrRateParityAlertFiltersElement;
         "ir-rate-parity-alert-table": HTMLIrRateParityAlertTableElement;
+        "ir-rate-parity-banner": HTMLIrRateParityBannerElement;
         "ir-rate-parity-drawer": HTMLIrRateParityDrawerElement;
         "ir-reallocation-drawer": HTMLIrReallocationDrawerElement;
         "ir-reallocation-form": HTMLIrReallocationFormElement;
@@ -18644,11 +18697,9 @@ declare namespace LocalJSX {
      * 2. the visible tab plus the day's stats (Get_Monthly_Stats, Get_Exposed_Calendar with the front desk only, and
      *    pending bookings when the property's criteria list the pending status);
      * 3. every remaining tab, in the background, so each card's count fills in.
-     * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
-     * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
-     * the next Thursday run (see rate-parity-dismissal.ts).
-     * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
-     * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+     * ir-rate-parity-banner, on top, warns a property whose direct rate an OTA undercuts. It loads on its own.
+     * When at least one room type can't be booked for 14 nights in a row within the next 2 months, a danger banner
+     * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
      * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
      * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
      * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -22285,6 +22336,37 @@ declare namespace LocalJSX {
         "onOpenRateParityDetails"?: (event: IrRateParityAlertTableCustomEvent<RateParityAlertItem>) => void;
     }
     /**
+     * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
+     * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
+     * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
+     * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
+     * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
+     * else on the page provides them (see page-services.store.ts).
+     */
+    interface IrRateParityBanner {
+        /**
+          * API base URL override.
+         */
+        "baseurl"?: string;
+        /**
+          * Two-letter language code used for translations and API locale.
+          * @default ''
+         */
+        "language"?: string;
+        /**
+          * Emitted with `true` when the alert appears and `false` when it goes away, so the host page can make room for it.
+         */
+        "onRateParityBannerVisibilityChange"?: (event: IrRateParityBannerCustomEvent<boolean>) => void;
+        /**
+          * ID of the property (hotel) to check.
+         */
+        "propertyid"?: number;
+        /**
+          * Authentication token issued by the PMS backend.
+         */
+        "ticket"?: string;
+    }
+    /**
      * Google Hotels rate parity details for one property: the official website rate against the
      * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
      */
@@ -25913,6 +25995,12 @@ declare namespace LocalJSX {
         "ticket": string;
         "baseUrl": string;
     }
+    interface IrRateParityBannerAttributes {
+        "ticket": string;
+        "propertyid": number;
+        "language": string;
+        "baseurl": string;
+    }
     interface IrRateParityDrawerAttributes {
         "open": boolean;
         "checkedAt": string;
@@ -26712,6 +26800,7 @@ declare namespace LocalJSX {
         "ir-rate-parity-alert-chart": IrRateParityAlertChart;
         "ir-rate-parity-alert-filters": IrRateParityAlertFilters;
         "ir-rate-parity-alert-table": IrRateParityAlertTable;
+        "ir-rate-parity-banner": Omit<IrRateParityBanner, keyof IrRateParityBannerAttributes> & { [K in keyof IrRateParityBanner & keyof IrRateParityBannerAttributes]?: IrRateParityBanner[K] } & { [K in keyof IrRateParityBanner & keyof IrRateParityBannerAttributes as `attr:${K}`]?: IrRateParityBannerAttributes[K] } & { [K in keyof IrRateParityBanner & keyof IrRateParityBannerAttributes as `prop:${K}`]?: IrRateParityBanner[K] };
         "ir-rate-parity-drawer": Omit<IrRateParityDrawer, keyof IrRateParityDrawerAttributes> & { [K in keyof IrRateParityDrawer & keyof IrRateParityDrawerAttributes]?: IrRateParityDrawer[K] } & { [K in keyof IrRateParityDrawer & keyof IrRateParityDrawerAttributes as `attr:${K}`]?: IrRateParityDrawerAttributes[K] } & { [K in keyof IrRateParityDrawer & keyof IrRateParityDrawerAttributes as `prop:${K}`]?: IrRateParityDrawer[K] };
         "ir-reallocation-drawer": Omit<IrReallocationDrawer, keyof IrReallocationDrawerAttributes> & { [K in keyof IrReallocationDrawer & keyof IrReallocationDrawerAttributes]?: IrReallocationDrawer[K] } & { [K in keyof IrReallocationDrawer & keyof IrReallocationDrawerAttributes as `attr:${K}`]?: IrReallocationDrawerAttributes[K] } & { [K in keyof IrReallocationDrawer & keyof IrReallocationDrawerAttributes as `prop:${K}`]?: IrReallocationDrawer[K] };
         "ir-reallocation-form": Omit<IrReallocationForm, keyof IrReallocationFormAttributes> & { [K in keyof IrReallocationForm & keyof IrReallocationFormAttributes]?: IrReallocationForm[K] } & { [K in keyof IrReallocationForm & keyof IrReallocationFormAttributes as `attr:${K}`]?: IrReallocationFormAttributes[K] } & { [K in keyof IrReallocationForm & keyof IrReallocationFormAttributes as `prop:${K}`]?: IrReallocationForm[K] };
@@ -27055,11 +27144,9 @@ declare module "@stencil/core" {
              * 2. the visible tab plus the day's stats (Get_Monthly_Stats, Get_Exposed_Calendar with the front desk only, and
              *    pending bookings when the property's criteria list the pending status);
              * 3. every remaining tab, in the background, so each card's count fills in.
-             * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
-             * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
-             * the next Thursday run (see rate-parity-dismissal.ts).
-             * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
-             * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+             * ir-rate-parity-banner, on top, warns a property whose direct rate an OTA undercuts. It loads on its own.
+             * When at least one room type can't be booked for 14 nights in a row within the next 2 months, a danger banner
+             * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
              * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
              * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
              * booking whose stay covers the selected day reloads the stats plus cancellations.
@@ -27384,6 +27471,15 @@ declare module "@stencil/core" {
              */
             "ir-rate-parity-alert-filters": LocalJSX.IntrinsicElements["ir-rate-parity-alert-filters"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertFiltersElement>;
             "ir-rate-parity-alert-table": LocalJSX.IntrinsicElements["ir-rate-parity-alert-table"] & JSXBase.HTMLAttributes<HTMLIrRateParityAlertTableElement>;
+            /**
+             * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
+             * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
+             * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
+             * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
+             * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
+             * else on the page provides them (see page-services.store.ts).
+             */
+            "ir-rate-parity-banner": LocalJSX.IntrinsicElements["ir-rate-parity-banner"] & JSXBase.HTMLAttributes<HTMLIrRateParityBannerElement>;
             /**
              * Google Hotels rate parity details for one property: the official website rate against the
              * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.

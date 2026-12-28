@@ -2,7 +2,6 @@ import type { Payment, PaymentEntries } from "../ir-booking-details/types";
 import type { Booking } from "../../models/booking.dto";
 import type { ICountry } from "../../models/IBooking";
 import { type DashboardPerformance, type DashboardUnits } from "../../services/dashboard/index";
-import type { RateParityAlertItem } from "../../services/system/types";
 import { type ISODate } from "../../utils/calendar-dates";
 import type { DashboardTab, RailDensity } from './types';
 /**
@@ -17,12 +16,10 @@ import type { DashboardTab, RailDensity } from './types';
  *    pending bookings when the property's criteria list the pending status);
  * 3. every remaining tab, in the background, so each card's count fills in.
  *
- * A property the latest Google Hotels rate parity run lists (an OTA undercuts its direct rate) gets a danger banner on
- * top that opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a cookie, until
- * the next Thursday run (see rate-parity-dismissal.ts).
+ * ir-rate-parity-banner, on top, warns a property whose direct rate an OTA undercuts. It loads on its own.
  *
- * When at least one room type can't be booked for 14 nights in a row within the next 2 months, the same danger banner
- * (under the rate parity one) links to the Availability Alert report. It can't be hidden.
+ * When at least one room type can't be booked for 14 nights in a row within the next 2 months, a danger banner
+ * (always above the rate parity one) links to the Availability Alert report. It can't be hidden.
  *
  * Realtime notifications are batched every 3s: UPDATE_CALENDAR_AVAILABILITY reloads the whole day, ROOM_STATUS_CHANGED
  * reloads the stats plus the affected arrivals / departures tab and in-house, and CHANGE_IN_BOOK_STATUS cancelling (003) a
@@ -68,14 +65,7 @@ export declare class IrDashboard {
     checkoutRoomIdentifier: string;
     booking: Booking;
     payment: Payment;
-    /** The property's row in the latest rate parity run, when an OTA undercuts its direct rate; null otherwise. */
-    rateParityItem: RateParityAlertItem | null;
-    /** When that run checked the rates (`run_datetime_utc`); the drawer shows it with the next check. */
-    rateParityCheckedAt: string | null;
-    isRateParityDrawerOpen: boolean;
-    isRateParityDismissOpen: boolean;
-    /** Hidden "for now": until the page reloads. */
-    isRateParityHiddenForNow: boolean;
+    isRateParityBannerVisible: boolean;
     /** Room types that can't be booked for `AVAILABILITY_ALERT_NIGHTS` nights in a row in the coming months. */
     unbookableRoomTypes: number;
     private apiClientService;
@@ -84,7 +74,6 @@ export declare class IrDashboard {
     private bookingListingService;
     private setupService;
     private dashboardService;
-    private systemService;
     private propertyService;
     private paymentFolioRef;
     private drawerRef;
@@ -156,8 +145,6 @@ export declare class IrDashboard {
     /** Tabs the property gets: no in-house without the front desk, since nobody is checked in. */
     private get tabs();
     private init;
-    /** Finds the property in the latest rate parity run; the run only lists properties an OTA undercuts. */
-    private loadRateParityAlert;
     /** Counts the property's room types that can't be booked for a stretch of nights; one or more shows the availability alert. */
     private loadAvailabilityAlert;
     private subscribeRealtime;
@@ -190,24 +177,18 @@ export declare class IrDashboard {
     /** In-house guests as three chips (adults, children, infants), each with its own icon and value. */
     private renderGuests;
     private renderPanel;
-    /** Whether the rate parity alert shows: the latest run lists the property and the hotel hasn't hidden it. */
-    private get showsRateParityBanner();
-    /**
-     * The rate parity alert: a danger wa-callout beside the date picker, above the summary cards. Its warning icon shakes
-     * every few seconds so it keeps catching the eye: the hotel is losing direct bookings to cheaper resellers until it acts.
-     */
-    private renderRateParityBanner;
     private get showsAvailabilityBanner();
     /**
-     * The availability alert: the same danger wa-callout as the rate parity one, without its animation, whose button opens
-     * the Availability Alert report. It has no X: it shows as long as a room type can't be booked.
+     * The availability alert: the same danger wa-callout as ir-rate-parity-banner, without its animation, that opens the
+     * Availability Alert report. It has no X: it shows as long as a room type can't be booked.
      */
     private renderAvailabilityBanner;
-    /** Wraps the first `figure` in a translated sentence in a highlight; the sentence as is when the translation leaves it out. */
-    private emphasize;
-    /** Hides the alert on this page; `untilNextRun` also keeps it hidden on later visits until the next Thursday run. */
-    private hideRateParity;
-    /** Asks whether to hide the alert until the page reloads or until the next Thursday run. */
-    private renderRateParityDismissDialog;
+    /** The alerts' only visible action: an arrow, named for screen readers, that slides forward while the alert is pointed at. */
+    private renderAlertArrow;
+    /**
+     * A click anywhere on an alert does what its arrow does. Clicks on the arrow or the X are left to those buttons, so
+     * the arrow doesn't act twice and hiding the alert doesn't also open it.
+     */
+    private handleAlertClick;
     render(): any;
 }

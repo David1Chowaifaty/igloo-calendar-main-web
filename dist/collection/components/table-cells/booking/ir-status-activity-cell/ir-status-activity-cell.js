@@ -13,7 +13,7 @@ export class IrStatusActivityCell {
     render() {
         const hasManipulation = !!this.lastManipulation;
         const badgeId = `manipulation_badge_${this.bookingNumber}`;
-        return (h(Host, { key: 'a673f767011af430b739876a225087ada6af86ec' }, h("ir-booking-status-tag", { key: 'fffed00dfbaabed36063f59bfd6a956c50501b43', status: this.status, isRequestToCancel: this.isRequestToCancel }), this.showModifiedBadge && (h(Fragment, { key: '300963710d81d90e2836bf45e41d075e78cad3b6' }, hasManipulation && (h("wa-tooltip", { key: '24c137b566a6aeb8b3b4dc5c734d5ed05d315a85', for: badgeId }, t('Lcz_ModifiedByTooltip', {
+        return (h(Host, { key: '7ed8b45e99c40ecfaa47775858f44ffd512c5b9b' }, h("ir-booking-status-tag", { key: '30015ccc7e2a80151a2ce2db5fc06560d876e02a', status: this.status, isRequestToCancel: this.isRequestToCancel }), this.showModifiedBadge && (h(Fragment, { key: '6b1e36ae1cc610c291b01b26440d575a83c1b6fe' }, hasManipulation && (h("wa-tooltip", { key: '5d2a1624cf51e6a97f39855cab913f175e6066cf', for: badgeId }, t('Lcz_ModifiedByTooltip', {
             fallback: 'Modified by %1 at %2 %3:%4',
             params: [
                 this.lastManipulation.user,
@@ -21,7 +21,7 @@ export class IrStatusActivityCell {
                 formatNumber(Number(this.lastManipulation.hour), { minimumIntegerDigits: 2, useGrouping: false }),
                 formatNumber(Number(this.lastManipulation.minute), { minimumIntegerDigits: 2, useGrouping: false }),
             ],
-        }))), h("p", { key: '619041170bbe9724eb98cfb37a191e4d0c27941f', class: "status-activity__modified", id: hasManipulation ? badgeId : undefined }, t('Lcz_Modified', { fallback: 'Modified' }))))));
+        }))), h("p", { key: '8da4e3416f279524236f009515026bbd6487b2ec', class: "status-activity__modified", id: hasManipulation ? badgeId : undefined }, t('Lcz_Modified', { fallback: 'Modified' }))))));
     }
     static get is() { return "ir-status-activity-cell"; }
     static get encapsulation() { return "scoped"; }

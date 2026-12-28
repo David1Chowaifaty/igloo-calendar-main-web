@@ -11,7 +11,7 @@ const IrNewBadge = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '93a113e0045c39b76304ef73a304b661668d396c' }, index.h("span", { key: '766bc8374bcfb16ffe66de8f5c7c8d2b6c6a57da', class: "new-badge" }, t.t('Lcz_New', { fallback: 'new' }))));
+        return (index.h(index.Host, { key: '3098833798275d4ac5500e521514d16cf8e4e0c1' }, index.h("span", { key: 'b758e21c44af27d7fd890dfd8f297377989d59f8', class: "new-badge" }, t.t('Lcz_New', { fallback: 'new' }))));
     }
 };
 IrNewBadge.style = irNewBadgeCss();

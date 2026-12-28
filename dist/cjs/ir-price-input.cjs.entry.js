@@ -171,13 +171,13 @@ const IrPriceInput = class {
         this.inputFocus.emit();
     };
     render() {
-        return (index.h("fieldset", { key: '696ef95bec3d4ad36351e4ce82ca3d84364c2b75', class: `${this.containerClassname} input-group price-input-group m-0 p-0 ` }, this.label && (index.h("div", { key: '217ca23b2d74d83adcf264d6e6beb6fbfb10a530', class: `input-group-prepend ${this.labelContainerClassname}` }, index.h("span", { key: '0a4e97f37981208ab6f619d7f8c277dae17f6d74', class: `input-group-text 
+        return (index.h("fieldset", { key: 'a1f71871d2d35443e584bcdc7b839f19a5d9c162', class: `${this.containerClassname} input-group price-input-group m-0 p-0 ` }, this.label && (index.h("div", { key: 'ab98e34065d81b85a3430176d290306cbc764cf1', class: `input-group-prepend ${this.labelContainerClassname}` }, index.h("span", { key: '5a55667d67c8ed7ff2800088d56ca48b8a481694', class: `input-group-text 
                 ${this.labelStyle}
               ${this.hasSpecialClass('ir-bl-lbl-none') ? 'ir-bl-lbl-none' : ''}
               ${this.hasSpecialClass('ir-br-lbl-none') ? 'ir-br-lbl-none' : ''}
               ${this.hasSpecialClass('ir-br-none') ? 'ir-br-none' : ''} 
               ${this.hasSpecialClass('ir-bl-none') ? 'ir-bl-none' : ''} 
-              ` }, index.h("label", { key: '2e5fff617641e7a7967d640760506d12cd68c44e', class: 'p-0 m-0 ', htmlFor: this.id }, this.label)))), index.h("div", { key: '78c418aed924330402c1272bc66bab163c24e611', class: "position-relative has-icon-left rate-input-container" }, this.currency && (index.h("div", { key: '6195535f91aa45ccbfdc30784623d0ee59b8baed' }, index.h("span", { key: '81ab6b2abcfa30fb12224a45c62d06bfbf7506b6', class: `input-group-text ${this.disabled ? 'disabled' : ''} currency-label ${this.error ? 'error' : ''} ${this.label ? 'with-label' : ''}` }, this.currency))), index.h("input", { key: '7c5ff3f6017854ce0e009b7802be9d2c49803722', ref: el => (this.inputRef = el), "data-testid": this.testId, disabled: this.disabled, id: this.id, class: `form-control input-sm rate-input 
+              ` }, index.h("label", { key: 'bde7a804b7e80bdaf0edea1bebee7d084b11b0ab', class: 'p-0 m-0 ', htmlFor: this.id }, this.label)))), index.h("div", { key: '57aaaaece8b35a74ca8aa334e02f922b01fb28b0', class: "position-relative has-icon-left rate-input-container" }, this.currency && (index.h("div", { key: '37a5554581d4a13369513fb5ec96e7eef76c29bf' }, index.h("span", { key: '26fc7d977027e862bc6ab9d88164d625fea15274', class: `input-group-text ${this.disabled ? 'disabled' : ''} currency-label ${this.error ? 'error' : ''} ${this.label ? 'with-label' : ''}` }, this.currency))), index.h("input", { key: 'b80a83c89e07c87efa403b2287d6d9064c978e52', ref: el => (this.inputRef = el), "data-testid": this.testId, disabled: this.disabled, id: this.id, class: `form-control input-sm rate-input 
               ${this.inputStyle}
               ${this.hasSpecialClass('ir-br-input-none') ? 'ir-br-input-none' : ''} 
               ${this.hasSpecialClass('ir-bl-input-none') ? 'ir-bl-input-none' : ''} 

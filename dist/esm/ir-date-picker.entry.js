@@ -2079,7 +2079,7 @@ const IrDatePicker = class {
         this.datePicker?.destroy?.();
     }
     render() {
-        return (h("div", { key: '6757687d58bfaf5e3000b0de119031b755bccb74', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && h("slot", { key: '842432a914cb14ea9756bed112cf8ffbefc17562', name: "trigger" }), h("input", { key: 'baba37ff36b6883708f3dd7078cbc6710566c3e9', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
+        return (h("div", { key: 'a3dc31dff2f84a20c7988f9090175f98c42181c5', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && h("slot", { key: 'f7668f817303c177e45daa3ea7132167febecf96', name: "trigger" }), h("input", { key: '1ba248db39eb76bd5e70bacae157bc6190f94ba6', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
     }
     static get watchers() { return {
         "date": [{

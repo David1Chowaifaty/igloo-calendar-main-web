@@ -54,11 +54,11 @@ export class IrTranslationsSyncDialog {
         ];
     }
     render() {
-        return (h("ir-dialog", { key: 'e920b3585915bdfdfecfcc4811a1e7b0e93ac568', label: "Sync duplicates", ref: el => (this.dialogRef = el), onIrDialogAfterHide: (e) => {
+        return (h("ir-dialog", { key: '734e0b3a09b655c04686352f46fe8ebc4d88856d', label: "Sync duplicates", ref: el => (this.dialogRef = el), onIrDialogAfterHide: (e) => {
                 e.stopPropagation();
                 this.settle(null);
                 this.prompt = null;
-            } }, this.renderBody(), h("div", { key: '00728193c2a4633b688a80a2ebad848e4ca0a34a', slot: "footer", class: "ir-dialog__footer" }, this.renderFooter())));
+            } }, this.renderBody(), h("div", { key: '88f19808f8bf74e3a74f8cb5f76b4e30b2732c37', slot: "footer", class: "ir-dialog__footer" }, this.renderFooter())));
     }
     static get is() { return "ir-translations-sync-dialog"; }
     static get encapsulation() { return "scoped"; }

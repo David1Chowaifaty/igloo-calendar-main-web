@@ -2,16 +2,20 @@ import { z } from 'zod';
 /**
  * Params for `Get_Exposed_Ota_Rate_Parity_Alert` (Superadmin / MPO only).
  * `run_date` and `checkin_date` default to `null`, letting the BLC pick the latest run and its check-in date.
+ * `specific_property_id` limits the run to one property; it's left out of the request when not given.
  */
 export declare const GetExposedOtaRateParityAlertParamsSchema: z.ZodObject<{
+    specific_property_id: z.ZodOptional<z.ZodNumber>;
     run_date: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodEffects<z.ZodString, string, string>>>>;
     checkin_date: z.ZodDefault<z.ZodOptional<z.ZodNullable<z.ZodEffects<z.ZodString, string, string>>>>;
     max_channels: z.ZodDefault<z.ZodOptional<z.ZodNumber>>;
 }, "strip", z.ZodTypeAny, {
+    specific_property_id?: number;
     run_date?: string;
     checkin_date?: string;
     max_channels?: number;
 }, {
+    specific_property_id?: number;
     run_date?: string;
     checkin_date?: string;
     max_channels?: number;

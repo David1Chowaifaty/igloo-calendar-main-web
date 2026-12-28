@@ -1,7 +1,7 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var booking_service = require('./booking.service-BBSmAGwJ.js');
+var booking_store = require('./booking.store-D-OnL6LS.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
 var moment = require('./moment-CdViwxPQ.js');
 var index$1 = require('./index-CLqkDPTC.js');
@@ -12,9 +12,9 @@ require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./commonSchemas-CDZuG_z5.js');
-require('./locale.controller-Mo17G5B6.js');
 require('./locale-scope-Cch-vf1R.js');
+require('./commonSchemas-CU4-7trK.js');
+require('./locale.controller-CO5cJTJS.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./booking.dto-CoE7ybFw.js');
@@ -81,7 +81,7 @@ const IglBulkBlock = class {
     dateRefs = [];
     reloadInterceptor;
     minDate = moment.hooks().format('YYYY-MM-DD');
-    bookingService = new booking_service.BookingService();
+    bookingService = new booking_store.BookingService();
     datesSchema = index$1.libExports.z.array(index$1.libExports.z.object({
         from: index$1.libExports.z
             .any()
@@ -301,7 +301,7 @@ const IglBulkStopSale = class {
     // private allRoomTypes: SelectedRooms[] = [];
     reloadInterceptor;
     minDate = moment.hooks().format('YYYY-MM-DD');
-    bookingService = new booking_service.BookingService();
+    bookingService = new booking_store.BookingService();
     getDayIndex(dateStr) {
         return moment.hooks(dateStr, 'YYYY-MM-DD').day();
     }

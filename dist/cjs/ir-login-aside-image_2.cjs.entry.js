@@ -16,7 +16,7 @@ const IrLoginAsideImage = class {
     /** Alternative text. Leave empty when the image is purely decorative. */
     imageAlt = '';
     render() {
-        return (index.h("aside", { key: '96f22956b2ee6c62d43239fdd13b06f04313bf88', class: "login-aside-image" }, this.imageSrc && index.h("img", { key: '338cfe99f3118cdd894bd277fba593c5dbf7734a', class: "login-aside-image__img", src: this.imageSrc, alt: this.imageAlt, "aria-hidden": this.imageAlt ? undefined : 'true', decoding: "async" })));
+        return (index.h("aside", { key: 'fca635588cabde0cd36c1208cb437256d885f8c5', class: "login-aside-image" }, this.imageSrc && index.h("img", { key: '5d79863b1cdd46045f76b2c9872bd0fb7d88b5f8', class: "login-aside-image__img", src: this.imageSrc, alt: this.imageAlt, "aria-hidden": this.imageAlt ? undefined : 'true', decoding: "async" })));
     }
 };
 IrLoginAsideImage.style = irLoginAsideImageCss();
@@ -77,10 +77,10 @@ const IrLoginAsideShowcase = class {
     render() {
         const tr = this.tr;
         const nextLabel = tr('Lcz_LoginPromoShowNext', 'Show next');
-        return (index.h("section", { key: 'cb0b678f0d8fb71559490b918114651800fe1751', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, index.h("div", { key: '8aab2caba55248b3de4abc8f4945e33e134fd810', class: "aside-showcase__controls" }, SLIDES.map((slide, index$1) => {
+        return (index.h("section", { key: '150c78a9aaaaf04864b825b9d79001ea721307d0', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, index.h("div", { key: '373bccd93a12c323c987108986e21ec7015636cb', class: "aside-showcase__controls" }, SLIDES.map((slide, index$1) => {
             const label = tr(slide.labelKey, slide.label);
             return (index.h("button", { type: "button", class: "aside-showcase__segment", title: label, "aria-label": label, "aria-current": index$1 === this.active ? 'true' : undefined, onClick: () => this.show(index$1) }, index.h("span", { class: "aside-showcase__track" }, index$1 === this.active && index.h("span", { class: "aside-showcase__fill", style: { animationDuration: `${slide.durationMs}ms` }, onAnimationEnd: this.next }))));
-        }), index.h("button", { key: '0764a8164d593451fec6bc5a36e39cacbccbd0da', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, index.h("wa-icon", { key: '7cb410461b468c3e31ceb7be4896d6eccedfdc8d', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), index.h("div", { key: '329f53e49a70cdb214a51edbca6fd75dd0b472b8', class: "aside-showcase__stage" }, SLIDES.map((slide, index$1) => {
+        }), index.h("button", { key: '79107b4f556f2577894bc57f294df206bdd455a0', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, index.h("wa-icon", { key: 'a1367a2bed14fc39a7c5060737d574b7655044af', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), index.h("div", { key: 'ff521e85535337f2e5ede529db46e22dbdbf30de', class: "aside-showcase__stage" }, SLIDES.map((slide, index$1) => {
             const isActive = index$1 === this.active;
             if (!isActive && index$1 !== this.leaving) {
                 return null;

@@ -227,7 +227,7 @@ export class IrOtp {
         this.emitChanges();
     }
     render() {
-        return (h(Host, { key: '3751404ca5ee5a0bf68749cd663a6a2c425d8561', class: "otp-input-container" }, h("div", { key: 'badf0e4b347a579870092dffd424ab5f4d2fe3d9', class: "otp-input-wrapper" }, Array(this.length)
+        return (h(Host, { key: 'fa9285249ed9bf08944f57860b809e30a4137c3a', class: "otp-input-container" }, h("div", { key: 'c04cb5ba590ef4424e4a5d98c6c2201bbbce74a6', class: "otp-input-wrapper" }, Array(this.length)
             .fill(null)
             .map((_, index) => (h("input", { ref: el => (this.inputRefs[index] = el), type: this.type, inputmode: this.numbersOnly ? 'numeric' : 'text', class: "otp-digit", maxlength: "1", placeholder: this.placeholder, disabled: this.disabled, autocomplete: "one-time-code", value: this.otpValues[index], onInput: e => this.handleInput(e, index), onKeyDown: e => this.handleKeyDown(e, index), onPaste: e => this.handlePaste(e, index), onFocus: this.handleFocus, "aria-label": t('Lcz_DigitOfLength', { fallback: 'Digit %1 of %2', params: [formatCount(index + 1), formatCount(this.length)] }) }))))));
     }

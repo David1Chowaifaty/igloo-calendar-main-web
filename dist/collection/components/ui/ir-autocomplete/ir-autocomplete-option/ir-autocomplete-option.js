@@ -30,7 +30,7 @@ export class IrAutocompleteOption {
         waOption.removeAttribute('aria-selected');
     }
     render() {
-        return (h(Host, { key: 'ddf28a2da9c0f7440ef1b93b81acfe5e38d7e1e8', role: "option", "aria-selected": this.selected ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false' }, h("wa-option", { key: '5235e5675a31a71abe316135a8b953ea9b907ef5', ref: el => (this.waOptionRef = el), value: this.value, label: this.label, disabled: this.disabled, current: this.current, selected: this.selected, exportparts: "checked-icon, label, start, end" }, h("slot", { key: '8f9e3cdcd60e6edaf79e8d0b3f7a2194e7c77c0d' }), h("slot", { key: '7f4588769a43a64e56e2aa94ac042c144fce5d7f', name: "start", slot: "start" }), h("slot", { key: 'da23f834f6d99acf14895fb0a3c025e5eaa67bca', name: "end", slot: "end" }))));
+        return (h(Host, { key: '110f36525276459f101b53f802f97b4507d2b085', role: "option", "aria-selected": this.selected ? 'true' : 'false', "aria-disabled": this.disabled ? 'true' : 'false' }, h("wa-option", { key: '84d27593e4b6e5681ca1134b7f8ecc41244b0fa8', ref: el => (this.waOptionRef = el), value: this.value, label: this.label, disabled: this.disabled, current: this.current, selected: this.selected, exportparts: "checked-icon, label, start, end" }, h("slot", { key: '9fffbc30b9de7ca33a7843018412aeac48553d5d' }), h("slot", { key: '853c774a7213f61c1a5eeb6873baaae6cec22b83', name: "start", slot: "start" }), h("slot", { key: '548c16764228c24b63aa3079a92eda03481f4ceb', name: "end", slot: "end" }))));
     }
     static get is() { return "ir-autocomplete-option"; }
     static get encapsulation() { return "shadow"; }

@@ -16,7 +16,7 @@ const IrMComboboxBookingItem = class {
     }
     booking;
     render() {
-        return (index.h(index.Host, { key: '30a6f1561cd3c2d0367d4b150e305552d6ef3504', class: "pe-1" }, index.h("img", { key: '19f19f90138e190e050cde93eabe7f211308ec99', src: this.booking.origin.Icon, alt: this.booking.origin.Label, class: "origin-icon" }), index.h("div", { key: '3fbfe99712c48efb96d05a769cbf2033d94ba098' }, index.h("p", { key: 'fb1a35425e07cec079da2a0c8ada0f1d75e39a9a', class: "p-0 m-0" }, number.formatBookingNumber(this.booking.booking_nbr)), !this.booking.is_direct && index.h("p", { key: 'ebf291dea0badf9f32cca757517bff5a53a46005', class: "small p-0 m-0" }, number.formatBookingNumber(this.booking.channel_booking_nbr))), index.h("p", { key: '9c342effa3507214466d5065e356f3e383f2eaed', class: "p-0 m-0" }, this.booking.guest.first_name, " ", this.booking.guest.last_name)));
+        return (index.h(index.Host, { key: 'e19c2419a169c0f7520719aa713fd31bdadf09c4', class: "pe-1" }, index.h("img", { key: '005b98638726eefb9bcc4fb2421ff5547c644519', src: this.booking.origin.Icon, alt: this.booking.origin.Label, class: "origin-icon" }), index.h("div", { key: 'd81fc769a089d8bd356f904c2d1e199e545ef154' }, index.h("p", { key: '3f929385891251eeb53c9c9a32c02c2c63a4b66b', class: "p-0 m-0" }, number.formatBookingNumber(this.booking.booking_nbr)), !this.booking.is_direct && index.h("p", { key: 'bae2b619e75064cb546e74082bb8b8fa8bd7f34f', class: "small p-0 m-0" }, number.formatBookingNumber(this.booking.channel_booking_nbr))), index.h("p", { key: '7f8ad27cfab3ff43a92f5d2b3b8aa8b257b75bd6', class: "p-0 m-0" }, this.booking.guest.first_name, " ", this.booking.guest.last_name)));
     }
 };
 IrMComboboxBookingItem.style = irMComboboxBookingItemCss();

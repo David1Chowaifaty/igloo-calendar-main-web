@@ -108,7 +108,7 @@ const IrQueueChart = class {
         this.chart.update();
     }
     render() {
-        return (index.h(index.Host, { key: '3a3bf5a54bf990c26082a0680299d22c3cfeaf57' }, index.h("div", { key: 'e753f18104b9294e83c980794d5886ab6ae8fc17', class: "chart-container" }, index.h("canvas", { key: '428284dec3121e101c91971354fcaa58734e1320', ref: el => (this.canvas = el) }))));
+        return (index.h(index.Host, { key: '2c0f08e92a7da49962183df14d92a3aacd2d0a5d' }, index.h("div", { key: 'e7ccc94a6991bfe7ee4311852d35da60fbbd9e51', class: "chart-container" }, index.h("canvas", { key: '918f51891f2b84b089857165f2e12f7cfdff2739', ref: el => (this.canvas = el) }))));
     }
     static get watchers() { return {
         "values": [{

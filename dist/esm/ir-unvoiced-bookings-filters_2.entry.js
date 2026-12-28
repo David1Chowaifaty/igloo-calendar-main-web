@@ -2,15 +2,15 @@ import { r as registerInstance, c as createEvent, h } from './index-DKZeCK8T.js'
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { u as updateUninvoicedBookingsFilters, a as uninvoiced_bookings, s as setUninvoicedBookingsTablePage, b as setUninvoicedBookingsTablePageSize } from './uninvoiced_bookings.store-D6bD5q1E.js';
 import { t } from './t-kZ3CEDjP.js';
-import { b as formatCount, f as formatAmount } from './number-CexvpHUP.js';
+import { b as formatCount, f as formatAmount } from './number-Dfshz0yr.js';
 import { c as createColumnHelper, u as useTable, f as flexRender, g as getCoreRowModel } from './useTable-CXkYMQoa.js';
-import { q as isBookingModified } from './utils-DGBTPRCC.js';
+import { q as isBookingModified } from './utils-plHF2IbQ.js';
 import './locale-scope-Jre4lb6k.js';
-import './ir-date-BqdFh9QL.js';
+import './ir-date-BjMc0ZtI.js';
 import './language-observer-CHgzsZkY.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './index-DeW5X45W.js';
-import './calendar-data-D4DbXAhg.js';
+import './calendar-data-DWzivSW-.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
 import './calendar-dates-D3hVfsrC.js';
@@ -49,7 +49,7 @@ const IrUnvoicedBookingsFilters = class {
         });
     };
     render() {
-        return (h("div", { key: '6d2a8848231b49a5e57380abb65250e9b573e9e7', class: "uninvoiced-bookings-filters" }, h("ir-date-range-filter", { key: '8844f940e5207e89afe7c17b1da4c63bdf440004', class: "uninvoiced-bookings-filters__date-picker", fromDate: uninvoiced_bookings.filters.from, toDate: uninvoiced_bookings.filters.to, maxDate: hooks().format('YYYY-MM-DD'), showQuickActions: true, quickDates: this.quickDates, quickDatesMode: "range", withClear: false, selectionMode: "auto", onDatesChanged: this.handleDatesChanged }), h("div", { key: '33d02856bbbfb960637d1225338e813d2cb31639', class: "uninvoiced-bookings-group" }, h("wa-select", { key: 'c8371b31aa99cf5f6ae53379401853a1dbf00da1', onchange: this.handleSourceChanged, value: uninvoiced_bookings.filters.source, size: "s" }, h("wa-option", { key: 'e0c548d94bf9a8fe4942a072411271cebe03c67b', value: "" }, t('Lcz_AllChannels', { fallback: 'All channels' })), uninvoiced_bookings.channels.map(channel => (h("wa-option", { key: channel.value, value: channel.value }, channel.name)))), h("ir-custom-button", { key: '3be6267c84f2a050a519ffaa75f65933b881dcb8', id: "uninvoiced-bookings-search-btn", loading: uninvoiced_bookings.isLoading, disabled: uninvoiced_bookings.isLoading, onClickHandler: this.handleSearch, variant: "neutral", appearance: "outlined" }, h("wa-icon", { key: 'aa9a20fdb3b87c9ce7b01d58cab857342c746247', name: "magnifying-glass" }))), h("wa-tooltip", { key: '00ce319f4526e8eb0709e4a6f7d553989b3f9bdd', for: "uninvoiced-bookings-search-btn" }, t('Lcz_Search', { fallback: 'Search' }))));
+        return (h("div", { key: '521133380280714611faa233fb5a8718de57aeb9', class: "uninvoiced-bookings-filters" }, h("ir-date-range-filter", { key: '12d29e8a4dd256b4ac8762946257b3b65a1cf978', class: "uninvoiced-bookings-filters__date-picker", fromDate: uninvoiced_bookings.filters.from, toDate: uninvoiced_bookings.filters.to, maxDate: hooks().format('YYYY-MM-DD'), showQuickActions: true, quickDates: this.quickDates, quickDatesMode: "range", withClear: false, selectionMode: "auto", onDatesChanged: this.handleDatesChanged }), h("div", { key: '526d43239c2aac0142d5f7bc7d07e08c5ad2e0b7', class: "uninvoiced-bookings-group" }, h("wa-select", { key: 'd3a42a87a72ec9d97d3159dcc1597b590963fdb3', onchange: this.handleSourceChanged, value: uninvoiced_bookings.filters.source, size: "s" }, h("wa-option", { key: '28bac9642f8990f87025723ed08a8004ef45c67d', value: "" }, t('Lcz_AllChannels', { fallback: 'All channels' })), uninvoiced_bookings.channels.map(channel => (h("wa-option", { key: channel.value, value: channel.value }, channel.name)))), h("ir-custom-button", { key: '9760d778ab140a6abdb65c9aaac951f34d59cb48', id: "uninvoiced-bookings-search-btn", loading: uninvoiced_bookings.isLoading, disabled: uninvoiced_bookings.isLoading, onClickHandler: this.handleSearch, variant: "neutral", appearance: "outlined" }, h("wa-icon", { key: '6b8736bfe8128c8a1cb55808830fb34b56e1cd82', name: "magnifying-glass" }))), h("wa-tooltip", { key: '2f1e6157b020e3caadb6fe455ab0c05c5664194a', for: "uninvoiced-bookings-search-btn" }, t('Lcz_Search', { fallback: 'Search' }))));
     }
 };
 IrUnvoicedBookingsFilters.style = irUnvoicedBookingsFiltersCss();
@@ -150,19 +150,19 @@ const IrUnvoicedBookingsTable = class {
             getCoreRowModel: getCoreRowModel(),
         });
         const amountColumnIds = ['totalGuestAmount', 'uninvoicedGuestAmount'];
-        return (h("div", { key: 'f13071e97ed0381a0576b16e0bca3224fbbae545', class: "uninvoiced-bookings-table" }, h("div", { key: '9750fb94d84cbde1ba5f3cc268d9b36ff15acb5b', class: "table--container" }, h("table", { key: '031b76944696fad6775127fea6ba3705fb826bef', class: "table data-table" }, h("thead", { key: '30b934324b6f6633f0b50990647534e72f8cec05' }, table.getHeaderGroups().map(headerGroup => (h("tr", { key: headerGroup.id }, headerGroup.headers.map(header => (h("th", { key: header.id, class: {
+        return (h("div", { key: '03fefe9ddf0a50b89d7dfd2ccdc6737cb89512a4', class: "uninvoiced-bookings-table" }, h("div", { key: '2285b4e4b0d64f32063615431c1d8e842af637f1', class: "table--container" }, h("table", { key: '450476e9601209e75303e06dbb23d02bc309b85b', class: "table data-table" }, h("thead", { key: '9b98c4c70e56844524dfdcfe1d08562e2fb29bfd' }, table.getHeaderGroups().map(headerGroup => (h("tr", { key: headerGroup.id }, headerGroup.headers.map(header => (h("th", { key: header.id, class: {
                 'cell--align-end': amountColumnIds.includes(header.column.id),
                 'cell--booking': header.column.id === 'booking',
                 'cell--booked-by': header.column.id === 'booked_by',
                 'cell--amount': amountColumnIds.includes(header.column.id),
                 'cell--align-center': ['status', 'units_booked'].includes(header.column.id),
-            } }, flexRender(header.column.columnDef.header, header.getContext())))))))), h("tbody", { key: 'b38fe5b4f3a5e03a46f2052e81bde04eb7ebe8a3' }, uninvoiced_bookings.isLoading ? (h("tr", null, h("td", { colSpan: this.columns.length, class: "empty-row" }, h("ir-spinner", null)))) : table.getRowModel().rows.length === 0 ? (h("tr", null, h("td", { colSpan: this.columns.length, class: "empty-row" }, h("ir-empty-state", { message: t('Lcz_NoUninvoicedGuestPaidBookings', { fallback: 'No uninvoiced guest-paid bookings for this date range.' }) })))) : (table.getRowModel().rows.map(row => (h("tr", { key: row.id, class: "ir-table-row" }, row.getVisibleCells().map(cell => (h("td", { key: cell.id, class: {
+            } }, flexRender(header.column.columnDef.header, header.getContext())))))))), h("tbody", { key: '3a04a9ab1cdec620ad71b118e97a795e00a1328b' }, uninvoiced_bookings.isLoading ? (h("tr", null, h("td", { colSpan: this.columns.length, class: "empty-row" }, h("ir-spinner", null)))) : table.getRowModel().rows.length === 0 ? (h("tr", null, h("td", { colSpan: this.columns.length, class: "empty-row" }, h("ir-empty-state", { message: t('Lcz_NoUninvoicedGuestPaidBookings', { fallback: 'No uninvoiced guest-paid bookings for this date range.' }) })))) : (table.getRowModel().rows.map(row => (h("tr", { key: row.id, class: "ir-table-row" }, row.getVisibleCells().map(cell => (h("td", { key: cell.id, class: {
                 'cell--align-end': amountColumnIds.includes(cell.column.id),
                 'cell--align-center': ['status', 'units_booked'].includes(cell.column.id),
                 'cell--booking': cell.column.id === 'booking',
                 'cell--booked-by': cell.column.id === 'booked_by',
                 'cell--amount': amountColumnIds.includes(cell.column.id),
-            } }, flexRender(cell.column.columnDef.cell, cell.getContext()))))))))))), h("ir-pagination", { key: '7cd14d39608ad289b717779f866eb8481238939e', class: "uninvoiced-bookings-table__pagination", total: total, pages: pageCount, pageSize: pageSize, currentPage: currentPage, allowPageSizeChange: true, pageSizes: this.pageSizes, showing: { from: total ? startIndex + 1 : 0, to: startIndex + pageRows.length }, recordLabel: t('Lcz_Bookings', { fallback: 'bookings' }), onPageChange: this.handlePageChange, onPageSizeChange: this.handlePageSizeChange })));
+            } }, flexRender(cell.column.columnDef.cell, cell.getContext()))))))))))), h("ir-pagination", { key: '39d6b90a8bce977b430d8d2fdbf65c5d9b2294e1', class: "uninvoiced-bookings-table__pagination", total: total, pages: pageCount, pageSize: pageSize, currentPage: currentPage, allowPageSizeChange: true, pageSizes: this.pageSizes, showing: { from: total ? startIndex + 1 : 0, to: startIndex + pageRows.length }, recordLabel: t('Lcz_Bookings', { fallback: 'bookings' }), onPageChange: this.handlePageChange, onPageSizeChange: this.handlePageSizeChange })));
     }
 };
 IrUnvoicedBookingsTable.style = irUnvoicedBookingsTableCss() + tableCss();

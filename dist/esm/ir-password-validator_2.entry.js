@@ -50,7 +50,7 @@ const IrPasswordValidator = class {
         return /[!@#$%^&*()\-_=+]/.test(this.password);
     }
     render() {
-        return (h("div", { key: '36405593103fd771eac5418e5299526ceb3fbab6', class: "m-0 p-0" }, h("requirement-check", { key: '5e744663d6ea6506cc0280e10c7994ca07888456', isValid: this.validLength, text: t('Lcz_Minimum8Characters', { fallback: 'Minimum 8 characters' }) }), h("requirement-check", { key: 'bda85ed85e1fbf004779e344d8325b7eee9247be', isValid: this.hasUppercase, text: t('Lcz_AtLeastOneUppercaseLetter', { fallback: 'At least one uppercase letter' }) }), h("requirement-check", { key: '48b8d1f13dceffe5c0dd286966f2900b4febb064', isValid: this.hasLowercase, text: t('Lcz_AtLeastOneLowercaseLetter', { fallback: 'At least one lowercase letter' }) }), h("requirement-check", { key: 'fc96139a0d4a2351618699f781f781e66b856675', isValid: this.hasDigit, text: t('Lcz_AtLeastOneDigit', { fallback: 'At least one digit' }) }), h("requirement-check", { key: 'ac1d2448a472bbb46402efd0dd8cfa8c778b73c9', isValid: this.hasSpecialChar, text: t('Lcz_AtLeastOneSpecialCharacter', { fallback: 'At least one special character' }) })));
+        return (h("div", { key: '08591e7591c8efebfff2035ecd0e7375babbd27d', class: "m-0 p-0" }, h("requirement-check", { key: '85ae820b782f66dce191146ff0134b35effc7ab9', isValid: this.validLength, text: t('Lcz_Minimum8Characters', { fallback: 'Minimum 8 characters' }) }), h("requirement-check", { key: 'e16f5deb1bb603765369d1cb19ba393b2b916844', isValid: this.hasUppercase, text: t('Lcz_AtLeastOneUppercaseLetter', { fallback: 'At least one uppercase letter' }) }), h("requirement-check", { key: 'cec359af3ee2015766ccc6508e48840fd3452cc7', isValid: this.hasLowercase, text: t('Lcz_AtLeastOneLowercaseLetter', { fallback: 'At least one lowercase letter' }) }), h("requirement-check", { key: 'f26861156b01ae8a063f12c725740084b3fb7876', isValid: this.hasDigit, text: t('Lcz_AtLeastOneDigit', { fallback: 'At least one digit' }) }), h("requirement-check", { key: '4bab25d525b76bf8d3395554c45ab60d28c001d4', isValid: this.hasSpecialChar, text: t('Lcz_AtLeastOneSpecialCharacter', { fallback: 'At least one special character' }) })));
     }
     static get watchers() { return {
         "password": [{
@@ -75,7 +75,7 @@ const RequirementCheck = class {
      */
     text = '';
     render() {
-        return (h("div", { key: 'd6893a764b5d8210549306aecb845e6a8e8babc1', class: { requirement: true, valid: this.isValid } }, h("ir-icons", { key: '12b9734e047233c484f24c924b7070d1c2a7f47e', style: { '--icon-size': '0.875rem' }, name: this.isValid ? 'check' : 'xmark' }), h("span", { key: '1f820c783f5eedf397feeaf266274f901ef7152f' }, this.text)));
+        return (h("div", { key: '49c245f4069113556a54a0f8a46628681b313d55', class: { requirement: true, valid: this.isValid } }, h("ir-icons", { key: '0291bdd058a48bd4d5e3d526df5496175261eaf0', style: { '--icon-size': '0.875rem' }, name: this.isValid ? 'check' : 'xmark' }), h("span", { key: 'eca2c3fc30be28ba58da522923b8e01666916e11' }, this.text)));
     }
 };
 RequirementCheck.style = requirementCheckCss();

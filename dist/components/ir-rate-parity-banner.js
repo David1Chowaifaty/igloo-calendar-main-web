@@ -1,0 +1,1 @@
+import{I as r,d as a}from"./ir-rate-parity-banner2.js";const t=r,o=a;export{t as IrRateParityBanner,o as defineCustomElement}

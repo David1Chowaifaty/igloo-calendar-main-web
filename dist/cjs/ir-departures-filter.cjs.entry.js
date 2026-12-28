@@ -26,11 +26,11 @@ const IrDeparturesFilter = class {
         departures_store.setDeparturesSearchTerm(event.detail ?? '');
     };
     render() {
-        return (index.h("div", { key: '27cf01e2f079aae2e4dfb75a3cbcffc26b6d1b5e', class: "departures-filters__container" }, index.h("ir-date-select", { key: '6f2a6bad571d96b0185ad93a6cdd7d83c65cb726', onDateChanged: e => {
+        return (index.h("div", { key: '5a951825c13e5bc838c4903cc10bb87bbf31d7b4', class: "departures-filters__container" }, index.h("ir-date-select", { key: '890d80f34a59809b569c63c9a5bdf6799194adae', onDateChanged: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 departures_store.setDeparturesReferenceDate(e.detail.start.format('YYYY-MM-DD'));
-            }, date: departures_store.departuresStore.today, class: "departures-filters__date-picker" }, index.h("wa-icon", { key: '5b8a46bafb8171574f8d31566ce7768359624d70', name: "calendar", slot: "start" })), index.h("ir-input", { key: 'ec7611bc5ca6752015e2b3851d8c19a53aa1f604', withClear: true, class: "departures-filters__search-bar", placeholder: t.t('Lcz_SearchGuestsOrBookings', { fallback: 'Search guests or bookings' }), value: departures_store.departuresStore.searchTerm, "onText-change": this.handleSearchChange }, index.h("wa-icon", { key: '42bdc64402a38b23617ef6f03d7ea47d58bc7a5f', name: "magnifying-glass", slot: "start" }))));
+            }, date: departures_store.departuresStore.today, class: "departures-filters__date-picker" }, index.h("wa-icon", { key: '2cb4c124c2dbd17b79df2d030c55ba40b85f6c6e', name: "calendar", slot: "start" })), index.h("ir-input", { key: 'ce6fcfd3b035cde0080f1550f923e5a489eae4e7', withClear: true, class: "departures-filters__search-bar", placeholder: t.t('Lcz_SearchGuestsOrBookings', { fallback: 'Search guests or bookings' }), value: departures_store.departuresStore.searchTerm, "onText-change": this.handleSearchChange }, index.h("wa-icon", { key: '1f39a2e22c1278c5b589ab36ba8318b4ea7232a7', name: "magnifying-glass", slot: "start" }))));
     }
 };
 IrDeparturesFilter.style = irDeparturesFilterCss();

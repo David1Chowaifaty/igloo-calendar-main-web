@@ -21,7 +21,7 @@ export declare function getGoogleHotelsUrl(item: RateParityAlertItem): string;
 /** Start (local midnight) of the next Thursday after `from`, when rate parity is re-fetched. On a Thursday, the one a week later. */
 export declare function nextRateParityRun(from: Date): Date;
 /**
- * "Rates checked on Monday, 14 December. Next check on Thursday, 17 December." for a run's `run_datetime_utc`
+ * "Rates checked on Dec 14. Next check on Dec 17." for a run's `run_datetime_utc`
  * ("2026-12-14 08:26:29", UTC), in the user's time zone; the next check counts from today.
  */
 export declare function formatRateParityCheckDates(checkedAtUtc: string): string;

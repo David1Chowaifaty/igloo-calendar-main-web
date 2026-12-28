@@ -77,6 +77,7 @@ export declare const SCREEN_TABLES: {
     readonly pmsSearch: readonly [];
     readonly queueManager: readonly ["_FRONTDESK"];
     readonly rateParityAlert: readonly ["_REPORTS", "_CALENDAR", "_GUESTS"];
+    readonly rateParityBanner: readonly ["_REPORTS"];
     readonly resetPassword: readonly ["_USER_MGT", "_AUTH"];
     readonly salesByChannel: readonly ["_REPORTS"];
     readonly salesByCountry: readonly ["_REPORTS"];

@@ -1,6 +1,7 @@
 import { EventEmitter } from '../../stencil-public-runtime';
 import { IToast } from "../ui/ir-toast/toast";
 export declare class IrInterceptor {
+    el: HTMLIrInterceptorElement;
     /**
      * List of endpoint paths that should trigger loader logic and OTP handling.
      */
@@ -54,12 +55,19 @@ export declare class IrInterceptor {
     private pendingResolve?;
     private pendingReject?;
     private response?;
+    private detachFromAxios?;
     handleStopPageLoading(e: CustomEvent): void;
-    componentWillLoad(): void;
+    connectedCallback(): void;
+    disconnectedCallback(): void;
     /**
-     * Sets up Axios request and response interceptors.
+     * Sets up Axios request and response interceptors, until the component is removed.
      */
     private setupAxiosInterceptors;
+    /**
+     * Who handles a response: this interceptor or, when it was removed while the request was on its way, the one that took
+     * over. A removed interceptor can't: nobody would see its toast or its OTP modal.
+     */
+    private get responder();
     private getLastPathSegment;
     /**
      * Removes query params from URL for consistent endpoint matching.

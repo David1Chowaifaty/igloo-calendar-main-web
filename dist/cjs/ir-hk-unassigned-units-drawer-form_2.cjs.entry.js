@@ -1,18 +1,18 @@
 'use strict';
 
 var index = require('./index-IDeZZwEK.js');
-var index$1 = require('./index-Dijn6-Il.js');
+var index$1 = require('./index-BbDFSWaR.js');
 var calendarData = require('./calendar-data-ShS6b-Ns.js');
 var t = require('./t-Bzpk4HGQ.js');
-var booking_service = require('./booking.service-BBSmAGwJ.js');
+var booking_store = require('./booking.store-D-OnL6LS.js');
 var user_service = require('./user.service-C3mkmHwr.js');
 var constants = require('./constants-BLID23LD.js');
 var index$2 = require('./index-CLqkDPTC.js');
 require('./locale-scope-Cch-vf1R.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
-require('./commonSchemas-CDZuG_z5.js');
-require('./locale.controller-Mo17G5B6.js');
+require('./commonSchemas-CU4-7trK.js');
+require('./locale.controller-CO5cJTJS.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./IBooking-BT0vyd3Z.js');
@@ -127,10 +127,10 @@ const IrHkUnassignedUnitsDrawerForm = class {
         });
     }
     render() {
-        return (index.h("form", { key: 'cdf0013a3d92365d89479751a757a4f2eaeaef67', id: this.formId, onSubmit: e => {
+        return (index.h("form", { key: '05991a9f3925311fa6a8d3cbb7db2ffc18669b69', id: this.formId, onSubmit: e => {
                 e.preventDefault();
                 this.assignUnits();
-            } }, index.h("table", { key: '19e1e935ccb02a6212f0c0e4008399e04d769276' }, index.h("thead", { key: 'c9bd53716f8b02512ccb453d1c715e84805c4030' }, index.h("th", { key: 'bc7a5724dd59a8e8f220f4d4c37353cb4a2170f8', class: "sr-only" }, t.t('Lcz_RoomName', { fallback: 'room name' })), index.h("th", { key: '17dd0f111b80606a066327b99bd3bf564f935aae', class: "sr-only" }, t.t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), index.h("th", { key: '1119efedcb18c9303b125a8d2ec825869ea6b658', class: "sr-only" }, t.t('Lcz_Actions', { fallback: 'Actions' }))), index.h("tbody", { key: 'fd6af760504862f8fa5f462cf2f96ce183b47092' }, this.renderRooms()))));
+            } }, index.h("table", { key: 'b6edc5c450f0f55daaa6c4a302bf9fd76772049c' }, index.h("thead", { key: 'f31f3ed63f3af1fd4df71a9b2ec81889f252724b' }, index.h("th", { key: 'ca5645581dc3283cd98f0f5bb411d704a620270c', class: "sr-only" }, t.t('Lcz_RoomName', { fallback: 'room name' })), index.h("th", { key: '4d87129be8e714512effe417beb5df7ad8c2832a', class: "sr-only" }, t.t('Lcz_HousekeeperName', { fallback: 'housekeeper name' })), index.h("th", { key: '2cb671c07f29ad7a155d4fc336861064250dc9ba', class: "sr-only" }, t.t('Lcz_Actions', { fallback: 'Actions' }))), index.h("tbody", { key: '2e7935e1141f392945c622903f42833a38509c11' }, this.renderRooms()))));
     }
 };
 IrHkUnassignedUnitsDrawerForm.style = irHkUnassignedUnitsDrawerFormCss();
@@ -168,7 +168,7 @@ const IrHkUserDrawerForm = class {
     closeSideBar;
     loadingChanged;
     housekeepingService = new index$1.HouseKeepingService();
-    bookingService = new booking_service.BookingService();
+    bookingService = new booking_store.BookingService();
     // Stable schema references — closures read current `this` state at validation time.
     // Built in `buildSchemas()` rather than at module load so their messages resolve against the loaded locale.
     nameSchema;

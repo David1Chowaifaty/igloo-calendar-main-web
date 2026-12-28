@@ -5,7 +5,7 @@ export class IrLoginAsideImage {
     /** Alternative text. Leave empty when the image is purely decorative. */
     imageAlt = '';
     render() {
-        return (h("aside", { key: '96f22956b2ee6c62d43239fdd13b06f04313bf88', class: "login-aside-image" }, this.imageSrc && h("img", { key: '338cfe99f3118cdd894bd277fba593c5dbf7734a', class: "login-aside-image__img", src: this.imageSrc, alt: this.imageAlt, "aria-hidden": this.imageAlt ? undefined : 'true', decoding: "async" })));
+        return (h("aside", { key: 'fca635588cabde0cd36c1208cb437256d885f8c5', class: "login-aside-image" }, this.imageSrc && h("img", { key: '5d79863b1cdd46045f76b2c9872bd0fb7d88b5f8', class: "login-aside-image__img", src: this.imageSrc, alt: this.imageAlt, "aria-hidden": this.imageAlt ? undefined : 'true', decoding: "async" })));
     }
     static get is() { return "ir-login-aside-image"; }
     static get originalStyleUrls() {

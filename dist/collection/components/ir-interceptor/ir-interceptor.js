@@ -1,6 +1,7 @@
 import { Host, h } from "@stencil/core";
 import axios from "axios";
 import interceptor_requests from "../../stores/ir-interceptor.store";
+import { connectPageService, disconnectPageService } from "../../stores/page-services.store";
 import { InterceptorError } from "./InterceptorError";
 import { t } from "../../services/locale/t";
 import { LocaleController } from "../../services/locale/locale.controller";
@@ -11,7 +12,10 @@ import { installLanguageInjector } from "../../models/language-injector";
  * in turn; this keeps it to a single toast however many instances are mounted.
  */
 const handledErrors = new WeakSet();
+/** The interceptors on the page, oldest first. */
+const connectedInterceptors = [];
 export class IrInterceptor {
+    el;
     /**
      * List of endpoint paths that should trigger loader logic and OTP handling.
      */
@@ -65,20 +69,39 @@ export class IrInterceptor {
     pendingResolve;
     pendingReject;
     response;
+    detachFromAxios;
     handleStopPageLoading(e) {
         this.isLoading = false;
         this.isPageLoadingStopped = e.detail;
     }
-    componentWillLoad() {
+    connectedCallback() {
+        connectedInterceptors.push(this);
+        connectPageService('interceptor', this.el);
         this.setupAxiosInterceptors();
     }
+    disconnectedCallback() {
+        this.detachFromAxios?.();
+        connectedInterceptors.splice(connectedInterceptors.indexOf(this), 1);
+        disconnectPageService('interceptor', this.el);
+    }
     /**
-     * Sets up Axios request and response interceptors.
+     * Sets up Axios request and response interceptors, until the component is removed.
      */
     setupAxiosInterceptors() {
         installLanguageInjector(() => LocaleController.language);
-        axios.interceptors.request.use(this.handleRequest.bind(this), this.handleError.bind(this));
-        axios.interceptors.response.use(this.handleResponse.bind(this), this.handleError.bind(this));
+        const request = axios.interceptors.request.use(this.handleRequest.bind(this), this.handleError.bind(this));
+        const response = axios.interceptors.response.use((res) => this.responder?.handleResponse(res) ?? res, (error) => this.responder?.handleError(error) ?? Promise.reject(error));
+        this.detachFromAxios = () => {
+            axios.interceptors.request.eject(request);
+            axios.interceptors.response.eject(response);
+        };
+    }
+    /**
+     * Who handles a response: this interceptor or, when it was removed while the request was on its way, the one that took
+     * over. A removed interceptor can't: nobody would see its toast or its OTP modal.
+     */
+    get responder() {
+        return connectedInterceptors.includes(this) ? this : connectedInterceptors[connectedInterceptors.length - 1];
     }
     getLastPathSegment(url) {
         return `/${new URL(url, 'http://dummy.local').pathname.split('/').filter(Boolean).pop()}`;
@@ -149,7 +172,8 @@ export class IrInterceptor {
      * Handles and throws known API exception messages.
      */
     handleResponseExceptions({ response, extractedUrl }) {
-        this.handleError(response.data.ExceptionMsg, extractedUrl, response.data.ExceptionCode);
+        // Called for its toast only; the error thrown below is the one the caller gets.
+        this.handleError(response.data.ExceptionMsg, extractedUrl, response.data.ExceptionCode).catch(() => { });
         const error = new InterceptorError(response.data.ExceptionMsg, response.data.ExceptionCode);
         handledErrors.add(error);
         throw error;
@@ -266,7 +290,7 @@ export class IrInterceptor {
         this.baseOTPUrl = null;
     }
     render() {
-        return (h(Host, { key: 'c0dfd4bb12eeaec20b7597e17f996bdb77e55f05' }, this.isLoading && !this.isPageLoadingStopped && (h("div", { key: '25b28cfb7d246366007fcc19bfae7487e7d179c1', class: "loadingScreenContainer" }, h("div", { key: '888278410b9fbd99f4380c3104f97dd9b4d1ca17', class: "loaderContainer" }, h("wa-spinner", { key: 'ed9852b42cff061a35f439b4d042108862813e46', style: { 'fontSize': '2.5rem', '--track-width': '3.5px' } })))), this.showModal && (h("ir-otp-modal", { key: '434dca7b7091c8ddbc7c5c1d0c188e5d7dda6c2f', email: this.email, baseOTPUrl: this.baseOTPUrl, requestUrl: this.requestUrl, ref: el => (this.otpModal = el), onOtpFinished: this.handleOtpFinished.bind(this) }))));
+        return (h(Host, { key: '925dfb3b0d6a4f3397463900ba177506c3e47573' }, this.isLoading && !this.isPageLoadingStopped && (h("div", { key: '159344ce4476d299cd61e4bbb4ecc3177a2bb1fe', class: "loadingScreenContainer" }, h("div", { key: 'db1d3f9efdf3be0a69e014e8f564bae90597b6c1', class: "loaderContainer" }, h("wa-spinner", { key: 'b1cd218fcbad0547d732eff07792023eaaa8387a', style: { 'fontSize': '2.5rem', '--track-width': '3.5px' } })))), this.showModal && (h("ir-otp-modal", { key: '8b51de5c2fea820d7e9be4afd4361f1eac3772ff', email: this.email, baseOTPUrl: this.baseOTPUrl, requestUrl: this.requestUrl, ref: el => (this.otpModal = el), onOtpFinished: this.handleOtpFinished.bind(this) }))));
     }
     static get is() { return "ir-interceptor"; }
     static get encapsulation() { return "scoped"; }
@@ -358,6 +382,7 @@ export class IrInterceptor {
                 }
             }];
     }
+    static get elementRef() { return "el"; }
     static get listeners() {
         return [{
                 "name": "preventPageLoad",

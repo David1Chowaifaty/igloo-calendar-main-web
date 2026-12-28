@@ -52,10 +52,10 @@ export class IrLoginAsideShowcase {
     render() {
         const tr = this.tr;
         const nextLabel = tr('Lcz_LoginPromoShowNext', 'Show next');
-        return (h("section", { key: 'cb0b678f0d8fb71559490b918114651800fe1751', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, h("div", { key: '8aab2caba55248b3de4abc8f4945e33e134fd810', class: "aside-showcase__controls" }, SLIDES.map((slide, index) => {
+        return (h("section", { key: '150c78a9aaaaf04864b825b9d79001ea721307d0', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, h("div", { key: '373bccd93a12c323c987108986e21ec7015636cb', class: "aside-showcase__controls" }, SLIDES.map((slide, index) => {
             const label = tr(slide.labelKey, slide.label);
             return (h("button", { type: "button", class: "aside-showcase__segment", title: label, "aria-label": label, "aria-current": index === this.active ? 'true' : undefined, onClick: () => this.show(index) }, h("span", { class: "aside-showcase__track" }, index === this.active && h("span", { class: "aside-showcase__fill", style: { animationDuration: `${slide.durationMs}ms` }, onAnimationEnd: this.next }))));
-        }), h("button", { key: '0764a8164d593451fec6bc5a36e39cacbccbd0da', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, h("wa-icon", { key: '7cb410461b468c3e31ceb7be4896d6eccedfdc8d', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), h("div", { key: '329f53e49a70cdb214a51edbca6fd75dd0b472b8', class: "aside-showcase__stage" }, SLIDES.map((slide, index) => {
+        }), h("button", { key: '79107b4f556f2577894bc57f294df206bdd455a0', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, h("wa-icon", { key: 'a1367a2bed14fc39a7c5060737d574b7655044af', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), h("div", { key: 'ff521e85535337f2e5ede529db46e22dbdbf30de', class: "aside-showcase__stage" }, SLIDES.map((slide, index) => {
             const isActive = index === this.active;
             if (!isActive && index !== this.leaving) {
                 return null;

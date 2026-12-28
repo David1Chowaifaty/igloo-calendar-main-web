@@ -1,13 +1,13 @@
 import { r as registerInstance, c as createEvent, h, F as Fragment, H as Host } from './index-DKZeCK8T.js';
 import { A as AgentBaseSchema, b as AgentsTypes } from './type-B558UoTO.js';
-import { c as calendar_data } from './calendar-data-D4DbXAhg.js';
+import { c as calendar_data } from './calendar-data-DWzivSW-.js';
 import { l as libExports } from './index-DeW5X45W.js';
 import { t } from './t-kZ3CEDjP.js';
-import { e as getSetupEntryLabel } from './utils-DCGNnfo2.js';
+import { e as getSetupEntryLabel } from './utils-ZOAwZwP2.js';
 import './locale-scope-Jre4lb6k.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-CPImcE2L.js';
-import './locale.controller-oLlE9o6Q.js';
+import './commonSchemas-rjQNe9RC.js';
+import './locale.controller-D7vzhOVC.js';
 import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
