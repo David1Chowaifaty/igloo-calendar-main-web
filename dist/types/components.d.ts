@@ -6637,6 +6637,7 @@ export namespace Components {
     /**
      * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
      * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
+     * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
      * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
      * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
      * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
@@ -14503,6 +14504,7 @@ declare global {
     /**
      * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
      * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
+     * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
      * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
      * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
      * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
@@ -23264,6 +23266,7 @@ declare namespace LocalJSX {
     /**
      * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
      * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
+     * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
      * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
      * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
      * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
@@ -28518,6 +28521,7 @@ declare module "@stencil/core" {
             /**
              * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
              * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
+             * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
              * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
              * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
              * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing

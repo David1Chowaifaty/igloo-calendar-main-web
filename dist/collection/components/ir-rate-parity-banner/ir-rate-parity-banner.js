@@ -10,9 +10,13 @@ import { t } from "../../services/locale/t";
 import { connectStandIn, disconnectStandIn, markStandIn, needsStandIn } from "../../stores/page-services.store";
 import { formatPercent } from "../../utils/number";
 import { dismissRateParityAlertUntilNextRun, isRateParityAlertDismissed } from "./rate-parity-dismissal";
+import { readStoredRateParity, storeRateParity } from "./rate-parity-storage";
+/** Requests on their way, so banners that need the same rates at the same time share one. */
+const pendingRates = new Map();
 /**
  * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
  * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
+ * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
  *
  * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
  * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
@@ -48,10 +52,13 @@ export class IrRateParityBanner {
     rateParityBannerVisibilityChange;
     apiClient = new ApiClient();
     systemService = new SystemService();
-    languageSync = new LanguageSync(SCREEN_TABLES.rateParityBanner, () => this.load());
+    /** Only passes `language` on, to switch the strings. The rates don't depend on the language, so it isn't connected to reload them. */
+    languageSync = new LanguageSync(SCREEN_TABLES.rateParityBanner, () => { });
     /** Drops a response that lands after a newer load started. */
     loadSeq = 0;
     wasVisible = false;
+    /** Set once rendered: the interceptor must be on the page before the first request, and props set earlier are read then. */
+    isReady = false;
     connectedCallback() {
         connectStandIn(this.el);
     }
@@ -61,7 +68,7 @@ export class IrRateParityBanner {
         }
     }
     componentDidLoad() {
-        this.languageSync.connect();
+        this.isReady = true;
         this.load();
     }
     componentDidRender() {
@@ -73,7 +80,6 @@ export class IrRateParityBanner {
     }
     disconnectedCallback() {
         disconnectStandIn(this.el);
-        this.languageSync.disconnect();
     }
     ticketChanged(next, previous) {
         if (next !== previous) {
@@ -96,24 +102,48 @@ export class IrRateParityBanner {
     async load() {
         const seq = ++this.loadSeq;
         const { ticket, propertyid } = this;
-        if (!ticket || !propertyid) {
+        if (!this.isReady || !ticket || !propertyid || isRateParityAlertDismissed(propertyid)) {
+            return;
+        }
+        const stored = readStoredRateParity(propertyid);
+        if (stored && !stored.item) {
+            this.item = null;
             return;
         }
         this.apiClient.setApiClient(ticket);
         try {
-            const [, alert] = await Promise.all([
+            const [, rates] = await Promise.all([
                 // Every string has an English fallback, so the alert shows without them too.
                 LocaleController.load({ language: this.language, tables: SCREEN_TABLES.rateParityBanner }).catch(error => console.error('Failed to load the rate parity strings', error)),
-                this.systemService.getExposedOtaRateParityAlert({ specific_property_id: propertyid }),
+                stored ?? this.fetchRates(ticket, propertyid),
             ]);
             if (seq === this.loadSeq) {
-                this.item = alert?.items?.find(item => item.ac_id === propertyid) ?? null;
-                this.checkedAt = alert?.run_datetime_utc ?? null;
+                this.item = rates.item;
+                this.checkedAt = rates.checkedAt;
             }
         }
         catch (error) {
             console.error('Failed to load the rate parity alert', error);
         }
+    }
+    /** The property's rates from the server, joining a request already on its way with the same ticket. */
+    fetchRates(ticket, propertyid) {
+        const key = `${ticket}:${propertyid}`;
+        if (!pendingRates.has(key)) {
+            pendingRates.set(key, this.requestRates(propertyid).finally(() => pendingRates.delete(key)));
+        }
+        return pendingRates.get(key);
+    }
+    /** Asks the server for the property's rates in the latest run, and keeps them for the next visits in this tab. */
+    async requestRates(propertyid) {
+        const alert = await this.systemService.getExposedOtaRateParityAlert({ specific_property_id: propertyid });
+        const rates = {
+            item: alert?.items?.find(item => item.ac_id === propertyid) ?? null,
+            checkedAt: alert?.run_datetime_utc ?? null,
+            runDate: alert?.run_date ?? null,
+        };
+        storeRateParity(propertyid, rates);
+        return rates;
     }
     /** Wraps the first `figure` in a translated sentence in a highlight; the sentence as is when the translation leaves it out. */
     emphasize(sentence, figure) {
@@ -161,7 +191,7 @@ export class IrRateParityBanner {
         })), h("div", { slot: "footer", class: "rate-parity-dismiss__actions" }, h("ir-custom-button", { variant: "neutral", appearance: "filled", size: "m", "data-testid": "rate-parity-hide-now", onClickHandler: () => this.hide({ untilNextRun: false }) }, t('Lcz_JustForNow', { fallback: 'Just for now' })), h("ir-custom-button", { variant: "danger", appearance: "accent", size: "m", "data-testid": "rate-parity-hide-until-next-run", onClickHandler: () => this.hide({ untilNextRun: true }) }, t('Lcz_UntilNextCheck', { fallback: 'Until the next check' })))));
     }
     render() {
-        return (h(Host, { key: '6526f824c64f31d0fd70419d51ce0225ec76a782', class: { 'is-hidden': !this.isVisible } }, needsStandIn('interceptor', this.el) && h("ir-interceptor", { key: "interceptor", ref: markStandIn, handledEndpoints: [] }), needsStandIn('toast', this.el) && h("ir-toast", { key: "toast", ref: markStandIn }), this.isVisible && this.renderBanner(), this.item && (h("ir-rate-parity-drawer", { key: '72c63042fdf3687ae34c0c5c3cd473ed783194e7', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
+        return (h(Host, { key: 'bbd018474dcd420f3273ae8af4c7181fc8309b2d', class: { 'is-hidden': !this.isVisible } }, needsStandIn('interceptor', this.el) && h("ir-interceptor", { key: "interceptor", ref: markStandIn, handledEndpoints: [] }), needsStandIn('toast', this.el) && h("ir-toast", { key: "toast", ref: markStandIn }), this.isVisible && this.renderBanner(), this.item && (h("ir-rate-parity-drawer", { key: '1998d6faff8bb75c0c59d53cbbe28ce0acebdd81', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
     }
     static get is() { return "ir-rate-parity-banner"; }
     static get encapsulation() { return "shadow"; }
