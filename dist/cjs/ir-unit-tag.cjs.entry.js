@@ -78,7 +78,7 @@ const IrUnitTag = class {
         }
     }
     render() {
-        return (index.h(index.Fragment, { key: 'db3947a9348285689b95cf3a7f608b7fb421f3bc' }, this.showTooltip && index.h("wa-tooltip", { key: '2ceb6db76f5cb3ebc855e1971ab17a4944f8c805', for: this._id }, this.unit), index.h("wa-tag", { key: 'a1368a549e97c0bab5150e38acab9a722ec94cbd', id: this._id, class: "unit-tag__el", size: "s", appearance: "filled", variant: "brand" }, index.h("span", { key: '5848097003c81a35239733c99b5ccf057a5bacff', class: "unit-tag__content", ref: this.setContentRef }, this.unit))));
+        return (index.h(index.Fragment, { key: '242c91ed104ee27704e5f9b88ae0ce50903b96bf' }, this.showTooltip && index.h("wa-tooltip", { key: '6438c5c7165d9d45196de80f43c6f0df02cfa1ba', for: this._id }, this.unit), index.h("wa-tag", { key: '7dcf788e736816bae5a96a2d88c2c23766db2113', id: this._id, class: "unit-tag__el", size: "s", appearance: "filled", variant: "brand" }, index.h("span", { key: 'f3dfb0ae90ebc7b4b868d8e89500256b461c125d', class: "unit-tag__content", ref: this.setContentRef }, this.unit))));
     }
     static get watchers() { return {
         "unit": [{

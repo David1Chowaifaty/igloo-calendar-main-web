@@ -1,5 +1,5 @@
 import axios from "axios";
-import * as z from "zod";
+import { z } from "zod";
 import { DistinctSetupTablesResponseSchema, EditSetupParamsSchema, EditSetupManyParamsSchema, GetSetupEntryByCodeParamsSchema, SetupEntrySchema, ZExposedLanguagesSchema, ExportSetupEntriesToCSVParamsSchema, ImportSetupEntriesFromCSVParamsSchema, MoveSetupEntryParamsSchema, MissingSetupEntriesParamsSchema, ZSearchSetupByDescriptionParamsSchema, } from "./types";
 import { groupEntryTablesResult, toSetupEntries } from "./utils";
 export * from './types';

@@ -4,15 +4,15 @@ import { t } from './t-ubyOkpZ0.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { U as UserService } from './user.service-BxwjA1q8.js';
 import { _ as _formatTime } from './functions-vGg5dVUW.js';
-import { S as SystemService } from './index-DgmsRnIz.js';
+import { S as SystemService } from './index-CH-fHya1.js';
 import { j as showToast } from './utils-BiLUlVzO.js';
 import { f as formatDate } from './ir-date-BOThxy6T.js';
 import './locales.store-DmT3qA3j.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './index-DeW5X45W.js';
-import './commonSchemas-D8h4CN7r.js';
-import './locale.controller-BZDK3XAs.js';
+import './commonSchemas-dzGb6I0x.js';
+import './locale.controller-CsZuZJ31.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
 import './calendar-data-C3JhmtqZ.js';
@@ -41,14 +41,14 @@ const IrUserFormPanelDrawer = class {
     closeSideBar;
     render() {
         const formId = `user-form-${this.user?.id}`;
-        return (h("ir-drawer", { key: '4264c639d69c3f8c295e20edd490736a08376ec3', onDrawerHide: e => {
+        return (h("ir-drawer", { key: 'c1c9a78d1797afce5a7cad13f6e6bbdd6989ef9b', onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 if (!e.detail) {
                     return;
                 }
                 this.closeSideBar.emit(null);
-            }, label: this.isEdit ? this.user.username : t('Lcz_CreateNewUser', { fallback: 'Create New User' }), open: this.open }, this.open && (h("ir-user-form-panel", { key: '04496b1ba4aa09e3037757e931ba0019a13e325e', user: this.user, userTypes: this.userTypes, isEdit: this.isEdit, language: this.language, property_id: this.property_id, haveAdminPrivileges: this.haveAdminPrivileges, superAdminId: this.superAdminId, userTypeCode: this.userTypeCode, allowedUsersTypes: this.allowedUsersTypes, baseUserTypeCode: this.baseUserTypeCode, formId: formId })), h("div", { key: '0d9810b8263eaa61a5b81d9af235f6a8b18508d7', slot: "footer", class: 'ir__drawer-footer' }, h("ir-custom-button", { key: '415557e49b4649a4e6ac6f3cca8d311fab6790a9', "data-testid": "cancel", onClickHandler: () => this.closeSideBar.emit(null), class: "flex-fill", appearance: "filled", variant: "neutral", size: "m" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '937eb97892eebc2377c5a3a6920e1f9cde607223', form: formId, loading: isRequestPending('/Handle_Exposed_User'), "data-testid": "save", size: "m", class: "flex-fill", type: "submit", variant: "brand" }, t('Lcz_Save', { fallback: 'Save' })))));
+            }, label: this.isEdit ? this.user.username : t('Lcz_CreateNewUser', { fallback: 'Create New User' }), open: this.open }, this.open && (h("ir-user-form-panel", { key: '9a2d891312895ab14bf4e25af8179e51b307567d', user: this.user, userTypes: this.userTypes, isEdit: this.isEdit, language: this.language, property_id: this.property_id, haveAdminPrivileges: this.haveAdminPrivileges, superAdminId: this.superAdminId, userTypeCode: this.userTypeCode, allowedUsersTypes: this.allowedUsersTypes, baseUserTypeCode: this.baseUserTypeCode, formId: formId })), h("div", { key: '00abbba28ff8aa33c4f5b0612cf1f4ad80b0ca6d', slot: "footer", class: 'ir__drawer-footer' }, h("ir-custom-button", { key: '61e9f60a44eb56e03d2870edf37c24ebb3c0bc1a', "data-testid": "cancel", onClickHandler: () => this.closeSideBar.emit(null), class: "flex-fill", appearance: "filled", variant: "neutral", size: "m" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '8a8bf939e9a8c4f97b7fd5cf833efeb1e782f64c', form: formId, loading: isRequestPending('/Handle_Exposed_User'), "data-testid": "save", size: "m", class: "flex-fill", type: "submit", variant: "brand" }, t('Lcz_Save', { fallback: 'Save' })))));
     }
 };
 IrUserFormPanelDrawer.style = irUserFormPanelDrawerCss();
@@ -188,13 +188,13 @@ const IrUserManagementTable = class {
         return 'ok';
     }
     render() {
-        return (h(Host, { key: '2553b5c9cbdc36684ae2ca07245b5c7de32c81ba' }, h("section", { key: '3ccd0263a51a178cefc5764812ca8cafa2a3a80a', class: "table-container h-100  w-100 m-0 table-responsive" }, h("table", { key: '8babfe885f3ad014c9a2832b61692f3bf5af2ff4', class: "table" }, h("thead", { key: '572b646549ef53c374b5528c9055dac6053ef5df' }, h("tr", { key: 'da92baaf2a4888ca8710177129998f3e2ceeaeca' }, h("th", { key: '64e20ac53b43d2aa337469d7af51bf3ead499d5d', class: "ir-text-start" }, t('Lcz_Username', { fallback: 'Username' })), h("th", { key: '5f9efca54c79ffeab4cb049be360ad3db9ccd36d', class: "ir-text-start" }, t('Lcz_Email', { fallback: 'Email' })), h("th", { key: '872daa4eb6f2a87e4c5ffa1a742902d490460295', class: "ir-text-start" }, t('Lcz_Mobile', { fallback: 'Mobile' })), h("th", { key: '5dde94a05859f0d08ab0747bdbd75113293000b5', class: "ir-text-start" }, t('Lcz_Role', { fallback: 'Role' })), h("th", { key: 'a0d1947682e0a1d5484430b8b15bfd1f56e2e362', class: "ir-text-start small", style: { fontWeight: 'bold' } }, h("p", { key: 'dc29d80205ec533582d8a76ac38ad132716eba88', class: "m-0 p-0 " }, t('Lcz_CreatedAt', { fallback: 'Created at' })), h("p", { key: '703a678c91336194244ccf17e0e57e293eea6035', class: "m-0 p-0" }, t('Lcz_LastSignedIn', { fallback: 'Last signed in' }))), this.haveAdminPrivileges && h("th", { key: '202da921605831293ceb6b5dc814b4ddaa9df626' }, t('Lcz_Active', { fallback: 'Active' })), h("th", { key: '9ce7415dc91544bb40841b76e4584298dc345a19', class: 'action-row' }, this.canCreate && (h(Fragment, { key: 'a58cf4d34860bf9395c86c8bda970824dd45e801' }, h("ir-custom-button", { key: 'fa6423c9d55aa4c7b8046de232d84574f967a5f9', appearance: "plain", variant: "neutral", id: "new-user-btn", onClickHandler: () => {
+        return (h(Host, { key: '04a300530e66fb298099a73b7855f814f0701b64' }, h("section", { key: '2a390bf2ec8c92a95f87fd3c97f5612309f1d087', class: "table-container h-100  w-100 m-0 table-responsive" }, h("table", { key: 'def85aa69de0e754c614319eb33e9fa2f7166d33', class: "table" }, h("thead", { key: 'a7f60592df6c6f2a0d00e9ceae814599b94aa611' }, h("tr", { key: '13a4466bafa9ea2c5bbe8fd2cbad4552e8f69d83' }, h("th", { key: 'dd99c9f41502fc3d0732e80f968dceac73d61bda', class: "ir-text-start" }, t('Lcz_Username', { fallback: 'Username' })), h("th", { key: 'aaa8daac174436c5bd1d43a7c8602fbd78a93428', class: "ir-text-start" }, t('Lcz_Email', { fallback: 'Email' })), h("th", { key: 'b7bb1dd442e1b3ebbc88f8196875011952c1d94d', class: "ir-text-start" }, t('Lcz_Mobile', { fallback: 'Mobile' })), h("th", { key: '4affc708e0c4b1b8a0b50222c347017e422da781', class: "ir-text-start" }, t('Lcz_Role', { fallback: 'Role' })), h("th", { key: '3e147f19bf9ab948e8e87132fb02dc347404ea5a', class: "ir-text-start small", style: { fontWeight: 'bold' } }, h("p", { key: '7d5c035974a691cf9b730a4debc054fc598b6d19', class: "m-0 p-0 " }, t('Lcz_CreatedAt', { fallback: 'Created at' })), h("p", { key: '7d8517476edfa072e00f317c4911769f490f0370', class: "m-0 p-0" }, t('Lcz_LastSignedIn', { fallback: 'Last signed in' }))), this.haveAdminPrivileges && h("th", { key: '5a8d6413dbd80597ec192a165edede4ab42131c8' }, t('Lcz_Active', { fallback: 'Active' })), h("th", { key: '53212bd5a3c19e74f28f6db6cb74ba75f578093b', class: 'action-row' }, this.canCreate && (h(Fragment, { key: '0a700052175a035299e9e2ba1ff8636c0fdd3b63' }, h("ir-custom-button", { key: '32bbc1e3023777c0bab57510161ab42dbf75dd8a', appearance: "plain", variant: "neutral", id: "new-user-btn", onClickHandler: () => {
                 this.verifyAdminAction({
                     type: 'user',
                     mode: 'create',
                     user: null,
                 });
-            } }, h("wa-icon", { key: '64be67c90d0a5f953302fde994a9a3ffcdd76656', name: "plus", style: { fontSize: '1.2rem' } })), h("wa-tooltip", { key: '2f2027409082827b157e141b22ee3c29ed57fd06', for: "new-user-btn" }, t('Lcz_CreateUser', { fallback: 'Create user' }))))))), h("tbody", { key: '60d9910188e26b0b2f9bf34c39893dad986ae0ca' }, this.users.map(user => {
+            } }, h("wa-icon", { key: '069cc0c8882716ad8d9909bfaf9e800ad20afc71', name: "plus", style: { fontSize: '1.2rem' } })), h("wa-tooltip", { key: '04bf0f80dd52b21e1114899e93eebbfcc6f46681', for: "new-user-btn" }, t('Lcz_CreateUser', { fallback: 'Create user' }))))))), h("tbody", { key: 'ac8205dcb45e45f9b5b9a4ad85a9df069d5a5a4e' }, this.users.map(user => {
             const isUserSuperAdmin = user.type.toString() === this.superAdminId;
             const latestSignIn = user.sign_ins ? user.sign_ins[0] : null;
             const latestSignInDate = latestSignIn ? hooks(latestSignIn.date, 'YYYY-MM-DD') : null;
@@ -222,14 +222,14 @@ const IrUserManagementTable = class {
                     }
                     this.openModal(user, 'delete');
                 }, "data-testid": "delete", variant: "danger", appearance: "plain", id: `delete-user-${user.id}` }, h("wa-icon", { name: "trash-can", style: { fontSize: '1.2rem' } })), h("wa-tooltip", { for: `delete-user-${user.id}` }, t('Lcz_DeleteUser', { fallback: 'Delete user' })))))))));
-        })))), h("ir-user-form-panel-drawer", { key: 'fa7baf39075fe8dfaaafaee295d3f77dcdb9463e', open: this.currentTrigger !== null && this.currentTrigger?.type !== 'delete', property_id: this.property_id, baseUserTypeCode: this.baseUserTypeCode, superAdminId: this.superAdminId, allowedUsersTypes: this.allowedUsersTypes, userTypeCode: this.userTypeCode, haveAdminPrivileges: this.haveAdminPrivileges, onCloseSideBar: () => (this.currentTrigger = null), slot: "sidebar-body", user: this.currentTrigger?.user, isEdit: this.currentTrigger?.isEdit }), h("ir-dialog", { key: '267ceee285ddf11e8d19e34645ef69e020254c63', label: t('Lcz_Alert', { fallback: 'Alert' }), onIrDialogAfterHide: e => {
+        })))), h("ir-user-form-panel-drawer", { key: 'aebe194d23cd4b331680a8e01db3d1dc6ac3771d', open: this.currentTrigger !== null && this.currentTrigger?.type !== 'delete', property_id: this.property_id, baseUserTypeCode: this.baseUserTypeCode, superAdminId: this.superAdminId, allowedUsersTypes: this.allowedUsersTypes, userTypeCode: this.userTypeCode, haveAdminPrivileges: this.haveAdminPrivileges, onCloseSideBar: () => (this.currentTrigger = null), slot: "sidebar-body", user: this.currentTrigger?.user, isEdit: this.currentTrigger?.isEdit }), h("ir-dialog", { key: 'd7f2d6abcab28767761972fa6054ab6268894543', label: t('Lcz_Alert', { fallback: 'Alert' }), onIrDialogAfterHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.user = null;
                 this.modalType = null;
-            }, ref: el => (this.dialogRef = el) }, h("span", { key: '9f7631b0064e3de5b06ccbce5423bab6b7b06cde' }, this.modalType === 'delete'
+            }, ref: el => (this.dialogRef = el) }, h("span", { key: 'ebc9f462b38f9d787a97bddc6948318451b26ba8' }, this.modalType === 'delete'
             ? t('Lcz_AreYouSureDeleteUser', { params: [this.user?.username ?? ''], fallback: 'Are you sure you want to delete %1?' })
-            : t('Lcz_AreYouSureUnverifyEmail', { params: [this.maskEmail(this.user?.email)], fallback: 'Are you sure you want to unverify %1?' })), h("div", { key: '32b3d472f9752a853d2be3fb2c631e65332f1724', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'ace094611dd6d06275500b9c218b5fd0efa81b3c', "data-dialog": "close", size: "m", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '376c140060a02dacb59093c35276e9ef542df583', size: "m", loading: isRequestPending('/Handle_Exposed_User'), appearance: "accent", variant: this.modalType === 'verify' ? 'brand' : 'danger', onClickHandler: this.executeUserAction.bind(this) }, this.modalType === 'verify' ? t('Lcz_Confirm', { fallback: 'Confirm' }) : t('Lcz_Delete', { fallback: 'Delete' }))))));
+            : t('Lcz_AreYouSureUnverifyEmail', { params: [this.maskEmail(this.user?.email)], fallback: 'Are you sure you want to unverify %1?' })), h("div", { key: '80ccba214699f6818a6dbfeb62508ff37995b17e', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '1cf334a6125c707f40954d9394a5a7f48846ed89', "data-dialog": "close", size: "m", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'fbef8cc010002bedf2859e9b6e8b863046f8cf8c', size: "m", loading: isRequestPending('/Handle_Exposed_User'), appearance: "accent", variant: this.modalType === 'verify' ? 'brand' : 'danger', onClickHandler: this.executeUserAction.bind(this) }, this.modalType === 'verify' ? t('Lcz_Confirm', { fallback: 'Confirm' }) : t('Lcz_Delete', { fallback: 'Delete' }))))));
     }
     static get watchers() { return {
         "haveAdminPrivileges": [{

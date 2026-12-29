@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import { z } from 'zod';
 export declare const CurrencySchema: z.ZodObject<{
     code: z.ZodString;
     id: z.ZodNumber;

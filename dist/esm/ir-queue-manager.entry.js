@@ -2,7 +2,7 @@ import { r as registerInstance, a as getElement, h, H as Host } from './index-Cv
 import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
 import { i as isRequestPending } from './ir-interceptor.store-DLnkab_W.js';
 import { a as axios } from './axios-B50ozOIF.js';
-import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-BZDK3XAs.js';
+import { L as LocaleController, S as SCREEN_TABLES } from './locale.controller-CsZuZJ31.js';
 import { t } from './t-ubyOkpZ0.js';
 import './language-injector-CNdaG-6c.js';
 import './locales.store-DmT3qA3j.js';

@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
-import './locale.controller-BZDK3XAs.js';
+import './locale.controller-CsZuZJ31.js';
 import { t } from './t-ubyOkpZ0.js';
 import './locales.store-DmT3qA3j.js';
 import './language-injector-CNdaG-6c.js';

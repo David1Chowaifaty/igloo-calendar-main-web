@@ -1,7 +1,7 @@
 import { r as registerInstance, c as createEvent, h, H as Host } from './index-CvsvRSZX.js';
 import { c as createColumnHelper, f as flexRender, u as useTable, g as getCoreRowModel } from './useTable-W_aSqMF7.js';
 import { h as hasValue, s as setCopiedEntry } from './utils-C08rOa1G.js';
-import './locale.controller-BZDK3XAs.js';
+import './locale.controller-CsZuZJ31.js';
 import { t } from './t-ubyOkpZ0.js';
 import { a as inlineSign, i as isRtlLanguage } from './direction-D-O24qcM.js';
 import { j as showToast } from './utils-BiLUlVzO.js';

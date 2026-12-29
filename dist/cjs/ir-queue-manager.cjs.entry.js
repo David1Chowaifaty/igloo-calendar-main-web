@@ -4,7 +4,7 @@ var index = require('./index-DHtMR1k2.js');
 var ApiClient = require('./ApiClient-C1DB9gUb.js');
 var irInterceptor_store = require('./ir-interceptor.store-DuPh9ip8.js');
 var axios = require('./axios-EresIryl.js');
-var locale_controller = require('./locale.controller-GX52Bkc5.js');
+var locale_controller = require('./locale.controller-B7WCt55F.js');
 var t = require('./t-DoQbzPaU.js');
 require('./language-injector-BAyhgjk2.js');
 require('./locales.store-CDGGdQYn.js');

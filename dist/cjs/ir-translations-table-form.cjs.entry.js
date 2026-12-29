@@ -1,17 +1,17 @@
 'use strict';
 
 var index = require('./index-DHtMR1k2.js');
-var index$1 = require('./index-Cu36clCu.js');
+var index$1 = require('./index-EICL8z2Q.js');
 var utils = require('./utils-3PF0V9Qb.js');
 var setupMapping = require('./setup-mapping-D72fId4a.js');
 var t = require('./t-DoQbzPaU.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./index-CLqkDPTC.js');
-require('./utils-J4Rjh-X5.js');
+require('./utils-BpTijQYH.js');
 require('./IBooking-BT0vyd3Z.js');
-require('./commonSchemas-CiDP0A_z.js');
-require('./locale.controller-GX52Bkc5.js');
+require('./commonSchemas-DZjzbV_j.js');
+require('./locale.controller-B7WCt55F.js');
 require('./locales.store-CDGGdQYn.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
@@ -104,7 +104,7 @@ const IrTranslationsTableForm = class {
         }
     };
     render() {
-        return (index.h("form", { key: 'faa09543b4fb02413031ffdd3740bbbd3c8d565c', id: this.formId, class: "table-form__body", onSubmit: this.handleSubmit, novalidate: true }, index.h("ir-input", { key: '66ad42fee99bd116df32cd2414d6d15b15ad274e', label: t.t('Lcz_Name', { fallback: 'Name' }), autocomplete: "off", value: this.name, placeholder: "e.g. Booking emails", "onText-change": e => this.handleNameChange(e.detail), ref: el => (this.nameInputRef = el) }), this.isDuplicateName && (index.h("p", { key: '88ee391ccaed79fdb5155e35a0dd58e879805124', class: "table-form__error", role: "alert" }, "A table with this name already exists."))));
+        return (index.h("form", { key: '868f480d2a5094260a2fa3d3adf5a32f8341e09b', id: this.formId, class: "table-form__body", onSubmit: this.handleSubmit, novalidate: true }, index.h("ir-input", { key: '61f8b997ad122bf8771233a92c27ace78533245c', label: t.t('Lcz_Name', { fallback: 'Name' }), autocomplete: "off", value: this.name, placeholder: "e.g. Booking emails", "onText-change": e => this.handleNameChange(e.detail), ref: el => (this.nameInputRef = el) }), this.isDuplicateName && (index.h("p", { key: '1c19391085d7a5d96622976b2bd676d056c45c25', class: "table-form__error", role: "alert" }, "A table with this name already exists."))));
     }
 };
 IrTranslationsTableForm.style = irTranslationsTableFormCss();

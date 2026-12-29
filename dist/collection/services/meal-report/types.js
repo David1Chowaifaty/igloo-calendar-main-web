@@ -1,4 +1,4 @@
-import * as z from "zod";
+import { z } from "zod";
 export const ParamsGetMealReportSchema = z.object({
     property_id: z.number(),
     report_type: z.enum(['GUEST_LIST', 'MEAL_COUNT']),

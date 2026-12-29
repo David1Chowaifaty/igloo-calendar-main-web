@@ -1,14 +1,14 @@
 'use strict';
 
 var index = require('./index-DHtMR1k2.js');
-var index$1 = require('./index-CcEEISou.js');
+var index$1 = require('./index-Da-H4TDo.js');
 var t = require('./t-DoQbzPaU.js');
 require('./index-CLqkDPTC.js');
 require('./locales.store-CDGGdQYn.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
-require('./commonSchemas-CiDP0A_z.js');
-require('./locale.controller-GX52Bkc5.js');
+require('./commonSchemas-DZjzbV_j.js');
+require('./locale.controller-B7WCt55F.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 

@@ -1,0 +1,1 @@
+import{I as s,d as o}from"./ir-smart-discount2.js";const r=s,t=o;export{r as IrSmartDiscount,t as defineCustomElement}

@@ -5,6 +5,11 @@ export const SetPropertyCalendarExtraParamsSchema = z.object({
     property_id: PropertyIdSchema,
     value: z.string(),
 });
+export const SetAcExtraParamsSchema = z.object({
+    AC_ID: PropertyIdSchema,
+    EXTRA_KEY: z.string(),
+    EXTRA_VALUE: z.string(),
+});
 export const AllowedPropertiesSchema = z.array(z.object({ id: z.number(), name: z.string() })).nullable();
 export const SetRoomCalendarExtraParamsSchema = z.object({
     property_id: PropertyIdSchema,

@@ -1,4 +1,4 @@
-import * as z from "zod";
+import { z } from "zod";
 /** Predefined label for a country's second administrative level, e.g. "Governorate" or "State". */
 export const LevelTwoNamingSchema = z.object({
     code: z.string().nonempty(),
@@ -13,7 +13,7 @@ const LongitudeSchema = z.number().min(-180).max(180);
 /** Point of interest fields, before the "at least one type" rule. Use it for per-field validation. */
 export const PoiBaseSchema = z.object({
     /** Negative until the country has been saved. */
-    id: z.number(),
+    id: z.number().default(-1),
     name: z.string().trim().nonempty(),
     latitude: LatitudeSchema,
     longitude: LongitudeSchema,
@@ -25,7 +25,7 @@ export const hasPoiType = (poi) => !!poi.is_pickup_location || !!poi.is_area;
 export const PoiSchema = PoiBaseSchema.refine(hasPoiType);
 export const CitySchema = z.object({
     /** Negative until the country has been saved. */
-    id: z.number(),
+    id: z.number().default(-1),
     name: z.string().trim().nonempty(),
     /** Hours from GMT, or null to follow the country's offset. */
     gmt_offset: z.number().nullable(),
@@ -37,12 +37,12 @@ export const CitySchema = z.object({
 /** A named group of countries. One marketplace can be linked to any number of countries. */
 export const MarketplaceSchema = z.object({
     /** Negative until a country linked to it has been saved. */
-    id: z.number(),
+    id: z.number().default(-1),
     name: z.string().trim().nonempty(),
 });
 export const CountrySchema = z.object({
     /** `-1` until the country has been saved. */
-    id: z.number(),
+    id: z.number().default(-1),
     /** Reference name of the country. */
     ref: z.string().trim().nonempty(),
     english_name: z.string().trim().nonempty(),

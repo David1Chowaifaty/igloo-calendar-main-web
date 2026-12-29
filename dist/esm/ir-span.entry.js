@@ -8,7 +8,7 @@ const IrSpan = class {
     connectedCallback() { }
     disconnectedCallback() { }
     render() {
-        return (h("span", { key: 'ac3ada067af0633dfc0101302c91a2a4fab6ab43' }, this.text));
+        return (h("span", { key: 'd13ac1e613b9529d7c0673ac69b7f1c467f7ff44' }, this.text));
     }
 };
 

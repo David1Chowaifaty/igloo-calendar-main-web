@@ -315,6 +315,7 @@
     "components/ir-sales-by-country/ir-sales-filters/ir-sales-filters.js",
     "components/ir-sales-by-country/ir-sales-table/ir-sales-table.js",
     "components/ir-secure-tasks/ir-secure-tasks.js",
+    "components/ir-smart-discount/ir-smart-discount.js",
     "components/ir-table/ir-collapsable-row/ir-collapsable-row.js",
     "components/ir-table/ir-input-cell/ir-input-cell.js",
     "components/ir-tax-service-categories/ir-tax-service-categories.js",

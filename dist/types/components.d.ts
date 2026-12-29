@@ -6670,7 +6670,8 @@ export namespace Components {
     }
     /**
      * Google Hotels rate parity details for one property: the official website rate against the
-     * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+     * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+     * loads and saves by itself, with the ticket its host already set.
      */
     interface IrRateParityDrawer {
         /**
@@ -7154,6 +7155,37 @@ export namespace Components {
           * Toggles the sidebar's visibility.  - If `preventClose` is true, emits `beforeSidebarClose` and does nothing else. - Otherwise, emits `irSidebarToggle` with the current `open` state.  Example: ```ts const el = document.querySelector('ir-sidebar'); await el.toggleSidebar(); ```
          */
         "toggleSidebar": () => Promise<void>;
+    }
+    /**
+     * Smart discount settings of a property: whether its direct price follows the lowest OTA price, and by how many percent
+     * it stays under it. It has no button of its own: call `save()`, or submit the form it is in or that `form` names.
+     */
+    interface IrSmartDiscount {
+        /**
+          * API base URL override.
+         */
+        "baseurl": string;
+        /**
+          * Id of the form whose submission saves the settings. Without it, the form around the component does, if there is one.
+         */
+        "form": string;
+        /**
+          * Two-letter language code used for translations and API locale.
+          * @default ''
+         */
+        "language": string;
+        /**
+          * ID of the property (hotel) the settings belong to.
+         */
+        "propertyid": number;
+        /**
+          * Stores the settings that changed, each with its own request, and tells the user. Resolves to whether they are all stored: false when the percentage is missing, a request failed, or there is nothing to save yet.
+         */
+        "save": () => Promise<boolean>;
+        /**
+          * Authentication token issued by the PMS backend. Leave it out inside a component that already set one.
+         */
+        "ticket": string;
     }
     interface IrSpan {
         "text": any;
@@ -9357,6 +9389,10 @@ export interface IrServiceAssigneeSelectCustomEvent<T> extends CustomEvent<T> {
 export interface IrSidebarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrSidebarElement;
+}
+export interface IrSmartDiscountCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLIrSmartDiscountElement;
 }
 export interface IrSuccessLoaderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -14536,7 +14572,8 @@ declare global {
     }
     /**
      * Google Hotels rate parity details for one property: the official website rate against the
-     * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+     * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+     * loads and saves by itself, with the ticket its host already set.
      */
     interface HTMLIrRateParityDrawerElement extends Components.IrRateParityDrawer, HTMLStencilElement {
         addEventListener<K extends keyof HTMLIrRateParityDrawerElementEventMap>(type: K, listener: (this: HTMLIrRateParityDrawerElement, ev: IrRateParityDrawerCustomEvent<HTMLIrRateParityDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -14978,6 +15015,27 @@ declare global {
     var HTMLIrSidebarElement: {
         prototype: HTMLIrSidebarElement;
         new (): HTMLIrSidebarElement;
+    };
+    interface HTMLIrSmartDiscountElementEventMap {
+        "smartDiscountReadyChange": boolean;
+    }
+    /**
+     * Smart discount settings of a property: whether its direct price follows the lowest OTA price, and by how many percent
+     * it stays under it. It has no button of its own: call `save()`, or submit the form it is in or that `form` names.
+     */
+    interface HTMLIrSmartDiscountElement extends Components.IrSmartDiscount, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLIrSmartDiscountElementEventMap>(type: K, listener: (this: HTMLIrSmartDiscountElement, ev: IrSmartDiscountCustomEvent<HTMLIrSmartDiscountElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLIrSmartDiscountElementEventMap>(type: K, listener: (this: HTMLIrSmartDiscountElement, ev: IrSmartDiscountCustomEvent<HTMLIrSmartDiscountElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLIrSmartDiscountElement: {
+        prototype: HTMLIrSmartDiscountElement;
+        new (): HTMLIrSmartDiscountElement;
     };
     interface HTMLIrSpanElement extends Components.IrSpan, HTMLStencilElement {
     }
@@ -16174,6 +16232,7 @@ declare global {
         "ir-select": HTMLIrSelectElement;
         "ir-service-assignee-select": HTMLIrServiceAssigneeSelectElement;
         "ir-sidebar": HTMLIrSidebarElement;
+        "ir-smart-discount": HTMLIrSmartDiscountElement;
         "ir-span": HTMLIrSpanElement;
         "ir-spinner": HTMLIrSpinnerElement;
         "ir-stats-card": HTMLIrStatsCardElement;
@@ -23310,7 +23369,8 @@ declare namespace LocalJSX {
     }
     /**
      * Google Hotels rate parity details for one property: the official website rate against the
-     * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+     * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+     * loads and saves by itself, with the ticket its host already set.
      */
     interface IrRateParityDrawer {
         /**
@@ -23841,6 +23901,37 @@ declare namespace LocalJSX {
           * Inline styles applied to the sidebar container.
          */
         "sidebarStyles"?: Partial<CSSStyleDeclaration>;
+    }
+    /**
+     * Smart discount settings of a property: whether its direct price follows the lowest OTA price, and by how many percent
+     * it stays under it. It has no button of its own: call `save()`, or submit the form it is in or that `form` names.
+     */
+    interface IrSmartDiscount {
+        /**
+          * API base URL override.
+         */
+        "baseurl"?: string;
+        /**
+          * Id of the form whose submission saves the settings. Without it, the form around the component does, if there is one.
+         */
+        "form"?: string;
+        /**
+          * Two-letter language code used for translations and API locale.
+          * @default ''
+         */
+        "language"?: string;
+        /**
+          * Emitted with `true` once the settings have loaded and can be saved, and with `false` when others start loading.
+         */
+        "onSmartDiscountReadyChange"?: (event: IrSmartDiscountCustomEvent<boolean>) => void;
+        /**
+          * ID of the property (hotel) the settings belong to.
+         */
+        "propertyid"?: number;
+        /**
+          * Authentication token issued by the PMS backend. Leave it out inside a component that already set one.
+         */
+        "ticket"?: string;
     }
     interface IrSpan {
         "text"?: any;
@@ -27159,6 +27250,13 @@ declare namespace LocalJSX {
         "label": string;
         "preventClose": boolean;
     }
+    interface IrSmartDiscountAttributes {
+        "ticket": string;
+        "propertyid": number;
+        "language": string;
+        "baseurl": string;
+        "form": string;
+    }
     interface IrSpanAttributes {
         "text": string;
     }
@@ -27844,6 +27942,7 @@ declare namespace LocalJSX {
         "ir-select": Omit<IrSelect, keyof IrSelectAttributes> & { [K in keyof IrSelect & keyof IrSelectAttributes]?: IrSelect[K] } & { [K in keyof IrSelect & keyof IrSelectAttributes as `attr:${K}`]?: IrSelectAttributes[K] } & { [K in keyof IrSelect & keyof IrSelectAttributes as `prop:${K}`]?: IrSelect[K] };
         "ir-service-assignee-select": Omit<IrServiceAssigneeSelect, keyof IrServiceAssigneeSelectAttributes> & { [K in keyof IrServiceAssigneeSelect & keyof IrServiceAssigneeSelectAttributes]?: IrServiceAssigneeSelect[K] } & { [K in keyof IrServiceAssigneeSelect & keyof IrServiceAssigneeSelectAttributes as `attr:${K}`]?: IrServiceAssigneeSelectAttributes[K] } & { [K in keyof IrServiceAssigneeSelect & keyof IrServiceAssigneeSelectAttributes as `prop:${K}`]?: IrServiceAssigneeSelect[K] };
         "ir-sidebar": Omit<IrSidebar, keyof IrSidebarAttributes> & { [K in keyof IrSidebar & keyof IrSidebarAttributes]?: IrSidebar[K] } & { [K in keyof IrSidebar & keyof IrSidebarAttributes as `attr:${K}`]?: IrSidebarAttributes[K] } & { [K in keyof IrSidebar & keyof IrSidebarAttributes as `prop:${K}`]?: IrSidebar[K] };
+        "ir-smart-discount": Omit<IrSmartDiscount, keyof IrSmartDiscountAttributes> & { [K in keyof IrSmartDiscount & keyof IrSmartDiscountAttributes]?: IrSmartDiscount[K] } & { [K in keyof IrSmartDiscount & keyof IrSmartDiscountAttributes as `attr:${K}`]?: IrSmartDiscountAttributes[K] } & { [K in keyof IrSmartDiscount & keyof IrSmartDiscountAttributes as `prop:${K}`]?: IrSmartDiscount[K] };
         "ir-span": Omit<IrSpan, keyof IrSpanAttributes> & { [K in keyof IrSpan & keyof IrSpanAttributes]?: IrSpan[K] } & { [K in keyof IrSpan & keyof IrSpanAttributes as `attr:${K}`]?: IrSpanAttributes[K] } & { [K in keyof IrSpan & keyof IrSpanAttributes as `prop:${K}`]?: IrSpan[K] };
         "ir-spinner": Omit<IrSpinner, keyof IrSpinnerAttributes> & { [K in keyof IrSpinner & keyof IrSpinnerAttributes]?: IrSpinner[K] } & { [K in keyof IrSpinner & keyof IrSpinnerAttributes as `attr:${K}`]?: IrSpinnerAttributes[K] } & { [K in keyof IrSpinner & keyof IrSpinnerAttributes as `prop:${K}`]?: IrSpinner[K] };
         "ir-stats-card": Omit<IrStatsCard, keyof IrStatsCardAttributes> & { [K in keyof IrStatsCard & keyof IrStatsCardAttributes]?: IrStatsCard[K] } & { [K in keyof IrStatsCard & keyof IrStatsCardAttributes as `attr:${K}`]?: IrStatsCardAttributes[K] } & { [K in keyof IrStatsCard & keyof IrStatsCardAttributes as `prop:${K}`]?: IrStatsCard[K] };
@@ -28545,7 +28644,8 @@ declare module "@stencil/core" {
             "ir-rate-parity-banner": LocalJSX.IntrinsicElements["ir-rate-parity-banner"] & JSXBase.HTMLAttributes<HTMLIrRateParityBannerElement>;
             /**
              * Google Hotels rate parity details for one property: the official website rate against the
-             * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+             * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+             * loads and saves by itself, with the ticket its host already set.
              */
             "ir-rate-parity-drawer": LocalJSX.IntrinsicElements["ir-rate-parity-drawer"] & JSXBase.HTMLAttributes<HTMLIrRateParityDrawerElement>;
             "ir-reallocation-drawer": LocalJSX.IntrinsicElements["ir-reallocation-drawer"] & JSXBase.HTMLAttributes<HTMLIrReallocationDrawerElement>;
@@ -28582,6 +28682,11 @@ declare module "@stencil/core" {
             "ir-select": LocalJSX.IntrinsicElements["ir-select"] & JSXBase.HTMLAttributes<HTMLIrSelectElement>;
             "ir-service-assignee-select": LocalJSX.IntrinsicElements["ir-service-assignee-select"] & JSXBase.HTMLAttributes<HTMLIrServiceAssigneeSelectElement>;
             "ir-sidebar": LocalJSX.IntrinsicElements["ir-sidebar"] & JSXBase.HTMLAttributes<HTMLIrSidebarElement>;
+            /**
+             * Smart discount settings of a property: whether its direct price follows the lowest OTA price, and by how many percent
+             * it stays under it. It has no button of its own: call `save()`, or submit the form it is in or that `form` names.
+             */
+            "ir-smart-discount": LocalJSX.IntrinsicElements["ir-smart-discount"] & JSXBase.HTMLAttributes<HTMLIrSmartDiscountElement>;
             "ir-span": LocalJSX.IntrinsicElements["ir-span"] & JSXBase.HTMLAttributes<HTMLIrSpanElement>;
             "ir-spinner": LocalJSX.IntrinsicElements["ir-spinner"] & JSXBase.HTMLAttributes<HTMLIrSpinnerElement>;
             "ir-stats-card": LocalJSX.IntrinsicElements["ir-stats-card"] & JSXBase.HTMLAttributes<HTMLIrStatsCardElement>;

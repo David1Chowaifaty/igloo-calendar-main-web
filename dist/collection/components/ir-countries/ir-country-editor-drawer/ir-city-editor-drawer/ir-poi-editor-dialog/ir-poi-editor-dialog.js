@@ -1,6 +1,6 @@
 import { Host, h } from "@stencil/core";
 import { v4 } from "uuid";
-import * as z from "zod";
+import { z } from "zod";
 import { PoiBaseSchema, PoiSchema, hasPoiType } from "../../../../../services/countries/index";
 import { t } from "../../../../../services/locale/t";
 /** Edits one point of interest of the city draft. */
@@ -39,10 +39,10 @@ export class IrPoiEditorDialog {
             } }, h("ir-validator", { schema: PoiBaseSchema.shape.name, value: name, valueEvent: "text-change input input-change" }, h("ir-input", { label: t('Lcz_Name', { fallback: 'Name' }), value: name, "onText-change": (e) => this.updateDraft({ name: e.detail }) })), h("ir-coordinate-fields", { latitude: latitude, longitude: longitude, onCoordinatesChange: e => this.updateDraft(e.detail) }), h("div", { class: "poi-editor__type" }, h("span", { class: "poi-editor__label", "aria-hidden": "true" }, t('Lcz_Type', { fallback: 'Type' })), h("ir-validator", { schema: this.typeSchema, value: hasPoiType(this.draft), valueEvent: "", showErrorMessage: true }, h("div", { class: "poi-editor__types", role: "group", "aria-label": t('Lcz_Type', { fallback: 'Type' }) }, this.renderType('is_pickup_location', t('Lcz_IsPickupLocation', { fallback: 'Is a pick-up location' })), this.renderType('is_area', t('Lcz_AreaToIncludeHotels', { fallback: 'Area (to include hotels)' })))))));
     }
     render() {
-        return (h(Host, { key: '2b7f1d1e6e5a3be0495b8b04a4d4076b72cea190', "data-testid": "poi-editor-dialog" }, h("ir-dialog", { key: '0a06e3be8e6cfb08d3dd9ff33109b170e936e758', label: this.isNew ? t('Lcz_NewPointOfInterest', { fallback: 'New POI' }) : t('Lcz_EditFieldAriaLabel', { fallback: 'Edit %1', params: [this.poi?.name ?? ''] }), open: !!this.poi, lightDismiss: false, onIrDialogHide: e => {
+        return (h(Host, { key: '95fa93af2c29f1235c559864578fdb7f6bc58b0c', "data-testid": "poi-editor-dialog" }, h("ir-dialog", { key: 'c6ef1cd67c0a1562a7005e804f83269a10aa5199', label: this.isNew ? t('Lcz_NewPointOfInterest', { fallback: 'New POI' }) : t('Lcz_EditFieldAriaLabel', { fallback: 'Edit %1', params: [this.poi?.name ?? ''] }), open: !!this.poi, lightDismiss: false, onIrDialogHide: e => {
                 e.stopPropagation();
                 this.poiEditorClose.emit();
-            } }, this.draft && this.renderForm(), h("div", { key: '33f6264248263c456d88c9867f0fe3e685d064f3', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '1b159d72d6830e6ecfb135a11092702e1689c6f3', size: "m", "data-dialog": "close", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '8594d43ac24094ed5d17397ba370d1c55657fbd6', size: "m", type: "submit", form: this.formId, appearance: "accent", variant: "brand" }, t('Lcz_Done', { fallback: 'Done' }))))));
+            } }, this.draft && this.renderForm(), h("div", { key: '6a099427dd224ef75450aee8e992455228c084a7', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '362e8daab0cd164393b6fef6c5d6edd83f31819c', size: "m", "data-dialog": "close", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'b45071fb1796b880639a60598aed1a47b174fdd5', size: "m", type: "submit", form: this.formId, appearance: "accent", variant: "brand" }, t('Lcz_Done', { fallback: 'Done' }))))));
     }
     static get is() { return "ir-poi-editor-dialog"; }
     static get encapsulation() { return "scoped"; }

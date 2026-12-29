@@ -55,6 +55,20 @@ export declare const SetPropertyCalendarExtraParamsSchema: z.ZodObject<{
     property_id?: number;
 }>;
 export type SetPropertyCalendarExtraParams = z.infer<typeof SetPropertyCalendarExtraParamsSchema>;
+export declare const SetAcExtraParamsSchema: z.ZodObject<{
+    AC_ID: z.ZodNumber;
+    EXTRA_KEY: z.ZodString;
+    EXTRA_VALUE: z.ZodString;
+}, "strip", z.ZodTypeAny, {
+    AC_ID?: number;
+    EXTRA_KEY?: string;
+    EXTRA_VALUE?: string;
+}, {
+    AC_ID?: number;
+    EXTRA_KEY?: string;
+    EXTRA_VALUE?: string;
+}>;
+export type SetAcExtraParams = z.infer<typeof SetAcExtraParamsSchema>;
 export interface PeakDay {
     Date: string;
     OccupancyPercent: number;

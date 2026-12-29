@@ -1,10 +1,10 @@
 import { r as registerInstance, c as createEvent, h, H as Host } from './index-CvsvRSZX.js';
 import { l as libExports } from './index-DeW5X45W.js';
-import { f as getEntryValue } from './utils-T7pSupeS.js';
-import { L as LocaleController } from './locale.controller-BZDK3XAs.js';
+import { f as getEntryValue } from './utils-ieyWzdYO.js';
+import { L as LocaleController } from './locale.controller-CsZuZJ31.js';
 import { t } from './t-ubyOkpZ0.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-D8h4CN7r.js';
+import './commonSchemas-dzGb6I0x.js';
 import './locales.store-DmT3qA3j.js';
 import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
@@ -100,7 +100,7 @@ const IrTaxInput = class {
         this.tax = { ...(this.tax || {}), ...params };
     }
     render() {
-        return (h(Host, { key: 'b439c2bdd129c7605d9f8a3d75b41a05a17ea917', class: "ir-tax-input" }, h("ir-validator", { key: 'f80cee216ba2c7266773f7236c2b68798d9986db', form: "tax-service-categories__form", class: "ir-tax-input__percentage-wrapper", value: this.tax?.value ?? null, schema: this.isTaxInputDisabled ? libExports.z.number().nullable() : libExports.z.coerce.number().min(0).max(MAX_TAX_PERCENTAGE) }, h("ir-input", { key: 'c1a0f91061c5cebb0b5c232d0c775dee3327cc85', disabled: this.isTaxInputDisabled, value: this.percentageText, mask: "percentage", max: MAX_TAX_PERCENTAGE, onChange: () => {
+        return (h(Host, { key: '0e1763d67505e119c36fda61f4083be2b3fca52c', class: "ir-tax-input" }, h("ir-validator", { key: '9b04f016e03471a5332b8c54fffde12d3abf84ba', form: "tax-service-categories__form", class: "ir-tax-input__percentage-wrapper", value: this.tax?.value ?? null, schema: this.isTaxInputDisabled ? libExports.z.number().nullable() : libExports.z.coerce.number().min(0).max(MAX_TAX_PERCENTAGE) }, h("ir-input", { key: '941318158c3dbed9f693bea7070fb3adbd801614', disabled: this.isTaxInputDisabled, value: this.percentageText, mask: "percentage", max: MAX_TAX_PERCENTAGE, onChange: () => {
                 this.taxChange.emit({ value: this.tax?.value ?? this.chargeRule?.value ?? null, mode: this.tax?.mode ?? this.chargeRule?.mode ?? '' });
             }, part: "input", label: this.label, class: "ir-tax-input__percentage", size: "s", placeholder: this.placeholder, "onText-change": e => {
                 const inputValue = `${e.detail ?? ''}`.trim();
@@ -108,7 +108,7 @@ const IrTaxInput = class {
                 const value = inputValue === '' || inputValue === '.' ? null : Number(inputValue);
                 this.percentageText = inputValue;
                 this.updateTaxField({ value });
-            } }, h("span", { key: 'fb6b004bf7adadcc19029feb4fbb8c47d7b7895e', slot: "end", class: "ir-tax-input__percentage-symbol" }, "%"))), h("ir-validator", { key: 'ca1741473d2e81acfee6c7d577b5c2e615e67280', form: "tax-service-categories__form", class: "ir-tax-input__select-wrapper", schema: taxSetupSchema, value: this.tax?.mode || '' }, h("wa-select", { key: '32a25952bde5c98ddecfa431f94b48593f52f0c7', part: "select", class: "ir-tax-input__select", size: "s", value: this.tax?.mode, defaultValue: this.tax?.mode, onchange: e => {
+            } }, h("span", { key: 'fd39039337966cc5e2657b952c62d12500331181', slot: "end", class: "ir-tax-input__percentage-symbol" }, "%"))), h("ir-validator", { key: 'c5f543fd467607c3e1821b83e17b6380405f827c', form: "tax-service-categories__form", class: "ir-tax-input__select-wrapper", schema: taxSetupSchema, value: this.tax?.mode || '' }, h("wa-select", { key: '5394f5f72bf520d62d6720f29af85289591c6885', part: "select", class: "ir-tax-input__select", size: "s", value: this.tax?.mode, defaultValue: this.tax?.mode, onchange: e => {
                 const mode = e.target.value.toString();
                 this.updateTaxField({ mode });
                 this.taxChange.emit({ value: this.tax?.value ?? this.chargeRule?.value ?? null, mode });

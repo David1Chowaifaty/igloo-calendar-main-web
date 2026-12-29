@@ -8,7 +8,8 @@ const DISCOUNTS_URL = 'https://x.igloorooms.com/manage/acpromodiscounts.aspx';
 const IGLOOROOMS_LOGO_URL = 'https://x.igloorooms.com/app-assets/images/portrait/small/avatar-s-19.png';
 /**
  * Google Hotels rate parity details for one property: the official website rate against the
- * lowest reseller rate. Data-only (no fetching) so it can be reused outside the alert page.
+ * lowest reseller rate, and the smart discount that closes the gap. The rates come in as `item`; only the smart discount
+ * loads and saves by itself, with the ticket its host already set.
  */
 export class IrRateParityDrawer {
     open;
@@ -16,13 +17,33 @@ export class IrRateParityDrawer {
     item;
     /** When the run that produced `item` checked the rates (the alert's `run_datetime_utc`, UTC). Omitted, no dates show. */
     checkedAt;
+    /** Whether the smart discount has loaded, so there is something to save. */
+    canSave = false;
+    isSaving = false;
     el;
     /** Emitted when the drawer is dismissed. */
     rateParityDrawerClosed;
+    smartDiscount;
+    /** Each opening loads the smart discount again. */
+    handleOpenChange() {
+        this.canSave = false;
+    }
     handleDrawerHide = (event) => {
         event.stopImmediatePropagation();
         event.stopPropagation();
         this.rateParityDrawerClosed.emit({ source: event.detail?.source ?? this.el });
+    };
+    close = () => {
+        this.rateParityDrawerClosed.emit({ source: this.el });
+    };
+    /** Closes once saved, as the other drawers do; stays open when something needs correcting or failed. */
+    saveSmartDiscount = async () => {
+        this.isSaving = true;
+        const isSaved = await this.smartDiscount.save();
+        this.isSaving = false;
+        if (isSaved) {
+            this.close();
+        }
     };
     formatPrice(value) {
         return formatAmount(this.item.currency_symbol, value, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -51,7 +72,7 @@ export class IrRateParityDrawer {
         const maxPrice = Math.max(0, ...channels.map(channel => channel.nightly_price));
         const directRate = this.formatPrice(item.direct_nightly);
         const lowestRate = this.formatPrice(item.lowest_ota_nightly);
-        return (h("div", { class: "rate-parity" }, h("div", { class: "rate-parity__summary" }, h("h3", { class: "rate-parity__verdict", "data-testid": "rate-parity-gap" }, h("span", { class: "rate-parity__verdict-text" }, t('Lcz_YourDirectRateIsHigher', { fallback: 'Your direct rate is %1 higher', params: [formatPercent(item.pct_higher, { maximumFractionDigits: 1 })] }))), h("div", { class: "rate-parity__rates", style: { '--count-chars': String(Math.max(directRate.length, lowestRate.length)) } }, this.renderRateCard(t('Lcz_YourOfficialWebsite', { fallback: 'Your official website' }), directRate, h("img", { class: "rate-card__logo", src: IGLOOROOMS_LOGO_URL, alt: "" }), 'danger'), this.renderRateCard(t('Lcz_LowestResellerRate', { fallback: 'Lowest reseller rate' }), lowestRate, h("wa-icon", { name: "tag" }), 'success'))), h("wa-divider", null), this.renderChannels(channels, maxPrice), h("wa-divider", null), h("section", { class: "rate-parity__fix", "data-testid": "rate-parity-fix" }, h("h3", { class: "rate-parity__heading" }, t('Lcz_HowToFix', { fallback: 'How to fix' })), h("p", null, t('Lcz_RateParityHowToFixNote', { fallback: 'Add a discount so that your direct rate matches or beats the lowest reseller rate.' })), h("ir-custom-button", { variant: "brand", appearance: "accent", href: DISCOUNTS_URL, target: "_blank", rel: "noopener noreferrer", "data-testid": "rate-parity-fix-link" }, t('Lcz_GoToDiscounts', { fallback: 'Go to Discounts' }), h("wa-icon", { slot: "end", name: "arrow-up-right-from-square" })))));
+        return (h("div", { class: "rate-parity" }, h("div", { class: "rate-parity__summary" }, h("h3", { class: "rate-parity__verdict", "data-testid": "rate-parity-gap" }, h("span", { class: "rate-parity__verdict-text" }, t('Lcz_YourDirectRateIsHigher', { fallback: 'Your direct rate is %1 higher', params: [formatPercent(item.pct_higher, { maximumFractionDigits: 1 })] }))), h("div", { class: "rate-parity__rates", style: { '--count-chars': String(Math.max(directRate.length, lowestRate.length)) } }, this.renderRateCard(t('Lcz_YourOfficialWebsite', { fallback: 'Your official website' }), directRate, h("img", { class: "rate-card__logo", src: IGLOOROOMS_LOGO_URL, alt: "" }), 'danger'), this.renderRateCard(t('Lcz_LowestResellerRate', { fallback: 'Lowest reseller rate' }), lowestRate, h("wa-icon", { name: "tag" }), 'success'))), h("wa-divider", null), this.renderChannels(channels, maxPrice), h("wa-divider", null), h("section", { class: "rate-parity__fix", "data-testid": "rate-parity-fix" }, h("h3", { class: "rate-parity__heading" }, t('Lcz_HowToFix', { fallback: 'How to fix' })), h("p", null, t('Lcz_RateParityHowToFixNote', { fallback: 'Add a discount so that your direct rate matches or beats the lowest reseller rate.' })), h("ir-custom-button", { variant: "brand", appearance: "accent", href: DISCOUNTS_URL, target: "_blank", rel: "noopener noreferrer", "data-testid": "rate-parity-fix-link" }, t('Lcz_GoToDiscounts', { fallback: 'Go to Discounts' }), h("wa-icon", { slot: "end", name: "arrow-up-right-from-square" })), this.open && (h("ir-smart-discount", { ref: el => (this.smartDiscount = el), class: "rate-parity__smart-discount", propertyid: item.ac_id, onSmartDiscountReadyChange: e => (this.canSave = e.detail) })))));
     }
     /** A value as a percentage of the highest one, rounded to 2 decimals. */
     barValue(value, max) {
@@ -61,10 +82,10 @@ export class IrRateParityDrawer {
         return Math.round((value / max) * 10000) / 100;
     }
     render() {
-        return (h("ir-drawer", { key: '5d835b33b85ec5f33c6b50dd83eafd4d80d04369', open: this.open, label: this.item?.property_name ?? '', onDrawerHide: this.handleDrawerHide, style: {
+        return (h("ir-drawer", { key: '5ed1f02efb132c04fa801c959735228ef146f4fd', open: this.open, label: this.item?.property_name ?? '', onDrawerHide: this.handleDrawerHide, style: {
                 '--ir-drawer-width': '40rem',
                 '--ir-drawer-background-color': 'var(--wa-color-surface-default)',
-            } }, this.item && this.renderGoogleHotelsLink(), this.item && this.renderContent()));
+            } }, this.item && this.renderGoogleHotelsLink(), this.item && this.renderContent(), h("div", { key: 'c56722e870d8a5f49027196a11622ab649e31e8c', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'd96b9a70bfc0025a8453634021cd4e33e7fbc9c6', size: "m", appearance: "filled", variant: "neutral", onClickHandler: this.close }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '6445d5adc29e204be92932f3fabb67fdffc5d6d4', size: "m", variant: "brand", disabled: !this.canSave, loading: this.isSaving, onClickHandler: this.saveSmartDiscount }, t('Lcz_Save', { fallback: 'Save' })))));
     }
     static get is() { return "ir-rate-parity-drawer"; }
     static get encapsulation() { return "scoped"; }
@@ -144,6 +165,12 @@ export class IrRateParityDrawer {
             }
         };
     }
+    static get states() {
+        return {
+            "canSave": {},
+            "isSaving": {}
+        };
+    }
     static get events() {
         return [{
                 "method": "rateParityDrawerClosed",
@@ -170,4 +197,10 @@ export class IrRateParityDrawer {
             }];
     }
     static get elementRef() { return "el"; }
+    static get watchers() {
+        return [{
+                "propName": "open",
+                "methodName": "handleOpenChange"
+            }];
+    }
 }

@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import { z } from 'zod';
 /** Predefined label for a country's second administrative level, e.g. "Governorate" or "State". */
 export declare const LevelTwoNamingSchema: z.ZodObject<{
     code: z.ZodString;
@@ -25,7 +25,7 @@ export type CountryCurrency = z.infer<typeof CountryCurrencySchema>;
 /** Point of interest fields, before the "at least one type" rule. Use it for per-field validation. */
 export declare const PoiBaseSchema: z.ZodObject<{
     /** Negative until the country has been saved. */
-    id: z.ZodNumber;
+    id: z.ZodDefault<z.ZodNumber>;
     name: z.ZodString;
     latitude: z.ZodNumber;
     longitude: z.ZodNumber;
@@ -51,7 +51,7 @@ export type Poi = z.infer<typeof PoiBaseSchema>;
 export declare const hasPoiType: (poi: Partial<Poi>) => boolean;
 export declare const PoiSchema: z.ZodEffects<z.ZodObject<{
     /** Negative until the country has been saved. */
-    id: z.ZodNumber;
+    id: z.ZodDefault<z.ZodNumber>;
     name: z.ZodString;
     latitude: z.ZodNumber;
     longitude: z.ZodNumber;
@@ -89,7 +89,7 @@ export declare const PoiSchema: z.ZodEffects<z.ZodObject<{
 }>;
 export declare const CitySchema: z.ZodObject<{
     /** Negative until the country has been saved. */
-    id: z.ZodNumber;
+    id: z.ZodDefault<z.ZodNumber>;
     name: z.ZodString;
     /** Hours from GMT, or null to follow the country's offset. */
     gmt_offset: z.ZodNullable<z.ZodNumber>;
@@ -98,7 +98,7 @@ export declare const CitySchema: z.ZodObject<{
     permalink: z.ZodString;
     pois: z.ZodArray<z.ZodEffects<z.ZodObject<{
         /** Negative until the country has been saved. */
-        id: z.ZodNumber;
+        id: z.ZodDefault<z.ZodNumber>;
         name: z.ZodString;
         latitude: z.ZodNumber;
         longitude: z.ZodNumber;
@@ -169,7 +169,7 @@ export type City = z.infer<typeof CitySchema>;
 /** A named group of countries. One marketplace can be linked to any number of countries. */
 export declare const MarketplaceSchema: z.ZodObject<{
     /** Negative until a country linked to it has been saved. */
-    id: z.ZodNumber;
+    id: z.ZodDefault<z.ZodNumber>;
     name: z.ZodString;
 }, "strip", z.ZodTypeAny, {
     name?: string;
@@ -181,7 +181,7 @@ export declare const MarketplaceSchema: z.ZodObject<{
 export type Marketplace = z.infer<typeof MarketplaceSchema>;
 export declare const CountrySchema: z.ZodObject<{
     /** `-1` until the country has been saved. */
-    id: z.ZodNumber;
+    id: z.ZodDefault<z.ZodNumber>;
     /** Reference name of the country. */
     ref: z.ZodString;
     english_name: z.ZodString;
@@ -211,7 +211,7 @@ export declare const CountrySchema: z.ZodObject<{
     }>>;
     cities: z.ZodArray<z.ZodObject<{
         /** Negative until the country has been saved. */
-        id: z.ZodNumber;
+        id: z.ZodDefault<z.ZodNumber>;
         name: z.ZodString;
         /** Hours from GMT, or null to follow the country's offset. */
         gmt_offset: z.ZodNullable<z.ZodNumber>;
@@ -220,7 +220,7 @@ export declare const CountrySchema: z.ZodObject<{
         permalink: z.ZodString;
         pois: z.ZodArray<z.ZodEffects<z.ZodObject<{
             /** Negative until the country has been saved. */
-            id: z.ZodNumber;
+            id: z.ZodDefault<z.ZodNumber>;
             name: z.ZodString;
             latitude: z.ZodNumber;
             longitude: z.ZodNumber;
@@ -289,7 +289,7 @@ export declare const CountrySchema: z.ZodObject<{
     }>, "many">;
     marketplaces: z.ZodArray<z.ZodObject<{
         /** Negative until a country linked to it has been saved. */
-        id: z.ZodNumber;
+        id: z.ZodDefault<z.ZodNumber>;
         name: z.ZodString;
     }, "strip", z.ZodTypeAny, {
         name?: string;

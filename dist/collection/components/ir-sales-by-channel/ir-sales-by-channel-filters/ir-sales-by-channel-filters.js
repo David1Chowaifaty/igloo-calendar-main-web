@@ -41,9 +41,9 @@ export class IrSalesByChannelFilters {
         ];
     }
     render() {
-        return (h("ir-filter-card", { key: '42e8d66e5242877911c5019ebfb435b734c3fa9d' }, h("wa-radio-group", { key: 'e7bd4eacf6420f8534e30c3dc108c48c01e16a0f', label: t('Lcz_Rooms', { fallback: 'Rooms' }), orientation: "horizontal", size: "s", style: { width: '100%' }, value: this.filters?.BOOK_CASE, onchange: (e) => {
+        return (h("ir-filter-card", { key: '2fbd5da5a0854731cabe27c4ce905463b8aeae9c' }, h("wa-radio-group", { key: '16650e8d3a1805c4b2fefef177dac749040cd0e0', label: t('Lcz_Rooms', { fallback: 'Rooms' }), orientation: "horizontal", size: "s", style: { width: '100%' }, value: this.filters?.BOOK_CASE, onchange: (e) => {
                 this.updateFilter({ BOOK_CASE: e.target.value });
-            } }, h("wa-radio", { key: '78f40d5d9e266684b4bf0e0a3be145a049df1e65', style: { flex: '1 1 0%' }, appearance: "button", value: "001" }, t('Lcz_Booked', { fallback: 'Booked' })), h("wa-radio", { key: 'bb91d415c66346b54c3b8542a73eafcb4d021e50', style: { flex: '1 1 0%' }, appearance: "button", value: "002" }, t('Lcz_Stayed', { fallback: 'Stayed' }))), this.allowedProperties.length > 1 && (h("ir-m-combobox", { key: 'b7d2655dd28506db4abaed3cfab30e8a1b4ffc69', defaultOption: this.filters?.LIST_AC_ID?.length === this.allowedProperties?.length ? 'all' : this.filters?.LIST_AC_ID[0]?.toString(), onOptionChange: e => {
+            } }, h("wa-radio", { key: 'fb9e9e9f02794d1e81e02bbb40887500a3aaca78', style: { flex: '1 1 0%' }, appearance: "button", value: "001" }, t('Lcz_Booked', { fallback: 'Booked' })), h("wa-radio", { key: 'e12b289f9a4365b67059879aa8a51514655a7d27', style: { flex: '1 1 0%' }, appearance: "button", value: "002" }, t('Lcz_Stayed', { fallback: 'Stayed' }))), this.allowedProperties.length > 1 && (h("ir-m-combobox", { key: 'a721aabdbf268d3e523cf23793caf10cde069032', defaultOption: this.filters?.LIST_AC_ID?.length === this.allowedProperties?.length ? 'all' : this.filters?.LIST_AC_ID[0]?.toString(), onOptionChange: e => {
                 const value = e.detail.value;
                 if (value === 'all') {
                     this.updateFilter({ LIST_AC_ID: this.allowedProperties.map(p => p.id) });
@@ -57,7 +57,7 @@ export class IrSalesByChannelFilters {
                     label: p.name,
                     value: p.id.toString(),
                 })),
-            ] })), h("wa-select", { key: '93f55096f1614349a492a4f895838bf6291c28d3', label: t('Lcz_SelectedPeriod', { fallback: 'Selected period' }), size: "s", value: this.window, defaultValue: this.window, onchange: (e) => {
+            ] })), h("wa-select", { key: '308912dfc14547b31bf3f69623071aa6fb3b0b6b', label: t('Lcz_SelectedPeriod', { fallback: 'Selected period' }), size: "s", value: this.window, defaultValue: this.window, onchange: (e) => {
                 const val = e.target.value;
                 const dateDiff = Number(val);
                 this.updateFilter({
@@ -66,17 +66,17 @@ export class IrSalesByChannelFilters {
                     FROM_DATE: moment().subtract(dateDiff, 'days').format('YYYY-MM-DD'),
                 });
                 this.window = val;
-            } }, h("wa-option", { key: 'cf63878ff2dcb8af67744219f00ca433c1808702', value: "7" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(7)] })), h("wa-option", { key: '45ffa984bf52e9c9eaf0e8363310317dec673e3a', value: "14" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(14)] })), h("wa-option", { key: 'a8c29c77b2e462035086ec6dc5c8838345b094f0', value: "30" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(30)] })), h("wa-option", { key: '217bea33910e493ac722a5b1c6fe91e94167b053', value: "60" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(60)] })), h("wa-option", { key: '5ca57fb6a2c82d6bbf074ca621591afb4a6744e2', value: "90" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(90)] })), h("wa-option", { key: 'a4998982d24fd0ba9df306da6662c33c6c5d6390', value: "365" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(365)] }))), h("div", { key: 'a055e55117e41402a80ad6b5c426806918f55c70', class: "or-divider" }, h("span", { key: '20c08f75545406206984121e2d232ea3ffa02145', class: "or-divider__line" }), h("span", { key: '43fa084d19d713b27b91adf6d9bc78e9953321da', class: "or-divider__text" }, t('Lcz_Or', { fallback: 'Or' })), h("span", { key: 'bb95df9ba128fb126c6bd0a22d60437e8f925fe4', class: "or-divider__line" })), h("ir-date-range-filter", { key: 'ea02e6cae3b0a8e25149d3ab55d1750a6c894e9a', label: t('Lcz_DateRange', { fallback: 'Date range' }), fromDate: this.filters?.FROM_DATE, toDate: this.filters?.TO_DATE, maxDate: moment().format('YYYY-MM-DD'), selectionMode: "auto", quickDates: this.quickDates, withClear: false, onDatesChanged: e => {
+            } }, h("wa-option", { key: '59f3758b6e65bc87a0d73c5945f25d727017c97b', value: "7" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(7)] })), h("wa-option", { key: '060a424864fee45bb7be50ccd8f24d0b1e964c14', value: "14" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(14)] })), h("wa-option", { key: '693cbd2690d74ad51b0a494e8e0a418832a24e70', value: "30" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(30)] })), h("wa-option", { key: '0aefd6393bdecb4917aba9f07f6ae74f0d910a5b', value: "60" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(60)] })), h("wa-option", { key: 'f293419bd444c535d02f312cf682a6638fe71446', value: "90" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(90)] })), h("wa-option", { key: 'bbbf2042cbc35b6f5c4e4b22c1e8a128c63b67d3', value: "365" }, t('Lcz_ForThePastNDays', { fallback: 'For the past %1 days', params: [formatCount(365)] }))), h("div", { key: 'dbf87f0c4fa60b7fe62de84ebee5637366430cd4', class: "or-divider" }, h("span", { key: '640fbeac1e9c48c706f795ec9eb524a93735d0ab', class: "or-divider__line" }), h("span", { key: 'e0bc6702c51db3c7583c3bdf6c92dbba5d708ffe', class: "or-divider__text" }, t('Lcz_Or', { fallback: 'Or' })), h("span", { key: 'b2709c7881682ffbab373936fddfef3074cfcf67', class: "or-divider__line" })), h("ir-date-range-filter", { key: '6a7da0881481bfd706973ebc24fd15be0e32b93c', label: t('Lcz_DateRange', { fallback: 'Date range' }), fromDate: this.filters?.FROM_DATE, toDate: this.filters?.TO_DATE, maxDate: moment().format('YYYY-MM-DD'), selectionMode: "auto", quickDates: this.quickDates, withClear: false, onDatesChanged: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 const { from, to } = e.detail;
                 this.updateFilter({ FROM_DATE: from, TO_DATE: to });
                 this.window = '';
-            } }), h("wa-checkbox", { key: '4542b227c37010ab99d05f90cd703ebedd43bbe2', checked: this.filters?.include_previous_year, onchange: (e) => {
+            } }), h("wa-checkbox", { key: 'cac03eb39f6f8b628c9acb55e71f1c9820e67199', checked: this.filters?.include_previous_year, onchange: (e) => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.updateFilter({ include_previous_year: e.target.checked });
-            } }, t('Lcz_CompareWithPreviousYear', { fallback: 'Compare with previous year' })), h("div", { key: '98fe9b8dbb4999d6e4b6b1466112abf6ce9ef135', slot: "footer" }, h("ir-custom-button", { key: 'b3e5c994cb4e893201f74e03a566707cc25b3cbf', variant: "neutral", appearance: "outlined", onClickHandler: e => this.resetFilters(e) }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: '0a50a4972e3a4eb9f232ed4f6cfa2062c9a094fc', variant: "brand", loading: this.isLoading, onClickHandler: e => this.applyFiltersEvt(e) }, t('Lcz_Apply', { fallback: 'Apply' })))));
+            } }, t('Lcz_CompareWithPreviousYear', { fallback: 'Compare with previous year' })), h("div", { key: '92f4fe0d6792aa00dd4ee96d16e56a58e24527b5', slot: "footer" }, h("ir-custom-button", { key: '85c1e51eb0553c62a0b879f830f549654bea462c', variant: "neutral", appearance: "outlined", onClickHandler: e => this.resetFilters(e) }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: '9045aa7a33fa505183b2b5d903455dc5a1c472f8', variant: "brand", loading: this.isLoading, onClickHandler: e => this.applyFiltersEvt(e) }, t('Lcz_Apply', { fallback: 'Apply' })))));
     }
     static get is() { return "ir-sales-by-channel-filters"; }
     static get encapsulation() { return "scoped"; }
@@ -116,7 +116,7 @@ export class IrSalesByChannelFilters {
                 "mutable": false,
                 "complexType": {
                     "original": "ChannelSaleFilter",
-                    "resolved": "{ is_export_to_excel?: boolean; AC_ID?: string; FROM_DATE?: string; TO_DATE?: string; BOOK_CASE?: string; WINDOW?: number; LIST_AC_ID?: number[]; include_previous_year?: boolean; }",
+                    "resolved": "{ AC_ID?: string; is_export_to_excel?: boolean; FROM_DATE?: string; TO_DATE?: string; BOOK_CASE?: string; WINDOW?: number; LIST_AC_ID?: number[]; include_previous_year?: boolean; }",
                     "references": {
                         "ChannelSaleFilter": {
                             "location": "import",
@@ -180,7 +180,7 @@ export class IrSalesByChannelFilters {
                 },
                 "complexType": {
                     "original": "ChannelSaleFilter",
-                    "resolved": "{ is_export_to_excel?: boolean; AC_ID?: string; FROM_DATE?: string; TO_DATE?: string; BOOK_CASE?: string; WINDOW?: number; LIST_AC_ID?: number[]; include_previous_year?: boolean; }",
+                    "resolved": "{ AC_ID?: string; is_export_to_excel?: boolean; FROM_DATE?: string; TO_DATE?: string; BOOK_CASE?: string; WINDOW?: number; LIST_AC_ID?: number[]; include_previous_year?: boolean; }",
                     "references": {
                         "ChannelSaleFilter": {
                             "location": "import",

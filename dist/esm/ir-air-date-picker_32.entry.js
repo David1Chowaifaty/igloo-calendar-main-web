@@ -11,8 +11,8 @@ import { u as useTable, f as flexRender, e as getPaginationRowModel, a as getSor
 import { n as normalizeNumericInput, b as formatCount, c as formatNumber } from './number-Dit07nwU.js';
 import { a as inlineSign } from './direction-D-O24qcM.js';
 import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
-import { L as LanguageSync } from './language-sync-Ct6jWnBx.js';
-import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-BZDK3XAs.js';
+import { L as LanguageSync } from './language-sync-CQudhNmX.js';
+import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-CsZuZJ31.js';
 import { j as showToast } from './utils-BiLUlVzO.js';
 import { C as ClickOutside } from './ClickOutside-D-NdvklT.js';
 import { c as createSlotManager, S as SlotManager } from './slot-CljA1zov.js';
@@ -23,14 +23,14 @@ import { a as interceptor_requests } from './ir-interceptor.store-DLnkab_W.js';
 import { a as connectPageService, b as disconnectPageService } from './page-services.store-BNksiZAJ.js';
 import { I as InterceptorError } from './InterceptorError-C87W8OMy.js';
 import { i as installLanguageInjector } from './language-injector-CNdaG-6c.js';
-import { S as SystemService } from './index-DgmsRnIz.js';
+import { S as SystemService } from './index-CH-fHya1.js';
 import { D as Debounce } from './debounce-DF70NVXP.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './calendar-data-C3JhmtqZ.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
 import './calendar-dates-D3hVfsrC.js';
-import './commonSchemas-D8h4CN7r.js';
+import './commonSchemas-dzGb6I0x.js';
 
 const irAirDatePickerCss = () => `.air-datepicker-cell.-year-.-other-decade-,.air-datepicker-cell.-day-.-other-month-{color:var(--adp-color-other-month)}.air-datepicker-cell.-year-.-other-decade-:hover,.air-datepicker-cell.-day-.-other-month-:hover{color:var(--adp-color-other-month-hover)}.-disabled-.-focus-.air-datepicker-cell.-year-.-other-decade-,.-disabled-.-focus-.air-datepicker-cell.-day-.-other-month-{color:var(--adp-color-other-month)}.-selected-.air-datepicker-cell.-year-.-other-decade-,.-selected-.air-datepicker-cell.-day-.-other-month-{color:#fff;background:var(--adp-background-color-selected-other-month)}.-selected-.-focus-.air-datepicker-cell.-year-.-other-decade-,.-selected-.-focus-.air-datepicker-cell.-day-.-other-month-{background:var(--adp-background-color-selected-other-month-focused)}.-in-range-.air-datepicker-cell.-year-.-other-decade-,.-in-range-.air-datepicker-cell.-day-.-other-month-{background-color:var(--adp-background-color-in-range);color:var(--adp-color)}.-in-range-.-focus-.air-datepicker-cell.-year-.-other-decade-,.-in-range-.-focus-.air-datepicker-cell.-day-.-other-month-{background-color:var(--adp-background-color-in-range-focused)}.air-datepicker-cell.-year-.-other-decade-:empty,.air-datepicker-cell.-day-.-other-month-:empty{background:none;border:none}.air-datepicker-cell{border-radius:var(--adp-cell-border-radius);box-sizing:border-box;cursor:pointer;display:flex;position:relative;align-items:center;justify-content:center;z-index:1}.air-datepicker-cell.-focus-{background:var(--adp-cell-background-color-hover)}.air-datepicker-cell.-current-{color:var(--adp-color-current-date)}.air-datepicker-cell.-current-.-focus-{color:var(--adp-color)}.air-datepicker-cell.-current-.-in-range-{color:var(--adp-color-current-date)}.air-datepicker-cell.-disabled-{cursor:default;color:var(--adp-color-disabled)}.air-datepicker-cell.-disabled-.-focus-{color:var(--adp-color-disabled)}.air-datepicker-cell.-disabled-.-in-range-{color:var(--adp-color-disabled-in-range)}.air-datepicker-cell.-disabled-.-current-.-focus-{color:var(--adp-color-disabled)}.air-datepicker-cell.-in-range-{background:var(--adp-cell-background-color-in-range);border-radius:0}.air-datepicker-cell.-in-range-:hover,.air-datepicker-cell.-in-range-.-focus-{background:var(--adp-cell-background-color-in-range-hover)}.air-datepicker-cell.-range-from-{border:1px solid var(--adp-cell-border-color-in-range);background-color:var(--adp-cell-background-color-in-range);border-radius:var(--adp-cell-border-radius) 0 0 var(--adp-cell-border-radius)}.air-datepicker-cell.-range-to-{border:1px solid var(--adp-cell-border-color-in-range);background-color:var(--adp-cell-background-color-in-range);border-radius:0 var(--adp-cell-border-radius) var(--adp-cell-border-radius) 0}.air-datepicker-cell.-range-to-.-range-from-{border-radius:var(--adp-cell-border-radius)}.air-datepicker-cell.-selected-{color:#fff;border:none;background:var(--adp-cell-background-color-selected)}.air-datepicker-cell.-selected-.-current-{color:#fff;background:var(--adp-cell-background-color-selected)}.air-datepicker-cell.-selected-.-focus-{background:var(--adp-cell-background-color-selected-hover)}.air-datepicker-body{transition:all var(--adp-transition-duration) var(--adp-transition-ease)}.air-datepicker-body.-hidden-{display:none}.air-datepicker-body--day-names{display:grid;grid-template-columns:repeat(7, var(--adp-day-cell-width));margin:8px 0 3px}.air-datepicker-body--day-name{color:var(--adp-day-name-color);display:flex;align-items:center;justify-content:center;flex:1;text-align:center;text-transform:uppercase;font-size:.8em}.air-datepicker-body--day-name.-clickable-{cursor:pointer}.air-datepicker-body--day-name.-clickable-:hover{color:var(--adp-day-name-color-hover)}.air-datepicker-body--cells{display:grid}.air-datepicker-body--cells.-days-{grid-template-columns:repeat(7, var(--adp-day-cell-width));grid-auto-rows:var(--adp-day-cell-height)}.air-datepicker-body--cells.-months-{grid-template-columns:repeat(3, 1fr);grid-auto-rows:var(--adp-month-cell-height)}.air-datepicker-body--cells.-years-{grid-template-columns:repeat(4, 1fr);grid-auto-rows:var(--adp-year-cell-height)}.air-datepicker-nav{display:flex;justify-content:space-between;border-bottom:1px solid var(--adp-border-color-inner);min-height:var(--adp-nav-height);padding:var(--adp-padding);box-sizing:content-box}.-only-timepicker- .air-datepicker-nav{display:none}.air-datepicker-nav--title,.air-datepicker-nav--action{display:flex;cursor:pointer;align-items:center;justify-content:center}.air-datepicker-nav--action{width:var(--adp-nav-action-size);border-radius:var(--adp-border-radius);-webkit-user-select:none;-moz-user-select:none;user-select:none}.air-datepicker-nav--action:hover{background:var(--adp-background-color-hover)}.air-datepicker-nav--action:active{background:var(--adp-background-color-active)}.air-datepicker-nav--action.-disabled-{visibility:hidden}.air-datepicker-nav--action svg{width:32px;height:32px}.air-datepicker-nav--action path{fill:none;stroke:var(--adp-nav-arrow-color);stroke-width:2px}.air-datepicker-nav--title{border-radius:var(--adp-border-radius);padding:0 8px}.air-datepicker-nav--title i{font-style:normal;color:var(--adp-nav-color-secondary);margin-left:.3em}.air-datepicker-nav--title:hover{background:var(--adp-background-color-hover)}.air-datepicker-nav--title:active{background:var(--adp-background-color-active)}.air-datepicker-nav--title.-disabled-{cursor:default;background:none}.air-datepicker-buttons{display:grid;grid-auto-columns:1fr;grid-auto-flow:column}.air-datepicker-button{display:inline-flex;color:var(--adp-btn-color);border-radius:var(--adp-btn-border-radius);cursor:pointer;height:var(--adp-btn-height);border:none;background:rgba(255,255,255,0)}.air-datepicker-button:hover{color:var(--adp-btn-color-hover);background:var(--adp-btn-background-color-hover)}.air-datepicker-button:focus{color:var(--adp-btn-color-hover);background:var(--adp-btn-background-color-hover);outline:none}.air-datepicker-button:active{background:var(--adp-btn-background-color-active)}.air-datepicker-button span{outline:none;display:flex;align-items:center;justify-content:center;width:100%;height:100%}.air-datepicker-time{display:grid;grid-template-columns:max-content 1fr;grid-column-gap:12px;align-items:center;position:relative;padding:0 var(--adp-time-padding-inner)}.-only-timepicker- .air-datepicker-time{border-top:none}.air-datepicker-time--current{display:flex;align-items:center;flex:1;font-size:14px;text-align:center}.air-datepicker-time--current-colon{margin:0 2px 3px;line-height:1}.air-datepicker-time--current-hours,.air-datepicker-time--current-minutes{line-height:1;font-size:19px;font-family:"Century Gothic",CenturyGothic,AppleGothic,sans-serif;position:relative;z-index:1}.air-datepicker-time--current-hours:after,.air-datepicker-time--current-minutes:after{content:"";background:var(--adp-background-color-hover);border-radius:var(--adp-border-radius);position:absolute;left:-2px;top:-3px;right:-2px;bottom:-2px;z-index:-1;opacity:0}.air-datepicker-time--current-hours.-focus-:after,.air-datepicker-time--current-minutes.-focus-:after{opacity:1}.air-datepicker-time--current-ampm{text-transform:uppercase;align-self:flex-end;color:var(--adp-time-day-period-color);margin-left:6px;font-size:11px;margin-bottom:1px}.air-datepicker-time--row{display:flex;align-items:center;font-size:11px;height:17px;background:linear-gradient(to right, var(--adp-time-track-color), var(--adp-time-track-color)) left 50%/100% var(--adp-time-track-height) no-repeat}.air-datepicker-time--row:first-child{margin-bottom:4px}.air-datepicker-time--row input[type=range]{background:none;cursor:pointer;flex:1;height:100%;width:100%;padding:0;margin:0;-webkit-appearance:none}.air-datepicker-time--row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none}.air-datepicker-time--row input[type=range]::-ms-tooltip{display:none}.air-datepicker-time--row input[type=range]:hover::-webkit-slider-thumb{border-color:var(--adp-time-track-color-hover)}.air-datepicker-time--row input[type=range]:hover::-moz-range-thumb{border-color:var(--adp-time-track-color-hover)}.air-datepicker-time--row input[type=range]:hover::-ms-thumb{border-color:var(--adp-time-track-color-hover)}.air-datepicker-time--row input[type=range]:focus{outline:none}.air-datepicker-time--row input[type=range]:focus::-webkit-slider-thumb{background:var(--adp-cell-background-color-selected);border-color:var(--adp-cell-background-color-selected)}.air-datepicker-time--row input[type=range]:focus::-moz-range-thumb{background:var(--adp-cell-background-color-selected);border-color:var(--adp-cell-background-color-selected)}.air-datepicker-time--row input[type=range]:focus::-ms-thumb{background:var(--adp-cell-background-color-selected);border-color:var(--adp-cell-background-color-selected)}.air-datepicker-time--row input[type=range]::-webkit-slider-thumb{box-sizing:border-box;height:12px;width:12px;border-radius:3px;border:1px solid var(--adp-time-track-color);background:#fff;cursor:pointer;-webkit-transition:background var(--adp-transition-duration);transition:background var(--adp-transition-duration)}.air-datepicker-time--row input[type=range]::-moz-range-thumb{box-sizing:border-box;height:12px;width:12px;border-radius:3px;border:1px solid var(--adp-time-track-color);background:#fff;cursor:pointer;-moz-transition:background var(--adp-transition-duration);transition:background var(--adp-transition-duration)}.air-datepicker-time--row input[type=range]::-ms-thumb{box-sizing:border-box;height:12px;width:12px;border-radius:3px;border:1px solid var(--adp-time-track-color);background:#fff;cursor:pointer;-ms-transition:background var(--adp-transition-duration);transition:background var(--adp-transition-duration)}.air-datepicker-time--row input[type=range]::-webkit-slider-thumb{margin-top:calc(var(--adp-time-thumb-size)/2*-1)}.air-datepicker-time--row input[type=range]::-webkit-slider-runnable-track{border:none;height:var(--adp-time-track-height);cursor:pointer;color:rgba(0,0,0,0);background:rgba(0,0,0,0)}.air-datepicker-time--row input[type=range]::-moz-range-track{border:none;height:var(--adp-time-track-height);cursor:pointer;color:rgba(0,0,0,0);background:rgba(0,0,0,0)}.air-datepicker-time--row input[type=range]::-ms-track{border:none;height:var(--adp-time-track-height);cursor:pointer;color:rgba(0,0,0,0);background:rgba(0,0,0,0)}.air-datepicker-time--row input[type=range]::-ms-fill-lower{background:rgba(0,0,0,0)}.air-datepicker-time--row input[type=range]::-ms-fill-upper{background:rgba(0,0,0,0)}.air-datepicker{--adp-font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";--adp-font-size:14px;--adp-width:246px;--adp-z-index:100;--adp-padding:4px;--adp-grid-areas:"nav" "body" "timepicker" "buttons";--adp-transition-duration:.3s;--adp-transition-ease:ease-out;--adp-transition-offset:8px;--adp-background-color:#fff;--adp-background-color-hover:#f0f0f0;--adp-background-color-active:#eaeaea;--adp-background-color-in-range:rgba(92, 196, 239, .1);--adp-background-color-in-range-focused:rgba(92, 196, 239, .2);--adp-background-color-selected-other-month-focused:#8ad5f4;--adp-background-color-selected-other-month:#a2ddf6;--adp-color:#4a4a4a;--adp-color-secondary:#9c9c9c;--adp-accent-color:#4eb5e6;--adp-color-current-date:var(--adp-accent-color);--adp-color-other-month:#dedede;--adp-color-disabled:#aeaeae;--adp-color-disabled-in-range:#939393;--adp-color-other-month-hover:#c5c5c5;--adp-border-color:#dbdbdb;--adp-border-color-inner:#efefef;--adp-border-radius:4px;--adp-border-color-inline:#d7d7d7;--adp-nav-height:32px;--adp-nav-arrow-color:var(--adp-color-secondary);--adp-nav-action-size:32px;--adp-nav-color-secondary:var(--adp-color-secondary);--adp-day-name-color:#ff9a19;--adp-day-name-color-hover:#8ad5f4;--adp-day-cell-width:1fr;--adp-day-cell-height:32px;--adp-month-cell-height:42px;--adp-year-cell-height:56px;--adp-pointer-size:10px;--adp-poiner-border-radius:2px;--adp-pointer-offset:14px;--adp-cell-border-radius:4px;--adp-cell-background-color-hover:var(--adp-background-color-hover);--adp-cell-background-color-selected:#5cc4ef;--adp-cell-background-color-selected-hover:#45bced;--adp-cell-background-color-in-range:rgba(92, 196, 239, 0.1);--adp-cell-background-color-in-range-hover:rgba(92, 196, 239, 0.2);--adp-cell-border-color-in-range:var(--adp-cell-background-color-selected);--adp-btn-height:32px;--adp-btn-color:var(--adp-accent-color);--adp-btn-color-hover:var(--adp-color);--adp-btn-border-radius:var(--adp-border-radius);--adp-btn-background-color-hover:var(--adp-background-color-hover);--adp-btn-background-color-active:var(--adp-background-color-active);--adp-time-track-height:1px;--adp-time-track-color:#dedede;--adp-time-track-color-hover:#b1b1b1;--adp-time-thumb-size:12px;--adp-time-padding-inner:10px;--adp-time-day-period-color:var(--adp-color-secondary);--adp-mobile-font-size:16px;--adp-mobile-nav-height:40px;--adp-mobile-width:320px;--adp-mobile-day-cell-height:38px;--adp-mobile-month-cell-height:48px;--adp-mobile-year-cell-height:64px}.air-datepicker-overlay{--adp-overlay-background-color:rgba(0, 0, 0, .3);--adp-overlay-transition-duration:.3s;--adp-overlay-transition-ease:ease-out;--adp-overlay-z-index:99}.air-datepicker{background:var(--adp-background-color);border:1px solid var(--adp-border-color);box-shadow:0 4px 12px rgba(0,0,0,.15);border-radius:var(--adp-border-radius);box-sizing:content-box;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4, max-content);grid-template-areas:var(--adp-grid-areas);font-family:var(--adp-font-family),sans-serif;font-size:var(--adp-font-size);color:var(--adp-color);width:var(--adp-width);position:absolute;transition:opacity var(--adp-transition-duration) var(--adp-transition-ease),transform var(--adp-transition-duration) var(--adp-transition-ease);z-index:var(--adp-z-index)}.air-datepicker:not(.-custom-position-){opacity:0}.air-datepicker.-from-top-{transform:translateY(calc(var(--adp-transition-offset) * -1))}.air-datepicker.-from-right-{transform:translateX(var(--adp-transition-offset))}.air-datepicker.-from-bottom-{transform:translateY(var(--adp-transition-offset))}.air-datepicker.-from-left-{transform:translateX(calc(var(--adp-transition-offset) * -1))}.air-datepicker.-active-:not(.-custom-position-){transform:translate(0, 0);opacity:1}.air-datepicker.-active-.-custom-position-{transition:none}.air-datepicker.-inline-{border-color:var(--adp-border-color-inline);box-shadow:none;position:static;left:auto;right:auto;opacity:1;transform:none}.air-datepicker.-inline- .air-datepicker--pointer{display:none}.air-datepicker.-is-mobile-{--adp-font-size:var(--adp-mobile-font-size);--adp-day-cell-height:var(--adp-mobile-day-cell-height);--adp-month-cell-height:var(--adp-mobile-month-cell-height);--adp-year-cell-height:var(--adp-mobile-year-cell-height);--adp-nav-height:var(--adp-mobile-nav-height);--adp-nav-action-size:var(--adp-mobile-nav-height);position:fixed;width:var(--adp-mobile-width);border:none}.air-datepicker.-is-mobile- *{-webkit-tap-highlight-color:rgba(0,0,0,0)}.air-datepicker.-is-mobile- .air-datepicker--pointer{display:none}.air-datepicker.-is-mobile-:not(.-custom-position-){transform:translate(-50%, calc(-50% + var(--adp-transition-offset)))}.air-datepicker.-is-mobile-.-active-:not(.-custom-position-){transform:translate(-50%, -50%)}.air-datepicker.-custom-position-{transition:none}.air-datepicker-global-container{position:absolute;left:0;top:0}.air-datepicker--pointer{--pointer-half-size:calc(var(--adp-pointer-size) / 2);position:absolute;width:var(--adp-pointer-size);height:var(--adp-pointer-size);z-index:-1}.air-datepicker--pointer:after{content:"";position:absolute;background:#fff;border-top:1px solid var(--adp-border-color-inline);border-right:1px solid var(--adp-border-color-inline);border-top-right-radius:var(--adp-poiner-border-radius);width:var(--adp-pointer-size);height:var(--adp-pointer-size);box-sizing:border-box}.-top-left- .air-datepicker--pointer,.-top-center- .air-datepicker--pointer,.-top-right- .air-datepicker--pointer,[data-popper-placement^=top] .air-datepicker--pointer{top:calc(100% - var(--pointer-half-size) + 1px)}.-top-left- .air-datepicker--pointer:after,.-top-center- .air-datepicker--pointer:after,.-top-right- .air-datepicker--pointer:after,[data-popper-placement^=top] .air-datepicker--pointer:after{transform:rotate(135deg)}.-right-top- .air-datepicker--pointer,.-right-center- .air-datepicker--pointer,.-right-bottom- .air-datepicker--pointer,[data-popper-placement^=right] .air-datepicker--pointer{right:calc(100% - var(--pointer-half-size) + 1px)}.-right-top- .air-datepicker--pointer:after,.-right-center- .air-datepicker--pointer:after,.-right-bottom- .air-datepicker--pointer:after,[data-popper-placement^=right] .air-datepicker--pointer:after{transform:rotate(225deg)}.-bottom-left- .air-datepicker--pointer,.-bottom-center- .air-datepicker--pointer,.-bottom-right- .air-datepicker--pointer,[data-popper-placement^=bottom] .air-datepicker--pointer{bottom:calc(100% - var(--pointer-half-size) + 1px)}.-bottom-left- .air-datepicker--pointer:after,.-bottom-center- .air-datepicker--pointer:after,.-bottom-right- .air-datepicker--pointer:after,[data-popper-placement^=bottom] .air-datepicker--pointer:after{transform:rotate(315deg)}.-left-top- .air-datepicker--pointer,.-left-center- .air-datepicker--pointer,.-left-bottom- .air-datepicker--pointer,[data-popper-placement^=left] .air-datepicker--pointer{left:calc(100% - var(--pointer-half-size) + 1px)}.-left-top- .air-datepicker--pointer:after,.-left-center- .air-datepicker--pointer:after,.-left-bottom- .air-datepicker--pointer:after,[data-popper-placement^=left] .air-datepicker--pointer:after{transform:rotate(45deg)}.-top-left- .air-datepicker--pointer,.-bottom-left- .air-datepicker--pointer{left:var(--adp-pointer-offset)}.-top-right- .air-datepicker--pointer,.-bottom-right- .air-datepicker--pointer{right:var(--adp-pointer-offset)}.-top-center- .air-datepicker--pointer,.-bottom-center- .air-datepicker--pointer{left:calc(50% - var(--adp-pointer-size)/2)}.-left-top- .air-datepicker--pointer,.-right-top- .air-datepicker--pointer{top:var(--adp-pointer-offset)}.-left-bottom- .air-datepicker--pointer,.-right-bottom- .air-datepicker--pointer{bottom:var(--adp-pointer-offset)}.-left-center- .air-datepicker--pointer,.-right-center- .air-datepicker--pointer{top:calc(50% - var(--adp-pointer-size)/2)}.air-datepicker--navigation{grid-area:nav}.air-datepicker--content{box-sizing:content-box;padding:var(--adp-padding);grid-area:body}.-only-timepicker- .air-datepicker--content{display:none}.air-datepicker--time{grid-area:timepicker}.air-datepicker--buttons{grid-area:buttons}.air-datepicker--buttons,.air-datepicker--time{padding:var(--adp-padding);border-top:1px solid var(--adp-border-color-inner)}.air-datepicker-overlay{position:fixed;background:var(--adp-overlay-background-color);left:0;top:0;width:0;height:0;opacity:0;transition:opacity var(--adp-overlay-transition-duration) var(--adp-overlay-transition-ease),left 0s,height 0s,width 0s;transition-delay:0s,var(--adp-overlay-transition-duration),var(--adp-overlay-transition-duration),var(--adp-overlay-transition-duration);z-index:var(--adp-overlay-z-index)}.air-datepicker-overlay.-active-{opacity:1;width:100%;height:100%;transition:opacity var(--adp-overlay-transition-duration) var(--adp-overlay-transition-ease),height 0s,width 0s}:dir(rtl) .air-datepicker-nav--action svg{scale:-1 1}:dir(rtl) .air-datepicker-nav--title i{margin-left:0;margin-right:0.3em}:dir(rtl) .air-datepicker-time--current-ampm{margin-left:0;margin-right:6px}:host{display:block}.custom-date-picker__calendar{--adp-padding:1rem;}.air-datepicker-cell{color:var(--wa-color-text-normal);transition-property:background, border, box-shadow, color;transition-duration:var(--wa-transition-fast);transition-timing-function:var(--wa-transition-easing)}.air-datepicker-cell.-current-.-focus-{color:var(--wa-color-brand-fill-loud)}.air-datepicker-cell.-focus-{color:var(--wa-color-on-quiet, var(--wa-color-neutral-on-quiet));background-color:var(--wa-color-fill-quiet, var(--wa-color-neutral-fill-quiet))}.air-datepicker-cell.-disabled-{cursor:not-allowed !important;text-decoration:line-through;opacity:0.5}.air-datepicker-cell.-disabled-.-focus-{background:var(--wa-color-surface-default)}`;
 
@@ -509,60 +509,60 @@ const MOCK_COUNTRIES = [
 ];
 
 /** Predefined label for a country's second administrative level, e.g. "Governorate" or "State". */
-const LevelTwoNamingSchema = libExports.object({
-    code: libExports.string().nonempty(),
-    description: libExports.string(),
+const LevelTwoNamingSchema = libExports.z.object({
+    code: libExports.z.string().nonempty(),
+    description: libExports.z.string(),
 });
-const CountryCurrencySchema = libExports.object({
-    id: libExports.number(),
-    code: libExports.string().nonempty(),
+const CountryCurrencySchema = libExports.z.object({
+    id: libExports.z.number(),
+    code: libExports.z.string().nonempty(),
 });
-const LatitudeSchema = libExports.number().min(-90).max(90);
-const LongitudeSchema = libExports.number().min(-180).max(180);
+const LatitudeSchema = libExports.z.number().min(-90).max(90);
+const LongitudeSchema = libExports.z.number().min(-180).max(180);
 /** Point of interest fields, before the "at least one type" rule. Use it for per-field validation. */
-const PoiBaseSchema = libExports.object({
+const PoiBaseSchema = libExports.z.object({
     /** Negative until the country has been saved. */
-    id: libExports.number(),
-    name: libExports.string().trim().nonempty(),
+    id: libExports.z.number().default(-1),
+    name: libExports.z.string().trim().nonempty(),
     latitude: LatitudeSchema,
     longitude: LongitudeSchema,
-    is_pickup_location: libExports.boolean(),
+    is_pickup_location: libExports.z.boolean(),
     /** Marks an area that includes hotels. */
-    is_area: libExports.boolean(),
+    is_area: libExports.z.boolean(),
 });
 const hasPoiType = (poi) => !!poi.is_pickup_location || !!poi.is_area;
 const PoiSchema = PoiBaseSchema.refine(hasPoiType);
-const CitySchema = libExports.object({
+const CitySchema = libExports.z.object({
     /** Negative until the country has been saved. */
-    id: libExports.number(),
-    name: libExports.string().trim().nonempty(),
+    id: libExports.z.number().default(-1),
+    name: libExports.z.string().trim().nonempty(),
     /** Hours from GMT, or null to follow the country's offset. */
-    gmt_offset: libExports.number().nullable(),
+    gmt_offset: libExports.z.number().nullable(),
     latitude: LatitudeSchema,
     longitude: LongitudeSchema,
-    permalink: libExports.string().trim().nonempty(),
-    pois: libExports.array(PoiSchema),
+    permalink: libExports.z.string().trim().nonempty(),
+    pois: libExports.z.array(PoiSchema),
 });
 /** A named group of countries. One marketplace can be linked to any number of countries. */
-const MarketplaceSchema = libExports.object({
+const MarketplaceSchema = libExports.z.object({
     /** Negative until a country linked to it has been saved. */
-    id: libExports.number(),
-    name: libExports.string().trim().nonempty(),
+    id: libExports.z.number().default(-1),
+    name: libExports.z.string().trim().nonempty(),
 });
-const CountrySchema = libExports.object({
+const CountrySchema = libExports.z.object({
     /** `-1` until the country has been saved. */
-    id: libExports.number(),
+    id: libExports.z.number().default(-1),
     /** Reference name of the country. */
-    ref: libExports.string().trim().nonempty(),
-    english_name: libExports.string().trim().nonempty(),
-    abbreviation: libExports.string().trim().nonempty(),
+    ref: libExports.z.string().trim().nonempty(),
+    english_name: libExports.z.string().trim().nonempty(),
+    abbreviation: libExports.z.string().trim().nonempty(),
     /** Hours from GMT. Fractions are valid, e.g. `5.5` for India. */
-    gmt_offset: libExports.number(),
+    gmt_offset: libExports.z.number(),
     currency: CountryCurrencySchema,
-    phone_prefix: libExports.string().trim().nonempty(),
+    phone_prefix: libExports.z.string().trim().nonempty(),
     level_two_naming: LevelTwoNamingSchema.nullable(),
-    cities: libExports.array(CitySchema),
-    marketplaces: libExports.array(MarketplaceSchema),
+    cities: libExports.z.array(CitySchema),
+    marketplaces: libExports.z.array(MarketplaceSchema),
 });
 
 /** Shared by every `CountriesService` instance, the way a backend would be. Resets on page reload. */
@@ -2616,7 +2616,7 @@ const IrDialog = class {
         this.open = false;
     }
     render() {
-        return (h("wa-dialog", { key: '0d2464651b09fde7c69c0773f0eed9919389fae5', ref: this.setDialogRef, "onwa-hide": this.handleWaHide, "onwa-show": this.handleWaShow, "onwa-after-hide": this.handleWaAfterHide, "onwa-after-show": this.handleWaAfterShow, label: this.label ?? '', id: "dialog-overview", style: { '--width': 'var(--ir-dialog-width,31rem)' }, "without-header": this.withoutHeader, lightDismiss: this.lightDismiss, exportparts: "dialog, header, header-actions, title, close-button, close-button__base, body, footer" }, this.slotManager.hasSlot('header-actions') && h("slot", { key: '7546cdba43546bc385f1142cd18da13b3511d8a7', name: "header-actions", slot: "header-actions" }), this.slotManager.hasSlot('label') && h("slot", { key: '95d9a200ff4b4e792d494366ead4c66b43f89846', name: "label", slot: "label" }), h("slot", { key: 'ae2e7641ceb72103825658d9c66a3af8723d63d0' }), this.slotManager.hasSlot('footer') && h("slot", { key: 'c53b25ab4c77c518f446e33ff2d178cd7a2b47a2', name: "footer", slot: "footer" })));
+        return (h("wa-dialog", { key: 'ea71969eea90506a1f9cd7065e90fbc2a635f5ce', ref: this.setDialogRef, "onwa-hide": this.handleWaHide, "onwa-show": this.handleWaShow, "onwa-after-hide": this.handleWaAfterHide, "onwa-after-show": this.handleWaAfterShow, label: this.label ?? '', id: "dialog-overview", style: { '--width': 'var(--ir-dialog-width,31rem)' }, "without-header": this.withoutHeader, lightDismiss: this.lightDismiss, exportparts: "dialog, header, header-actions, title, close-button, close-button__base, body, footer" }, this.slotManager.hasSlot('header-actions') && h("slot", { key: 'f6916306d6d8198b3fd1584a12c0f9b3ea472c3c', name: "header-actions", slot: "header-actions" }), this.slotManager.hasSlot('label') && h("slot", { key: '84766315895495da3bfd0a398d55b2f8afc8c34c', name: "label", slot: "label" }), h("slot", { key: '941f6a20f459b66ae922574fcbc142913f07d317' }), this.slotManager.hasSlot('footer') && h("slot", { key: '0c97559af4dc9116369aaf9f012c2e762a40fa40', name: "footer", slot: "footer" })));
     }
     static get watchers() { return {
         "open": [{
@@ -2992,14 +2992,14 @@ const IrEditableCell = class {
     }
     render() {
         return [
-            h("button", { key: '0d5b388a757dcb030aa94baf8bcf4734c30db586', type: "button", part: "display", class: {
+            h("button", { key: '91b63973542442bea1226cf76e0b02669c266f80', type: "button", part: "display", class: {
                     'display': true,
                     'display--text': this.editor.isText,
                     'display--covered': this.isEditing && this.isEditorFocused,
-                }, "aria-label": `${this.label}: ${this.getText(this.editor) ?? ''}`, ref: el => (this.displayRef = el), onClick: () => this.open('end'), onKeyDown: event => this.handleDisplayKeyDown(event) }, h("slot", { key: 'd261fc64454a2059921c5c235b24a4de8fb9b481' })),
+                }, "aria-label": `${this.label}: ${this.getText(this.editor) ?? ''}`, ref: el => (this.displayRef = el), onClick: () => this.open('end'), onKeyDown: event => this.handleDisplayKeyDown(event) }, h("slot", { key: '9905b1f00d14fedec3d242e60379c70da4bcdd93' })),
             this.isEditing && (
             // Focusable by click: otherwise clicking a plain part of the control, like a day in a calendar, would count as leaving it.
-            h("div", { key: 'ad4a06afc394b975c94d0dd9083afcdee3e250bf', part: "editor", class: "editor", tabindex: "-1", ref: el => this.listenAround(el) }, this.editor.render(this))),
+            h("div", { key: 'e61928b37c5c765f92dc112713999b04d0a82d15', part: "editor", class: "editor", tabindex: "-1", ref: el => this.listenAround(el) }, this.editor.render(this))),
         ];
     }
     static get delegatesFocus() { return true; }
@@ -4179,7 +4179,7 @@ const IrPage = class {
     /** Endpoints that show the embedded interceptor's full-page loader. Omit to keep the interceptor's default list. */
     handledEndpoints;
     render() {
-        return (h(Host, { key: '2d7bbd55ac6a98b39413891c13be4f3d6f6f7bf9' }, h("ir-interceptor", { key: 'aa754d4d2107a1cfd698914c3e394b3632eda30d', ...(this.handledEndpoints ? { handledEndpoints: this.handledEndpoints } : {}) }), h("ir-toast", { key: '1e0c8ef26993f13eef74c08647ceccaa5307900a' }), h("main", { key: '5eb933a29d84665cd38d64179a7f1d40bfa87efb', part: "main", class: "ir-page__container" }, h("header", { key: '6165073032ae634cfdec210faab55f0b8fcbaa13', part: "header", class: "tax-page__header" }, h("slot", { key: '3ef14ad607c9fd4d8dd38c75960997e2eed3f28e', name: "heading" }, h("div", { key: 'bb6cc0bcf6ac2682b47ce4c69527d34388350e1f', class: "tax-page__heading" }, h("h3", { key: '5584919992f2113d8f802664925ebd8e9f90c493', part: "title", class: "page-title" }, this.label), this.description && (h("p", { key: '6846a3d38cb8f3653fac9e217132e353e8ce73fa', part: "description", class: "page__description" }, this.description, h("slot", { key: '51c08af0bfb0f711d1982cd38f3012cf8f76bc46', name: "page-description" }))))), h("slot", { key: '9e5002063a6067ccf01bf86f9ca66f451c4aac82', name: "page-header" })), h("div", { key: 'e3e61f5b7d9a02cbd2bc3e5caeb947ae64d0a008', part: "body", class: 'page-body' }, h("slot", { key: 'd4c774649434f893bd6ab69f32bf938388fdc340' })))));
+        return (h(Host, { key: '14c4bc9c0681f02a75e089d6844a6024a921424d' }, h("ir-interceptor", { key: '0187acc0e130fa8b7f4c7bda69bffda2b477d894', ...(this.handledEndpoints ? { handledEndpoints: this.handledEndpoints } : {}) }), h("ir-toast", { key: '41e9be1f4d67cd59e7053d494f947559f5f6ad71' }), h("main", { key: 'a40c8e332c847c805034a5deaaa74f3e3eb9d0c9', part: "main", class: "ir-page__container" }, h("header", { key: '022becda3472cac3816f018603e78dbf6eed0b27', part: "header", class: "tax-page__header" }, h("slot", { key: '0a724c95a8827974148aa3bed292421f9e33c666', name: "heading" }, h("div", { key: '87effb37fd3971cae1377c86dada363193d90ff4', class: "tax-page__heading" }, h("h3", { key: 'abaa39fe5c86047a627b0b3cfe54857e37539996', part: "title", class: "page-title" }, this.label), this.description && (h("p", { key: 'a4ea0ef92cb5090ce075e258cee6e41a6f059435', part: "description", class: "page__description" }, this.description, h("slot", { key: 'e443f5c170af468d9ea61c75cb8985e6fd8a9b06', name: "page-description" }))))), h("slot", { key: '76a794c708644f77fe3061c430f060beeb4592f9', name: "page-header" })), h("div", { key: '78ae943f1cec1216c6aa5e4fb67af05c5cee3796', part: "body", class: 'page-body' }, h("slot", { key: '7e7171f4c343832ac5f31f9ba1c410c9ac991a61' })))));
     }
 };
 IrPage.style = irPageCss();
@@ -4390,9 +4390,9 @@ const IrPoiEditorDialog = class {
     poiEditorClose;
     formId = `poi-form__id-${v4()}`;
     /** Validates whether a type is ticked. The message is read on failure, so it follows the language. */
-    typeSchema = libExports.boolean().superRefine((hasType, ctx) => {
+    typeSchema = libExports.z.boolean().superRefine((hasType, ctx) => {
         if (!hasType)
-            ctx.addIssue({ code: libExports.ZodIssueCode.custom, message: t('Lcz_SelectAtLeastOneType', { fallback: 'Select at least one type' }) });
+            ctx.addIssue({ code: libExports.z.ZodIssueCode.custom, message: t('Lcz_SelectAtLeastOneType', { fallback: 'Select at least one type' }) });
     });
     handlePoiChange(poi) {
         this.draft = poi ? { ...poi } : null;
@@ -4416,10 +4416,10 @@ const IrPoiEditorDialog = class {
             } }, h("ir-validator", { schema: PoiBaseSchema.shape.name, value: name, valueEvent: "text-change input input-change" }, h("ir-input", { label: t('Lcz_Name', { fallback: 'Name' }), value: name, "onText-change": (e) => this.updateDraft({ name: e.detail }) })), h("ir-coordinate-fields", { latitude: latitude, longitude: longitude, onCoordinatesChange: e => this.updateDraft(e.detail) }), h("div", { class: "poi-editor__type" }, h("span", { class: "poi-editor__label", "aria-hidden": "true" }, t('Lcz_Type', { fallback: 'Type' })), h("ir-validator", { schema: this.typeSchema, value: hasPoiType(this.draft), valueEvent: "", showErrorMessage: true }, h("div", { class: "poi-editor__types", role: "group", "aria-label": t('Lcz_Type', { fallback: 'Type' }) }, this.renderType('is_pickup_location', t('Lcz_IsPickupLocation', { fallback: 'Is a pick-up location' })), this.renderType('is_area', t('Lcz_AreaToIncludeHotels', { fallback: 'Area (to include hotels)' })))))));
     }
     render() {
-        return (h(Host, { key: '2b7f1d1e6e5a3be0495b8b04a4d4076b72cea190', "data-testid": "poi-editor-dialog" }, h("ir-dialog", { key: '0a06e3be8e6cfb08d3dd9ff33109b170e936e758', label: this.isNew ? t('Lcz_NewPointOfInterest', { fallback: 'New POI' }) : t('Lcz_EditFieldAriaLabel', { fallback: 'Edit %1', params: [this.poi?.name ?? ''] }), open: !!this.poi, lightDismiss: false, onIrDialogHide: e => {
+        return (h(Host, { key: '95fa93af2c29f1235c559864578fdb7f6bc58b0c', "data-testid": "poi-editor-dialog" }, h("ir-dialog", { key: 'c6ef1cd67c0a1562a7005e804f83269a10aa5199', label: this.isNew ? t('Lcz_NewPointOfInterest', { fallback: 'New POI' }) : t('Lcz_EditFieldAriaLabel', { fallback: 'Edit %1', params: [this.poi?.name ?? ''] }), open: !!this.poi, lightDismiss: false, onIrDialogHide: e => {
                 e.stopPropagation();
                 this.poiEditorClose.emit();
-            } }, this.draft && this.renderForm(), h("div", { key: '33f6264248263c456d88c9867f0fe3e685d064f3', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '1b159d72d6830e6ecfb135a11092702e1689c6f3', size: "m", "data-dialog": "close", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '8594d43ac24094ed5d17397ba370d1c55657fbd6', size: "m", type: "submit", form: this.formId, appearance: "accent", variant: "brand" }, t('Lcz_Done', { fallback: 'Done' }))))));
+            } }, this.draft && this.renderForm(), h("div", { key: '6a099427dd224ef75450aee8e992455228c084a7', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '362e8daab0cd164393b6fef6c5d6edd83f31819c', size: "m", "data-dialog": "close", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'b45071fb1796b880639a60598aed1a47b174fdd5', size: "m", type: "submit", form: this.formId, appearance: "accent", variant: "brand" }, t('Lcz_Done', { fallback: 'Done' }))))));
     }
     static get watchers() { return {
         "poi": [{
@@ -4530,7 +4530,7 @@ const IrSpinner = class {
         this.el.style.setProperty(key, value);
     }
     render() {
-        return (h(Host, { key: '4a4ccec1cbee333eba0103083a930b2bde86dd01' }, h("wa-spinner", { key: 'fab1da27800d8467ad36bd447f99740c0b18bcb7', style: { 'fontSize': '2rem', '--track-width': '3px' } })));
+        return (h(Host, { key: 'cc5bb2a57a93c2d19fa8b5f3e676e1786ca76d38' }, h("wa-spinner", { key: 'cc06ce4f7fac8339995b8fd9d50c56c02b5d2107', style: { 'fontSize': '2rem', '--track-width': '3px' } })));
     }
     static get watchers() { return {
         "size": [{

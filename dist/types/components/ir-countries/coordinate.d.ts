@@ -1,6 +1,6 @@
-import * as z from 'zod';
+import { z } from 'zod';
 declare const CoordinatesSchema: z.ZodObject<Pick<{
-    id: z.ZodNumber;
+    id: z.ZodDefault<z.ZodNumber>;
     name: z.ZodString;
     latitude: z.ZodNumber;
     longitude: z.ZodNumber;

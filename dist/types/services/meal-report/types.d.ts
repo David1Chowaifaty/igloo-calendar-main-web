@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import { z } from 'zod';
 export declare const ParamsGetMealReportSchema: z.ZodObject<{
     property_id: z.ZodNumber;
     report_type: z.ZodEnum<["GUEST_LIST", "MEAL_COUNT"]>;

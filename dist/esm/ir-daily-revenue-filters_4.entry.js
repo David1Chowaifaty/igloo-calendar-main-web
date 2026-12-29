@@ -8,15 +8,15 @@ import { t as calculateTrend } from './utils-BiLUlVzO.js';
 import { P as PAYMENT_TYPES_WITH_METHOD } from './global.variables-34GsmACS.js';
 import './booking.dto-Ck0tMxK6.js';
 import './locales.store-DmT3qA3j.js';
-import { e as getSetupEntryLabel } from './utils-T7pSupeS.js';
+import { e as getSetupEntryLabel } from './utils-ieyWzdYO.js';
 import './language-observer-CHgzsZkY.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './index-DeW5X45W.js';
 import './calendar-dates-D3hVfsrC.js';
 import './type-B558UoTO.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-D8h4CN7r.js';
-import './locale.controller-BZDK3XAs.js';
+import './commonSchemas-dzGb6I0x.js';
+import './locale.controller-CsZuZJ31.js';
 import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
 

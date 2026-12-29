@@ -1,4 +1,4 @@
-import * as z from "zod";
+import { z } from "zod";
 /**
  * The setup tables `Get_Exposed_Language` can be asked for.
  *

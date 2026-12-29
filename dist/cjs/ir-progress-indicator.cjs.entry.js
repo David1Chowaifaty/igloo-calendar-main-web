@@ -21,7 +21,7 @@ const IrProgressIndicator = class {
      */
     color = 'primary';
     render() {
-        return (index.h(index.Host, { key: '21487e9b4a950adc1dd80015c88e939dff826f34', class: "progress-main" }, index.h("span", { key: '1b9cb6117075f66c4ae47a12001161bf5a445657', class: "progress-totle" }, this.percentage), index.h("div", { key: 'aaa1cb03ff52fd1a109cf0b51bfb2d6957c5cf1c', class: "progress-line" }, index.h("div", { key: 'cec8fda90165f88a5df1d4f44d0dbc5f49828887', class: `progress ${this.color === 'primary' ? 'bg-primary' : 'secondary-progress'} mb-0`, style: { width: this.percentage } }))));
+        return (index.h(index.Host, { key: '6206413b086a94a5a70858fd4f5ba58487fc4e14', class: "progress-main" }, index.h("span", { key: '9d0e874010cf2d1f6fca8d8dbed115ab23adf90b', class: "progress-totle" }, this.percentage), index.h("div", { key: '18ed3b3b86433c27ae44d014c0c1ff49dacd6700', class: "progress-line" }, index.h("div", { key: '05fa12dd5c22916b0d1f1f860a478b8d55f89907', class: `progress ${this.color === 'primary' ? 'bg-primary' : 'secondary-progress'} mb-0`, style: { width: this.percentage } }))));
     }
 };
 IrProgressIndicator.style = irProgressIndicatorCss();

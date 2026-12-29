@@ -1,6 +1,6 @@
 import { ClTxTypeCode, FdStatus } from "../../types/enums";
 import moment from "moment";
-import * as z from "zod";
+import { z } from "zod";
 import { LocaleController } from "../locale/locale.controller";
 // ---------------------------------------------------------------------------
 // Shared / Base types

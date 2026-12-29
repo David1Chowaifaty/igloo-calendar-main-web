@@ -1,6 +1,6 @@
 import { SetupEntrySchema } from "../../models/IBooking";
 import type { SetupEntries } from "../../models/IBooking";
-import * as z from 'zod';
+import { z } from 'zod';
 export { SetupEntrySchema };
 /** A single labeled setup row (one translated string across all supported languages). */
 export type SetupEntry = z.infer<typeof SetupEntrySchema>;

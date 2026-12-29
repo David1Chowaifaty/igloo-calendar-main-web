@@ -82,6 +82,7 @@ export const SCREEN_TABLES = {
     resetPassword: ['_USER_MGT', '_AUTH'],
     salesByChannel: ['_REPORTS'],
     salesByCountry: ['_REPORTS'],
+    smartDiscount: ['_SETTINGS'],
     unbookableRooms: ['_CALENDAR'],
     uninvoicedBookings: ['_BOOKING'],
     userManagement: ['_SETTINGS', '_AUTH'],

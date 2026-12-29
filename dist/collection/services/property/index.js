@@ -2,7 +2,7 @@ import { parseChannelReportResult, parseChannelSalesParams } from "../../compone
 import calendar_data from "../../stores/calendar-data";
 import { downloadFile } from "../../utils/utils";
 import axios from "axios";
-import { AllowedPropertiesSchema, ExposedRectifierParamsSchema, FetchNotificationsParamsSchema, FetchNotificationsResultSchema, FetchUnBookableRoomsSchema, GetUnifiedFolioParamsSchema, HandleExposedPropertyTaxCategoriesParamsSchema, SetPropertyCalendarExtraParamsSchema, SetPropertyGapConfigParamsSchema, SetRoomCalendarExtraParamsSchema, GetExposedBookingsByInvoicedStatusParamsSchema, PrintGuestFolioDocParamsSchema, GetDayUseBookingsForCalendarParamsSchema, CloneRatesParamsSchema, CalculateNetAmountParamsSchema, GetDeletedBookingsParamsSchema, } from "./types";
+import { AllowedPropertiesSchema, ExposedRectifierParamsSchema, FetchNotificationsParamsSchema, FetchNotificationsResultSchema, FetchUnBookableRoomsSchema, GetUnifiedFolioParamsSchema, HandleExposedPropertyTaxCategoriesParamsSchema, SetAcExtraParamsSchema, SetPropertyCalendarExtraParamsSchema, SetPropertyGapConfigParamsSchema, SetRoomCalendarExtraParamsSchema, GetExposedBookingsByInvoicedStatusParamsSchema, PrintGuestFolioDocParamsSchema, GetDayUseBookingsForCalendarParamsSchema, CloneRatesParamsSchema, CalculateNetAmountParamsSchema, GetDeletedBookingsParamsSchema, } from "./types";
 export class PropertyService {
     async printGuestFolioDoc(params) {
         const payload = PrintGuestFolioDocParamsSchema.parse(params);
@@ -91,6 +91,15 @@ export class PropertyService {
     async exposedRectifier(params) {
         const payload = ExposedRectifierParamsSchema.parse(params);
         const { data } = await axios.post('/Exposed_Rectifier', payload);
+        if (data.ExceptionMsg !== '') {
+            throw new Error(data.ExceptionMsg);
+        }
+        return data.My_Result;
+    }
+    /** Stores one of the property's extras; `getExposedProperty` returns them all in `extra_info`. */
+    async setAcExtra(params) {
+        const payload = SetAcExtraParamsSchema.parse(params);
+        const { data } = await axios.post('/Set_Ac_extra', payload);
         if (data.ExceptionMsg !== '') {
             throw new Error(data.ExceptionMsg);
         }

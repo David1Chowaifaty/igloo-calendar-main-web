@@ -3,7 +3,7 @@
 var index = require('./index-DHtMR1k2.js');
 var useTable = require('./useTable-B72azeN2.js');
 var utils$1 = require('./utils-NVDgFWSb.js');
-require('./locale.controller-GX52Bkc5.js');
+require('./locale.controller-B7WCt55F.js');
 var t = require('./t-DoQbzPaU.js');
 var direction = require('./direction-Drt4Jlmk.js');
 var utils = require('./utils-3PF0V9Qb.js');

@@ -4,7 +4,7 @@ export class IrClInvoiceTotalCell {
     currencySymbol;
     amount;
     render() {
-        return h(Host, { key: '3761b642e939ff2ae8ce35d5c15b43b4c5adfe28' }, formatAmount(this.currencySymbol, this.amount));
+        return h(Host, { key: 'f79fd8db5b7d0c6f81c9792097c45261b8e22f7c' }, formatAmount(this.currencySymbol, this.amount));
     }
     static get is() { return "ir-cl-invoice-total-cell"; }
     static get encapsulation() { return "scoped"; }

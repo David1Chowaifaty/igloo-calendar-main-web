@@ -1,5 +1,5 @@
 import { r as registerInstance, c as createEvent, h, H as Host } from './index-CvsvRSZX.js';
-import { U as UnassignedUnitsService } from './index-Cv17chCF.js';
+import { U as UnassignedUnitsService } from './index-BD2kv1zH.js';
 import { c as clampToLoadedRange, t as toCalendarPreviewEvents, a as toCalendarAssignedEvent, g as guestName } from './utils-D0U17WUq.js';
 import { t } from './t-ubyOkpZ0.js';
 import { a as formatBookingNumber } from './number-Dit07nwU.js';
@@ -7,8 +7,8 @@ import { c as canCheckIn } from './utils-BiLUlVzO.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './index-DeW5X45W.js';
-import './commonSchemas-D8h4CN7r.js';
-import './locale.controller-BZDK3XAs.js';
+import './commonSchemas-dzGb6I0x.js';
+import './locale.controller-CsZuZJ31.js';
 import './locales.store-DmT3qA3j.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';

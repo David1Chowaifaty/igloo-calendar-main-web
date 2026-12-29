@@ -112,7 +112,7 @@ export class IrMenu {
         }
     }
     render() {
-        return (h(Host, { key: 'ef4c226f9d09277a38a5cab4b1be5aaf43e93497' }, h("slot", { key: 'c1a7c2fe8e447bb546b95c23aa079f4debf4c3d6', onSlotchange: this.handleSlotChange })));
+        return (h(Host, { key: '2876a06618d00c9649c372c95993f8bf1680960c' }, h("slot", { key: '70abc9e87ad9db54f2f1e7c522b499d63e38df91', onSlotchange: this.handleSlotChange })));
     }
     static get is() { return "ir-menu"; }
     static get encapsulation() { return "shadow"; }

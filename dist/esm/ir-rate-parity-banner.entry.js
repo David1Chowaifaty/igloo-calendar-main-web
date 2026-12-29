@@ -2,9 +2,9 @@ import { r as registerInstance, c as createEvent, a as getElement, h, H as Host 
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { n as nextRateParityRun } from './utils-Ce2mYVoz.js';
 import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
-import { S as SystemService } from './index-DgmsRnIz.js';
-import { L as LanguageSync } from './language-sync-Ct6jWnBx.js';
-import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-BZDK3XAs.js';
+import { S as SystemService } from './index-CH-fHya1.js';
+import { L as LanguageSync } from './language-sync-CQudhNmX.js';
+import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-CsZuZJ31.js';
 import { t } from './t-ubyOkpZ0.js';
 import { c as connectStandIn, d as disconnectStandIn, n as needsStandIn, m as markStandIn } from './page-services.store-BNksiZAJ.js';
 import { d as formatPercent } from './number-Dit07nwU.js';
@@ -15,7 +15,7 @@ import './_commonjsHelpers-BFTU3MAI.js';
 import './axios-B50ozOIF.js';
 import './language-injector-CNdaG-6c.js';
 import './index-DeW5X45W.js';
-import './commonSchemas-D8h4CN7r.js';
+import './commonSchemas-dzGb6I0x.js';
 
 const COOKIE_PREFIX = 'ir_rate_parity_dismissed_';
 /** Whether the hotel hid the property's rate parity alert until the next run (the cookie expires when that run starts). */
@@ -226,7 +226,7 @@ const IrRateParityBanner = class {
         })), h("div", { slot: "footer", class: "rate-parity-dismiss__actions" }, h("ir-custom-button", { variant: "neutral", appearance: "filled", size: "m", "data-testid": "rate-parity-hide-now", onClickHandler: () => this.hide({ untilNextRun: false }) }, t('Lcz_JustForNow', { fallback: 'Just for now' })), h("ir-custom-button", { variant: "danger", appearance: "accent", size: "m", "data-testid": "rate-parity-hide-until-next-run", onClickHandler: () => this.hide({ untilNextRun: true }) }, t('Lcz_UntilNextCheck', { fallback: 'Until the next check' })))));
     }
     render() {
-        return (h(Host, { key: 'd9c2937988790f44e157c313ed7f6f20ce645f2a', class: { 'is-hidden': !this.isVisible } }, needsStandIn('interceptor', this.el) && h("ir-interceptor", { key: "interceptor", ref: markStandIn, handledEndpoints: [] }), needsStandIn('toast', this.el) && h("ir-toast", { key: "toast", ref: markStandIn }), this.isVisible && this.renderBanner(), this.item && (h("ir-rate-parity-drawer", { key: '5c102726e5570c54c3f9f90e6a4c12259a0d246b', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
+        return (h(Host, { key: 'eb159ee4d790b8291599c0a6a8ab1aae3c54328f', class: { 'is-hidden': !this.isVisible } }, needsStandIn('interceptor', this.el) && h("ir-interceptor", { key: "interceptor", ref: markStandIn, handledEndpoints: [] }), needsStandIn('toast', this.el) && h("ir-toast", { key: "toast", ref: markStandIn }), this.isVisible && this.renderBanner(), this.item && (h("ir-rate-parity-drawer", { key: 'c4c5c1845178b3956bbf739bce45d28d2a8ce348', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
     }
     static get watchers() { return {
         "ticket": [{

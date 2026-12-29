@@ -1,4 +1,4 @@
-import * as z from "zod";
+import { z } from "zod";
 import { DateSchema, LanguageSchema, PropertyIdSchema, TaxTypesSchema } from "../commonSchemas";
 const NumberOrStringSchema = z.union([z.number(), z.string().optional()]);
 export const CurrencySchema = z.object({

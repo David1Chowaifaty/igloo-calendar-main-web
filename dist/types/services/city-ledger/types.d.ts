@@ -1,5 +1,5 @@
 import { FdTypes } from "../../types/enums";
-import * as z from 'zod';
+import { z } from 'zod';
 export declare const CategorySchema: z.ZodNullable<z.ZodString>;
 /** Optional transaction category code. */
 export type Category = z.infer<typeof CategorySchema>;

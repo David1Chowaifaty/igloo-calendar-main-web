@@ -1,1 +1,0 @@
-import{r as a,h as c}from"./p-CvsvRSZX.js";const s=class{constructor(c){a(this,c)}text;connectedCallback(){}disconnectedCallback(){}render(){return c("span",{key:"ac3ada067af0633dfc0101302c91a2a4fab6ab43"},this.text)}};export{s as ir_span}

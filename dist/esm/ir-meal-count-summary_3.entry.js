@@ -4,14 +4,14 @@ import { f as formatDate } from './ir-date-BOThxy6T.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
 import { t } from './t-ubyOkpZ0.js';
 import { b as formatCount } from './number-Dit07nwU.js';
-import { e as getSetupEntryLabel } from './utils-T7pSupeS.js';
+import { e as getSetupEntryLabel } from './utils-ieyWzdYO.js';
 import './locales.store-DmT3qA3j.js';
 import './language-observer-CHgzsZkY.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './IBooking-CTtD1rpE.js';
 import './index-DeW5X45W.js';
-import './commonSchemas-D8h4CN7r.js';
-import './locale.controller-BZDK3XAs.js';
+import './commonSchemas-dzGb6I0x.js';
+import './locale.controller-CsZuZJ31.js';
 import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
 

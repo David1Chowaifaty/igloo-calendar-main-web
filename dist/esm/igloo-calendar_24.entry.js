@@ -1,37 +1,37 @@
 import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment, H as Host } from './index-CvsvRSZX.js';
-import { R as RoomService } from './room.service-DMXGS37x.js';
-import { B as BookingService } from './booking.service-CibM8zOZ.js';
-import { S as SetupService } from './index-DQ-PH3gl.js';
+import { R as RoomService } from './room.service-9TI4QaLX.js';
+import { B as BookingService } from './booking.service-CRuAmXBF.js';
+import { S as SetupService } from './index-76PGGTds.js';
 import { u as formatLegendColors, f as isBlockUnit, j as showToast, n as isPrivilegedUser, h as downloadFile } from './utils-BiLUlVzO.js';
 import { t, a as tRaw } from './t-ubyOkpZ0.js';
 import { t as todayISO, I as ISO_FORMAT, a as addDaysISO, b as addMonthsISO, n as nightsBetween } from './calendar-dates-D3hVfsrC.js';
 import { r as realtimeService } from './realtime.service-hNE7vbZc.js';
-import { E as EventsService } from './events.service-CxtHJxqR.js';
+import { E as EventsService } from './events.service-DVdhLTdJ.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
-import { U as UnassignedUnitsService } from './index-Cv17chCF.js';
+import { U as UnassignedUnitsService } from './index-BD2kv1zH.js';
 import { i as isEarlyCheckout, c as calendar_dates, j as addCleaningTasks, f as formatName, k as getRoomStatus, l as cleanRoom, m as addRoomForCleaning, t as transformNewBooking, n as transformNewBLockedRooms, o as bookingStatus, e as getPrivateNote, a as calculateDaysBetweenDates } from './booking-DLz5akxH.js';
 import { l as locales } from './locales.store-DmT3qA3j.js';
 import { c as calendar_data, b as getDayUseBlockState, d as getBabyCotPricingModel, e as getExtraServiceDefaultPrice } from './calendar-data-C3JhmtqZ.js';
 import { o as onUnassignedUnitsChange, b as beginUnassignedUnitsFetch, r as replaceUnassignedUnitsRange, R as ROOM_HEADER_WIDTH } from './calendar-grid-BEsYDg6k.js';
 import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
-import { H as HouseKeepingService, h as housekeeping_store, u as updateHKStore } from './index-BAsJBWQA.js';
-import { P as PropertyService, t as taxationModes } from './index-Dh2df-cO.js';
-import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-BZDK3XAs.js';
-import { L as LanguageSync } from './language-sync-Ct6jWnBx.js';
+import { H as HouseKeepingService, h as housekeeping_store, u as updateHKStore } from './index-BMgoxHVm.js';
+import { P as PropertyService, t as taxationModes } from './index-BmD92uIv.js';
+import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-CsZuZJ31.js';
+import { L as LanguageSync } from './language-sync-CQudhNmX.js';
 import { c as isRtlDirection, i as isRtlLanguage } from './direction-D-O24qcM.js';
 import { A as AgentsService } from './agents.service-DVHgCH3d.js';
-import { g as groupEntryTablesResult, e as getSetupEntryLabel, f as getEntryValue } from './utils-T7pSupeS.js';
+import { g as groupEntryTablesResult, e as getSetupEntryLabel, f as getEntryValue } from './utils-ieyWzdYO.js';
 import { d as setArrivalsPageSize, o as onArrivalsStoreChange, a as arrivalsStore, c as setArrivalsTotal, i as initializeArrivalsStore, e as setArrivalsPage, f as setArrivalsSortByTime } from './arrivals.store-BcHep2RA.js';
 import { a as axios } from './axios-B50ozOIF.js';
-import { B as BookingListingService, u as updateUserSelection, b as booking_listing, s as setPaginationPageSize, o as onBookingListingChange, a as updatePaginationFromSelection, c as updateUserSelections, d as setPaginationPage } from './index-CvnQv-m-.js';
+import { B as BookingListingService, u as updateUserSelection, b as booking_listing, s as setPaginationPageSize, o as onBookingListingChange, a as updatePaginationFromSelection, c as updateUserSelections, d as setPaginationPage } from './index-DGrkeXhU.js';
 import { d as setChannelIdAndActiveState, u as updateChannelSettings, s as selectChannel, t as testConnection, C as ChannelService, r as resetStore, c as channels_data } from './channel.service-C2ghB3W7.js';
-import { S as SystemService } from './index-DgmsRnIz.js';
-import { D as DashboardService, a as DATE_CHANGE_DEBOUNCE_MS, i as isCancellationOn, l as loadDepartures, b as loadArrivals, s as sumOccupancy, d as countRooms, e as countOverdueDepartures, f as countDepartingUnits, g as countOverdueArrivals, h as countUnassignedArrivals, j as countArrivingUnits, k as formatCardCount, m as DASHBOARD_PAGE_SIZE } from './dashboard.data-BwcTu1Z5.js';
+import { S as SystemService } from './index-CH-fHya1.js';
+import { D as DashboardService, a as DATE_CHANGE_DEBOUNCE_MS, i as isCancellationOn, l as loadDepartures, b as loadArrivals, s as sumOccupancy, d as countRooms, e as countOverdueDepartures, f as countDepartingUnits, g as countOverdueArrivals, h as countUnassignedArrivals, j as countArrivingUnits, k as formatCardCount, m as DASHBOARD_PAGE_SIZE } from './dashboard.data-CreImArw.js';
 import { e as setDeparturesPageSize, f as setDeparturesSortByTime, d as departuresStore, o as onDeparturesStoreChange, c as setDepartureTotal, i as initializeDeparturesStore, b as setDeparturesPage } from './departures.store-CPLnSYJR.js';
 import { b as formatCount, d as formatPercent, f as formatAmount, c as formatNumber } from './number-Dit07nwU.js';
 import { c as cjsExports } from './index-Bn8mRT4P.js';
-import { g as groupSvcCategoriesByParent, t as toAccChargeRule, f as findAccTax, a as getAccTaxPayloadFields, b as getTopLevelSvcCategories } from './svc-category.utils-Dj4njpih.js';
+import { g as groupSvcCategoriesByParent, t as toAccChargeRule, f as findAccTax, a as getAccTaxPayloadFields, b as getTopLevelSvcCategories } from './svc-category.utils-D6XOCwOO.js';
 import { S as SvcCategory, F as FdTypes } from './enums-BPejnXUt.js';
 import { l as libExports } from './index-DeW5X45W.js';
 import { m as setLoading, b as updateTasks, h as hkTasksStore, c as clearSelectedTasks, n as updateSelectedTasks } from './hk-tasks.store-CwF4kpAh.js';
@@ -41,7 +41,7 @@ import { e as extraServicesCategories } from './index-Cwrfpwat.js';
 import { a as uninvoiced_bookings, c as setUninvoicedBookingsCriteria } from './uninvoiced_bookings.store-BnoBFcSJ.js';
 import { U as UserService } from './user.service-BxwjA1q8.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-D8h4CN7r.js';
+import './commonSchemas-dzGb6I0x.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
 import './functions-vGg5dVUW.js';
@@ -5682,37 +5682,37 @@ const IrLocaleSwitcher = class {
     render() {
         const language = locales.language ?? 'en';
         const calendar = calendarPreference.override ?? 'auto';
-        return (h(Host, { key: '3614f25482bb3ee1aa2c33dca7458c3c238446a8', class: `ls-host ls-host--${this.placement}` }, !this.open && (h("button", { key: '51dfe1cc603644b8fab886881518bead17ada4b6', class: "ls-fab", title: "Locale switcher", onClick: () => this.setOpen(true) }, h("wa-icon", { key: 'c07535165eb6951f67bfd93a6109c2c22e298030', name: "globe" }), h("span", { key: '8fafb3b6c2e3b9ceed3431d7cd7766c9689eb909', class: "ls-fab__label" }, language.toUpperCase()))), this.open && (h("div", { key: 'adbeb04be637e43f970ccc17e7d8c35ec889b2d1', class: "ls-panel" }, h("header", { key: 'd0757e5bd3939125c93dd59684f1b6b25cbd711e', class: "ls-panel__header" }, h("span", { key: '153692675755c2a5a71f79cc221973f04650eb72', class: "ls-panel__title" }, "Locale switcher"), h("button", { key: 'a1e49ae96e1d9da85568bb89ec548c19a6e48768', class: "ls-panel__close", title: "Collapse", onClick: () => this.setOpen(false) }, h("wa-icon", { key: '1315a7ff5e9e0693dc3f8a0eef19b1cfa2d8e3d2', name: "xmark" }))), h("wa-select", { key: '4512dce21be27e69601d6c49ac13b94f9be8531f', label: "Language", size: "s", value: language, onchange: (event) => {
+        return (h(Host, { key: '962c7ee4ac4659e7577bf550543c557e761ed771', class: `ls-host ls-host--${this.placement}` }, !this.open && (h("button", { key: 'd5cf74571c27e5ee4095d45759b198998ef4e7e8', class: "ls-fab", title: "Locale switcher", onClick: () => this.setOpen(true) }, h("wa-icon", { key: '299cfe2d6b0160592b800edc64322b9ad7b558c5', name: "globe" }), h("span", { key: '577ea49b344b009139024a69ee388f026ea19fe4', class: "ls-fab__label" }, language.toUpperCase()))), this.open && (h("div", { key: '447142352f9d101fedbe3b76469878947e9c6859', class: "ls-panel" }, h("header", { key: '387626a949e70b1b3bfe407fc17d87124dc47e61', class: "ls-panel__header" }, h("span", { key: '20d5cd21061657e43206456351b4dd2ed2fbb202', class: "ls-panel__title" }, "Locale switcher"), h("button", { key: '1fec53947f6e5993002f2283d1c282bb57c45ad2', class: "ls-panel__close", title: "Collapse", onClick: () => this.setOpen(false) }, h("wa-icon", { key: 'e53be2150d4f11d8e24b3fa606378b9584c01a9c', name: "xmark" }))), h("wa-select", { key: 'e74bce9986206d90e210088c8fd89e0688335ae8', label: "Language", size: "s", value: language, onchange: (event) => {
                 const value = event.target.value?.toString();
                 if (value) {
                     this.applyLanguage(value);
                 }
-            } }, LANGUAGES.map(({ code, label }) => (h("wa-option", { key: code, value: code }, label)))), h("wa-select", { key: '6d63fce4f08ffdef81d1979c54d5f7b9076e31d3', label: "Calendar", size: "s", value: calendar, onchange: (event) => {
+            } }, LANGUAGES.map(({ code, label }) => (h("wa-option", { key: code, value: code }, label)))), h("wa-select", { key: '70128ccd3e2185d1853f352c19beb2ffd65c5082', label: "Calendar", size: "s", value: calendar, onchange: (event) => {
                 const value = event.target.value?.toString();
                 this.applyCalendar(value);
-            } }, h("wa-option", { key: '9c2bc12330308d9d3a7d54abb16b3d72bd534945', value: "auto" }, "Auto \u2014 detect from device"), h("wa-option", { key: 'c94c23de50d941a8d0229acaf8bc5ba4de5eacc7', value: "gregory" }, "Gregorian"), h("wa-option", { key: '30031911c040d44fac044181bb3ce5de433dc889', value: "islamic-umalqura" }, "Hijri \u2014 Umm al-Qura")), h("wa-select", { key: 'd6d7533ab90e8422a04df2b04f3d599e3532d85b', label: "Numbers", size: "s", value: calendarPreference.numberingSystem, onchange: (event) => {
+            } }, h("wa-option", { key: '7a49c22c411b6af4f1d6f0c82131b94732b5cf69', value: "auto" }, "Auto \u2014 detect from device"), h("wa-option", { key: '1ea0b252c4ccd52f46cbe93cbc6254d486f42b6c', value: "gregory" }, "Gregorian"), h("wa-option", { key: '06384aa87b455b8fa16e17a1d62c03310a5c6cb4', value: "islamic-umalqura" }, "Hijri \u2014 Umm al-Qura")), h("wa-select", { key: 'f9534ab6324a30af523ac59fe714074df94983bc', label: "Numbers", size: "s", value: calendarPreference.numberingSystem, onchange: (event) => {
                 const value = event.target.value?.toString();
                 this.applyNumberingSystem(value);
-            } }, NUMBERING_SYSTEMS.map(({ value, label }) => (h("wa-option", { key: value, value: value }, label)))), h("wa-select", { key: '96af29720f527d521a668f55cfb86217d48b95f5', label: "Direction", size: "s", value: this.direction, onchange: (event) => {
+            } }, NUMBERING_SYSTEMS.map(({ value, label }) => (h("wa-option", { key: value, value: value }, label)))), h("wa-select", { key: 'f1ea85c3a01b2a8aa4fbace0398c3cba81213b34', label: "Direction", size: "s", value: this.direction, onchange: (event) => {
                 const value = event.target.value?.toString();
                 this.applyDirection(value);
-            } }, h("wa-option", { key: 'e80fe2a1f8db1d16b66a9ee49885b7190598c835', value: "auto" }, "Auto \u2014 from language"), h("wa-option", { key: '0a16e7971e3a09f294e0626aa548496fb967705d', value: "ltr" }, "LTR"), h("wa-option", { key: '85dd55bdd05f99d81073542582506d04935cbb46', value: "rtl" }, "RTL")), this.renderPreview(), h("footer", { key: '4d94299d730563dc06f385dab52a41eaaa9c8441', class: "ls-panel__footer" }, h("span", { key: '92f4233a2f86c08a68ad103fd48d2d3d1e726095', class: "ls-panel__resolved" }, "resolved: ", language, " \u00B7 ", calendarPreference.resolved, " \u00B7 ", calendarPreference.numberingSystem, " \u00B7 ", document.documentElement.getAttribute('dir') ?? 'ltr'), h("button", { key: 'e3a9808590b78d46c318a3f67454cddf9e64054c', class: "ls-panel__reset", onClick: () => this.resetSettings() }, "Reset all"))))));
+            } }, h("wa-option", { key: 'b7abbe365598b5b9e44646217b00153845866a19', value: "auto" }, "Auto \u2014 from language"), h("wa-option", { key: '26ac76af5f7f387b99614de05ba646c0a4df1b87', value: "ltr" }, "LTR"), h("wa-option", { key: '8076dad451555a93c1cf46ac137bc523904e00df', value: "rtl" }, "RTL")), this.renderPreview(), h("footer", { key: 'ac7b28c225ca441473d9d79af6768e2f213236f0', class: "ls-panel__footer" }, h("span", { key: '2778b5fb795adc083ff927eaa127c08fa935336e', class: "ls-panel__resolved" }, "resolved: ", language, " \u00B7 ", calendarPreference.resolved, " \u00B7 ", calendarPreference.numberingSystem, " \u00B7 ", document.documentElement.getAttribute('dir') ?? 'ltr'), h("button", { key: 'd687358f65cfdcae69db4a6a6770ee12f3e0be2e', class: "ls-panel__reset", onClick: () => this.resetSettings() }, "Reset all"))))));
     }
 };
 IrLocaleSwitcher.style = irLocaleSwitcherCss();
 
-const ParamsGetMealReportSchema = libExports.object({
-    property_id: libExports.number(),
-    report_type: libExports.enum(['GUEST_LIST', 'MEAL_COUNT']),
-    from: libExports.string(),
-    to: libExports.string(),
-    meal_type_code: libExports.string().optional().nullable(),
-    is_export_to_excel: libExports.boolean().optional().default(false),
+const ParamsGetMealReportSchema = libExports.z.object({
+    property_id: libExports.z.number(),
+    report_type: libExports.z.enum(['GUEST_LIST', 'MEAL_COUNT']),
+    from: libExports.z.string(),
+    to: libExports.z.string(),
+    meal_type_code: libExports.z.string().optional().nullable(),
+    is_export_to_excel: libExports.z.boolean().optional().default(false),
 });
-const ParamsSetHBPreferenceSchema = libExports.object({
-    property_id: libExports.number(),
-    room_identifier: libExports.string(),
-    code: libExports.string(),
+const ParamsSetHBPreferenceSchema = libExports.z.object({
+    property_id: libExports.z.number(),
+    room_identifier: libExports.z.string(),
+    code: libExports.z.string(),
 });
 
 class MealReportService {

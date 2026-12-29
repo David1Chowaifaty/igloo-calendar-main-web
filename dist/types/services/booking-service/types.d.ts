@@ -1,4 +1,4 @@
-import * as z from 'zod';
+import { z } from 'zod';
 import { Booking, IBookingPickupInfo, RoomInOut } from "../../models/booking.dto";
 export declare const CurrencySchema: z.ZodObject<{
     id: z.ZodNumber;

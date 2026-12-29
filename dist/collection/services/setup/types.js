@@ -1,5 +1,5 @@
 import { SetupEntrySchema } from "../../models/IBooking";
-import * as z from "zod";
+import { z } from "zod";
 import { LanguageSchema } from "../commonSchemas";
 // ---------------------------------------------------------------------------
 // Shared entry shape
