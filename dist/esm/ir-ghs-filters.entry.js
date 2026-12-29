@@ -1,6 +1,6 @@
-import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
-import { t } from './t-ubyOkpZ0.js';
-import './locales.store-DmT3qA3j.js';
+import { r as registerInstance, c as createEvent, h } from './index-Bo8aZu4-.js';
+import { t } from './t-Dmc_XSjd.js';
+import './locales.store-dGO-4cZS.js';
 
 const irGhsFiltersCss = () => `.sc-ir-ghs-filters-h{display:block}.ir-ghs-filters__container.sc-ir-ghs-filters{width:100%;display:flex;flex-direction:column}.ir-ghs-filters__header.sc-ir-ghs-filters{display:flex;align-items:center;justify-content:space-between;gap:var(--wa-space-s)}.ir-ghs-filters__header-content.sc-ir-ghs-filters{display:flex;align-items:center;gap:var(--wa-space-xs)}.ir-ghs-filters__title.sc-ir-ghs-filters{margin:0;padding:0;flex-grow:1;font-weight:var(--wa-font-weight-bold);font-size:13px}.ir-ghs-filters__body.sc-ir-ghs-filters{display:flex;flex-direction:column;gap:var(--wa-space-m)}.ir-ghs-filters__group.sc-ir-ghs-filters{margin:0;padding:0;border:0}.ir-ghs-filters__label.sc-ir-ghs-filters{margin-bottom:var(--wa-space-xs);display:block;font-size:var(--wa-font-size-small);font-weight:var(--wa-font-weight-bold);color:var(--wa-color-neutral-900)}.small.sc-ir-ghs-filters{font-size:var(--wa-font-size-small)}.font-weight-bold.sc-ir-ghs-filters{font-weight:var(--wa-font-weight-bold)}.text-dark.sc-ir-ghs-filters{color:var(--wa-color-neutral-900)}.ir-ghs-filters__footer.sc-ir-ghs-filters{display:flex;align-items:center;justify-content:space-between;width:100%}.ir-ghs-filters__reset-btn.sc-ir-ghs-filters{margin-inline-end:var(--wa-space-m)}`;
 
@@ -18,27 +18,27 @@ const IrGhsFilters = class {
     filterReset;
     countryChange;
     render() {
-        return (h("wa-card", { key: 'f87e100d888269a92fbdcdb658b5c71ddefad6d9', class: "ir-ghs-filters__container" }, h("div", { key: '37319073804a3a2c53e1f76ad5ea5301a43fd83c', slot: "header", class: "ir-ghs-filters__header" }, h("div", { key: '68989227042c9e8b23b1c9deb613e228c3f57192', class: "ir-ghs-filters__header-content" }, h("wa-icon", { key: '244341755873aa7d4612c331d99ffd992e700897', name: "filter", style: { fontSize: '18px' } }), h("h4", { key: '13cfd0ba3ec62d24b16e2eea00b2e9664294776b', class: "ir-ghs-filters__title" }, t('Lcz_Filters', { fallback: 'Filters' })))), h("div", { key: 'e7786ce2c8e2fe4f3a821228da67bf74643f9319', class: "ir-ghs-filters__body" }, h("div", { key: 'b129edb5e867c62ae6f667f381fb989c98886705', class: "ir-ghs-filters__group" }, h("label", { key: 'c506d8c87f26e4cf518c5dcba15d9d7120397a87', class: "ir-ghs-filters__label" }, t('Lcz_Countries', { fallback: 'Countries' })), h("wa-select", { key: 'a1683cfb1280fa291b3246a15f88817ec50d1002', size: "s", value: this.selectedCountryId?.toString() || '', defaultValue: this.selectedCountryId?.toString() || '', "onwa-hide": e => {
+        return (h("wa-card", { key: '8f733c19f783f7c8695c9251c3e2819523b5a563', class: "ir-ghs-filters__container" }, h("div", { key: 'f3ed3fb9cf4e207ccf9c39b52de1a6cfc0a05e23', slot: "header", class: "ir-ghs-filters__header" }, h("div", { key: '41b1fab09a15dc2ae8d731dcbbe45a493db6efbe', class: "ir-ghs-filters__header-content" }, h("wa-icon", { key: '022008de97c48bed5381f2966eebb88985e816e5', name: "filter", style: { fontSize: '18px' } }), h("h4", { key: '4e5cc68090436ea266a15a7ce6826ce471b78fdf', class: "ir-ghs-filters__title" }, t('Lcz_Filters', { fallback: 'Filters' })))), h("div", { key: '5ae4136a4e9536f6876b7932a39d8b01030833dc', class: "ir-ghs-filters__body" }, h("div", { key: 'f6d56658df523ed07116ba2dfc849979e90b495c', class: "ir-ghs-filters__group" }, h("label", { key: 'de036e44df0d263e36351ae78083a20e27c373ef', class: "ir-ghs-filters__label" }, t('Lcz_Countries', { fallback: 'Countries' })), h("wa-select", { key: '13dd38c5d36d7a88d8267e23203dd26de7b70381', size: "s", value: this.selectedCountryId?.toString() || '', defaultValue: this.selectedCountryId?.toString() || '', "onwa-hide": e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
             }, onchange: (e) => {
                 const val = e.target.value;
                 this.countryChange.emit(val ? parseInt(val, 10) : null);
-            } }, h("wa-option", { key: 'c80f2217a9447c81592c32c802dcab40e4150938', value: "" }, t('Lcz_ShowAllCountries', { fallback: 'Show all countries' })), this.countries.map(c => (h("wa-option", { value: c.id.toString() }, c.name)))))), h("div", { key: 'a884b01cae2a7f814c5af573782dd444cf373383', slot: "footer", class: "ir-ghs-filters__footer" }, h("div", { key: '18fb5c40cee75031984bb7816d36bd4e413ee354', class: "d-flex align-items-center gap-2" }, h("ir-custom-button", { key: '44e2a685fd7a6b9ce1d2ed64fb360cc11ef310f2', type: "button", size: "s", variant: "neutral", appearance: "filled", class: "ir-ghs-filters__reset-btn", onClickHandler: (e) => {
+            } }, h("wa-option", { key: 'b5024631c5c4746f28f6613c040595fa476595cd', value: "" }, t('Lcz_ShowAllCountries', { fallback: 'Show all countries' })), this.countries.map(c => (h("wa-option", { value: c.id.toString() }, c.name)))))), h("div", { key: 'cdcb820c3bad337612f410471a4c3e59ea808960', slot: "footer", class: "ir-ghs-filters__footer" }, h("div", { key: 'ce7d5c5343a774b89f38171b532d3edcaf5b9ac6', class: "d-flex align-items-center gap-2" }, h("ir-custom-button", { key: 'fdd1df286a29afd9558dbcb9aafa130b5afcf14e', type: "button", size: "s", variant: "neutral", appearance: "filled", class: "ir-ghs-filters__reset-btn", onClickHandler: (e) => {
                 const ev = e.detail;
                 if (ev && typeof ev.preventDefault === 'function') {
                     ev.preventDefault();
                     ev.stopPropagation();
                 }
                 this.filterReset.emit();
-            }, disabled: this.isLoading }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: '7419db1e7111648c9c496d2d69852cb7ccffca57', type: "button", size: "s", variant: "brand", appearance: "accent", loading: this.isLoading, onClickHandler: (e) => {
+            }, disabled: this.isLoading }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: 'eb0925e1f8fd8202a4bac62d40faaf58ef6e6333', type: "button", size: "s", variant: "brand", appearance: "accent", loading: this.isLoading, onClickHandler: (e) => {
                 const ev = e.detail;
                 if (ev && typeof ev.preventDefault === 'function') {
                     ev.preventDefault();
                     ev.stopPropagation();
                 }
                 this.filterApply.emit();
-            } }, t('Lcz_Apply', { fallback: 'Apply' }))), h("span", { key: '1a0af362ebd27f59dc5d3c25897bea6fdcf33952', id: "ghs-help-icon", style: { cursor: 'pointer', display: 'inline-flex', marginInlineStart: 'auto' } }, h("wa-icon", { key: 'b9c31c68a3bdb5e68644ed3388e79ce7dc81a130', name: "circle-info", style: { fontSize: '18px', color: 'var(--wa-color-brand-fill)' } })), h("wa-popover", { key: '116a4579b24520731ea5a4c63df0dc14cf6b0c4c', for: "ghs-help-icon", placement: "right" }, h("div", { key: 'b9136a689a06862798ce2558f0c8598ac7f6e317', style: {
+            } }, t('Lcz_Apply', { fallback: 'Apply' }))), h("span", { key: 'ccbcddd4842f52c3c11f4e04858bb241cffbf1e9', id: "ghs-help-icon", style: { cursor: 'pointer', display: 'inline-flex', marginInlineStart: 'auto' } }, h("wa-icon", { key: '251c39006236d82f0f3846604e0fc019bbe4eab1', name: "circle-info", style: { fontSize: '18px', color: 'var(--wa-color-brand-fill)' } })), h("wa-popover", { key: 'b71d629db6684cdf1dcd6ff34a62ff290ca0887c', for: "ghs-help-icon", placement: "right" }, h("div", { key: 'b788b6de96c00c2ebf6c18f5d55761c73986c4c7', style: {
                 padding: 'var(--wa-space-m)',
                 background: 'var(--wa-color-neutral-0)',
                 border: '1px solid var(--wa-color-neutral-200)',
@@ -48,7 +48,7 @@ const IrGhsFilters = class {
                 width: 'auto',
                 textAlign: 'start',
                 zIndex: '9999',
-            } }, h("h6", { key: '313eafc9b6a28b27cdae563632c5992797a8bb2a', style: {
+            } }, h("h6", { key: '2e81a9e4547a5c0d35425a298a3af4bae9bf5635', style: {
                 color: 'var(--wa-color-brand-fill)',
                 fontSize: '15px',
                 fontWeight: 'var(--wa-font-weight-bold)',
@@ -56,15 +56,15 @@ const IrGhsFilters = class {
                 paddingBottom: 'var(--wa-space-xs)',
                 marginBottom: 'var(--wa-space-m)',
                 marginTop: '0',
-            } }, t('Lcz_GoogleHotelsOnboardingWorkflowGuide', { fallback: 'Google Hotels Onboarding Workflow Guide' })), h("ul", { key: 'd30857e93233f88217876227f8fede5b94d3121e', style: { listStyleType: 'disc', fontSize: '13px', lineHeight: '1.6', paddingInlineStart: 'var(--wa-space-l)', marginBottom: '0' } }, h("li", { key: '285cd155534a3084a77856be32efe503ad9cc332', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep1Selection', {
+            } }, t('Lcz_GoogleHotelsOnboardingWorkflowGuide', { fallback: 'Google Hotels Onboarding Workflow Guide' })), h("ul", { key: '2af7cd205766b7c8c1ebf2c225f652d7def3a1df', style: { listStyleType: 'disc', fontSize: '13px', lineHeight: '1.6', paddingInlineStart: 'var(--wa-space-l)', marginBottom: '0' } }, h("li", { key: '845e10bee01e8e032777aee63a87808066173e0f', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep1Selection', {
             fallback: 'Step 1 - Selection: Select candidate properties and click Generate request to download the onboarding XML listing.',
-        })), h("li", { key: '0bab6859b352f1d930fc19c874651d8a6d47cd19', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep2Upload', {
+        })), h("li", { key: '758c267eb74056674b1d655ea6037a85e142a682', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep2Upload', {
             fallback: 'Step 2 - Upload: Log in to the Google Hotel Center portal and upload the generated XML file to the property feed section.',
-        })), h("li", { key: '2cf854059e4c8c22e5f76fbb4a3f449a80a94e93', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep3Processing', { fallback: "Step 3 - Processing: Wait for Google's automated processing confirmation email (this confirms the XML is valid)." })), h("li", { key: 'ead4cbc100e0e0ebfc435a107c6cb87061bf561e', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep4Publication', {
+        })), h("li", { key: '124d9225bfc5ac042fbf74117bb4b3c7899f333b', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep3Processing', { fallback: "Step 3 - Processing: Wait for Google's automated processing confirmation email (this confirms the XML is valid)." })), h("li", { key: 'f888d4dbcee44718c3e12dd52396510635f3c73c', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep4Publication', {
             fallback: 'Step 4 - Publication: Once the confirmation email is received, return to the GHS portal and click Publish to initiate review.',
-        })), h("li", { key: '5ea30ad0974bf3d2476ca160742f95be4ff6c5cf', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep5FinalApproval', {
+        })), h("li", { key: '26869732dfb55429c879abe9eb48bba972d40db0', style: { marginBottom: 'var(--wa-space-s)' } }, t('Lcz_GhsStep5FinalApproval', {
             fallback: 'Step 5 - Final Approval: Wait 1-2 working days for Google to complete the manual verification and approval process.',
-        })), h("li", { key: '820ec293056783e82da4c18cba1e9503a6ddf75a' }, t('Lcz_GhsStep6LiveSyncFull', {
+        })), h("li", { key: '7f967e91ca9186889374af2959e22fbe802c2481' }, t('Lcz_GhsStep6LiveSyncFull', {
             fallback: 'Step 6 - Live Sync: Only enable the "GOOGLE_HOTEL_ENABLED" flag in IR after you have received final approval from Google.',
         }))))))));
     }

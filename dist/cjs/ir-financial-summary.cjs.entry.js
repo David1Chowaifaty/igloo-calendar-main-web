@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 
 const irFinancialSummaryCss = () => `.sc-ir-financial-summary-h{display:block}`;
 
@@ -9,7 +9,7 @@ const IrFinancialSummary = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: '4044d2091c9e542a294321fb5ecd9a821037768e' }, index.h("slot", { key: '798e99d070f779eb4d45a77df8a76e5241b9ec6d' })));
+        return (index.h(index.Host, { key: 'e6200cd3ecbda79652703e7a05327918ee0591c7' }, index.h("slot", { key: 'cfe6d9ff178033793ff548a2d7d0741b691003bd' })));
     }
 };
 IrFinancialSummary.style = irFinancialSummaryCss();

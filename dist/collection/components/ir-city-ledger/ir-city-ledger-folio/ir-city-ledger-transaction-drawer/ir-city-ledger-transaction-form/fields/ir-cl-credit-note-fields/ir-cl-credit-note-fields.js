@@ -8,7 +8,7 @@ export class IrClCreditNoteFields {
     fieldChange;
     render() {
         // const noInvoices = this.fiscalDocuments.length === 0;
-        return (h(Fragment, { key: '538094a78fcd5ddddc1218cee3d67acfe03a10c0' }, this.creditNoteMode === 'cancel-invoice' && (h("div", { key: '76c7eae22bbdd8728cc08cc2d74082975ec113b9', class: "field" }, h("ir-cl-invoice-select", { key: 'bf454b8453b801cfae861fc50ad8d022bd7175c0', value: this.invoiceId ?? '', fiscalDocuments: this.fiscalDocuments, label: t('Lcz_DocumentTypeInvoice', { fallback: 'Invoice' }), onInvoiceChange: event => {
+        return (h(Fragment, { key: '88eb4a2f99f6cffe99110f5b6aae517a4d07fd80' }, this.creditNoteMode === 'cancel-invoice' && (h("div", { key: '05d7f61a3c6e55d5e2f26622de46fb26fff47d28', class: "field" }, h("ir-cl-invoice-select", { key: 'f68dcd65ec5871d4cca4fb8584aec4530d4fd460', value: this.invoiceId ?? '', fiscalDocuments: this.fiscalDocuments, label: t('Lcz_DocumentTypeInvoice', { fallback: 'Invoice' }), onInvoiceChange: event => {
                 this.fieldChange.emit({ invoiceId: event.detail || undefined });
             }, hint: t('Lcz_IssueCreditNoteVoidHint', { fallback: 'Issuing this credit note will void the selected invoice and unlock all associated line items.' }) })))));
     }

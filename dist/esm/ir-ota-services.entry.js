@@ -1,6 +1,6 @@
-import { r as registerInstance, h, F as Fragment, H as Host } from './index-CvsvRSZX.js';
-import { t } from './t-ubyOkpZ0.js';
-import './locales.store-DmT3qA3j.js';
+import { r as registerInstance, h, F as Fragment, H as Host } from './index-Bo8aZu4-.js';
+import { t } from './t-Dmc_XSjd.js';
+import './locales.store-dGO-4cZS.js';
 
 const irOtaServicesCss = () => `.sc-ir-ota-services-h{display:block}.bottom-border.sc-ir-ota-services{border-bottom:1px solid rgba(0, 0, 0, 0.1)}.ir-me-2.sc-ir-ota-services{margin-inline-end:0.5rem}.ir-ms-2.sc-ir-ota-services{margin-inline-start:0.5rem}`;
 

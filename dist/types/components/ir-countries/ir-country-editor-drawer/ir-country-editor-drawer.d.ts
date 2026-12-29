@@ -1,5 +1,5 @@
 import { EventEmitter } from '../../../stencil-public-runtime';
-import { type City, type Country, type Marketplace } from "../../../services/countries/index";
+import { type City, type Country } from "../../../services/countries/index";
 import type { Removal } from '../ir-removal-dialog/ir-removal-dialog';
 import type { CountrySetup } from '../types';
 /** The country editor. Owns the draft: nothing reaches the page until Save succeeds. */
@@ -15,17 +15,15 @@ export declare class IrCountryEditorDrawer {
     isSaving: boolean;
     /** The city open in the city drawer. */
     editedCity: City | null;
-    marketplaces: Marketplace[];
     isLinkingMarketplace: boolean;
     /** The removal waiting for the user's confirmation. */
     removal: Removal | null;
-    countrySaved: EventEmitter<Country>;
+    /** The country as saved, or null when it has to be read again: see `CountriesService.saveCountry`. */
+    countrySaved: EventEmitter<Country | null>;
     countryEditorClose: EventEmitter<void>;
     private countriesService;
     private formId;
     resetDraft(): void;
-    /** Refetched on every opening: saving a country can create marketplaces. */
-    loadMarketplaces(): Promise<void>;
     private isLinked;
     private linkMarketplace;
     /** The draft's marketplaces with every country linked to them, the draft included. */

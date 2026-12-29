@@ -100,7 +100,7 @@ export class IglReallocationDialog {
     };
     render() {
         const hasRateplans = this.hasRateplanRequirement();
-        return (h("ir-dialog", { key: 'b6816dd3b4095ac744fcc986460bc9b5ebbcffdd', label: t('Lcz_Alert', { fallback: 'Alert' }), ref: el => (this.dialogEl = el), onIrDialogHide: this.handleDialogVisibilityChange }, this.data && (h(Fragment, { key: '65de9f3ef7f876172e50ea87bb5687c138d2c5b5' }, h("div", { key: '03741a87c6da9639e490bddca4e7cec7aa8ac957', class: "dialog-body" }, h("p", { key: '61b3b27c9f4c1b628fc2074c6b4148ba5aa20332', class: "ir-text-start dialog-body__description m-0 p-0" }, this.data.description), hasRateplans && (
+        return (h("ir-dialog", { key: '846f7fbd0cd5622f40eefe35436bda986ff37375', label: t('Lcz_Alert', { fallback: 'Alert' }), ref: el => (this.dialogEl = el), onIrDialogHide: this.handleDialogVisibilityChange }, this.data && (h(Fragment, { key: '7de3b95cded42f4c1e42e7c7cb2489a15ffab471' }, h("div", { key: '00c6ac486061551ce5af427cc4308fdb99e5f389', class: "dialog-body" }, h("p", { key: '673997d5600aa14ec9e8d54362a869721ebcba3c', class: "ir-text-start dialog-body__description m-0 p-0" }, this.data.description), hasRateplans && (
         // <ir-select
         //   ref={el => (this.rateplanSelectEl = el)}
         //   required
@@ -109,13 +109,13 @@ export class IglReallocationDialog {
         //   error={this.showRateplanError}
         //   onSelectChange={this.handleRateplanChange}
         // ></ir-select>
-        h("wa-select", { key: '10c84dde91a8e9e68de9d27038806d7629d96072', "onwa-hide": e => {
+        h("wa-select", { key: '44145d86927e6e043576e492795ce1ad27b831e5', "onwa-hide": e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
             }, defaultValue: '', "onwa-show": e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
-            }, size: "s", "aria-invalid": String(this.showRateplanError), onchange: e => this.handleRateplanChange(e.target.value) }, h("wa-option", { key: 'f3b7075a82bd7d7e1535e8fcdc333ec3d9cdc613', value: "" }, t('Lcz_SelectRatePlan', { fallback: 'Select rate plan...' })), this.rateplanOptions.map(option => (h("wa-option", { key: option.value, value: option.value }, option.text)))))), h("div", { key: '9cfd4246298e19e0da4ad9afeb7564edb61e77c3', class: "dialog-footer", slot: "footer" }, h("ir-custom-button", { key: '302c71297893cfaa77f3d35491b0553f01a5ea20', appearance: "filled", variant: "neutral", onClickHandler: this.handleCancelClick, size: "m" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '450533ae9d7d412c112ff3005003716bb1d963e0', variant: "brand", onClickHandler: () => this.reallocateUnit(), size: "m", loading: isRequestPending('/ReAllocate_Exposed_Room') }, t('Lcz_Confirm', { fallback: 'Confirm' })))))));
+            }, size: "s", "aria-invalid": String(this.showRateplanError), onchange: e => this.handleRateplanChange(e.target.value) }, h("wa-option", { key: '9c3e631a193f2e6b66261dbc1aaa37d718e64a1e', value: "" }, t('Lcz_SelectRatePlan', { fallback: 'Select rate plan...' })), this.rateplanOptions.map(option => (h("wa-option", { key: option.value, value: option.value }, option.text)))))), h("div", { key: '9c80ee98ba540ec2aabb19546ce5c351451c9a1b', class: "dialog-footer", slot: "footer" }, h("ir-custom-button", { key: 'ffb9ed11c7b704db2b61ccbb76db70a55d800bca', appearance: "filled", variant: "neutral", onClickHandler: this.handleCancelClick, size: "m" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '72feb0b5cc1021f59f933c80aa6124be9b1ba7c9', variant: "brand", onClickHandler: () => this.reallocateUnit(), size: "m", loading: isRequestPending('/ReAllocate_Exposed_Room') }, t('Lcz_Confirm', { fallback: 'Confirm' })))))));
     }
     static get is() { return "igl-reallocation-dialog"; }
     static get encapsulation() { return "scoped"; }

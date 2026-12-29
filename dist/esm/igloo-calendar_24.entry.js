@@ -1,55 +1,55 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment, H as Host } from './index-CvsvRSZX.js';
-import { R as RoomService } from './room.service-9TI4QaLX.js';
-import { B as BookingService } from './booking.service-CRuAmXBF.js';
-import { S as SetupService } from './index-76PGGTds.js';
-import { u as formatLegendColors, f as isBlockUnit, j as showToast, n as isPrivilegedUser, h as downloadFile } from './utils-BiLUlVzO.js';
-import { t, a as tRaw } from './t-ubyOkpZ0.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, F as Fragment, H as Host } from './index-Bo8aZu4-.js';
+import { R as RoomService } from './room.service-NOHov7YZ.js';
+import { B as BookingService } from './booking.service-BrmBTQTk.js';
+import { S as SetupService } from './index-NJbncpZm.js';
+import { u as formatLegendColors, f as isBlockUnit, j as showToast, n as isPrivilegedUser, h as downloadFile } from './utils-Bn4T9CUN.js';
+import { t, a as tRaw } from './t-Dmc_XSjd.js';
 import { t as todayISO, I as ISO_FORMAT, a as addDaysISO, b as addMonthsISO, n as nightsBetween } from './calendar-dates-D3hVfsrC.js';
 import { r as realtimeService } from './realtime.service-hNE7vbZc.js';
-import { E as EventsService } from './events.service-DVdhLTdJ.js';
+import { E as EventsService } from './events.service-qfZ3KZVu.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
-import { U as UnassignedUnitsService } from './index-BD2kv1zH.js';
-import { i as isEarlyCheckout, c as calendar_dates, j as addCleaningTasks, f as formatName, k as getRoomStatus, l as cleanRoom, m as addRoomForCleaning, t as transformNewBooking, n as transformNewBLockedRooms, o as bookingStatus, e as getPrivateNote, a as calculateDaysBetweenDates } from './booking-DLz5akxH.js';
-import { l as locales } from './locales.store-DmT3qA3j.js';
-import { c as calendar_data, b as getDayUseBlockState, d as getBabyCotPricingModel, e as getExtraServiceDefaultPrice } from './calendar-data-C3JhmtqZ.js';
-import { o as onUnassignedUnitsChange, b as beginUnassignedUnitsFetch, r as replaceUnassignedUnitsRange, R as ROOM_HEADER_WIDTH } from './calendar-grid-BEsYDg6k.js';
+import { U as UnassignedUnitsService } from './index-ej5rshkA.js';
+import { i as isEarlyCheckout, c as calendar_dates, j as addCleaningTasks, f as formatName, k as getRoomStatus, l as cleanRoom, m as addRoomForCleaning, t as transformNewBooking, n as transformNewBLockedRooms, o as bookingStatus, e as getPrivateNote, a as calculateDaysBetweenDates } from './booking-zJsyWd6r.js';
+import { l as locales } from './locales.store-dGO-4cZS.js';
+import { c as calendar_data, b as getDayUseBlockState, d as getBabyCotPricingModel, e as getExtraServiceDefaultPrice } from './calendar-data-Dj5rodIb.js';
+import { o as onUnassignedUnitsChange, b as beginUnassignedUnitsFetch, r as replaceUnassignedUnitsRange, R as ROOM_HEADER_WIDTH } from './calendar-grid-Do-uC_dx.js';
 import { A as ApiClient } from './ApiClient-BYbsgUTm.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
-import { H as HouseKeepingService, h as housekeeping_store, u as updateHKStore } from './index-BMgoxHVm.js';
-import { P as PropertyService, t as taxationModes } from './index-BmD92uIv.js';
-import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-CsZuZJ31.js';
-import { L as LanguageSync } from './language-sync-CQudhNmX.js';
-import { c as isRtlDirection, i as isRtlLanguage } from './direction-D-O24qcM.js';
+import { H as HouseKeepingService, h as housekeeping_store, u as updateHKStore } from './index-DOpSNCPq.js';
+import { P as PropertyService, t as taxationModes } from './index-BOt3HtKt.js';
+import { S as SCREEN_TABLES, L as LocaleController } from './locale.controller-BKrvgDmB.js';
+import { L as LanguageSync } from './language-sync-LxbN00PS.js';
+import { c as isRtlDirection, i as isRtlLanguage } from './direction-CZp8otp7.js';
 import { A as AgentsService } from './agents.service-DVHgCH3d.js';
-import { g as groupEntryTablesResult, e as getSetupEntryLabel, f as getEntryValue } from './utils-ieyWzdYO.js';
-import { d as setArrivalsPageSize, o as onArrivalsStoreChange, a as arrivalsStore, c as setArrivalsTotal, i as initializeArrivalsStore, e as setArrivalsPage, f as setArrivalsSortByTime } from './arrivals.store-BcHep2RA.js';
+import { g as groupEntryTablesResult, e as getSetupEntryLabel, f as getEntryValue } from './utils-BW8Q_Gza.js';
+import { d as setArrivalsPageSize, o as onArrivalsStoreChange, a as arrivalsStore, c as setArrivalsTotal, i as initializeArrivalsStore, e as setArrivalsPage, f as setArrivalsSortByTime } from './arrivals.store-CS3qIbcM.js';
 import { a as axios } from './axios-B50ozOIF.js';
-import { B as BookingListingService, u as updateUserSelection, b as booking_listing, s as setPaginationPageSize, o as onBookingListingChange, a as updatePaginationFromSelection, c as updateUserSelections, d as setPaginationPage } from './index-DGrkeXhU.js';
-import { d as setChannelIdAndActiveState, u as updateChannelSettings, s as selectChannel, t as testConnection, C as ChannelService, r as resetStore, c as channels_data } from './channel.service-C2ghB3W7.js';
-import { S as SystemService } from './index-CH-fHya1.js';
-import { D as DashboardService, a as DATE_CHANGE_DEBOUNCE_MS, i as isCancellationOn, l as loadDepartures, b as loadArrivals, s as sumOccupancy, d as countRooms, e as countOverdueDepartures, f as countDepartingUnits, g as countOverdueArrivals, h as countUnassignedArrivals, j as countArrivingUnits, k as formatCardCount, m as DASHBOARD_PAGE_SIZE } from './dashboard.data-CreImArw.js';
-import { e as setDeparturesPageSize, f as setDeparturesSortByTime, d as departuresStore, o as onDeparturesStoreChange, c as setDepartureTotal, i as initializeDeparturesStore, b as setDeparturesPage } from './departures.store-CPLnSYJR.js';
-import { b as formatCount, d as formatPercent, f as formatAmount, c as formatNumber } from './number-Dit07nwU.js';
+import { B as BookingListingService, u as updateUserSelection, b as booking_listing, s as setPaginationPageSize, o as onBookingListingChange, a as updatePaginationFromSelection, c as updateUserSelections, d as setPaginationPage } from './index-D0Jj_duw.js';
+import { d as setChannelIdAndActiveState, u as updateChannelSettings, s as selectChannel, t as testConnection, C as ChannelService, r as resetStore, c as channels_data } from './channel.service-CETvdxI7.js';
+import { S as SystemService } from './index-DmketbFR.js';
+import { D as DashboardService, a as DATE_CHANGE_DEBOUNCE_MS, i as isCancellationOn, l as loadDepartures, b as loadArrivals, s as sumOccupancy, d as countRooms, e as countOverdueDepartures, f as countDepartingUnits, g as countOverdueArrivals, h as countUnassignedArrivals, j as countArrivingUnits, k as formatCardCount, m as DASHBOARD_PAGE_SIZE } from './dashboard.data-CQoemGSf.js';
+import { e as setDeparturesPageSize, f as setDeparturesSortByTime, d as departuresStore, o as onDeparturesStoreChange, c as setDepartureTotal, i as initializeDeparturesStore, b as setDeparturesPage } from './departures.store-DnbB4fcF.js';
+import { b as formatCount, d as formatPercent, f as formatAmount, c as formatNumber } from './number-Do2XE51w.js';
 import { c as cjsExports } from './index-Bn8mRT4P.js';
-import { g as groupSvcCategoriesByParent, t as toAccChargeRule, f as findAccTax, a as getAccTaxPayloadFields, b as getTopLevelSvcCategories } from './svc-category.utils-D6XOCwOO.js';
+import { g as groupSvcCategoriesByParent, t as toAccChargeRule, f as findAccTax, a as getAccTaxPayloadFields, b as getTopLevelSvcCategories } from './svc-category.utils-BOs7hVbu.js';
 import { S as SvcCategory, F as FdTypes } from './enums-BPejnXUt.js';
 import { l as libExports } from './index-DeW5X45W.js';
-import { m as setLoading, b as updateTasks, h as hkTasksStore, c as clearSelectedTasks, n as updateSelectedTasks } from './hk-tasks.store-CwF4kpAh.js';
-import { j as calendarPreference, C as CalendarPreferenceController, k as toApiDate, h as getWeekdayLabels, l as getFirstDayOfWeek, f as formatDate } from './ir-date-BOThxy6T.js';
-import { P as PaymentOptionService, p as payment_option_store } from './payment-option.store-CkTBCHFL.js';
-import { e as extraServicesCategories } from './index-Cwrfpwat.js';
-import { a as uninvoiced_bookings, c as setUninvoicedBookingsCriteria } from './uninvoiced_bookings.store-BnoBFcSJ.js';
-import { U as UserService } from './user.service-BxwjA1q8.js';
+import { m as setLoading, b as updateTasks, h as hkTasksStore, c as clearSelectedTasks, n as updateSelectedTasks } from './hk-tasks.store-Btcy08UP.js';
+import { j as calendarPreference, C as CalendarPreferenceController, k as toApiDate, h as getWeekdayLabels, l as getFirstDayOfWeek, f as formatDate } from './ir-date-_fYzvoYk.js';
+import { P as PaymentOptionService, p as payment_option_store } from './payment-option.store-qjuS_Di7.js';
+import { e as extraServicesCategories } from './index-LzF-2cQL.js';
+import { a as uninvoiced_bookings, c as setUninvoicedBookingsCriteria } from './uninvoiced_bookings.store-BMEJB0wz.js';
+import { U as UserService } from './user.service-DahIEAb0.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-dzGb6I0x.js';
+import './commonSchemas-w7ahfEkC.js';
 import './booking.dto-Ck0tMxK6.js';
 import './type-B558UoTO.js';
-import './functions-vGg5dVUW.js';
+import './functions-By3UD3e_.js';
 import './language-injector-CNdaG-6c.js';
 import './language-observer-CHgzsZkY.js';
 import './room-movement-time-DWm_ef3q.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './types-FaKFQ_Mj.js';
+import './types-Dy6oIlGY.js';
 
 class BatchingQueue {
     queue = [];
@@ -2208,7 +2208,7 @@ const IrBookingEmailLogs = class {
         }
     }
     render() {
-        return (h(Host, { key: 'd536700123b6f37ff2a4de4eb3d3f71b5fcbac8d', class: "p-1" }, h("ir-interceptor", { key: '6a3d4228f6eace7789de92be5e4f90a58f99a75e', handledEndpoints: ['/Get_Email_log_By_BOOK_NBR'] }), h("ir-toast", { key: 'a590ebd361c830f888e4fd245e97051d4363f9fa' }), h("div", { key: '599d153c794b2f123dbc32b007c6829b79470ac2', class: "d-flex align-items-center mb-1", style: { gap: '0.5rem' } }, h("ir-input-text", { key: 'd26d3983a5d02b699724ce587746eb06c694f153', class: "m-0", inputContainerStyle: { margin: '0' }, value: this.bookingNumber, onTextChange: e => (this.bookingNumber = e.detail), placeholder: t('Lcz_BookingNumber', { fallback: 'Booking number' }) }), h("ir-button", { key: 'a5dc287c6e2bdf6bedebe9e047f482fa7f71b89d', size: "sm", text: t('Lcz_Search', { fallback: 'Search' }), onClickHandler: async () => {
+        return (h(Host, { key: '883a34a159371f28702040088d086644a089a29d', class: "p-1" }, h("ir-interceptor", { key: 'bf1ab4475b3defc63d93a31216988982686dd74e', handledEndpoints: ['/Get_Email_log_By_BOOK_NBR'] }), h("ir-toast", { key: '4ecf214c7d3de9be74acbd4d973780e74b72036c' }), h("div", { key: 'd38b7ae31fe2b8a9782bbd97005ece32c5528d7f', class: "d-flex align-items-center mb-1", style: { gap: '0.5rem' } }, h("ir-input-text", { key: '9c18f545dc6dbba88a2d17a153e65787b3bf4e54', class: "m-0", inputContainerStyle: { margin: '0' }, value: this.bookingNumber, onTextChange: e => (this.bookingNumber = e.detail), placeholder: t('Lcz_BookingNumber', { fallback: 'Booking number' }) }), h("ir-button", { key: '9702e18e67995da5433ff985f0565563fe50dcfd', size: "sm", text: t('Lcz_Search', { fallback: 'Search' }), onClickHandler: async () => {
                 const { data } = await axios.post('/Get_Email_log_By_BOOK_NBR', {
                     BOOK_NBR: this.bookingNumber,
                 });
@@ -2216,7 +2216,7 @@ const IrBookingEmailLogs = class {
                     return;
                 }
                 this.data = data.My_Result;
-            } })), h("p", { key: '7a179436ad77c7a7fc7273e66d61b4a90a9e6451' }, JSON.stringify(this.data, null, 2))));
+            } })), h("p", { key: '2ee846b913319928a78ce8d15b5f2fe71df20455' }, JSON.stringify(this.data, null, 2))));
     }
     static get watchers() { return {
         "ticket": [{
@@ -3974,11 +3974,11 @@ const IrDashboard = class {
     render() {
         const counts = this.counts;
         const isPms = this.isPms;
-        return (h(Host, { key: 'af8bc077ab004edadcbb3747efec022a87127476' }, h("ir-page", { key: '12131d06e2eb7fb8935b0531b7fe2955a74bedf8', handledEndpoints: OVERLAY_ENDPOINTS }, h("div", { key: '25a65d3a77a238518dec81d6666eef43262a5489', class: {
+        return (h(Host, { key: '6717cca1ed9d33aea7bede057a857a96448fcada' }, h("ir-page", { key: '8f67e08ab42004c61f9ba833e3952161d5a498ef', handledEndpoints: OVERLAY_ENDPOINTS }, h("div", { key: '5905142a6ffd053bd278df0c82b0373abc6df865', class: {
                 'dashboard-layout': true,
                 [`dashboard-layout--${this.railDensity}`]: true,
                 'dashboard-layout--alert': this.showsAvailabilityBanner,
-            } }, this.showsAvailabilityBanner && h("div", { key: '43c63ab734c068c8da077e31feef5626cffe5c53', class: "dashboard-alerts" }, this.renderAvailabilityBanner()), h("aside", { key: 'd2964820ca4073627fd7d32e6ad7cb2d18c5f059', class: "dashboard-aside", ref: el => (this.asideRef = el) }, h("ir-dashboard-stats", { key: 'ce7361b32f78ce3e35fbb2af502b4c119b86aef6', date: this.selectedDate, isPms: isPms, density: this.railDensity, performance: this.performance, units: this.units, pendingUnits: this.pendingUnits, currencySymbol: calendar_data.currency?.symbol, performanceLoading: this.isPerformanceLoading, unitsLoading: this.isUnitsLoading, pendingLoading: this.isPendingLoading, onDateChange: e => this.handleDateChange(e) })), h("section", { key: 'e359bb8777aa0c49a627d1edeef9d8d0a03047aa', class: "dashboard-main", "aria-busy": this.isPageLoading ? 'true' : null }, h("wa-tab-group", { key: 'be79153e556a44859d2b4d6c22ae76fd1df3f068', class: "dashboard-tabs", ref: el => (this.tabGroupRef = el), activation: "manual", active: this.activeTab, withoutScrollControls: true, "onwa-tab-show": e => this.handleTabShow(e) }, this.renderTab('arrivals', t('Lcz_Arrivals', { fallback: 'Arrivals' }), counts.arrivals, {
+            } }, this.showsAvailabilityBanner && h("div", { key: 'edc86821ad9fb72d8c8122eab7e5e7dec61b5e43', class: "dashboard-alerts" }, this.renderAvailabilityBanner()), h("aside", { key: '18899a33379051cf1c645a97a0f4d625697fd632', class: "dashboard-aside", ref: el => (this.asideRef = el) }, h("ir-dashboard-stats", { key: '5d4bb05aea621fe06ab4bc0c2439839f6f5e5fbd', date: this.selectedDate, isPms: isPms, density: this.railDensity, performance: this.performance, units: this.units, pendingUnits: this.pendingUnits, currencySymbol: calendar_data.currency?.symbol, performanceLoading: this.isPerformanceLoading, unitsLoading: this.isUnitsLoading, pendingLoading: this.isPendingLoading, onDateChange: e => this.handleDateChange(e) })), h("section", { key: '44574ec62ca53e6f6722eb1efde8a2c527d0f1bb', class: "dashboard-main", "aria-busy": this.isPageLoading ? 'true' : null }, h("wa-tab-group", { key: '2ad54bbcc3b728665f60009ebd3a4e388b5964ec', class: "dashboard-tabs", ref: el => (this.tabGroupRef = el), activation: "manual", active: this.activeTab, withoutScrollControls: true, "onwa-tab-show": e => this.handleTabShow(e) }, this.renderTab('arrivals', t('Lcz_Arrivals', { fallback: 'Arrivals' }), counts.arrivals, {
             // Without the front desk nothing is checked in, so nothing is overdue.
             overdueNote: isPms && counts.overdueArrivals > 0
                 ? t('Lcz_OverdueCheckInsCount', { fallback: '%1 overdue check-ins', params: [formatCount(counts.overdueArrivals)] })
@@ -3990,8 +3990,8 @@ const IrDashboard = class {
                 ? t('Lcz_OverdueCheckOutsCount', { fallback: '%1 overdue check-outs', params: [formatCount(counts.overdueDepartures)] })
                 : undefined,
         }), isPms && this.renderTab('inHouse', t('Lcz_InHouse', { fallback: 'In-house' }), counts.inHouse, { guests: counts.inHouseGuests }), this.renderTab('bookings', t('Lcz_Bookings', { fallback: 'Bookings' }), counts.bookings), this.renderTab('cancellations', t('Lcz_Cancellations', { fallback: 'Cancellations' }), counts.cancellations), this.tabs.map(tab => (h("wa-tab-panel", { key: tab, name: tab, class: "dashboard-tab-panel" }, this.renderPanel(tab)))))))), !this.isPageLoading && [
-            h("ir-booking-details-drawer", { key: 'fdd51c6f7e301622bc7231b39cb5b3dc5261346f', open: !!this.bookingNumber, propertyId: this.propertyId, bookingNumber: this.bookingNumber?.toString(), checkoutRoomIdentifier: this.checkoutRoomIdentifier, ticket: this.ticket, language: this.language, ref: el => (this.drawerRef = el), onBookingDetailsDrawerClosed: () => this.handleDrawerClosed() }),
-            h("ir-payment-folio", { key: 'e22206fbf5b25b0a99884e064dfde2bbaaaf6101', style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
+            h("ir-booking-details-drawer", { key: 'a8b6104eb06cd7efe12cf7139ed6e3822d81eb86', open: !!this.bookingNumber, propertyId: this.propertyId, bookingNumber: this.bookingNumber?.toString(), checkoutRoomIdentifier: this.checkoutRoomIdentifier, ticket: this.ticket, language: this.language, ref: el => (this.drawerRef = el), onBookingDetailsDrawerClosed: () => this.handleDrawerClosed() }),
+            h("ir-payment-folio", { key: '7ba98dd88bee36d854e3d80e6ef7b02980ef53fc', style: { height: 'auto' }, booking: this.booking, bookingNumber: this.booking?.booking_nbr, paymentEntries: this.paymentEntries, payment: this.payment, mode: 'payment-action', ref: el => (this.paymentFolioRef = el), onCloseModal: () => {
                     this.booking = null;
                     this.payment = null;
                 } }),
@@ -5682,21 +5682,21 @@ const IrLocaleSwitcher = class {
     render() {
         const language = locales.language ?? 'en';
         const calendar = calendarPreference.override ?? 'auto';
-        return (h(Host, { key: '962c7ee4ac4659e7577bf550543c557e761ed771', class: `ls-host ls-host--${this.placement}` }, !this.open && (h("button", { key: 'd5cf74571c27e5ee4095d45759b198998ef4e7e8', class: "ls-fab", title: "Locale switcher", onClick: () => this.setOpen(true) }, h("wa-icon", { key: '299cfe2d6b0160592b800edc64322b9ad7b558c5', name: "globe" }), h("span", { key: '577ea49b344b009139024a69ee388f026ea19fe4', class: "ls-fab__label" }, language.toUpperCase()))), this.open && (h("div", { key: '447142352f9d101fedbe3b76469878947e9c6859', class: "ls-panel" }, h("header", { key: '387626a949e70b1b3bfe407fc17d87124dc47e61', class: "ls-panel__header" }, h("span", { key: '20d5cd21061657e43206456351b4dd2ed2fbb202', class: "ls-panel__title" }, "Locale switcher"), h("button", { key: '1fec53947f6e5993002f2283d1c282bb57c45ad2', class: "ls-panel__close", title: "Collapse", onClick: () => this.setOpen(false) }, h("wa-icon", { key: 'e53be2150d4f11d8e24b3fa606378b9584c01a9c', name: "xmark" }))), h("wa-select", { key: 'e74bce9986206d90e210088c8fd89e0688335ae8', label: "Language", size: "s", value: language, onchange: (event) => {
+        return (h(Host, { key: '17fd7d4e03f471356727463d145f033e74d1d556', class: `ls-host ls-host--${this.placement}` }, !this.open && (h("button", { key: '468d217a0b04ca41f2822d7c3de65efcf865af54', class: "ls-fab", title: "Locale switcher", onClick: () => this.setOpen(true) }, h("wa-icon", { key: '509f4347778499faf71362fd03aa54443e44b16c', name: "globe" }), h("span", { key: '94ef08addc6fa417936ade008bf6d945e9cde234', class: "ls-fab__label" }, language.toUpperCase()))), this.open && (h("div", { key: '01f17ca4ed23a4f60743c0753eddeb40490199b5', class: "ls-panel" }, h("header", { key: '7b39b70c8c027341e5174b1e82681ce389c6c3ec', class: "ls-panel__header" }, h("span", { key: '13c39858b099d87f82bf004bdc02ece53b3e6d2b', class: "ls-panel__title" }, "Locale switcher"), h("button", { key: 'e71388ae030e5a8fb32866caac98837fee88af5f', class: "ls-panel__close", title: "Collapse", onClick: () => this.setOpen(false) }, h("wa-icon", { key: '462ce107964d95a76232df601d9f34a05490d957', name: "xmark" }))), h("wa-select", { key: 'f1887d607cf717267345dbd13f06b737131830a9', label: "Language", size: "s", value: language, onchange: (event) => {
                 const value = event.target.value?.toString();
                 if (value) {
                     this.applyLanguage(value);
                 }
-            } }, LANGUAGES.map(({ code, label }) => (h("wa-option", { key: code, value: code }, label)))), h("wa-select", { key: '70128ccd3e2185d1853f352c19beb2ffd65c5082', label: "Calendar", size: "s", value: calendar, onchange: (event) => {
+            } }, LANGUAGES.map(({ code, label }) => (h("wa-option", { key: code, value: code }, label)))), h("wa-select", { key: '471a769703ff5218041ac6943166c0167d307e81', label: "Calendar", size: "s", value: calendar, onchange: (event) => {
                 const value = event.target.value?.toString();
                 this.applyCalendar(value);
-            } }, h("wa-option", { key: '7a49c22c411b6af4f1d6f0c82131b94732b5cf69', value: "auto" }, "Auto \u2014 detect from device"), h("wa-option", { key: '1ea0b252c4ccd52f46cbe93cbc6254d486f42b6c', value: "gregory" }, "Gregorian"), h("wa-option", { key: '06384aa87b455b8fa16e17a1d62c03310a5c6cb4', value: "islamic-umalqura" }, "Hijri \u2014 Umm al-Qura")), h("wa-select", { key: 'f9534ab6324a30af523ac59fe714074df94983bc', label: "Numbers", size: "s", value: calendarPreference.numberingSystem, onchange: (event) => {
+            } }, h("wa-option", { key: '803f4bd49086f155baee2f789d7491076107edaf', value: "auto" }, "Auto \u2014 detect from device"), h("wa-option", { key: '7cb408328a143d80efd3edd8f363edbad27120a9', value: "gregory" }, "Gregorian"), h("wa-option", { key: '08ef0359fb9e81ca239554ed9a3b48f80c237ae7', value: "islamic-umalqura" }, "Hijri \u2014 Umm al-Qura")), h("wa-select", { key: 'c280b8da2af39e5b18535c34e6df4460112ce340', label: "Numbers", size: "s", value: calendarPreference.numberingSystem, onchange: (event) => {
                 const value = event.target.value?.toString();
                 this.applyNumberingSystem(value);
-            } }, NUMBERING_SYSTEMS.map(({ value, label }) => (h("wa-option", { key: value, value: value }, label)))), h("wa-select", { key: 'f1ea85c3a01b2a8aa4fbace0398c3cba81213b34', label: "Direction", size: "s", value: this.direction, onchange: (event) => {
+            } }, NUMBERING_SYSTEMS.map(({ value, label }) => (h("wa-option", { key: value, value: value }, label)))), h("wa-select", { key: 'b5f260cc7bc67cc236fc2de31a7d8e8dd9373054', label: "Direction", size: "s", value: this.direction, onchange: (event) => {
                 const value = event.target.value?.toString();
                 this.applyDirection(value);
-            } }, h("wa-option", { key: 'b7abbe365598b5b9e44646217b00153845866a19', value: "auto" }, "Auto \u2014 from language"), h("wa-option", { key: '26ac76af5f7f387b99614de05ba646c0a4df1b87', value: "ltr" }, "LTR"), h("wa-option", { key: '8076dad451555a93c1cf46ac137bc523904e00df', value: "rtl" }, "RTL")), this.renderPreview(), h("footer", { key: 'ac7b28c225ca441473d9d79af6768e2f213236f0', class: "ls-panel__footer" }, h("span", { key: '2778b5fb795adc083ff927eaa127c08fa935336e', class: "ls-panel__resolved" }, "resolved: ", language, " \u00B7 ", calendarPreference.resolved, " \u00B7 ", calendarPreference.numberingSystem, " \u00B7 ", document.documentElement.getAttribute('dir') ?? 'ltr'), h("button", { key: 'd687358f65cfdcae69db4a6a6770ee12f3e0be2e', class: "ls-panel__reset", onClick: () => this.resetSettings() }, "Reset all"))))));
+            } }, h("wa-option", { key: '7418fd598b32b8b732baa0ead47c2b5ad7bc1a65', value: "auto" }, "Auto \u2014 from language"), h("wa-option", { key: '07859d42245c881c651716a282e9222713b91a82', value: "ltr" }, "LTR"), h("wa-option", { key: '6cf9c8d43450b50dbe5b7bb0571585c5bc4a02aa', value: "rtl" }, "RTL")), this.renderPreview(), h("footer", { key: '24dd483693706830a92a35fe6adf61473ec50beb', class: "ls-panel__footer" }, h("span", { key: '170377e9946c94f409913ad388f1e4d16a5498ce', class: "ls-panel__resolved" }, "resolved: ", language, " \u00B7 ", calendarPreference.resolved, " \u00B7 ", calendarPreference.numberingSystem, " \u00B7 ", document.documentElement.getAttribute('dir') ?? 'ltr'), h("button", { key: '475c5ce0480f5b5da20d7af46a661eed24df5f2d', class: "ls-panel__reset", onClick: () => this.resetSettings() }, "Reset all"))))));
     }
 };
 IrLocaleSwitcher.style = irLocaleSwitcherCss();

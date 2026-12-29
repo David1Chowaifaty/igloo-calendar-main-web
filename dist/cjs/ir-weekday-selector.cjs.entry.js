@@ -1,8 +1,8 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
-var t = require('./t-DoQbzPaU.js');
-require('./locales.store-CDGGdQYn.js');
+var index = require('./index-CHsnZg7P.js');
+var t = require('./t-BjwWTtFs.js');
+require('./locales.store-B2fFyTsA.js');
 
 const irWeekdaySelectorCss = () => `.sc-ir-weekday-selector-h{display:block}.days-checkbox.sc-ir-weekday-selector{gap:0.5rem}`;
 
@@ -78,7 +78,7 @@ const IrWeekdaySelector = class {
     }
     render() {
         const isLastSelected = this.required && this.selectedWeekdays.size === 1;
-        return (index.h(index.Host, { key: 'c086136983420c0c52339f4ae0771eb94618eff0', class: "my-1 d-flex align-items-center", style: { gap: '1.1rem' } }, this._weekdays.map(w => (index.h("wa-checkbox", { checked: this.selectedWeekdays.has(w.value), defaultChecked: this.selectedWeekdays.has(w.value), disabled: isLastSelected && this.selectedWeekdays.has(w.value), onchange: e => this.toggleWeekDays({ checked: e.target.checked, weekDay: w.value }) }, w.label)))));
+        return (index.h(index.Host, { key: 'd82f200a43112d3265ef63b021f14667233e9a95', class: "my-1 d-flex align-items-center", style: { gap: '1.1rem' } }, this._weekdays.map(w => (index.h("wa-checkbox", { checked: this.selectedWeekdays.has(w.value), defaultChecked: this.selectedWeekdays.has(w.value), disabled: isLastSelected && this.selectedWeekdays.has(w.value), onchange: e => this.toggleWeekDays({ checked: e.target.checked, weekDay: w.value }) }, w.label)))));
     }
     static get watchers() { return {
         "weekdays": [{

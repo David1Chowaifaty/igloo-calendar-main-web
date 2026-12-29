@@ -1,0 +1,1 @@
+import{r as a,h as e,H as s}from"./p-Bo8aZu4-.js";const r=class{constructor(e){a(this,e)}render(){return e(s,{key:"aa548f1a1958454fcfb73ceff1ae4804b3324e54"},e("slot",{key:"79a1426693c83aaa5eefaf6544ecf7554eb6123e"}))}};r.style=".sc-ir-agent-assignment-form-h{display:block}";export{r as ir_agent_assignment_form}

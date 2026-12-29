@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 var airDatepicker = require('./air-datepicker-DE2VSLja.js');
 var en = require('./en-DgGChApB.js');
 var moment = require('./moment-CdViwxPQ.js');
@@ -2081,7 +2081,7 @@ const IrDatePicker = class {
         this.datePicker?.destroy?.();
     }
     render() {
-        return (index.h("div", { key: 'fb6b66598e01ade584b808f9bc80ade6d130e41c', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && index.h("slot", { key: '4f45fe7afcdfa3fc8b51584936fbb554f12998b7', name: "trigger" }), index.h("input", { key: 'af83d9d9a1f16cba7c0961c7d278eee7e432def9', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
+        return (index.h("div", { key: 'b3551cc38a870673abd23ae279fa6f97113dac1a', class: `ir-date-picker-trigger ${this.triggerContainerStyle}` }, this.customPicker && index.h("slot", { key: '2333b2ecda93ba558ceb8c477c2c912c0efe70da', name: "trigger" }), index.h("input", { key: '0ed2309325e05f7a954f3d98ef7f2a84764347c4', type: "text", disabled: this.disabled, class: this.customPicker ? 'ir-date-picker-element' : 'form-control input-sm', ref: el => (this.pickerRef = el) })));
     }
     static get watchers() { return {
         "date": [{

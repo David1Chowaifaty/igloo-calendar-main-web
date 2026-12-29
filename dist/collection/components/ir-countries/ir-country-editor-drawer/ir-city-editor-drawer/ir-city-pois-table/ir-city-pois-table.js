@@ -60,7 +60,7 @@ export class IrCityPoisTable {
         ];
     }
     render() {
-        return (h(Host, { key: '2dad06a444d9d1d24e89c1ca7151fd778c20febe' }, h(SearchableTable, { key: 'a41991f9e59ed528e771b549fa778c006e24abd0', rows: this.pois, columns: this.columns, view: this.view, onViewChange: view => (this.view = view), searchLabel: t('Lcz_SearchPointsOfInterest', { fallback: 'Search POIs' }), recordLabel: t('Lcz_PointsOfInterestRecordLabel', { fallback: 'POIs' }), emptyIcon: "location-dot", emptyMessage: t('Lcz_NoPointsOfInterestYet', { fallback: 'No POIs yet' }), action: h(AddAction, { label: t('Lcz_NewPointOfInterest', { fallback: 'New POI' }), onAction: () => this.createPoi.emit() }) })));
+        return (h(Host, { key: '6769583d9e888fa3988c762342c8b5da5975cfeb' }, h(SearchableTable, { key: '63bf9c21550b5ce275590f651d640a59d7263825', rows: this.pois, columns: this.columns, view: this.view, onViewChange: view => (this.view = view), searchLabel: t('Lcz_SearchPointsOfInterest', { fallback: 'Search POIs' }), recordLabel: t('Lcz_PointsOfInterestRecordLabel', { fallback: 'POIs' }), emptyIcon: "location-dot", emptyMessage: t('Lcz_NoPointsOfInterestYet', { fallback: 'No POIs yet' }), action: h(AddAction, { label: t('Lcz_NewPointOfInterest', { fallback: 'New POI' }), onAction: () => this.createPoi.emit() }) })));
     }
     static get is() { return "ir-city-pois-table"; }
     static get encapsulation() { return "scoped"; }

@@ -1,50 +1,59 @@
-import { MOCK_COUNTRIES, MOCK_CURRENCIES, MOCK_LEVEL_TWO_NAMINGS, MOCK_MARKETPLACES } from "./mock-data";
+import axios from "axios";
+import { InterceptorError } from "../../components/ir-interceptor/InterceptorError";
 import { CountrySchema } from "./types";
 export * from './types';
-/** Shared by every `CountriesService` instance, the way a backend would be. Resets on page reload. */
-let countries = structuredClone(MOCK_COUNTRIES);
-let marketplaces = structuredClone(MOCK_MARKETPLACES);
-let lastId = 1000;
-/** Gives a real id to an item created in the editor, which carries a negative one. */
-function withId(item) {
-    return item.id < 0 ? { ...item, id: ++lastId } : item;
+/** Every endpoint answers 200 and reports its failures in `ExceptionMsg`. */
+async function post(endpoint, params = {}) {
+    const { data } = await axios.post(endpoint, params);
+    if (data.ExceptionMsg) {
+        throw new InterceptorError(data.ExceptionMsg, data.ExceptionCode);
+    }
+    return data.My_Result;
 }
+const toCountry = ({ country_ref, ...country }) => ({ ...country, ref: country_ref ?? country.ref });
+/** Whether the country and everything in it have been saved, and so have their real ids. */
+function hasRealIds({ id, cities, marketplaces }) {
+    return [{ id }, ...cities, ...cities.flatMap(city => city.pois), ...marketplaces].every(item => item.id > 0);
+}
+const isCountry = (answer) => !!(answer?.country_ref ?? answer?.ref) && !!answer.cities && !!answer.marketplaces;
 /** The country with the names its marketplaces have in `renamed`. Each country keeps its own copy of the name. */
 export function withMarketplaceNames(country, renamed) {
     return { ...country, marketplaces: country.marketplaces.map(linked => renamed.find(({ id }) => id === linked.id) ?? linked) };
 }
-/**
- * Countries setup. There is no backend endpoint yet, so every method answers from in-memory mock data.
- * Swap the method bodies for axios calls once the API exists; the signatures are what the components rely on.
- */
+/** Countries setup. Every endpoint but the currencies one is for Super Admins only. */
 export class CountriesService {
     async getCountries() {
-        return structuredClone(countries);
+        const countries = await post('/Get_Exposed_Countries_Mgmt');
+        return countries.map(toCountry);
     }
-    async getLevelTwoNamings() {
-        return structuredClone(MOCK_LEVEL_TWO_NAMINGS);
+    /** Whole hours only, in order. */
+    async getGmtOffsets() {
+        const offsets = await post('/Get_Exposed_Gmt_Offsets');
+        return offsets.map(({ code }) => Number(code));
     }
-    async getCurrencies() {
-        return structuredClone(MOCK_CURRENCIES);
+    getLevelTwoNamings() {
+        return post('/Get_Exposed_Level_Two_Namings');
+    }
+    getCurrencies() {
+        return post('/Get_Exposed_Currencies');
     }
     /** Every marketplace, whether or not a country is linked to it. */
-    async getMarketplaces() {
-        return structuredClone(marketplaces);
+    getMarketplaces() {
+        return post('/Get_Exposed_Marketplaces');
     }
-    /** Creates the country when its id is negative, otherwise replaces the saved one. Its cities and marketplaces are saved with it, and a renamed marketplace is renamed everywhere. */
+    /**
+     * Creates the country when its id is negative, otherwise updates it. Its cities and marketplaces are saved with it,
+     * and a renamed marketplace is renamed everywhere.
+     *
+     * Resolves to the country as saved, or to null when it had new items and the backend did not return their ids.
+     * Read the countries again then: saving those items a second time would create them twice.
+     */
     async saveCountry(country) {
-        const parsed = CountrySchema.parse(country);
-        const saved = withId({
-            ...parsed,
-            cities: parsed.cities.map(city => withId({ ...city, pois: city.pois.map(withId) })),
-            marketplaces: parsed.marketplaces.map(withId),
-        });
-        marketplaces = [
-            ...marketplaces.map(known => saved.marketplaces.find(({ id }) => id === known.id) ?? known),
-            ...saved.marketplaces.filter(linked => !marketplaces.some(known => known.id === linked.id)),
-        ];
-        const isKnown = countries.some(existing => existing.id === saved.id);
-        countries = (isKnown ? countries.map(existing => (existing.id === saved.id ? saved : existing)) : [...countries, saved]).map(existing => withMarketplaceNames(existing, saved.marketplaces));
-        return structuredClone(saved);
+        const sent = CountrySchema.parse(country);
+        const answer = await post('/Save_Exposed_Country', { country: sent });
+        const saved = isCountry(answer) ? toCountry(answer) : sent;
+        if (hasRealIds(saved))
+            return saved;
+        return hasRealIds(sent) ? sent : null;
     }
 }

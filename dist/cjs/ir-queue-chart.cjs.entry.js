@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 var chart = require('./chart-CMmD0hzI.js');
-var t = require('./t-DoQbzPaU.js');
-require('./locales.store-CDGGdQYn.js');
+var t = require('./t-BjwWTtFs.js');
+require('./locales.store-B2fFyTsA.js');
 
 const irQueueChartCss = () => `:host{display:block}`;
 
@@ -108,7 +108,7 @@ const IrQueueChart = class {
         this.chart.update();
     }
     render() {
-        return (index.h(index.Host, { key: '8c975dd0b51618f8ce594fdd40f0a983c04075dd' }, index.h("div", { key: '2e8df4f59b6da6e4ac51fb7e6a35f35f3d2235ff', class: "chart-container" }, index.h("canvas", { key: '68e3ab53f589ed320ce1bca42406c98ce4892298', ref: el => (this.canvas = el) }))));
+        return (index.h(index.Host, { key: '6d01772ad5fd9cdc8757409d60a486791dc00dca' }, index.h("div", { key: '1a590222f823b7968a4ef1891a8422529c0846c1', class: "chart-container" }, index.h("canvas", { key: 'c028f9240c3de8b5f300bc7b8246a99f88795496', ref: el => (this.canvas = el) }))));
     }
     static get watchers() { return {
         "values": [{

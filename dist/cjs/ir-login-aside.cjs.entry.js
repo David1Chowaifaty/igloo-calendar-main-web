@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 
 const irLoginAsideCss = () => `ir-login-aside{display:block;height:100%;min-height:0}@media (max-width: 980px){.pms-auth{grid-template-columns:1fr}ir-login-aside{display:none}.pms-auth__form-side{padding:1.5rem 1.5rem 2.5rem}.pms-auth__card{padding:2rem 0}}`;
 

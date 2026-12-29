@@ -22,6 +22,7 @@ export const PoiBaseSchema = z.object({
     is_area: z.boolean(),
 });
 export const hasPoiType = (poi) => !!poi.is_pickup_location || !!poi.is_area;
+/** What the POI editor accepts. Points of interest saved before a type was required have none, so a city takes those too. */
 export const PoiSchema = PoiBaseSchema.refine(hasPoiType);
 export const CitySchema = z.object({
     /** Negative until the country has been saved. */
@@ -32,7 +33,7 @@ export const CitySchema = z.object({
     latitude: LatitudeSchema,
     longitude: LongitudeSchema,
     permalink: z.string().trim().nonempty(),
-    pois: z.array(PoiSchema),
+    pois: z.array(PoiBaseSchema),
 });
 /** A named group of countries. One marketplace can be linked to any number of countries. */
 export const MarketplaceSchema = z.object({

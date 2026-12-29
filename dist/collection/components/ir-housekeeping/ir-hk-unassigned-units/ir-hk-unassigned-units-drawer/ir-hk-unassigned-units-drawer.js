@@ -7,13 +7,13 @@ export class IrHkUnassignedUnitsDrawer {
     closeSideBar;
     formId = 'hk-unassigned-units-drawer-form';
     render() {
-        return (h("ir-drawer", { key: '62301c8f989493836cd02500b9af30efdf6e42f4', label: !this.user
+        return (h("ir-drawer", { key: '0d2b4d0399dfa7cc580d39bcf91df917d975ecae', label: !this.user
                 ? t('Lcz_AssingnUnitsTypo', { fallback: 'Assingn Units' })
                 : `${t('Lcz_AssignmentForUser', { fallback: 'Assignment for' })} ${this.user.name}`, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeSideBar.emit(null);
-            }, style: { '--ir-drawer-width': 'max-content' }, open: this.open }, this.open && h("ir-hk-unassigned-units-drawer-form", { key: 'cfcad97650d8aaac6e3517c92af2bef872a8fd1f', formId: this.formId, user: this.user }), h("div", { key: 'ce69d7d9515ec0fd7a835974f50cb5189c47a4ff', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '1af7ccb29df4ba1ed67df7d008a9685b1fd09f36', "data-drawer": "close", variant: "neutral", size: "m", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '2b67288e3cf1f4a121f1c1b529290f8e80e6c819', loading: isRequestPending('/Manage_Exposed_Assigned_Unit_To_HKM'), variant: "brand", type: "submit", form: this.formId, appearance: "accent", size: "m" }, t('Lcz_Save', { fallback: 'Save' })))));
+            }, style: { '--ir-drawer-width': 'max-content' }, open: this.open }, this.open && h("ir-hk-unassigned-units-drawer-form", { key: 'ce96a35a1b365f5eaedf6a48107a8f2c2edc513c', formId: this.formId, user: this.user }), h("div", { key: '80768e777470c2d56dc7157dfb476d4767a2b3c6', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'e340d9a744c9133cc2b7f8c084da4cf9ca1c5934', "data-drawer": "close", variant: "neutral", size: "m", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '9f051f8d03ebe9627c3b8e5778527643df14eb9a', loading: isRequestPending('/Manage_Exposed_Assigned_Unit_To_HKM'), variant: "brand", type: "submit", form: this.formId, appearance: "accent", size: "m" }, t('Lcz_Save', { fallback: 'Save' })))));
     }
     static get is() { return "ir-hk-unassigned-units-drawer"; }
     static get encapsulation() { return "scoped"; }

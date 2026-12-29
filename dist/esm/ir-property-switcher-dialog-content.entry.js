@@ -1,9 +1,9 @@
-import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-CvsvRSZX.js';
+import { r as registerInstance, c as createEvent, a as getElement, h, H as Host } from './index-Bo8aZu4-.js';
 import { a as axios } from './axios-B50ozOIF.js';
 import { D as Debounce } from './debounce-DF70NVXP.js';
-import { t } from './t-ubyOkpZ0.js';
+import { t } from './t-Dmc_XSjd.js';
 import './_commonjsHelpers-BFTU3MAI.js';
-import './locales.store-DmT3qA3j.js';
+import './locales.store-dGO-4cZS.js';
 
 const irPropertySwitcherDialogContentCss = () => `.sc-ir-property-switcher-dialog-content-h{display:block}.property-switcher__search-input.sc-ir-property-switcher-dialog-content{padding:1rem}.property-switcher__search-input.sc-ir-property-switcher-dialog-content::part(base),.property-switcher__search-input.sc-ir-property-switcher-dialog-content [part~="base"]{font-size:16px;height:32px}.property-switcher__status.sc-ir-property-switcher-dialog-content{padding:1rem;font-size:0.875rem;color:var(--ir-color-text-muted, #646464)}@media (min-width: 640px){.property-switcher__results.sc-ir-property-switcher-dialog-content{max-height:250px;min-height:150px;overflow-y:auto;padding-bottom:1rem}}`;
 
@@ -159,7 +159,7 @@ const IrPropertySwitcherDialogContent = class {
         return h("div", { class: "property-switcher__status" }, text);
     }
     render() {
-        return (h(Host, { key: '9706299b642ead407f0172d968b9364413cebd46' }, h("ir-input", { key: 'da8d0c631faeb8640df7d38f996aff44ab8fbaa9', autofocus: true, ref: el => (this.inputRef = el), placeholder: t('Lcz_PropertyNameOrANumberPlaceholder', { fallback: 'Property name or A number' }), class: "property-switcher__search-input", value: this.searchTerm, "onText-change": this.handleSearchChange, onKeyDown: this.handleKeyDown, withClear: true }), h("div", { key: 'a470390b40fb0683128e2f72436fb6ab5a5691c2', tabIndex: -1, class: "property-switcher__results" }, !this.searchTerm && this.properties?.length > 0 && (h("div", { key: '5c291838474ce993a36b3625cd825ac06d4f0a0c' }, h("p", { key: 'c1441968647f45e2bdeff1acdd0a40178202e279', style: { padding: '1rem', margin: '0', paddingTop: '0' } }, t('Lcz_LinkedProperties', { fallback: 'Linked Properties' })), this.properties.map(property => {
+        return (h(Host, { key: 'c071a160fff04e59c81974cfc30ebde2c0443dcf' }, h("ir-input", { key: '0363d058186f055c590c94762f4993f3437e8101', autofocus: true, ref: el => (this.inputRef = el), placeholder: t('Lcz_PropertyNameOrANumberPlaceholder', { fallback: 'Property name or A number' }), class: "property-switcher__search-input", value: this.searchTerm, "onText-change": this.handleSearchChange, onKeyDown: this.handleKeyDown, withClear: true }), h("div", { key: 'e45be69c0250e5f4d6576807cdbf2a332569047d', tabIndex: -1, class: "property-switcher__results" }, !this.searchTerm && this.properties?.length > 0 && (h("div", { key: 'b6267f940faeef710b584e7e78bd8692027aab76' }, h("p", { key: '338aaee48e39d324358abf2dad19db3a9c80b21f', style: { padding: '1rem', margin: '0', paddingTop: '0' } }, t('Lcz_LinkedProperties', { fallback: 'Linked Properties' })), this.properties.map(property => {
             const label = `${property.name}`;
             return (h("wa-option", { onClick: () => {
                     // this.selectProperty(property as any);

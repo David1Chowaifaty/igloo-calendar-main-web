@@ -26,16 +26,16 @@ export class IrExtraServicePriceInput {
         this.price = { ...(this.price || {}), ...params };
     }
     render() {
-        return (h(Host, { key: '5c76cf6d082e30acaaba24ac644b3cf6986624c5', class: "ir-extra-service-price-input" }, h("ir-validator", { key: '1e367cfe1eb217594bc25acc553ff9b8594f26bc', form: "extra-services-settings__form", class: "ir-extra-service-price-input__price-wrapper", value: this.price?.value ?? null, schema: z
+        return (h(Host, { key: '0ed8a44b7b6ee0483658cad0322ad1c7cf4f266f', class: "ir-extra-service-price-input" }, h("ir-validator", { key: '923ace6148632df9a24edaba2b7331c4f311f841', form: "extra-services-settings__form", class: "ir-extra-service-price-input__price-wrapper", value: this.price?.value ?? null, schema: z
                 .number()
                 .nullable()
-                .refine(value => value === null || value >= 0.01, { message: t('Lcz_PriceMustBeGreaterThanZero', { fallback: 'Price must be greater than 0' }) }) }, h("ir-input", { key: 'a154abc88d5e58ff5bcd89950ce6955d43f0acfd', value: this.price?.value?.toString() ?? '', mask: 'price', onChange: () => {
+                .refine(value => value === null || value >= 0.01, { message: t('Lcz_PriceMustBeGreaterThanZero', { fallback: 'Price must be greater than 0' }) }) }, h("ir-input", { key: '29b924e06ce9283c85776318fc72ea0a158ceeca', value: this.price?.value?.toString() ?? '', mask: 'price', onChange: () => {
                 this.priceChange.emit({ value: this.price?.value ?? this.chargeRule?.value ?? null, mode: this.price?.mode ?? this.chargeRule?.mode ?? '' });
             }, part: "input", label: this.label, class: "ir-extra-service-price-input__price", exportparts: "base", size: "s", placeholder: this.placeholder, "onText-change": e => {
                 const inputValue = `${e.detail ?? ''}`.trim();
                 const value = inputValue === '' ? null : Number(inputValue);
                 this.updatePriceField({ value });
-            } }, h("span", { key: '4c3de44e13b7d03c1d02f66e76b11459ba75e690', slot: "start", class: "ir-extra-service-price-input__price-symbol" }, calendar_data.property.currency.symbol), h("slot", { key: 'b0d09871a919a73e87d3e771aa7ac63adcdf0c1e', name: "end", slot: "end" })))));
+            } }, h("span", { key: '20eb4cb12855bf9d413b2920f159a44a0178a0bc', slot: "start", class: "ir-extra-service-price-input__price-symbol" }, calendar_data.property.currency.symbol), h("slot", { key: '7f7f8cf052309040fd9ddec35fe51d1055a7a3cb', name: "end", slot: "end" })))));
     }
     static get is() { return "ir-extra-service-price-input"; }
     static get encapsulation() { return "shadow"; }

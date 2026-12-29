@@ -259,7 +259,7 @@ export class IrPropertySwitcher {
             } }, h("p", { class: "property-switcher__trigger" }, this.propertyState.selected?.PROPERTY_NAME ?? t('Lcz_SelectProperty', { fallback: 'Select property' }))));
     }
     render() {
-        return (h(Host, { key: 'fb10fbfbf92fc892a567062699f4d9319a8ba5af' }, this.displayMode === 'read-only' && this.renderReadOnly(), this.displayMode === 'dropdown' && (h("wa-dropdown", { key: 'a91746ee9811f7dfb24ab508afb3f505b8e0d874', "onwa-show": () => {
+        return (h(Host, { key: '28f5592c8f0363174ae138516078eaf89edf2ad5' }, this.displayMode === 'read-only' && this.renderReadOnly(), this.displayMode === 'dropdown' && (h("wa-dropdown", { key: 'a312042ef26725a129f2b4bf6917d4ccdb024e7c', "onwa-show": () => {
                 this.ensureLinkedPropertiesLoaded();
             }, "onwa-hide": e => {
                 e.stopPropagation();
@@ -268,7 +268,7 @@ export class IrPropertySwitcher {
                 e.stopPropagation();
                 e.stopImmediatePropagation();
                 this.handleDropdownSelect(Number(e.detail.item.value));
-            } }, h("wa-button", { key: 'c20c830052f46f7d445cdecce6b34f70ec905298', size: "s", class: "property-switcher__trigger-btn", slot: "trigger", withCaret: true, variant: "neutral", appearance: "outlined" }, h("p", { key: 'eb3b7752e80814ee4d8375b8a194bff35ca997be', class: "property-switcher__trigger" }, this.propertyState.selected?.PROPERTY_NAME)), this.isLinkedLoading && (h("wa-dropdown-item", { key: 'a867cfdd4752725218b3f68e8dfeee3f01839ccd', disabled: true, class: "property-switcher__dropdown-loader" }, h("wa-spinner", { key: '87c1646885cf4834e7954c63b7dd35865f0f3e2e' }))), this.propertyState.linked?.map(property => (h("wa-dropdown-item", { value: property.property_id?.toString(), key: `dropdown-item-${property.property_id}` }, property.name))))), this.displayMode === 'dialog' && (h("div", { key: 'c163ac1252366aca40c1395b49070f9b3c62ff52' }, this.trigger(), h("ir-dialog", { key: '8971999c38091e27598ed63521bd02791968e091',
+            } }, h("wa-button", { key: 'b6467b4bf37c18e30cc70654d519aace2086ffc1', size: "s", class: "property-switcher__trigger-btn", slot: "trigger", withCaret: true, variant: "neutral", appearance: "outlined" }, h("p", { key: 'f2d9b805975663f728ba156b45d45410eb494eb3', class: "property-switcher__trigger" }, this.propertyState.selected?.PROPERTY_NAME)), this.isLinkedLoading && (h("wa-dropdown-item", { key: 'd5847e185890ea5197e0cd33b1475e464a421184', disabled: true, class: "property-switcher__dropdown-loader" }, h("wa-spinner", { key: '9e09138cc638c83932b52775944449c7f518d7b3' }))), this.propertyState.linked?.map(property => (h("wa-dropdown-item", { value: property.property_id?.toString(), key: `dropdown-item-${property.property_id}` }, property.name))))), this.displayMode === 'dialog' && (h("div", { key: 'e01dfa866b8c0fcf909af340dce642a4953c3326' }, this.trigger(), h("ir-dialog", { key: '37131369362110f1d024bdcc4e5da2ee33616fd8',
             // withoutHeader
             open: this.open, label: t('Lcz_Search', { fallback: 'Search' }), class: "property-switcher__dialog", style: { '--ir-dialog-width': '40rem' }, onIrDialogAfterHide: e => {
                 e.stopImmediatePropagation();

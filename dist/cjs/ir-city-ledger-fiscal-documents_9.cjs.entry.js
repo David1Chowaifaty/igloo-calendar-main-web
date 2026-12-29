@@ -1,29 +1,29 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
-var index$1 = require('./index-Fo82x4RW.js');
+var index = require('./index-CHsnZg7P.js');
+var index$1 = require('./index-BUWi96CX.js');
 var enums = require('./enums-DY210yp9.js');
 var moment = require('./moment-CdViwxPQ.js');
-var t = require('./t-DoQbzPaU.js');
+var t = require('./t-BjwWTtFs.js');
 var debounce = require('./debounce-Be8tSGtB.js');
 var index$2 = require('./index-CLqkDPTC.js');
 var index$3 = require('./index-Dssn3hdS.js');
 var realtime_service = require('./realtime.service-DI4fhdsC.js');
-var cityLedger_service = require('./city-ledger.service-BwjLi5SO.js');
-var calendarData = require('./calendar-data-CSznH-WR.js');
+var cityLedger_service = require('./city-ledger.service-Bw8_0dI7.js');
+var calendarData = require('./calendar-data-Dp6t9VwM.js');
 var v4 = require('./v4-_2BfiRUa.js');
 require('./booking.dto-CoE7ybFw.js');
-var irDate = require('./ir-date-DcgU6GRB.js');
-var number = require('./number-CWfTdHj1.js');
+var irDate = require('./ir-date-C4wcNX1u.js');
+var number = require('./number-BMeGhS9u.js');
 var useTable = require('./useTable-B72azeN2.js');
-var functions = require('./functions-Ee24GcSd.js');
+var functions = require('./functions-Bgqzo1KK.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
-require('./locale.controller-B7WCt55F.js');
-require('./locales.store-CDGGdQYn.js');
+require('./locale.controller-Cohk9iE0.js');
+require('./locales.store-B2fFyTsA.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
-require('./utils-3PF0V9Qb.js');
+require('./utils-DmcKA6hy.js');
 require('./calendar-dates-BxDGM1ix.js');
 require('./type-CGs9vIqN.js');
 
@@ -102,14 +102,14 @@ const IrCityLedgerFiscalDocuments = class {
         this.fetchFiscalDocuments(this.filters);
     }
     render() {
-        return (index.h(index.Host, { key: 'bc36d27fb48155b7fa655822d50fac7fa80405aa' }, index.h("section", { key: '56e9ed04004d8e5a676ca63a3a3216de20ffdf19', class: "fiscal-documents", "aria-label": t.t('Lcz_CityLedgerFiscalDocumentsAriaLabel', { fallback: 'City ledger fiscal documents' }) }, index.h("ir-city-ledger-fiscal-documents-filters", { key: '7f814b73f5e43a33b4308e45ad4e581de78474e4', filters: this.filters, onFiltersChange: event => {
+        return (index.h(index.Host, { key: '67728fe45d3877545d3664ed3f57800349c20af3' }, index.h("section", { key: 'e1e0e3a8c5beca5b8058e512df8a4da0655f6522', class: "fiscal-documents", "aria-label": t.t('Lcz_CityLedgerFiscalDocumentsAriaLabel', { fallback: 'City ledger fiscal documents' }) }, index.h("ir-city-ledger-fiscal-documents-filters", { key: '58a1e32a93d87146ffa2342fc2a3ec3b96b644a8', filters: this.filters, onFiltersChange: event => {
                 this.filters = event.detail;
                 this.clFiscalFiltersChange.emit(event.detail);
             }, onApplyFilters: event => {
                 this.filters = event.detail;
                 this.clFiscalFiltersChange.emit(event.detail);
                 this.fetchFiscalDocuments(event.detail);
-            } }), index.h("ir-city-ledger-fiscal-documents-table", { key: '06c081d04b2b5e1a4755aa4e5c58d4e72d55282a', isLoading: this.isLoading, rows: this.filteredDocuments, currencySymbol: this.currencySymbol, currencies: this.currencies, taxableOnly: this.filters.taxableOnly, hasDates: !!(this.filters.fromDate && this.filters.toDate), hasFetched: this.hasFetched, ticket: this.ticket, propertyId: this.propertyId, agentId: this.agentId, fromDate: this.filters.fromDate, toDate: this.filters.toDate, onFetchRequested: () => this.fetchFiscalDocuments(this.filters) }))));
+            } }), index.h("ir-city-ledger-fiscal-documents-table", { key: '069bd9e5476f075c8800cc199bbc26266ecff404', isLoading: this.isLoading, rows: this.filteredDocuments, currencySymbol: this.currencySymbol, currencies: this.currencies, taxableOnly: this.filters.taxableOnly, hasDates: !!(this.filters.fromDate && this.filters.toDate), hasFetched: this.hasFetched, ticket: this.ticket, propertyId: this.propertyId, agentId: this.agentId, fromDate: this.filters.fromDate, toDate: this.filters.toDate, onFetchRequested: () => this.fetchFiscalDocuments(this.filters) }))));
     }
     static get watchers() { return {
         "agentId": [{
@@ -167,17 +167,17 @@ const IrCityLedgerFiscalDocumentsFilters = class {
         this.updateFilters({ docNumber: value });
     }
     render() {
-        return (index.h("form", { key: '11c2aba064dd48f6834729bc90a65d88da47f7f7', onSubmit: e => {
+        return (index.h("form", { key: '9d3a2a7230aae699150d79913c9bd6ba5927d3e8', onSubmit: e => {
                 e.preventDefault();
                 this.applyFilters.emit(this.filters);
-            } }, index.h("div", { key: '12fad013136d9298681f7a55094c8a370984af2a', class: "filters-bar" }, index.h("ir-validator", { key: '3928b15f033ae163e428e8cc8ed8626e018237b4', value: this.filters?.fromDate || this.filters?.toDate, schema: index$2.libExports.z.string().nonempty(), class: "filters-bar__dates" }, index.h("ir-date-range-filter", { key: 'baff5ad991da208fff02dd5bfaf7bfcaa972da84', maxDate: today.format('YYYY-MM-DD'), class: "filters-bar__date_picker", fromDate: this.filters.fromDate, toDate: this.filters.toDate, onDatesChanged: e => this.updateFilters({ fromDate: e.detail.from, toDate: e.detail.to }) })), index.h("div", { key: '0c1086b160dea310b2eb03eff3158d543b64652a', class: "filters-bar__search-group" }, index.h("div", { key: '62d840f3cda16345352069b42f1259eace9415c3', class: "filters-bar__type-group" }, index.h("wa-select", { key: '79d2559b25c7e713f05ba0332cf41d6f0399d8fb', class: "filters-bar__status-select", value: this.filters.type, defaultValue: this.filters.type, onchange: e => this.updateFilters({ type: e.target.value }), size: "s", placeholder: t.t('Lcz_DocumentTypePlaceholder', { fallback: 'Document Type' }) }, this.typeOptions.map(option => (index.h("wa-option", { value: option.value, key: option.value }, option.label)))), index.h("wa-switch", { key: '81942ac7970a0b3cb43dc9c941a44de0a38786f9', class: "filters-bar__tax-switch", checked: this.filters.taxableOnly, onchange: e => this.updateFilters({ taxableOnly: e.target.checked }) }, t.t('Lcz_Taxes', { fallback: 'Taxes' })), index.h("wa-switch", { key: 'bcbd9ceab09c637967231a19ec2b158dc1ebfe30', class: "filters-bar__proforma-switch", checked: this.filters.proformaOnly, onchange: e => {
+            } }, index.h("div", { key: 'dad6d807fe2509ee553eecc93d28736b76bd361c', class: "filters-bar" }, index.h("ir-validator", { key: '6aa609d57c21090fcaa285cb1f2ca05f21f75b98', value: this.filters?.fromDate || this.filters?.toDate, schema: index$2.libExports.z.string().nonempty(), class: "filters-bar__dates" }, index.h("ir-date-range-filter", { key: 'ca4d32ba01e7bda59e185b6eda2b3ea264be0bd5', maxDate: today.format('YYYY-MM-DD'), class: "filters-bar__date_picker", fromDate: this.filters.fromDate, toDate: this.filters.toDate, onDatesChanged: e => this.updateFilters({ fromDate: e.detail.from, toDate: e.detail.to }) })), index.h("div", { key: '9df07f5260056fa16502fb4e7518274f2dc8df3c', class: "filters-bar__search-group" }, index.h("div", { key: '32848ca41587c8a5a5f511ec841033ef07edbad0', class: "filters-bar__type-group" }, index.h("wa-select", { key: '77ada018e44b99161864240d02f609f585587da8', class: "filters-bar__status-select", value: this.filters.type, defaultValue: this.filters.type, onchange: e => this.updateFilters({ type: e.target.value }), size: "s", placeholder: t.t('Lcz_DocumentTypePlaceholder', { fallback: 'Document Type' }) }, this.typeOptions.map(option => (index.h("wa-option", { value: option.value, key: option.value }, option.label)))), index.h("wa-switch", { key: 'f7d9349300d91ef9eb3f47662b756ea014d68a7f', class: "filters-bar__tax-switch", checked: this.filters.taxableOnly, onchange: e => this.updateFilters({ taxableOnly: e.target.checked }) }, t.t('Lcz_Taxes', { fallback: 'Taxes' })), index.h("wa-switch", { key: '817b49ff2534de0dbe8f8d57d51c59259156dd99', class: "filters-bar__proforma-switch", checked: this.filters.proformaOnly, onchange: e => {
                 const updated = { ...this.filters, proformaOnly: e.target.checked };
                 this.filtersChange.emit(updated);
                 this.applyFilters.emit(updated);
-            } }, t.t('Lcz_Proforma', { fallback: 'Proforma' }))), index.h("ir-input", { key: 'e1c779744486da375a00664a3987b75fa9fe6d65', class: "filters-bar__search-input", placeholder: t.t('Lcz_SearchByDocNumber', { fallback: 'Search by doc number' }), value: this.docNumber, "onText-change": e => {
+            } }, t.t('Lcz_Proforma', { fallback: 'Proforma' }))), index.h("ir-input", { key: '0864b6a617ae73535fbcb94242a743c10b1b71ab', class: "filters-bar__search-input", placeholder: t.t('Lcz_SearchByDocNumber', { fallback: 'Search by doc number' }), value: this.docNumber, "onText-change": e => {
                 this.docNumber = e.detail;
                 this.emitSearchDebounced(e.detail);
-            }, withClear: true }, index.h("wa-icon", { key: '91bfb9634bfe4eff9745cd49c9f9a12ad317dd80', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" })), index.h("ir-custom-button", { key: '9b7f0520be8c12064d567689e00ee9344b1277c3', variant: "neutral", appearance: "outlined", type: "submit" }, index.h("wa-icon", { key: 'fe8359061321b5bb05addb7379b11b44be9072a8', name: "magnifying-glass" }))))));
+            }, withClear: true }, index.h("wa-icon", { key: 'a07131e0402f328e8a48d38c2613831a17314a6f', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" })), index.h("ir-custom-button", { key: 'a15fea8f0233ad3786175c30107b4af3a2c5edae', variant: "neutral", appearance: "outlined", type: "submit" }, index.h("wa-icon", { key: '9a8cc3917b36e80baa121f747ca3d7789794d446', name: "magnifying-glass" }))))));
     }
 };
 __decorate$1([
@@ -528,7 +528,7 @@ const IrCityLedgerFolio = class {
         }
     }
     render() {
-        return (index.h(index.Host, { key: '3c8eb423c85de27c6641cb879f2328e492d8f409' }, index.h("ir-city-ledger-folio-filters", { key: '11a1e590d0cb5697dc2e48d0313663209b9a0bde', onFiltersChange: e => (this.filters = e.detail), onApplyFilters: e => {
+        return (index.h(index.Host, { key: '4256128c7e7a3224b118f4c42c4ddbf952209804' }, index.h("ir-city-ledger-folio-filters", { key: 'd33ef9a0c6e3eb9a67f84d8811562d16b0b8a70f', onFiltersChange: e => (this.filters = e.detail), onApplyFilters: e => {
                 this.filters = e.detail;
                 this.pageIndex = 0;
                 this.fetchFolioData();
@@ -537,7 +537,7 @@ const IrCityLedgerFolio = class {
                 this.isTransactionOpen = true;
             }, isExporting: this.isFetchingExcel, onExportFolio: () => {
                 this.fetchCl(true);
-            } }), index.h("ir-city-ledger-folio-table", { key: 'bca3cf22a0b39b45e03c538e5f2c0e30a55d94d7', agentId: this.agent?.id, propertyId: this.propertyId, ticket: this.ticket, language: this.language, hideBalanceInfo: !!(this.filters.search || (this.filters.status && this.filters.status !== 'all')), data: this.data, isLoading: this.isLoading, hasFetched: this.hasFetched, startingBalance: this.startingBalance, closingBalance: this.closingBalance, totalCount: this.totalCount, pageIndex: this.pageIndex, pageSize: this.pageSize, fromDate: this.filters?.fromDate, toDate: this.filters?.toDate, currencySymbol: calendarData.calendar_data.property?.currency?.symbol, currencies: this.currencies, serviceCategoryOptions: this.serviceCategoryOptions, onPageChange: e => {
+            } }), index.h("ir-city-ledger-folio-table", { key: 'f6393d5a136d0918ecebc13857a35690495e7302', agentId: this.agent?.id, propertyId: this.propertyId, ticket: this.ticket, language: this.language, hideBalanceInfo: !!(this.filters.search || (this.filters.status && this.filters.status !== 'all')), data: this.data, isLoading: this.isLoading, hasFetched: this.hasFetched, startingBalance: this.startingBalance, closingBalance: this.closingBalance, totalCount: this.totalCount, pageIndex: this.pageIndex, pageSize: this.pageSize, fromDate: this.filters?.fromDate, toDate: this.filters?.toDate, currencySymbol: calendarData.calendar_data.property?.currency?.symbol, currencies: this.currencies, serviceCategoryOptions: this.serviceCategoryOptions, onPageChange: e => {
                 this.pageIndex = e.detail.pageIndex;
                 this.pageSize = e.detail.pageSize;
                 this.fetchFolioData();
@@ -549,12 +549,12 @@ const IrCityLedgerFolio = class {
                 this.isTransactionOpen = true;
             }, onDeleteEntry: e => {
                 this.deleteTarget = e.detail;
-            } }), index.h("ir-dialog", { key: '8a512b8f0943ae797c299d820b6a14a1e745cb42', label: t.t('Lcz_DeleteEntry', { fallback: 'Delete Entry' }), open: !!this.deleteTarget, onIrDialogHide: e => {
+            } }), index.h("ir-dialog", { key: 'be2ee1671b213da7e37b9ab15967b2550c53f5e6', label: t.t('Lcz_DeleteEntry', { fallback: 'Delete Entry' }), open: !!this.deleteTarget, onIrDialogHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 if (!this.isDeleting)
                     this.deleteTarget = null;
-            } }, index.h("p", { key: '05d0714b269383d4ddcad40325d6dac485d208cd' }, t.t('Lcz_ConfirmDeleteFolioEntry', { fallback: 'Are you sure you want to delete this entry? This action cannot be undone.' })), index.h("div", { key: '701506ad375541bde0dae6cb5aefdb4665638bc1', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: '4496f1519925bb96d8539a1768c0c3dc4260111f', size: "m", appearance: "filled", variant: "neutral", onClickHandler: () => (this.deleteTarget = null) }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '7d0a7cf0ee15b026346ded0f7c8d22c731f51b60', size: "m", variant: "danger", loading: this.isDeleting, onClickHandler: () => this.handleDelete() }, t.t('Lcz_Delete', { fallback: 'Delete' })))), index.h("ir-city-ledger-transaction-drawer", { key: '0536fe595863bedeb80b5aad19c7a030a1746fba', open: this.isTransactionOpen, serviceCategoryOptions: this.serviceCategoryOptions, agent: this.agent, transaction: this.editingTransaction, drawerLabel: this.editingTransaction ? t.t('Lcz_EditEntryTitle', { fallback: 'Edit Entry' }) : t.t('Lcz_NewEntryTitle', { fallback: 'New Entry' }), onTransactionSaved: () => {
+            } }, index.h("p", { key: 'a8002be23ea62db964947e0dc34bb3a41dc72fcd' }, t.t('Lcz_ConfirmDeleteFolioEntry', { fallback: 'Are you sure you want to delete this entry? This action cannot be undone.' })), index.h("div", { key: '2955224898c2873f4db149d3a0358d293fdcfe3e', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: 'af327090ec13c3616559c0f0b815752aaadd6727', size: "m", appearance: "filled", variant: "neutral", onClickHandler: () => (this.deleteTarget = null) }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '59ecf43ef6664f83f6b84348413e0405012cf9f2', size: "m", variant: "danger", loading: this.isDeleting, onClickHandler: () => this.handleDelete() }, t.t('Lcz_Delete', { fallback: 'Delete' })))), index.h("ir-city-ledger-transaction-drawer", { key: '99811338fcf9ed54a8f2c6d69721922c17b395ab', open: this.isTransactionOpen, serviceCategoryOptions: this.serviceCategoryOptions, agent: this.agent, transaction: this.editingTransaction, drawerLabel: this.editingTransaction ? t.t('Lcz_EditEntryTitle', { fallback: 'Edit Entry' }) : t.t('Lcz_NewEntryTitle', { fallback: 'New Entry' }), onTransactionSaved: () => {
                 this.folioEntriesChanged.emit();
                 this.fetchFolioData();
             }, onCloseDrawer: () => {
@@ -623,7 +623,7 @@ const IrCityLedgerFolioFilters = class {
         this.emitFilters();
     }
     render() {
-        return (index.h("form", { key: '029de37e9f4dbce2840397e29c981a1f60ed698d', onSubmit: e => {
+        return (index.h("form", { key: '615f63aa6381772b3057592d73e20be401122dda', onSubmit: e => {
                 e.preventDefault();
                 this.applyFilters.emit({
                     fromDate: this.dates.from?.format('YYYY-MM-DD'),
@@ -631,20 +631,20 @@ const IrCityLedgerFolioFilters = class {
                     status: this.statusFilter,
                     search: this.searchQuery,
                 });
-            } }, index.h("div", { key: '31d9cef95c5d890a63d87ccb5018ade61ad47d94', class: "filters-bar" }, index.h("ir-validator", { key: '07eb3a1a474de2f3038ef894f30de8a41f731520', value: this.dates?.from?.format('YYYY-MM-DD') || this.dates?.to?.format('YYYY-MM-DD'), schema: index$2.libExports.z.string().nonempty(), class: "filters-bar__dates" }, index.h("ir-date-range-filter", { key: '2c6988ddd69ad12ce7613c06333c17abf322b196', maxDate: moment.hooks().format('YYYY-MM-DD'), class: "filters-bar__date_picker", fromDate: this.dates.from?.format('YYYY-MM-DD') ?? undefined, toDate: this.dates.to?.format('YYYY-MM-DD') ?? undefined, onDatesChanged: e => {
+            } }, index.h("div", { key: '253bed46abe860aa17f56a8f3fc9146b6cbb27d6', class: "filters-bar" }, index.h("ir-validator", { key: '8173056a6953edf8dccf33312e3d058dadbac556', value: this.dates?.from?.format('YYYY-MM-DD') || this.dates?.to?.format('YYYY-MM-DD'), schema: index$2.libExports.z.string().nonempty(), class: "filters-bar__dates" }, index.h("ir-date-range-filter", { key: '7472ee6b469e0efea13783ada2234cd92936810e', maxDate: moment.hooks().format('YYYY-MM-DD'), class: "filters-bar__date_picker", fromDate: this.dates.from?.format('YYYY-MM-DD') ?? undefined, toDate: this.dates.to?.format('YYYY-MM-DD') ?? undefined, onDatesChanged: e => {
                 const { from, to } = e.detail;
                 this.dates = {
                     from: from ? moment.hooks(from, 'YYYY-MM-DD') : null,
                     to: to ? moment.hooks(to, 'YYYY-MM-DD') : null,
                 };
                 this.emitFilters();
-            } })), index.h("div", { key: 'f6d57fdf1a63bdba1f76c9889c1dd4f04419fa6a', class: "filters-bar__search-group" }, index.h("wa-select", { key: '19b5f69a6757d21da74bc5bc56df3c9a414c0d9d', class: "filters-bar__status-select", value: this.statusFilter, onchange: e => {
+            } })), index.h("div", { key: '4f154c42a52b24bd113ee2820cca0e08115312f3', class: "filters-bar__search-group" }, index.h("wa-select", { key: '157a65ddedde565a23965c69354279e95f8f5d01', class: "filters-bar__status-select", value: this.statusFilter, onchange: e => {
                 this.statusFilter = e.target.value?.toString();
                 this.emitFilters();
             }, "onwa-clear": () => {
                 this.statusFilter = 'all';
                 this.emitFilters();
-            }, placeholder: t.t('Lcz_Status', { fallback: 'Status' }), size: "s", withClear: true }, this.statuses.map(s => (index.h("wa-option", { value: s.value, label: s.label }, s.label)))), index.h("ir-input", { key: '935ee5a15d810d9e55559bd803ea832da744dffc', class: "filters-bar__search-input", "onText-change": e => {
+            }, placeholder: t.t('Lcz_Status', { fallback: 'Status' }), size: "s", withClear: true }, this.statuses.map(s => (index.h("wa-option", { value: s.value, label: s.label }, s.label)))), index.h("ir-input", { key: '32084773aa31ba142f525d7be1541d08e9f28cfe', class: "filters-bar__search-input", "onText-change": e => {
                 const wasCleared = this.searchQuery !== '' && e.detail === '';
                 this.searchQuery = e.detail;
                 if (wasCleared) {
@@ -665,7 +665,7 @@ const IrCityLedgerFolioFilters = class {
                 toDate: this.dates.to?.format('YYYY-MM-DD'),
                 status: this.statusFilter,
                 search: '',
-            }), value: this.searchQuery, placeholder: t.t('Lcz_BookingOrDocNumberPlaceholder', { fallback: 'Booking# or doc number' }), withClear: true }, index.h("wa-icon", { key: '317f4d147d2559f24ab8268373b31c9f161ce23b', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" })), index.h("ir-custom-button", { key: 'd95f385e009bf0d1b6a7fb29cdcfe85513b2c4ac', variant: "neutral", type: "submit", appearance: "outlined" }, index.h("wa-icon", { key: '410f1f667e68050d8ea084c12a6ffe5af6294b59', name: "magnifying-glass" }))), index.h("div", { key: '72a1e5e291639583a37bc3e45a944a03c49fc02f', class: "filters-bar__actions" }, index.h("ir-custom-button", { key: '843ac0c75971d791ad50df3280f51759ba5124e3', loading: this.isExporting, appearance: "outlined", disabled: !this.dates.from && !this.dates.to, onClickHandler: () => this.exportFolio.emit() }, index.h("wa-icon", { key: '53b1d5295ef687983fc77113d54b7d9bd4a30dea', name: "download", slot: "start" }), index.h("span", { key: 'b5cd01ac8b04977df1904d5ffad7be64b7054c42' }, t.t('Lcz_Export', { fallback: 'Export' }))), index.h("ir-custom-button", { key: 'c75c0c40786beff607da57f29167c2fdc45b561f', variant: "brand", appearance: "outlined", onClickHandler: () => this.addEntry.emit() }, t.t('Lcz_AddEntry', { fallback: 'Add Entry' }))))));
+            }), value: this.searchQuery, placeholder: t.t('Lcz_BookingOrDocNumberPlaceholder', { fallback: 'Booking# or doc number' }), withClear: true }, index.h("wa-icon", { key: 'dd6ecd39c87be1acab56979ec9a26e430fda0088', name: "magnifying-glass", slot: "start", class: "filters-bar__search-icon" })), index.h("ir-custom-button", { key: '72c7b4ebfb2c1813c438e9525e0873db4c9a09e9', variant: "neutral", type: "submit", appearance: "outlined" }, index.h("wa-icon", { key: '016cbe3889667975d2c5f68d254df6b910995709', name: "magnifying-glass" }))), index.h("div", { key: 'c0ec9d4666b80dd5d571d07df65b696a873d2f5e', class: "filters-bar__actions" }, index.h("ir-custom-button", { key: 'abbcbfdeadf11c68e91172a41df8d79c2daaf206', loading: this.isExporting, appearance: "outlined", disabled: !this.dates.from && !this.dates.to, onClickHandler: () => this.exportFolio.emit() }, index.h("wa-icon", { key: '482aab527f78bee81fbbc910df7d85aa1e96f4fc', name: "download", slot: "start" }), index.h("span", { key: 'aaae6f55d7a1ca5ca87cd81d5bd55dec05fd3885' }, t.t('Lcz_Export', { fallback: 'Export' }))), index.h("ir-custom-button", { key: '1fc3cdd287b78ec43952bd45fe19d20d5224970c', variant: "brand", appearance: "outlined", onClickHandler: () => this.addEntry.emit() }, t.t('Lcz_AddEntry', { fallback: 'Add Entry' }))))));
     }
 };
 __decorate([
@@ -1160,19 +1160,19 @@ const IrCityLedgerStatements = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: 'a9077ba3a22be891e1d6f75c30fae80d36ac89e5' }, index.h("section", { key: 'e84bd1114e27d7074fbd48a6618184d83165855e', class: "cl-statements", "aria-label": t.t('Lcz_CityLedgerStatementsAriaLabel', { fallback: 'City ledger statements' }) }, index.h("ir-city-ledger-statements-filter", { key: '6116efd6b3c91f4f688c1d357ab69458187678ac', initialFromDate: this.filters.fromDate, initialToDate: this.filters.toDate, onFiltersChange: e => {
+        return (index.h(index.Host, { key: '9f8a0d3e7a7c70d0ad1dc41d9b2bdfcf4e6f5480' }, index.h("section", { key: 'a4383aaca73d159cde17065dede9446b5cca2831', class: "cl-statements", "aria-label": t.t('Lcz_CityLedgerStatementsAriaLabel', { fallback: 'City ledger statements' }) }, index.h("ir-city-ledger-statements-filter", { key: 'e59542509acd58e6168547849e737238c2c977d4', initialFromDate: this.filters.fromDate, initialToDate: this.filters.toDate, onFiltersChange: e => {
                 this.filters = e.detail;
                 this.clStmtFiltersChange.emit(e.detail);
             }, onCreateStatement: e => {
                 this.filters = e.detail;
                 this.clStmtFiltersChange.emit(e.detail);
                 this.fetchStatement(e.detail);
-            }, onPrintStatement: e => (this.printFilters = e.detail) }), index.h("ir-city-ledger-statements-table", { key: 'ecaae83a134a13761e42091c6f2ace9792efb736', rows: this.rows, startingBalance: this.statement?.STARTING_BALANCE ?? 0, endingBalance: this.statement?.ENDING_BALANCE ?? 0, currencySymbol: this.currencySymbol, currencies: this.currencies, isLoading: this.isLoading, hasFetched: this.hasFetched, fromDate: this.filters.fromDate, toDate: this.filters.toDate, agentId: this.agentId })), index.h("ir-preview-screen-dialog", { key: '588f653bebad06e974f7fca8e9c6e358e4926038', hideDefaultAction: true, open: this.printFilters !== null, label: this.getPrintLabel(), onOpenChanged: e => {
+            }, onPrintStatement: e => (this.printFilters = e.detail) }), index.h("ir-city-ledger-statements-table", { key: '2812c979baa0b03e81a03810b815cf5ebd5869fc', rows: this.rows, startingBalance: this.statement?.STARTING_BALANCE ?? 0, endingBalance: this.statement?.ENDING_BALANCE ?? 0, currencySymbol: this.currencySymbol, currencies: this.currencies, isLoading: this.isLoading, hasFetched: this.hasFetched, fromDate: this.filters.fromDate, toDate: this.filters.toDate, agentId: this.agentId })), index.h("ir-preview-screen-dialog", { key: '9adb7d0e2e90322e0cb6f7eaa8caea2f84604d3b', hideDefaultAction: true, open: this.printFilters !== null, label: this.getPrintLabel(), onOpenChanged: e => {
                 if (!e.detail) {
                     this.printFilters = null;
                     this.pdfUrl = null;
                 }
-            } }, index.h("div", { key: '7867fc71867310f7c00c9dae4832d3b49df9269e', slot: "header-actions" }, this.pdfUrl && (index.h("ir-custom-button", { key: '30677a945e047249df94b5e331626b1e7ad87153', size: "m", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleDownload() }, index.h("wa-icon", { key: '5bb1e07a7a6983d6f0b1e7c6a706a5ae9366d5b8', name: "download", label: t.t('Lcz_DownloadPdfTooltip', { fallback: 'Download PDF' }) })))), this.printFilters &&
+            } }, index.h("div", { key: '3bdb3da036550106c964ab193d1cf88fc5849a7f', slot: "header-actions" }, this.pdfUrl && (index.h("ir-custom-button", { key: 'faa16529f87638bfde52d2b50bbf195395bd8387', size: "m", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleDownload() }, index.h("wa-icon", { key: '654afb3ae1bf036a85f7af28b5429b8582eb8f0b', name: "download", label: t.t('Lcz_DownloadPdfTooltip', { fallback: 'Download PDF' }) })))), this.printFilters &&
             (this.isFetchingPdf ? (index.h("div", { class: "preview-loading" }, index.h("ir-spinner", null))) : (index.h("div", { class: "preview-body" }, index.h("ir-pdf-viewer", { src: this.pdfUrl })))))));
     }
     static get watchers() { return {
@@ -1413,13 +1413,13 @@ const IrCityLedgerToolbar = class {
         });
     }
     render() {
-        return (index.h(index.Host, { key: '8e29eb3642f96c7ed791d5074a64a0122c724a6c' }, index.h("div", { key: '3d19241a0734f4dd69e2c6ffc8d246d9724032c1', class: "toolbar" }, this.accountOverview ? (index.h("div", { class: "toolbar__stats" }, index.h("div", { id: "netbalance", class: "toolbar__stat" }, index.h("span", { class: "toolbar__stat-label" }, t.t('Lcz_NetBalance', { fallback: 'Net Balance' })), index.h("span", { class: {
+        return (index.h(index.Host, { key: 'c57988371becd168dd9889b98a1d460eaed87e94' }, index.h("div", { key: '097c7577f950499110d580f47f15ebfac7363d3b', class: "toolbar" }, this.accountOverview ? (index.h("div", { class: "toolbar__stats" }, index.h("div", { id: "netbalance", class: "toolbar__stat" }, index.h("span", { class: "toolbar__stat-label" }, t.t('Lcz_NetBalance', { fallback: 'Net Balance' })), index.h("span", { class: {
                 'toolbar__stat-value': true,
                 'toolbar__stat-value--negative': this.accountOverview.ACCOUNT_NET_BALANCE < 0,
             } }, this.accountOverview.ACCOUNT_NET_BALANCE < 0 ? '-' : '', number.formatAmount(calendarData.calendar_data.currency.symbol, Math.abs(this.accountOverview.ACCOUNT_NET_BALANCE)))), index.h("div", { class: "toolbar__stats-sep" }), index.h("div", { id: "uninvoiced", class: "toolbar__stat" }, index.h("span", { class: "toolbar__stat-label" }, t.t('Lcz_Uninvoiced', { fallback: 'Uninvoiced' })), index.h("span", { class: "toolbar__stat-value" }, number.formatAmount(calendarData.calendar_data.currency.symbol, this.accountOverview.TOTAL_UNINVOICED))), index.h("wa-tooltip", { for: "netbalance" }, t.t('Lcz_EndingBalanceAsOfTooltip', {
             fallback: 'Ending balance as of %1 %2',
             params: [irDate.formatDate(moment.hooks(), 'MMM DD, YYYY'), functions._formatTime(new Date().getHours().toString(), new Date().getMinutes().toString())],
-        })), index.h("wa-tooltip", { for: "due-invoice" }), index.h("wa-tooltip", { for: "uninvoiced" }, t.t('Lcz_UnbilledEntriesTooltip', { fallback: 'Total unbilled entries from bookings, manual charges, adjustments and discounts.' })), index.h("wa-tooltip", { for: "toolbar-held" }, t.t('Lcz_HeldEntriesTooltip', { fallback: 'Total held entries to resolve with agent.' })))) : (index.h("div", { class: "toolbar__stats-placeholder" })), index.h("div", { key: '659ec85038b87ea2bc5c0faac2d285164f3d1602', class: "toolbar__actions" }, index.h("ir-custom-button", { key: 'ca28ca3246a2defb8a5e8ade5cd5956e72127c7b', variant: "brand", onClickHandler: () => this.createInvoice.emit() }, t.t('Lcz_CreateInvoice', { fallback: 'Create Invoice' }))))));
+        })), index.h("wa-tooltip", { for: "due-invoice" }), index.h("wa-tooltip", { for: "uninvoiced" }, t.t('Lcz_UnbilledEntriesTooltip', { fallback: 'Total unbilled entries from bookings, manual charges, adjustments and discounts.' })), index.h("wa-tooltip", { for: "toolbar-held" }, t.t('Lcz_HeldEntriesTooltip', { fallback: 'Total held entries to resolve with agent.' })))) : (index.h("div", { class: "toolbar__stats-placeholder" })), index.h("div", { key: '21d6df3d14d57654bd3fb08e696c0ead0e88dba9', class: "toolbar__actions" }, index.h("ir-custom-button", { key: '561d56cb07088e5fd3ab4fbf70be4f47e547681b', variant: "brand", onClickHandler: () => this.createInvoice.emit() }, t.t('Lcz_CreateInvoice', { fallback: 'Create Invoice' }))))));
     }
     static get watchers() { return {
         "agentId": [{

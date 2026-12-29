@@ -49,6 +49,7 @@ export declare const PoiBaseSchema: z.ZodObject<{
 }>;
 export type Poi = z.infer<typeof PoiBaseSchema>;
 export declare const hasPoiType: (poi: Partial<Poi>) => boolean;
+/** What the POI editor accepts. Points of interest saved before a type was required have none, so a city takes those too. */
 export declare const PoiSchema: z.ZodEffects<z.ZodObject<{
     /** Negative until the country has been saved. */
     id: z.ZodDefault<z.ZodNumber>;
@@ -96,7 +97,7 @@ export declare const CitySchema: z.ZodObject<{
     latitude: z.ZodNumber;
     longitude: z.ZodNumber;
     permalink: z.ZodString;
-    pois: z.ZodArray<z.ZodEffects<z.ZodObject<{
+    pois: z.ZodArray<z.ZodObject<{
         /** Negative until the country has been saved. */
         id: z.ZodDefault<z.ZodNumber>;
         name: z.ZodString;
@@ -106,20 +107,6 @@ export declare const CitySchema: z.ZodObject<{
         /** Marks an area that includes hotels. */
         is_area: z.ZodBoolean;
     }, "strip", z.ZodTypeAny, {
-        name?: string;
-        id?: number;
-        latitude?: number;
-        longitude?: number;
-        is_pickup_location?: boolean;
-        is_area?: boolean;
-    }, {
-        name?: string;
-        id?: number;
-        latitude?: number;
-        longitude?: number;
-        is_pickup_location?: boolean;
-        is_area?: boolean;
-    }>, {
         name?: string;
         id?: number;
         latitude?: number;
@@ -218,7 +205,7 @@ export declare const CountrySchema: z.ZodObject<{
         latitude: z.ZodNumber;
         longitude: z.ZodNumber;
         permalink: z.ZodString;
-        pois: z.ZodArray<z.ZodEffects<z.ZodObject<{
+        pois: z.ZodArray<z.ZodObject<{
             /** Negative until the country has been saved. */
             id: z.ZodDefault<z.ZodNumber>;
             name: z.ZodString;
@@ -228,20 +215,6 @@ export declare const CountrySchema: z.ZodObject<{
             /** Marks an area that includes hotels. */
             is_area: z.ZodBoolean;
         }, "strip", z.ZodTypeAny, {
-            name?: string;
-            id?: number;
-            latitude?: number;
-            longitude?: number;
-            is_pickup_location?: boolean;
-            is_area?: boolean;
-        }, {
-            name?: string;
-            id?: number;
-            latitude?: number;
-            longitude?: number;
-            is_pickup_location?: boolean;
-            is_area?: boolean;
-        }>, {
             name?: string;
             id?: number;
             latitude?: number;

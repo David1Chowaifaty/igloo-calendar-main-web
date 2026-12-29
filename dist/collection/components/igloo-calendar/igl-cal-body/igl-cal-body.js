@@ -681,13 +681,13 @@ export class IglCalBody {
     render() {
         const roomTopOffsets = this.getRoomTopOffsets();
         this.lastRenderedRoomTops = roomTopOffsets;
-        return (h(Host, { key: 'cc61f29f9a161c1282100588f71cbdd97084fa3a', dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("div", { key: '3e107fee915dd84ce9d6e393b7bb0d9d76e986ed', class: "bodyContainer" }, this.getRoomRows(), h("div", { key: '68a7efe0bd810360a0fcf0dc75bd65b9b06af802', class: "bookingEventsContainer preventPageScroll" }, this.getBookingData()?.map(bookingEvent => {
+        return (h(Host, { key: 'ea23c8932479f9942e18b0bc142f7c61f04bb121', dir: isRtlDirection(locales.direction) ? 'rtl' : 'ltr' }, h("div", { key: '45a44e35bda6203b7cca687229d112e35c0cc395', class: "bodyContainer" }, this.getRoomRows(), h("div", { key: '327fadaba87ff0a17f4342ff6ddce8bafa6c1802', class: "bookingEventsContainer preventPageScroll" }, this.getBookingData()?.map(bookingEvent => {
             return (h("igl-booking-event", { key: bookingEvent.ID, "data-testid": `booking_${bookingEvent.BOOKING_NUMBER}`, "data-room-name": bookingEvent.roomsInfo?.find(r => r.id === bookingEvent.RATE_TYPE)?.physicalrooms.find(r => r.id === bookingEvent.PR_ID)?.name, language: this.language, is_vacation_rental: this.calendarData.is_vacation_rental, countries: this.countries, currency: this.currency, "data-component-id": bookingEvent.ID, bookingEvent: bookingEvent, getAllBookingEvents: this.getAllBookingEvents, roomTop: roomTopOffsets.get(Number(bookingEvent.PR_ID)) }));
-        }))), h("igl-housekeeping-dialog", { key: '25cabbd57b038702d2a3ac478a071c16ba8f0a02', onIrAfterClose: e => {
+        }))), h("igl-housekeeping-dialog", { key: '9f4f9a1e9e9775adad3f32414cd5896e804d92ee', onIrAfterClose: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.selectedRoom = null;
-            }, bookingNumber: this.selectedRoom ? this.bookingMap.get(this.selectedRoom?.id) : undefined, selectedRoom: this.selectedRoom, open: this.selectedRoom !== null }), h("igl-hk-issues-dialog", { key: '29985a333268c52b2cc961ea6aa3d590b8005b60', open: this.issues !== null, issues: this.issues, unitName: this.issues?.length > 0 ? this.issues[0]?.unit?.name : '', propertyId: this.propertyId, onIrAfterClose: e => {
+            }, bookingNumber: this.selectedRoom ? this.bookingMap.get(this.selectedRoom?.id) : undefined, selectedRoom: this.selectedRoom, open: this.selectedRoom !== null }), h("igl-hk-issues-dialog", { key: '6f191885bd18edfde1b9071cf5d4d68d9e85b1c7', open: this.issues !== null, issues: this.issues, unitName: this.issues?.length > 0 ? this.issues[0]?.unit?.name : '', propertyId: this.propertyId, onIrAfterClose: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.issues = null;

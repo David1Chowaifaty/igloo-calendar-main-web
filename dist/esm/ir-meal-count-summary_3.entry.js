@@ -1,17 +1,17 @@
-import { r as registerInstance, h, H as Host, c as createEvent } from './index-CvsvRSZX.js';
+import { r as registerInstance, h, H as Host, c as createEvent } from './index-Bo8aZu4-.js';
 import { c as createColumnHelper, u as useTable, f as flexRender, g as getCoreRowModel } from './useTable-W_aSqMF7.js';
-import { f as formatDate } from './ir-date-BOThxy6T.js';
+import { f as formatDate } from './ir-date-_fYzvoYk.js';
 import { h as hooks } from './moment-Mki5YqAR.js';
-import { t } from './t-ubyOkpZ0.js';
-import { b as formatCount } from './number-Dit07nwU.js';
-import { e as getSetupEntryLabel } from './utils-ieyWzdYO.js';
-import './locales.store-DmT3qA3j.js';
+import { t } from './t-Dmc_XSjd.js';
+import { b as formatCount } from './number-Do2XE51w.js';
+import { e as getSetupEntryLabel } from './utils-BW8Q_Gza.js';
+import './locales.store-dGO-4cZS.js';
 import './language-observer-CHgzsZkY.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './IBooking-CTtD1rpE.js';
 import './index-DeW5X45W.js';
-import './commonSchemas-dzGb6I0x.js';
-import './locale.controller-CsZuZJ31.js';
+import './commonSchemas-w7ahfEkC.js';
+import './locale.controller-BKrvgDmB.js';
 import './language-injector-CNdaG-6c.js';
 import './axios-B50ozOIF.js';
 
@@ -214,9 +214,9 @@ const IrMealReportFilters = class {
         const tomorrowDate = hooks().add(1, 'day').format('YYYY-MM-DD');
         // Reflect which preset (Today/Tomorrow) is currently active based on the selected fromDate.
         const selectedPreset = this.fromDate === todayDate ? 'today' : this.fromDate === tomorrowDate ? 'tomorrow' : '';
-        return (h("ir-filter-card", { key: '3456d828aca48405bcc94cb23dfafc33e8a67efa' }, h("wa-radio-group", { key: '114873db7b21e386485d9c25cbc4ec166b79aec0', label: t('Lcz_ReportType', { fallback: 'Report type' }), size: "s", orientation: "horizontal", value: this.reportType, onchange: e => {
+        return (h("ir-filter-card", { key: '4c06de1f60b9d237870b8c61c7fe2ce6c969a54f' }, h("wa-radio-group", { key: '5c6321cb2b1780b85756500324893c14b01d4d3e', label: t('Lcz_ReportType', { fallback: 'Report type' }), size: "s", orientation: "horizontal", value: this.reportType, onchange: e => {
                 this.reportTypeChange.emit(e.target.value);
-            } }, h("wa-radio", { key: '44be84cd4a45368d554b15f78dc454b6c80939e9', style: { flex: '1' }, appearance: "button", value: "GUEST_LIST" }, t('Lcz_GuestList', { fallback: 'Guest list' })), h("wa-radio", { key: '9f8c00fea4e4cc9691541fe36bc2e00cb7353b55', style: { flex: '1' }, appearance: "button", value: "MEAL_COUNT" }, t('Lcz_MealCount', { fallback: 'Meal count' }))), this.reportType === 'GUEST_LIST' ? (h("wa-radio-group", { label: t('Lcz_StayDate', { fallback: 'Stay date' }), size: "s", orientation: "horizontal", value: selectedPreset, onchange: e => {
+            } }, h("wa-radio", { key: 'bb5631ff648e9c3e08ba5feb477f26f9b1384294', style: { flex: '1' }, appearance: "button", value: "GUEST_LIST" }, t('Lcz_GuestList', { fallback: 'Guest list' })), h("wa-radio", { key: 'cb68aba3b7f188f719072fd7a24b0d77f3aa2dec', style: { flex: '1' }, appearance: "button", value: "MEAL_COUNT" }, t('Lcz_MealCount', { fallback: 'Meal count' }))), this.reportType === 'GUEST_LIST' ? (h("wa-radio-group", { label: t('Lcz_StayDate', { fallback: 'Stay date' }), size: "s", orientation: "horizontal", value: selectedPreset, onchange: e => {
                 this.presetDate.emit(e.target.value);
             } }, h("wa-radio", { style: { flex: '1' }, appearance: "button", value: "today" }, t('Lcz_Today', { fallback: 'Today' })), h("wa-radio", { style: { flex: '1' }, appearance: "button", value: "tomorrow" }, t('Lcz_Tomorrow', { fallback: 'Tomorrow' })))) : (h("div", null, h("ir-date-range-filter", { label: t('Lcz_StayDate', { fallback: 'Stay date' }), fromDate: this.fromDate, showQuickActions: false, toDate: this.toDate, minDate: hooks().format('YYYY-MM-DD'), maxDate: hooks().add(14, 'days').format('YYYY-MM-DD'), onDatesChanged: e => {
                 const { from, to } = e.detail;
@@ -227,14 +227,14 @@ const IrMealReportFilters = class {
             }, withClear: false, selectionMode: "auto" }))), this.reportType === 'GUEST_LIST' &&
             (mealTypes.length > 0 ? (h("wa-radio-group", { defaultValue: this.mealType, label: t('Lcz_MealType', { fallback: 'Meal type' }), size: "s", orientation: "horizontal", value: this.mealType, style: { width: '100%' }, onchange: e => {
                     this.mealTypeChange.emit(e.target.value);
-                } }, mealTypes.map(type => (h("wa-radio", { style: { flex: '1' }, appearance: "button", value: type.CODE_NAME }, getSetupEntryLabel(type)))))) : (h("div", { class: "ir-meal-report-filters__warning" }, t('Lcz_NoMealTypesFound', { fallback: 'No meal types found.' })))), h("div", { key: 'e4ce1c9a310aa798bfa119db01ae21639b823a43', slot: "footer" }, h("ir-custom-button", { key: '35aa87d97bc86f8c5050dc0898dd1e581f698d7f', type: "button", size: "s", variant: "neutral", appearance: "filled", onClickHandler: (e) => {
+                } }, mealTypes.map(type => (h("wa-radio", { style: { flex: '1' }, appearance: "button", value: type.CODE_NAME }, getSetupEntryLabel(type)))))) : (h("div", { class: "ir-meal-report-filters__warning" }, t('Lcz_NoMealTypesFound', { fallback: 'No meal types found.' })))), h("div", { key: 'b9db85c4f92f5120c7783f7ca1871f883b50e641', slot: "footer" }, h("ir-custom-button", { key: '31b1293e5531bc3de29c3c8d5e636fb0ce030dd9', type: "button", size: "s", variant: "neutral", appearance: "filled", onClickHandler: (e) => {
                 const ev = e.detail;
                 if (ev && typeof ev.preventDefault === 'function') {
                     ev.preventDefault();
                     ev.stopPropagation();
                 }
                 this.filterReset.emit();
-            } }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: '2159260c0b03efe50470da8314fc3e0a4de98e62', type: "button", size: "s", variant: "brand", loading: this.isLoading, onClickHandler: (e) => {
+            } }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: '6188d9ce614cf6c4b542256bca878ff0e9990eb9', type: "button", size: "s", variant: "brand", loading: this.isLoading, onClickHandler: (e) => {
                 const ev = e.detail;
                 if (ev && typeof ev.preventDefault === 'function') {
                     ev.preventDefault();

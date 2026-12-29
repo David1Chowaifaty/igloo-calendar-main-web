@@ -1,16 +1,16 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 var chart = require('./chart-CMmD0hzI.js');
 var moment = require('./moment-CdViwxPQ.js');
-var dp_report_store = require('./dp_report.store-Dn456nxW.js');
-require('./calendar-data-CSznH-WR.js');
+var dp_report_store = require('./dp_report.store-BxaX_S3-.js');
+require('./calendar-data-Dp6t9VwM.js');
 require('./booking.dto-CoE7ybFw.js');
-var irDate = require('./ir-date-DcgU6GRB.js');
-var t = require('./t-DoQbzPaU.js');
-var number = require('./number-CWfTdHj1.js');
+var irDate = require('./ir-date-C4wcNX1u.js');
+var t = require('./t-BjwWTtFs.js');
+var number = require('./number-BMeGhS9u.js');
 var useTable = require('./useTable-B72azeN2.js');
-require('./locales.store-CDGGdQYn.js');
+require('./locales.store-B2fFyTsA.js');
 require('./index-CLqkDPTC.js');
 require('./type-CGs9vIqN.js');
 require('./language-observer-DKp37LIu.js');
@@ -322,7 +322,7 @@ const IrDpReportFilters = class {
         this.dpFiltersChange.emit({ from: dp_report_store.dp_report.filters.from, to: dp_report_store.dp_report.filters.to });
     };
     render() {
-        return (index.h("div", { key: 'a2937cfb54023b215a0fea4a566e3cc1d9eecf35', class: "dp-report-filters" }, index.h("ir-date-range-filter", { key: 'aa5a31726bbfe46406645ce828f424828492535b', class: "dp-report-filters__date-picker", fromDate: dp_report_store.dp_report.filters.from, toDate: dp_report_store.dp_report.filters.to, minDate: this.minDate, maxDate: moment.hooks().format('YYYY-MM-DD'), showQuickActions: true, quickDates: this.quickDates, quickDatesMode: "range", withClear: false, selectionMode: "auto", onDatesChanged: this.handleDatesChanged }), index.h("wa-tooltip", { key: '0699d10f5a6ad5dbeb5b27a44439a74debe935ea', for: "search-btn" }, t.t('Lcz_Search', { fallback: 'Search' })), index.h("ir-custom-button", { key: '796eb15a794626de00b800f2717819a879e586e2', id: "search-btn", loading: dp_report_store.dp_report.isLoading, disabled: dp_report_store.dp_report.isLoading, onClickHandler: this.handleSearch, variant: "neutral", appearance: "outlined" }, index.h("wa-icon", { key: '998cc97beecafc8d2b8f7fb49674c91303ec0993', name: "magnifying-glass" }))));
+        return (index.h("div", { key: 'c6a1cfbdde05382e80bba6304937ce2f59b9ae74', class: "dp-report-filters" }, index.h("ir-date-range-filter", { key: '3e300b227953c7ee5426350f9077ce3e71316a71', class: "dp-report-filters__date-picker", fromDate: dp_report_store.dp_report.filters.from, toDate: dp_report_store.dp_report.filters.to, minDate: this.minDate, maxDate: moment.hooks().format('YYYY-MM-DD'), showQuickActions: true, quickDates: this.quickDates, quickDatesMode: "range", withClear: false, selectionMode: "auto", onDatesChanged: this.handleDatesChanged }), index.h("wa-tooltip", { key: '76afebdd0eeb845d94e73a3ba0ba342e79dd31ef', for: "search-btn" }, t.t('Lcz_Search', { fallback: 'Search' })), index.h("ir-custom-button", { key: '286399f8badf023c3cb7b3e81e9ec45d75971183', id: "search-btn", loading: dp_report_store.dp_report.isLoading, disabled: dp_report_store.dp_report.isLoading, onClickHandler: this.handleSearch, variant: "neutral", appearance: "outlined" }, index.h("wa-icon", { key: 'eb78c1a70ec4be2043e3d0eff11c88df8f136a14', name: "magnifying-glass" }))));
     }
 };
 IrDpReportFilters.style = irDpReportFiltersCss();
@@ -341,11 +341,11 @@ const IrDpReportSummary = class {
         const totalNbOfProfitableBooking = dp_report_store.dp_report.rows.filter(row => row.profit > 0).length;
         // const totalRevenue = dp_report.rows.reduce((sum, row) => sum + row.accommodationGross, 0);
         // const dpContributionPct = totalRevenue !== 0 ? Number(((summary.total_profit / totalRevenue) * 100).toFixed(1)) : 0;
-        return (index.h(index.Host, { key: '91ba39319ab101aec9a81ca74eb804e805125944' }, index.h("div", { key: '7b79ded6b94eac422e30543993d3bc4912cd7753', class: "dp-summary__row" }, index.h("ir-metric-card", { key: 'ed61dbd16ce19b77b51d2aece42579639610ebbd', class: "dp-summary__metric", icon: "sack-dollar", label: t.t('Lcz_ExtraProfitGenerated', { fallback: 'Extra Profit Generated' }), loading: loading, value: number.formatAmount(currencySymbol, summary.total_profit),
+        return (index.h(index.Host, { key: '7b063577ba78b808e9ff646ee64811af952b34d1' }, index.h("div", { key: 'd3f0ef2c886cb4fb7125e18fecaa2bcef6966865', class: "dp-summary__row" }, index.h("ir-metric-card", { key: 'b12e0589f54d66c7ccedd7f8e1f2f1a8305434eb', class: "dp-summary__metric", icon: "sack-dollar", label: t.t('Lcz_ExtraProfitGenerated', { fallback: 'Extra Profit Generated' }), loading: loading, value: number.formatAmount(currencySymbol, summary.total_profit),
             // trend={dpContributionPct}
-            caption: t.t('Lcz_FromNOfMBookings', { fallback: 'from %1 / %2 booking(s)', params: [number.formatCount(totalNbOfProfitableBooking), number.formatCount(totalBookings)] }) }), index.h("ir-metric-card", { key: 'd601b063c4fc050963412ed6bc2a734d9db8434e', class: "dp-summary__metric --gain", icon: "arrow-trend-up", label: t.t('Lcz_AvgGain', { fallback: 'Avg Gain' }), loading: loading, value: number.formatAmount(currencySymbol, summary.avg_gain),
+            caption: t.t('Lcz_FromNOfMBookings', { fallback: 'from %1 / %2 booking(s)', params: [number.formatCount(totalNbOfProfitableBooking), number.formatCount(totalBookings)] }) }), index.h("ir-metric-card", { key: '54e8a407444a2bf49ce794e2e5852166e4493ac4', class: "dp-summary__metric --gain", icon: "arrow-trend-up", label: t.t('Lcz_AvgGain', { fallback: 'Avg Gain' }), loading: loading, value: number.formatAmount(currencySymbol, summary.avg_gain),
             // caption={`from ${summary.bookings_above_base} booking${summary.bookings_above_base === 1 ? '' : 's'}`}
-            caption: t.t('Lcz_PerBooking', { fallback: 'per booking' }) }), index.h("ir-metric-card", { key: 'c1ad413c280d027a66d80807bb68b2635d34a40b', class: "dp-summary__metric --loss", icon: "arrow-trend-down", label: t.t('Lcz_ExtraBookingsFromAppliedIncentives', { fallback: 'Extra Bookings from Applied Incentives' }), loading: loading, value: summary.bookings_below_base, caption: t.t('Lcz_AmountPerBookingAverageReduction', { fallback: '%1/booking(s) average reduction', params: [number.formatAmount(currencySymbol, summary.avg_loss)] }) }))));
+            caption: t.t('Lcz_PerBooking', { fallback: 'per booking' }) }), index.h("ir-metric-card", { key: '13b3e9588076687e787413912a5a29fcb8c4e7ab', class: "dp-summary__metric --loss", icon: "arrow-trend-down", label: t.t('Lcz_ExtraBookingsFromAppliedIncentives', { fallback: 'Extra Bookings from Applied Incentives' }), loading: loading, value: summary.bookings_below_base, caption: t.t('Lcz_AmountPerBookingAverageReduction', { fallback: '%1/booking(s) average reduction', params: [number.formatAmount(currencySymbol, summary.avg_loss)] }) }))));
     }
 };
 IrDpReportSummary.style = irDpReportSummaryCss();
@@ -429,7 +429,7 @@ const IrDpReportTable = class {
             columns: this.columns,
             getCoreRowModel: useTable.getCoreRowModel(),
         });
-        return (index.h("div", { key: '049d1276a681029e088781f4f57fda25f684b394', class: "dp-report-table" }, index.h("div", { key: '3211b590e8a810b9d9c0a2ba6dd85091cb487075', class: "table--container" }, index.h("table", { key: 'd9bfe2598663c5026d2de9540de612c37eb20a0f', class: "table data-table" }, index.h("thead", { key: '966d9404cc6c91531517faa068db9b464bbc947c' }, table.getHeaderGroups().map(headerGroup => (index.h("tr", { key: headerGroup.id }, headerGroup.headers.map(header => (index.h("th", { key: header.id, class: { 'cell--align-end': header.column.id === 'effect', 'cell--align-center': header.column.id === 'units' } }, useTable.flexRender(header.column.columnDef.header, header.getContext())))))))), index.h("tbody", { key: '427e9ab2b4e185e5ea7528d6fe81b83e3ca8dbdb' }, dp_report_store.dp_report.isLoading ? (index.h("tr", null, index.h("td", { colSpan: this.columns.length, class: "empty-row" }, index.h("ir-spinner", null)))) : table.getRowModel().rows.length === 0 ? (index.h("tr", null, index.h("td", { colSpan: this.columns.length, class: "empty-row" }, index.h("ir-empty-state", { message: t.t('Lcz_NoDynamicPricingData', { fallback: 'No dynamic pricing data for this date range.' }) })))) : (table.getRowModel().rows.map(row => (index.h("tr", { key: row.id, class: "ir-table-row" }, row.getVisibleCells().map(cell => (index.h("td", { key: cell.id, class: { 'cell--align-end': cell.column.id === 'effect', 'cell--align-center': cell.column.id === 'units' } }, useTable.flexRender(cell.column.columnDef.cell, cell.getContext()))))))))))), index.h("ir-pagination", { key: '2061b9bfdda998cb7e15fde09d2703fe71a16ffc', class: "dp-report-table__pagination", total: total, pages: pageCount, pageSize: pageSize, currentPage: currentPage, allowPageSizeChange: true, pageSizes: this.pageSizes, showing: { from: total ? startIndex + 1 : 0, to: Math.min(startIndex + pageSize, total) }, recordLabel: t.t('Lcz_Bookings', { fallback: 'bookings' }), onPageChange: this.handlePageChange, onPageSizeChange: this.handlePageSizeChange })));
+        return (index.h("div", { key: 'dd26a582e2b5c7a1e2abc29a1563d14955cf99a8', class: "dp-report-table" }, index.h("div", { key: '89454a3ce9fdd9e9875ecd6996e1e974f4d6f967', class: "table--container" }, index.h("table", { key: '7694231aac633f4d2113de202373debfa1b7e491', class: "table data-table" }, index.h("thead", { key: '1b4cc701f1b7bb941b1afaa689c137d8e1ed8926' }, table.getHeaderGroups().map(headerGroup => (index.h("tr", { key: headerGroup.id }, headerGroup.headers.map(header => (index.h("th", { key: header.id, class: { 'cell--align-end': header.column.id === 'effect', 'cell--align-center': header.column.id === 'units' } }, useTable.flexRender(header.column.columnDef.header, header.getContext())))))))), index.h("tbody", { key: '1bca2dce4e2fa8f8aff303bf2bb35f81ef1d79d2' }, dp_report_store.dp_report.isLoading ? (index.h("tr", null, index.h("td", { colSpan: this.columns.length, class: "empty-row" }, index.h("ir-spinner", null)))) : table.getRowModel().rows.length === 0 ? (index.h("tr", null, index.h("td", { colSpan: this.columns.length, class: "empty-row" }, index.h("ir-empty-state", { message: t.t('Lcz_NoDynamicPricingData', { fallback: 'No dynamic pricing data for this date range.' }) })))) : (table.getRowModel().rows.map(row => (index.h("tr", { key: row.id, class: "ir-table-row" }, row.getVisibleCells().map(cell => (index.h("td", { key: cell.id, class: { 'cell--align-end': cell.column.id === 'effect', 'cell--align-center': cell.column.id === 'units' } }, useTable.flexRender(cell.column.columnDef.cell, cell.getContext()))))))))))), index.h("ir-pagination", { key: '9c2a98aa8e38648d2ef7050188311fac819e806f', class: "dp-report-table__pagination", total: total, pages: pageCount, pageSize: pageSize, currentPage: currentPage, allowPageSizeChange: true, pageSizes: this.pageSizes, showing: { from: total ? startIndex + 1 : 0, to: Math.min(startIndex + pageSize, total) }, recordLabel: t.t('Lcz_Bookings', { fallback: 'bookings' }), onPageChange: this.handlePageChange, onPageSizeChange: this.handlePageSizeChange })));
     }
 };
 IrDpReportTable.style = irDpReportTableCss() + tableCss();

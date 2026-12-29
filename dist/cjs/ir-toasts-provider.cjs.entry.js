@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 
 const irToastsProviderCss = () => `:host{display:none}`;
 
@@ -138,7 +138,7 @@ const IrToastsProvider = class {
         this.positionCache.clear();
     }
     render() {
-        return index.h(index.Host, { key: '8704f253e7612109237f31da07134ee77085c7aa' });
+        return index.h(index.Host, { key: 'f2d2111dc41e54b159dc29dbc7218b65568539f4' });
     }
 };
 IrToastsProvider.style = irToastsProviderCss();

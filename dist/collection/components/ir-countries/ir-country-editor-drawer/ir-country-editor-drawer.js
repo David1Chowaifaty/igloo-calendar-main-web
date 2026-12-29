@@ -35,10 +35,10 @@ export class IrCountryEditorDrawer {
     isSaving = false;
     /** The city open in the city drawer. */
     editedCity = null;
-    marketplaces = [];
     isLinkingMarketplace = false;
     /** The removal waiting for the user's confirmation. */
     removal = null;
+    /** The country as saved, or null when it has to be read again: see `CountriesService.saveCountry`. */
     countrySaved;
     countryEditorClose;
     countriesService = new CountriesService();
@@ -48,22 +48,11 @@ export class IrCountryEditorDrawer {
         if (this.open)
             this.draft = this.country ? structuredClone(this.country) : createBlankCountry();
     }
-    /** Refetched on every opening: saving a country can create marketplaces. */
-    async loadMarketplaces() {
-        if (!this.open)
-            return;
-        try {
-            this.marketplaces = await this.countriesService.getMarketplaces();
-        }
-        catch (error) {
-            console.error(error);
-        }
-    }
     isLinked(marketplace) {
         return this.draft.marketplaces.some(linked => linked.id === marketplace.id);
     }
     linkMarketplace(name) {
-        const known = [...this.marketplaces, ...this.draft.marketplaces];
+        const known = [...this.setup.marketplaces, ...this.draft.marketplaces];
         const marketplace = known.find(existing => existing.name.toLowerCase() === name.toLowerCase()) ?? { id: nextDraftId(this.draft.marketplaces), name };
         // One that is already linked may have been renamed in the draft: linking it again must not undo that.
         if (!this.isLinked(marketplace))
@@ -114,21 +103,21 @@ export class IrCountryEditorDrawer {
             this.countryEditorClose.emit();
         }
         catch (error) {
+            // `ir-interceptor` has told the user why.
             console.error(error);
-            showToast({ type: 'error', description: '', title: t('Lcz_SomethingWentWrong', { fallback: 'Something went wrong' }) });
         }
         finally {
             this.isSaving = false;
         }
     }
     render() {
-        return (h(Host, { key: '3c13c86813c3ded652fe8d1f6cb9ed399e907fc0', "data-testid": "country-editor-drawer" }, h("ir-drawer", { key: 'cdc67c2233b4f681a6188a7ad42bcf0fa004487d', style: { '--ir-drawer-width': '96rem' }, label: this.country ? t('Lcz_EditFieldAriaLabel', { fallback: 'Edit %1', params: [this.country.english_name] }) : t('Lcz_NewCountry', { fallback: 'New country' }), open: this.open, onDrawerHide: e => {
+        return (h(Host, { key: 'b51c2d3a7e0c134899e7020b3ab929b17bfcc7ac', "data-testid": "country-editor-drawer" }, h("ir-drawer", { key: '8a45be7fa3d1842f22ac944da82af090f392d804', style: { '--ir-drawer-width': '96rem' }, label: this.country ? t('Lcz_EditFieldAriaLabel', { fallback: 'Edit %1', params: [this.country.english_name] }) : t('Lcz_NewCountry', { fallback: 'New country' }), open: this.open, onDrawerHide: e => {
                 e.stopPropagation();
                 this.countryEditorClose.emit();
-            } }, this.open && (h("div", { key: 'd69c08da519e6274aa0196bf0910b9255fc3449f', class: "editor editor--split" }, h("section", { key: '96246fea03890f0b838b9b1a28b0c6401b54aeb4', class: "editor__details", "aria-label": t('Lcz_General', { fallback: 'General' }) }, h("wa-card", { key: '68fa4b6641b28c05082854923e8a9e54fcbd5769', appearance: "plain", class: "editor__card" }, h("ir-country-editor-form", { key: 'ac09838370ec52420a981dab39fd03307bb6c693', formId: this.formId, country: this.draft, setup: this.setup, onCountryFieldChange: e => this.updateDraft(e.detail), onCountryFormSubmit: () => this.save() }))), h("div", { key: 'fecdf50dd9cc6a237560c77493fb29df3c9c229f', class: "editor__lists" }, h("wa-card", { key: '84e6a6d0bd0b4774f55a8a31f777c64e3c94baa9', appearance: "plain", class: "editor__card" }, h("wa-tab-group", { key: 'eefcbd11b7aa6fba014646fd581d5d65c2474458', class: "country-editor__tabs" }, h("wa-tab", { key: 'fd0e5f5509d8819149196f31fdf9e0003044ef48', panel: "cities", ...SELECTED }, t('Lcz_Cities', { fallback: 'Cities' }), h(CountBadge, { key: '104009371a7e294670bf48045924135c3855c241', count: this.draft.cities.length })), h("wa-tab", { key: '2748f81830c6f1aeab03e9617fb2c68b8155c2ee', panel: "marketplaces" }, t('Lcz_Marketplaces', { fallback: 'Marketplaces' }), h(CountBadge, { key: '6451d5dc9b3ddef704bb8722567826eba216cd0a', count: this.draft.marketplaces.length })), h("wa-tab-panel", { key: 'c97eb40fe19812d89447aa8e30fc16986f0597d7', name: "cities", ...SELECTED }, h("ir-country-cities-table", { key: '59f5954f838e9b26193d27dda42e8f0fe6b4d025', cities: this.draft.cities, countryGmtOffset: this.draft.gmt_offset, onCreateCity: () => (this.editedCity = createBlankCity(nextDraftId(this.draft.cities))), onEditCity: e => (this.editedCity = e.detail), onCityChange: e => this.updateDraft({ cities: upsertById(this.draft.cities, e.detail) }), onRemoveCity: e => this.askToRemoveCity(e.detail) })), h("wa-tab-panel", { key: '048c00b3d2e243fd8926b64f09d9abb4b817215c', name: "marketplaces" }, h("ir-country-marketplaces-table", { key: 'e784f36c332862711387d5c1c1ef0d48cfd7d434', marketplaces: this.linkedMarketplaces, savedMarketplaces: this.marketplaces, onMarketplaceChange: e => this.updateDraft({ marketplaces: upsertById(this.draft.marketplaces, e.detail) }), onLinkMarketplace: () => (this.isLinkingMarketplace = true), onUnlinkMarketplace: e => this.askToUnlinkMarketplace(e.detail) }))))))), h("div", { key: '3c8f1ac806b1ccc9a99d7bc603deb4bc000f343a', slot: "footer", class: "editor__footer" }, h("ir-custom-button", { key: '98211d8c1dee90350b3a278c952402dd361c7893', size: "m", "data-drawer": "close", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'a034b7192bc95e66b57ebed3589626da3022495d', size: "m", type: "submit", form: this.formId, loading: this.isSaving, appearance: "accent", variant: "brand" }, t('Lcz_Save', { fallback: 'Save' })))), h("ir-city-editor-drawer", { key: '1b59e6a1ab6369a8edccbdf1a32779bae08b9262', city: this.editedCity, isNew: !this.draft.cities.some(city => city.id === this.editedCity?.id), countryGmtOffset: this.draft.gmt_offset, onCityDone: e => {
+            } }, this.open && (h("div", { key: '33682ba84df0d686b09561052cceaf011f9a4746', class: "editor editor--split" }, h("section", { key: 'dc3007e7ced26d9c0d14024a82c20d4d3f863d84', class: "editor__details", "aria-label": t('Lcz_General', { fallback: 'General' }) }, h("wa-card", { key: 'eceec46e5bf6a667bc69c30e4f6de54f2a0c4437', appearance: "plain", class: "editor__card" }, h("ir-country-editor-form", { key: '909278684bd4423d0e5ffcb06b5788de81801fd7', formId: this.formId, country: this.draft, setup: this.setup, onCountryFieldChange: e => this.updateDraft(e.detail), onCountryFormSubmit: () => this.save() }))), h("div", { key: '9a253c995e05add34338c0768b7a3a3f4fd0390a', class: "editor__lists" }, h("wa-card", { key: 'e734b6465725a293df25c932793c7e8b238cd836', appearance: "plain", class: "editor__card" }, h("wa-tab-group", { key: 'e6a5864c56a7fe7624bfae47fd971e6e9ae8c042', class: "country-editor__tabs" }, h("wa-tab", { key: '64cdf47c80e701fc5c2d3aa4c7f2156f6c6e40d1', panel: "cities", ...SELECTED }, t('Lcz_Cities', { fallback: 'Cities' }), h(CountBadge, { key: '79c3044a435366a6bf2b0b394ff081c25d7506a3', count: this.draft.cities.length })), h("wa-tab", { key: '30c332dbfb98ced5607c597782ea389f5c9de316', panel: "marketplaces" }, t('Lcz_Marketplaces', { fallback: 'Marketplaces' }), h(CountBadge, { key: '1d7f0d612c39399b38ecaab7c10bdcf8e5e0d599', count: this.draft.marketplaces.length })), h("wa-tab-panel", { key: 'c368ebd731f386f391ee2b08be0af58e45d70a5f', name: "cities", ...SELECTED }, h("ir-country-cities-table", { key: 'b59fe67954441897192ea2177dcdbb3b5afbe559', cities: this.draft.cities, countryGmtOffset: this.draft.gmt_offset, gmtOffsets: this.setup.gmtOffsets, onCreateCity: () => (this.editedCity = createBlankCity(nextDraftId(this.draft.cities))), onEditCity: e => (this.editedCity = e.detail), onCityChange: e => this.updateDraft({ cities: upsertById(this.draft.cities, e.detail) }), onRemoveCity: e => this.askToRemoveCity(e.detail) })), h("wa-tab-panel", { key: '67a65fa67e43e0b011406f770c68dbcf230ed546', name: "marketplaces" }, h("ir-country-marketplaces-table", { key: 'dc78fe47da090fc7617d36b3b508dfd147bb6a60', marketplaces: this.linkedMarketplaces, savedMarketplaces: this.setup.marketplaces, onMarketplaceChange: e => this.updateDraft({ marketplaces: upsertById(this.draft.marketplaces, e.detail) }), onLinkMarketplace: () => (this.isLinkingMarketplace = true), onUnlinkMarketplace: e => this.askToUnlinkMarketplace(e.detail) }))))))), h("div", { key: '3dfc164aae94db44c1713f81d4aa02ace462518f', slot: "footer", class: "editor__footer" }, h("ir-custom-button", { key: 'c4f3533b81d8ab2f0b1419248b727ff8f2d4f531', size: "m", "data-drawer": "close", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'c3fe7798af96c90b72b07c33161f73ef167bec68', size: "m", type: "submit", form: this.formId, loading: this.isSaving, appearance: "accent", variant: "brand" }, t('Lcz_Save', { fallback: 'Save' })))), h("ir-city-editor-drawer", { key: '829b8b32d8b71a68d49f30189aa176fa1493fcc5', city: this.editedCity, isNew: !this.draft.cities.some(city => city.id === this.editedCity?.id), countryGmtOffset: this.draft.gmt_offset, gmtOffsets: this.setup.gmtOffsets, onCityDone: e => {
                 this.updateDraft({ cities: upsertById(this.draft.cities, e.detail) });
                 this.editedCity = null;
-            }, onCityEditorClose: () => (this.editedCity = null) }), h("ir-marketplace-link-dialog", { key: 'fc5c8bd2017e26cf040d5e061b30d43b5d764778', open: this.isLinkingMarketplace, available: this.marketplaces.filter(marketplace => !this.isLinked(marketplace)), onMarketplaceChosen: e => this.linkMarketplace(e.detail), onMarketplaceDialogClose: () => (this.isLinkingMarketplace = false) }), h("ir-removal-dialog", { key: '54494532e1e8d9854639a9a2ac7381c417d20890', removal: this.removal, onRemovalDialogClose: () => (this.removal = null) })));
+            }, onCityEditorClose: () => (this.editedCity = null) }), h("ir-marketplace-link-dialog", { key: '5e7137f1095a44acc26a8a38814b95be93f94841', open: this.isLinkingMarketplace, available: this.setup.marketplaces.filter(marketplace => !this.isLinked(marketplace)), onMarketplaceChosen: e => this.linkMarketplace(e.detail), onMarketplaceDialogClose: () => (this.isLinkingMarketplace = false) }), h("ir-removal-dialog", { key: '10ab3ee29f64c0a6033a4502338d8118209a9041', removal: this.removal, onRemovalDialogClose: () => (this.removal = null) })));
     }
     static get is() { return "ir-country-editor-drawer"; }
     static get encapsulation() { return "scoped"; }
@@ -245,7 +234,6 @@ export class IrCountryEditorDrawer {
             "draft": {},
             "isSaving": {},
             "editedCity": {},
-            "marketplaces": {},
             "isLinkingMarketplace": {},
             "removal": {}
         };
@@ -259,10 +247,10 @@ export class IrCountryEditorDrawer {
                 "composed": true,
                 "docs": {
                     "tags": [],
-                    "text": ""
+                    "text": "The country as saved, or null when it has to be read again: see `CountriesService.saveCountry`."
                 },
                 "complexType": {
-                    "original": "Country",
+                    "original": "Country | null",
                     "resolved": "{ id?: number; currency?: { code?: string; id?: number; }; phone_prefix?: string; ref?: string; gmt_offset?: number; english_name?: string; abbreviation?: string; level_two_naming?: { code?: string; description?: string; }; cities?: { name?: string; id?: number; permalink?: string; latitude?: number; longitude?: number; gmt_offset?: number; pois?: { name?: string; id?: number; latitude?: number; longitude?: number; is_pickup_location?: boolean; is_area?: boolean; }[]; }[]; marketplaces?: { name?: string; id?: number; }[]; }",
                     "references": {
                         "Country": {
@@ -298,9 +286,6 @@ export class IrCountryEditorDrawer {
             }, {
                 "propName": "country",
                 "methodName": "resetDraft"
-            }, {
-                "propName": "open",
-                "methodName": "loadMarketplaces"
             }];
     }
 }

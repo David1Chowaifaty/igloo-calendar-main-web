@@ -234,14 +234,14 @@ export class IrEditableCell {
     }
     render() {
         return [
-            h("button", { key: '91b63973542442bea1226cf76e0b02669c266f80', type: "button", part: "display", class: {
+            h("button", { key: '58f230081ce69672eefc09c4a02daf645b35e3cc', type: "button", part: "display", class: {
                     'display': true,
                     'display--text': this.editor.isText,
                     'display--covered': this.isEditing && this.isEditorFocused,
-                }, "aria-label": `${this.label}: ${this.getText(this.editor) ?? ''}`, ref: el => (this.displayRef = el), onClick: () => this.open('end'), onKeyDown: event => this.handleDisplayKeyDown(event) }, h("slot", { key: '9905b1f00d14fedec3d242e60379c70da4bcdd93' })),
+                }, "aria-label": `${this.label}: ${this.getText(this.editor) ?? ''}`, ref: el => (this.displayRef = el), onClick: () => this.open('end'), onKeyDown: event => this.handleDisplayKeyDown(event) }, h("slot", { key: '4fa97c1cc1f08975898025461a73835a98d2f9e5' })),
             this.isEditing && (
             // Focusable by click: otherwise clicking a plain part of the control, like a day in a calendar, would count as leaving it.
-            h("div", { key: 'e61928b37c5c765f92dc112713999b04d0a82d15', part: "editor", class: "editor", tabindex: "-1", ref: el => this.listenAround(el) }, this.editor.render(this))),
+            h("div", { key: '97b6c5cfc4e90dc41222986588e01a94ef4f067f', part: "editor", class: "editor", tabindex: "-1", ref: el => this.listenAround(el) }, this.editor.render(this))),
         ];
     }
     static get is() { return "ir-editable-cell"; }

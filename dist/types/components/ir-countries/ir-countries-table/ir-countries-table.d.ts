@@ -9,7 +9,7 @@ export interface CountryChange {
 }
 export declare class IrCountriesTable {
     countries: Country[];
-    /** The lists the currency and naming columns pick from. */
+    /** The lists the offset, currency and naming columns pick from. */
     setup: CountrySetup;
     view: TableView;
     editCountry: EventEmitter<Country>;

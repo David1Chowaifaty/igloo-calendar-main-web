@@ -1,7 +1,7 @@
 import { h } from "@stencil/core";
 import { CountrySchema } from "../../../../services/countries/index";
 import { t } from "../../../../services/locale/t";
-import { GMT_OFFSETS, formatGmtOffset } from "../../gmt-offset";
+import { getOffsetOptions } from "../../gmt-offset";
 const TEXT_EVENTS = 'text-change input input-change';
 /** The country's own fields. Controlled: the drawer owns the draft and handles the submit. */
 export class IrCountryEditorForm {
@@ -15,13 +15,13 @@ export class IrCountryEditorForm {
     }
     render() {
         const { gmt_offset, currency, level_two_naming } = this.country;
-        return (h("form", { key: 'f90b7811b3ffd05127585352d59e17b8e6304019', id: this.formId, class: "editor__form", onSubmit: e => {
+        return (h("form", { key: '70b90ebb960e8c0cf4d68b9774a7a30baab94701', id: this.formId, class: "editor__form", onSubmit: e => {
                 e.preventDefault();
                 this.countryFormSubmit.emit();
-            } }, h("h3", { key: '5d28f71144dcebea358563be521b3c7eb2e9c310', class: "editor__heading" }, t('Lcz_General', { fallback: 'General' })), this.renderTextField('ref', t('Lcz_Reference', { fallback: 'Reference' })), this.renderTextField('english_name', t('Lcz_EnglishName', { fallback: 'English name' })), this.renderTextField('abbreviation', t('Lcz_Abbreviation', { fallback: 'Abbreviation' })), this.renderTextField('phone_prefix', t('Lcz_DialCode', { fallback: 'Dial code' })), h("ir-validator", { key: 'e01ced410fc6b46c1818cb0124dce3fff13b1c1b', schema: CountrySchema.shape.gmt_offset, value: gmt_offset, valueEvent: "" }, h("wa-select", { key: 'c99b065be006bc9f9c90537093ebe1ee60075f01', size: "s", label: t('Lcz_GmtOffset', { fallback: 'GMT offset' }), value: gmt_offset?.toString(), defaultValue: gmt_offset?.toString(), onchange: e => this.countryFieldChange.emit({ gmt_offset: Number(e.target.value) }) }, GMT_OFFSETS.map(offset => (h("wa-option", { key: offset, value: offset.toString() }, formatGmtOffset(offset)))))), h("ir-validator", { key: '819ed1dd1df18652abf43e9d860987a8687edd47', schema: CountrySchema.shape.currency, value: currency, valueEvent: "" }, h("wa-select", { key: '309fd4e292827fc747a48ed37a36a8083c8dfc9f', size: "s", label: t('Lcz_BaseCurrency', { fallback: 'Base currency' }), value: currency?.id.toString(), defaultValue: currency?.id.toString(), onchange: e => {
+            } }, h("h3", { key: 'e95a096d67326f6e2288fc88958ad805bf498580', class: "editor__heading" }, t('Lcz_General', { fallback: 'General' })), this.renderTextField('ref', t('Lcz_Reference', { fallback: 'Reference' })), this.renderTextField('english_name', t('Lcz_EnglishName', { fallback: 'English name' })), this.renderTextField('abbreviation', t('Lcz_Abbreviation', { fallback: 'Abbreviation' })), this.renderTextField('phone_prefix', t('Lcz_DialCode', { fallback: 'Dial code' })), h("ir-validator", { key: '9d6ddda597232e38a0ced7d1180147d75aea8dfa', schema: CountrySchema.shape.gmt_offset, value: gmt_offset, valueEvent: "" }, h("wa-select", { key: '6b9d6d09e3fa5690ad2b3375c6a35fe037b50a75', size: "s", label: t('Lcz_GmtOffset', { fallback: 'GMT offset' }), value: gmt_offset?.toString(), defaultValue: gmt_offset?.toString(), onchange: e => this.countryFieldChange.emit({ gmt_offset: Number(e.target.value) }) }, getOffsetOptions(this.setup.gmtOffsets).map(option => (h("wa-option", { key: option.value, value: option.value }, option.label))))), h("ir-validator", { key: '1292bcb08bb8d5b28c83ea3be4b9886a0ccbe6f8', schema: CountrySchema.shape.currency, value: currency, valueEvent: "" }, h("wa-select", { key: '018a817623a4cec9ef80a3fbf59aec362eaaa83d', size: "s", label: t('Lcz_BaseCurrency', { fallback: 'Base currency' }), value: currency?.id.toString(), defaultValue: currency?.id.toString(), onchange: e => {
                 const id = e.target.value;
                 this.countryFieldChange.emit({ currency: this.setup.currencies.find(c => c.id.toString() === id) ?? null });
-            } }, this.setup.currencies.map(c => (h("wa-option", { key: c.id, value: c.id.toString() }, c.code))))), h("wa-select", { key: '898d2009d861e52cbbde29ed5c2cc0723cf355db', class: "editor__field--wide country-form__naming", size: "s", withClear: true, label: t('Lcz_LevelTwoNaming', { fallback: 'Level 2 naming' }), value: level_two_naming?.code, defaultValue: level_two_naming?.code, onchange: e => {
+            } }, this.setup.currencies.map(c => (h("wa-option", { key: c.id, value: c.id.toString() }, c.code))))), h("wa-select", { key: '03eecc17987a17ef2e297dea9f2be09397ad06fd', class: "editor__field--wide country-form__naming", size: "s", withClear: true, label: t('Lcz_LevelTwoNaming', { fallback: 'Level 2 naming' }), value: level_two_naming?.code, defaultValue: level_two_naming?.code, onchange: e => {
                 const code = e.target.value;
                 this.countryFieldChange.emit({ level_two_naming: this.setup.levelTwoNamings.find(l => l.code === code) ?? null });
             } }, this.setup.levelTwoNamings.map(l => (h("wa-option", { key: l.code, value: l.code }, l.description))))));

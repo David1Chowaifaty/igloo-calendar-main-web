@@ -1,11 +1,11 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
-var t = require('./t-DoQbzPaU.js');
-var irDate = require('./ir-date-DcgU6GRB.js');
+var index = require('./index-CHsnZg7P.js');
+var t = require('./t-BjwWTtFs.js');
+var irDate = require('./ir-date-C4wcNX1u.js');
 require('./moment-CdViwxPQ.js');
-var number = require('./number-CWfTdHj1.js');
-require('./locales.store-CDGGdQYn.js');
+var number = require('./number-BMeGhS9u.js');
+require('./locales.store-B2fFyTsA.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 
@@ -25,7 +25,7 @@ const IrStatusActivityCell = class {
     render() {
         const hasManipulation = !!this.lastManipulation;
         const badgeId = `manipulation_badge_${this.bookingNumber}`;
-        return (index.h(index.Host, { key: 'd63ee95069757160e7f7d520f4ffd00281b29b35' }, index.h("ir-booking-status-tag", { key: '60d9de709ca2ada57e6b8e4b4fb7056c684da63f', status: this.status, isRequestToCancel: this.isRequestToCancel }), this.showModifiedBadge && (index.h(index.Fragment, { key: '129a39e86b2eeb650c41186a1772cef7cc79d379' }, hasManipulation && (index.h("wa-tooltip", { key: '67fc4c2a99c17b7332be5c07d459e943e36e5858', for: badgeId }, t.t('Lcz_ModifiedByTooltip', {
+        return (index.h(index.Host, { key: 'a4b2614d0ae39f5c575c8593a812ad5f05f1cbd8' }, index.h("ir-booking-status-tag", { key: '256fea209aa799e640f2776461581dca375744c2', status: this.status, isRequestToCancel: this.isRequestToCancel }), this.showModifiedBadge && (index.h(index.Fragment, { key: 'c9309217e0f27b3d1881d05304caec868671a910' }, hasManipulation && (index.h("wa-tooltip", { key: '3d0d49bf3353ae9641eadb26a073ab6392420cb7', for: badgeId }, t.t('Lcz_ModifiedByTooltip', {
             fallback: 'Modified by %1 at %2 %3:%4',
             params: [
                 this.lastManipulation.user,
@@ -33,7 +33,7 @@ const IrStatusActivityCell = class {
                 number.formatNumber(Number(this.lastManipulation.hour), { minimumIntegerDigits: 2, useGrouping: false }),
                 number.formatNumber(Number(this.lastManipulation.minute), { minimumIntegerDigits: 2, useGrouping: false }),
             ],
-        }))), index.h("p", { key: '76584f7921b04717b792ede3ab08ea103bfb56ea', class: "status-activity__modified", id: hasManipulation ? badgeId : undefined }, t.t('Lcz_Modified', { fallback: 'Modified' }))))));
+        }))), index.h("p", { key: '801566a9c6f021bca8930c7f9ed1b12ec34b6e35', class: "status-activity__modified", id: hasManipulation ? badgeId : undefined }, t.t('Lcz_Modified', { fallback: 'Modified' }))))));
     }
 };
 IrStatusActivityCell.style = irStatusActivityCellCss();

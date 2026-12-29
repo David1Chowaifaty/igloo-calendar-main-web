@@ -28,8 +28,10 @@ const pendingRates = new Map();
  * @part banner - The alert's box. Set `border-radius: 0` on it for square corners. Not `base`, which its buttons already export.
  * @part icon - The wrapper around the warning icon.
  * @part message - The wrapper around the title and the buttons.
- * @part title - The alert's sentence.
- * @part actions - The wrapper around the arrow and the X.
+ * @part title - The alert's sentence, with the arrow at its end.
+ * @part arrow - The arrow icon that ends the sentence. Set `font-size` on it to resize it; it follows the sentence's size otherwise.
+ * @part actions - The wrapper around the X.
+ * @part dismiss-icon - The X icon. Set `font-size` on it to resize it.
  */
 export class IrRateParityBanner {
     el;
@@ -43,6 +45,8 @@ export class IrRateParityBanner {
     baseurl;
     /** How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner. */
     cacheDays = 5;
+    /** The alert's size: its text, padding, icons and buttons. */
+    size = 's';
     /** The property's row in the latest rate parity run, when an OTA undercuts its direct rate; null otherwise. */
     item = null;
     /** When that run checked the rates (`run_datetime_utc`); the drawer shows it with the next check. */
@@ -180,7 +184,7 @@ export class IrRateParityBanner {
     };
     renderBanner() {
         const gap = formatPercent(this.item.pct_higher, { maximumFractionDigits: 1 });
-        return (h("wa-callout", { part: "banner", exportparts: "icon, message", class: "dashboard-alert rate-parity-banner", variant: "danger", appearance: "filled-outlined", size: "s", "data-testid": "rate-parity-banner", onClick: this.handleBannerClick }, h("wa-icon", { class: "rate-parity-banner__alarm", slot: "icon", name: "triangle-exclamation" }), h("div", { class: "dashboard-alert__row" }, h("div", { class: "dashboard-alert__content" }, h("span", { part: "title", class: "dashboard-alert__title" }, this.emphasize(t('Lcz_YourDirectRateIsHigherThan', { fallback: 'Your direct rate is %1 higher than %2!', params: [gap, this.item.lowest_ota_name] }), gap))), h("div", { part: "actions", class: "dashboard-alert__actions" }, h("ir-custom-button", { class: "dashboard-alert__open", iconBtn: true, variant: "danger", appearance: "plain", size: "s", "data-testid": "rate-parity-banner-open", onClickHandler: () => (this.isDrawerOpen = true) }, h("wa-icon", { class: "dashboard-alert__arrow ir-flip-rtl", name: "arrow-right", label: t('Lcz_ViewDetails', { fallback: 'View details' }) })), h("ir-custom-button", { class: "dashboard-alert__dismiss", iconBtn: true, variant: "neutral", appearance: "plain", size: "s", "data-testid": "rate-parity-banner-dismiss", onClickHandler: () => (this.isDismissOpen = true) }, h("wa-icon", { name: "xmark", label: t('Lcz_HideAlert', { fallback: 'Hide alert' }) }))))));
+        return (h("wa-callout", { part: "banner", exportparts: "icon, message", class: "dashboard-alert rate-parity-banner", variant: "danger", appearance: "filled-outlined", size: this.size, "data-testid": "rate-parity-banner", onClick: this.handleBannerClick }, h("wa-icon", { class: "rate-parity-banner__alarm", slot: "icon", name: "triangle-exclamation" }), h("div", { class: "dashboard-alert__row" }, h("div", { class: "dashboard-alert__content" }, h("span", { part: "title", class: "dashboard-alert__title" }, this.emphasize(t('Lcz_YourDirectRateIsHigherThan', { fallback: 'Your direct rate is %1 higher than %2!', params: [gap, this.item.lowest_ota_name] }), gap), '\u00a0', h("ir-custom-button", { class: "dashboard-alert__open rate-parity-banner__open", iconBtn: true, variant: "danger", appearance: "plain", size: this.size, "data-testid": "rate-parity-banner-open", onClickHandler: () => (this.isDrawerOpen = true) }, h("wa-icon", { part: "arrow", class: "dashboard-alert__arrow ir-flip-rtl", name: "arrow-right", label: t('Lcz_ViewDetails', { fallback: 'View details' }) })))), h("div", { part: "actions", class: "dashboard-alert__actions" }, h("ir-custom-button", { class: "dashboard-alert__dismiss", iconBtn: true, variant: "neutral", appearance: "plain", size: this.size, "data-testid": "rate-parity-banner-dismiss", onClickHandler: () => (this.isDismissOpen = true) }, h("wa-icon", { part: "dismiss-icon", name: "xmark", label: t('Lcz_HideAlert', { fallback: 'Hide alert' }) }))))));
     }
     /** Asks whether to hide the alert until the page reloads or until the next Thursday run. */
     renderDismissDialog() {
@@ -194,7 +198,7 @@ export class IrRateParityBanner {
         })), h("div", { slot: "footer", class: "rate-parity-dismiss__actions" }, h("ir-custom-button", { variant: "neutral", appearance: "filled", size: "m", "data-testid": "rate-parity-hide-now", onClickHandler: () => this.hide({ untilNextRun: false }) }, t('Lcz_JustForNow', { fallback: 'Just for now' })), h("ir-custom-button", { variant: "danger", appearance: "accent", size: "m", "data-testid": "rate-parity-hide-until-next-run", onClickHandler: () => this.hide({ untilNextRun: true }) }, t('Lcz_UntilNextCheck', { fallback: 'Until the next check' })))));
     }
     render() {
-        return (h(Host, { key: 'eb159ee4d790b8291599c0a6a8ab1aae3c54328f', class: { 'is-hidden': !this.isVisible } }, needsStandIn('interceptor', this.el) && h("ir-interceptor", { key: "interceptor", ref: markStandIn, handledEndpoints: [] }), needsStandIn('toast', this.el) && h("ir-toast", { key: "toast", ref: markStandIn }), this.isVisible && this.renderBanner(), this.item && (h("ir-rate-parity-drawer", { key: 'c4c5c1845178b3956bbf739bce45d28d2a8ce348', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
+        return (h(Host, { key: 'c114ef69a8d860e67bea03304a48f327c43cf857', class: { 'is-hidden': !this.isVisible } }, needsStandIn('interceptor', this.el) && h("ir-interceptor", { key: "interceptor", ref: markStandIn, handledEndpoints: [] }), needsStandIn('toast', this.el) && h("ir-toast", { key: "toast", ref: markStandIn }), this.isVisible && this.renderBanner(), this.item && (h("ir-rate-parity-drawer", { key: '0a2ab76ce98f0a88d82fb750a5d60e7bf008c4a3', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
     }
     static get is() { return "ir-rate-parity-banner"; }
     static get encapsulation() { return "shadow"; }
@@ -306,6 +310,32 @@ export class IrRateParityBanner {
                 "reflect": false,
                 "attribute": "cache-days",
                 "defaultValue": "5"
+            },
+            "size": {
+                "type": "string",
+                "mutable": false,
+                "complexType": {
+                    "original": "NativeCallout['size']",
+                    "resolved": "\"l\" | \"large\" | \"m\" | \"medium\" | \"s\" | \"small\" | \"xl\" | \"xs\"",
+                    "references": {
+                        "NativeCallout": {
+                            "location": "local",
+                            "path": "/Users/davidchowaifaty/code/igloorooms-apps/modified-ir-webcmp/src/components/ir-rate-parity-banner/ir-rate-parity-banner.tsx",
+                            "id": "src/components/ir-rate-parity-banner/ir-rate-parity-banner.tsx::NativeCallout"
+                        }
+                    }
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "The alert's size: its text, padding, icons and buttons."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "size",
+                "defaultValue": "'s'"
             }
         };
     }

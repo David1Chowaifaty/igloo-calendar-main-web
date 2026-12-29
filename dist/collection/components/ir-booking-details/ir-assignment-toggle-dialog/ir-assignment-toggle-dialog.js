@@ -21,10 +21,10 @@ export class IrAssignmentToggleDialog {
         this.dialogRef?.closeModal();
     }
     render() {
-        return (h(Host, { key: '16c65f190dc271c516275fd285b47195d658e8bf' }, h("ir-dialog", { key: '8df9a649daf0d557b8dc575709a4722887e7c48f', label: this.label, lightDismiss: false, ref: el => (this.dialogRef = el), onIrDialogHide: e => {
+        return (h(Host, { key: 'dd4481da6e790d4c57d1d13fa0eae5b51a3e7556' }, h("ir-dialog", { key: '7ad73c00572c539bc58eb0dd6be2ab068134bf41', label: this.label, lightDismiss: false, ref: el => (this.dialogRef = el), onIrDialogHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
-            } }, h("p", { key: '31b814baba119da5157febeb527e101ff70c24df', class: "assignment-toggle-dialog__message" }, h("slot", { key: '84543eefa210593128c90b7fdc08a13648b61874', name: "message" }, this.message)), h("div", { key: '86359b3a101da9a6ea18198448e37e3b4c6ad68e', slot: "footer", class: "assignment-toggle-dialog__footer" }, h("ir-custom-button", { key: '9731efee6e87b7bb957e36ae1e165e44a728c0ba', appearance: "filled", variant: "neutral", size: "m", "data-dialog": "close", disabled: this.loading }, this.cancelLabel || t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '830664fc30574833d458ffb0667654598ef31ffd', variant: "brand", size: "m", loading: this.loading, onClickHandler: () => this.confirmToggle.emit() }, this.confirmLabel || t('Lcz_Confirm', { fallback: 'Confirm' }))))));
+            } }, h("p", { key: '5e0b54b9052213adcc0b270468989fa5e126727e', class: "assignment-toggle-dialog__message" }, h("slot", { key: 'bf17ec174a625eca24d7de5846d7cc7e8c11b9d0', name: "message" }, this.message)), h("div", { key: '7976cecf2acb7649bd1491a51a18de2b0dfe0bf7', slot: "footer", class: "assignment-toggle-dialog__footer" }, h("ir-custom-button", { key: 'bfe0333e9914d82d9cc344639997f76c2ed494af', appearance: "filled", variant: "neutral", size: "m", "data-dialog": "close", disabled: this.loading }, this.cancelLabel || t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '808075eed1d6c50ebbeb0573726801326154c254', variant: "brand", size: "m", loading: this.loading, onClickHandler: () => this.confirmToggle.emit() }, this.confirmLabel || t('Lcz_Confirm', { fallback: 'Confirm' }))))));
     }
     static get is() { return "ir-assignment-toggle-dialog"; }
     static get encapsulation() { return "scoped"; }

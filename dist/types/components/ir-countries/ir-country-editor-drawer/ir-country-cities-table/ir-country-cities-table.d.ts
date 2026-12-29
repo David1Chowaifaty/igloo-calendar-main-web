@@ -5,6 +5,8 @@ export declare class IrCountryCitiesTable {
     cities: City[];
     /** Shown for the cities that follow their country's offset. */
     countryGmtOffset: number | null;
+    /** The offsets a city can have of its own. */
+    gmtOffsets: number[];
     view: TableView;
     createCity: EventEmitter<void>;
     editCity: EventEmitter<City>;

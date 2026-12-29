@@ -99,7 +99,7 @@ export class IrQueueChart {
         this.chart.update();
     }
     render() {
-        return (h(Host, { key: '8c975dd0b51618f8ce594fdd40f0a983c04075dd' }, h("div", { key: '2e8df4f59b6da6e4ac51fb7e6a35f35f3d2235ff', class: "chart-container" }, h("canvas", { key: '68e3ab53f589ed320ce1bca42406c98ce4892298', ref: el => (this.canvas = el) }))));
+        return (h(Host, { key: '6d01772ad5fd9cdc8757409d60a486791dc00dca' }, h("div", { key: '1a590222f823b7968a4ef1891a8422529c0846c1', class: "chart-container" }, h("canvas", { key: 'c028f9240c3de8b5f300bc7b8246a99f88795496', ref: el => (this.canvas = el) }))));
     }
     static get is() { return "ir-queue-chart"; }
     static get originalStyleUrls() {

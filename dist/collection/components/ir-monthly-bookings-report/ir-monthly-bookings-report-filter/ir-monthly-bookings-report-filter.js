@@ -52,14 +52,14 @@ export class IrMonthlyBookingsReportFilter {
         return dates.reverse();
     }
     render() {
-        return (h("ir-filter-card", { key: 'f33157b4cdaaaf4b3cfe263426fafe73de6d3750' }, h("wa-select", { key: 'e7aa26c62cff50641331136430ccb566f45dfabe', label: t('Lcz_For', { fallback: 'For' }), size: "s", value: this.filters?.date?.description, defaultValue: this.filters?.date?.description, onchange: (e) => {
+        return (h("ir-filter-card", { key: '4cbacc6637c99f9b36216e5505babdab8576cf0e' }, h("wa-select", { key: 'cdbfdfc63d320607068a9e6939c6b33729e7c6c2', label: t('Lcz_For', { fallback: 'For' }), size: "s", value: this.filters?.date?.description, defaultValue: this.filters?.date?.description, onchange: (e) => {
                 const value = e.target.value;
                 this.updateFilter({ date: this.dates.find(d => d.description === value) });
-            } }, this.dates.map(d => (h("wa-option", { value: d.description }, d.description)))), h("wa-checkbox", { key: 'd6c22a0f1ea6fd1aae924ae641ba94eca1474488', checked: this.filters?.include_previous_year, onchange: (e) => {
+            } }, this.dates.map(d => (h("wa-option", { value: d.description }, d.description)))), h("wa-checkbox", { key: '47029f1daf5e11fe6e8d25310d1ceb93b787ced6', checked: this.filters?.include_previous_year, onchange: (e) => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.updateFilter({ include_previous_year: e.target.checked });
-            } }, t('Lcz_CompareWithPreviousYear', { fallback: 'Compare with previous year' })), h("div", { key: '1aed9c0a32f1238230514cbf1dbd3ef7cba6b268', slot: "footer" }, h("ir-custom-button", { key: 'ce7c65ad64a2be29dcc00bb600ca2107b5e4d19d', variant: "neutral", appearance: "outlined", onClickHandler: e => this.resetFilters(e) }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: '9a5c83123ea168058f44a2714373b9881d080dc4', variant: "brand", loading: this.isLoading, onClickHandler: e => this.applyFiltersEvt(e) }, t('Lcz_Apply', { fallback: 'Apply' })))));
+            } }, t('Lcz_CompareWithPreviousYear', { fallback: 'Compare with previous year' })), h("div", { key: '7484f7a1417d3cfa090866aa88965bdca59c7cdc', slot: "footer" }, h("ir-custom-button", { key: 'b7f0ea1bc12c6aef99acff2572640ec1eaa0be5b', variant: "neutral", appearance: "outlined", onClickHandler: e => this.resetFilters(e) }, t('Lcz_Reset', { fallback: 'Reset' })), h("ir-custom-button", { key: '4476b82f2aec94d8e338713ffdb7235b3fc0d354', variant: "brand", loading: this.isLoading, onClickHandler: e => this.applyFiltersEvt(e) }, t('Lcz_Apply', { fallback: 'Apply' })))));
     }
     static get is() { return "ir-monthly-bookings-report-filter"; }
     static get encapsulation() { return "scoped"; }

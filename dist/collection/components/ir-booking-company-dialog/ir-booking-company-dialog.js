@@ -16,17 +16,17 @@ export class IrBookingCompanyDialog {
     }
     render() {
         const formId = `${this.booking.booking_nbr}-${v4()}`;
-        return (h("ir-dialog", { key: 'f6430de1d67810403288fc7b816ddd556f013ffd', open: this.open, onIrDialogHide: e => {
+        return (h("ir-dialog", { key: 'c8dfd12b58b78868e49d142b7180358f1ae602b5', open: this.open, onIrDialogHide: e => {
                 e.stopPropagation();
                 e.stopImmediatePropagation();
                 this.closeCompanyForm();
-            }, label: t('Lcz_Company', { fallback: 'Company' }), id: "dialog-overview" }, this.open && (h("ir-booking-company-form", { key: 'f48d70ad647a7664366240cf6109f3ba969606c6', onResetBookingEvt: e => {
+            }, label: t('Lcz_Company', { fallback: 'Company' }), id: "dialog-overview" }, this.open && (h("ir-booking-company-form", { key: '8b7034b41caf0e9cc5649e8e48273c07eaafee9d', onResetBookingEvt: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.resetBookingEvt.emit(e.detail);
                 this.open = false;
                 // this.closeCompanyForm();
-            }, formId: formId, booking: this.booking })), h("div", { key: 'c23d35b973046da17e5ecb3e8ed94912cd4187d4', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '659185ce6bfeb7f523cf530e20042e9cd18fd470', size: "m", appearance: "filled", variant: "neutral", "data-dialog": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'dd410edde3e07e576bee7399224eda21c970d19d', type: "submit", form: formId, loading: isRequestPending('/DoReservation'), size: "m", variant: "brand" }, t('Lcz_Save', { fallback: 'Save' })))));
+            }, formId: formId, booking: this.booking })), h("div", { key: '0bd1a028a0a7a52ea65b5a95daad00f42cca17ec', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '3c234dd36c5135652368a1200d1bbd9257c41eb5', size: "m", appearance: "filled", variant: "neutral", "data-dialog": "close" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '3272c498e12502044df4034160fc95a537fef153', type: "submit", form: formId, loading: isRequestPending('/DoReservation'), size: "m", variant: "brand" }, t('Lcz_Save', { fallback: 'Save' })))));
     }
     static get is() { return "ir-booking-company-dialog"; }
     static get encapsulation() { return "scoped"; }

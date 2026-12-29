@@ -12,6 +12,8 @@ export class IrCountryCitiesTable {
     cities = [];
     /** Shown for the cities that follow their country's offset. */
     countryGmtOffset;
+    /** The offsets a city can have of its own. */
+    gmtOffsets = [];
     view = INITIAL_TABLE_VIEW;
     createCity;
     editCity;
@@ -41,7 +43,7 @@ export class IrCountryCitiesTable {
             longitude: t('Lcz_Longitude', { fallback: 'Longitude' }),
             permalink: t('Lcz_Permalink', { fallback: 'Permalink' }),
         };
-        const offsetOptions = getCityOffsetOptions(this.countryGmtOffset);
+        const offsetOptions = getCityOffsetOptions(this.countryGmtOffset, this.gmtOffsets);
         return [
             this.columnHelper.accessor('name', { header: labels.name, cell: info => this.renderNameCell(info.row.original, labels.name) }),
             this.columnHelper.accessor(city => {
@@ -85,7 +87,7 @@ export class IrCountryCitiesTable {
         ];
     }
     render() {
-        return (h(Host, { key: '0fef26a5e87afd10e304078f7a8403438f63c128' }, h(SearchableTable, { key: '208743a9323a2fac744ae0f604964ecddf098c1d', rows: this.cities, columns: this.columns, view: this.view, onViewChange: view => (this.view = view), searchLabel: t('Lcz_SearchCities', { fallback: 'Search cities' }), recordLabel: t('Lcz_CitiesRecordLabel', { fallback: 'cities' }), emptyIcon: "city", action: h(AddAction, { label: t('Lcz_NewCity', { fallback: 'New city' }), onAction: () => this.createCity.emit() }), emptyMessage: t('Lcz_NoCitiesYet', { fallback: 'No cities yet' }) })));
+        return (h(Host, { key: '3380be0afad9025abde091e8d81c26b64e739d39' }, h(SearchableTable, { key: 'ad5e553e94d754c2e5e67829b3becaef992f2e39', rows: this.cities, columns: this.columns, view: this.view, onViewChange: view => (this.view = view), searchLabel: t('Lcz_SearchCities', { fallback: 'Search cities' }), recordLabel: t('Lcz_CitiesRecordLabel', { fallback: 'cities' }), emptyIcon: "city", action: h(AddAction, { label: t('Lcz_NewCity', { fallback: 'New city' }), onAction: () => this.createCity.emit() }), emptyMessage: t('Lcz_NoCitiesYet', { fallback: 'No cities yet' }) })));
     }
     static get is() { return "ir-country-cities-table"; }
     static get encapsulation() { return "scoped"; }
@@ -144,6 +146,24 @@ export class IrCountryCitiesTable {
                 "setter": false,
                 "reflect": false,
                 "attribute": "country-gmt-offset"
+            },
+            "gmtOffsets": {
+                "type": "unknown",
+                "mutable": false,
+                "complexType": {
+                    "original": "number[]",
+                    "resolved": "number[]",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "The offsets a city can have of its own."
+                },
+                "getter": false,
+                "setter": false,
+                "defaultValue": "[]"
             }
         };
     }

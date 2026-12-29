@@ -8,6 +8,8 @@ export declare class IrCityEditorDrawer {
     city: City | null;
     isNew: boolean;
     countryGmtOffset: number | null;
+    /** The offsets a city can have of its own. */
+    gmtOffsets: number[];
     draft: City | null;
     /** The point of interest open in its dialog. */
     editedPoi: Poi | null;

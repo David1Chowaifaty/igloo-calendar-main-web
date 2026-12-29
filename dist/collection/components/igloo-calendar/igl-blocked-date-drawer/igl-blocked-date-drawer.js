@@ -81,11 +81,11 @@ export class IglBlockedDateDrawer {
         };
     }
     render() {
-        return (h("ir-drawer", { key: 'a25f68178deae254e7b1135675f5e648eaeeecbb', label: this.label, onDrawerHide: e => {
+        return (h("ir-drawer", { key: '0f00076f3dbd2d1b6d1d9e62df5f2367baaaf7da', label: this.label, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeDrawer();
-            }, open: this.open }, this.open && (h("igl-block-dates-view", { key: '9ef8c6879c1d528bf8bf8ab5de7bf1bbbada1081', onDataUpdateEvent: e => (this.blockDatesData = { ...e.detail.data }), fromDate: this.fromDate, toDate: this.toDate })), h("div", { key: '0370593ba7de3e06cee9b8436f37e5e95480f146', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'c73c9e4a642d3873f755eec9f3d26b642c319072', "data-drawer": "close", size: "m", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '73cde6413fd92d7635596d144363ccf609f08b6e', loading: this.isLoading, onClickHandler: () => {
+            }, open: this.open }, this.open && (h("igl-block-dates-view", { key: 'd79773e3dc86e96597006971c76329b7025bb77e', onDataUpdateEvent: e => (this.blockDatesData = { ...e.detail.data }), fromDate: this.fromDate, toDate: this.toDate })), h("div", { key: 'a158544665d4c66e9817a9156b4124167eb7b008', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: '3a61ed5b6286a5d7715110b8aa7526a27b2a40e0', "data-drawer": "close", size: "m", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'bff6208c969d6db4779c14c7d5fce81744ecc426', loading: this.isLoading, onClickHandler: () => {
                 this.handleBlockDate();
             }, size: "m", appearance: "accent", variant: "brand" }, t('Lcz_Save', { fallback: 'Save' })))));
     }

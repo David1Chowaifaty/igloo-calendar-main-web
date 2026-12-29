@@ -1,23 +1,23 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 var moment = require('./moment-CdViwxPQ.js');
-var utils = require('./utils-DhqQ_UCM.js');
+var utils = require('./utils-D23jlVKn.js');
 var ApiClient = require('./ApiClient-C1DB9gUb.js');
-var index$1 = require('./index-Ge12ldMh.js');
-var languageSync = require('./language-sync-Bfd2bxdE.js');
-var locale_controller = require('./locale.controller-B7WCt55F.js');
-var t = require('./t-DoQbzPaU.js');
-var pageServices_store = require('./page-services.store-CE5rhjkk.js');
-var number = require('./number-CWfTdHj1.js');
-require('./ir-date-DcgU6GRB.js');
-require('./locales.store-CDGGdQYn.js');
+var index$1 = require('./index-DDzMM_GH.js');
+var languageSync = require('./language-sync-DDCaTeOs.js');
+var locale_controller = require('./locale.controller-Cohk9iE0.js');
+var t = require('./t-BjwWTtFs.js');
+var pageServices_store = require('./page-services.store-Dfu0Le9F.js');
+var number = require('./number-BMeGhS9u.js');
+require('./ir-date-C4wcNX1u.js');
+require('./locales.store-B2fFyTsA.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./axios-EresIryl.js');
 require('./language-injector-BAyhgjk2.js');
 require('./index-CLqkDPTC.js');
-require('./commonSchemas-DZjzbV_j.js');
+require('./commonSchemas-BgpGBqQN.js');
 
 const COOKIE_PREFIX = 'ir_rate_parity_dismissed_';
 /** Whether the hotel hid the property's rate parity alert until the next run (the cookie expires when that run starts). */
@@ -57,7 +57,7 @@ function storeRateParity(propertyId, rates) {
     }
 }
 
-const irRateParityBannerCss = () => `.dashboard-alert{flex:0 1 auto;min-inline-size:0;max-inline-size:100%;padding-block:var(--wa-space-xs);cursor:pointer}.dashboard-alert::part(message){overflow:visible;overflow-wrap:anywhere}.dashboard-alert__row{display:flex;align-items:center;gap:var(--wa-space-m)}.dashboard-alert__content{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:baseline;gap:var(--wa-space-3xs) var(--wa-space-m);min-inline-size:0}.dashboard-alert__title{font-weight:var(--wa-font-weight-bold)}.dashboard-alert__label{color:var(--wa-color-danger-on-quiet);letter-spacing:0.02em}.dashboard-alert__figure{color:var(--wa-color-danger-on-quiet);font-variant-numeric:tabular-nums}.dashboard-alert__actions{display:flex;flex:none;align-items:center;gap:var(--wa-space-2xs)}.dashboard-alert__arrow{--nudge:var(--wa-space-2xs);transition:translate 200ms var(--ease-out)}.dashboard-alert__arrow:dir(rtl){--nudge:calc(-1 * var(--wa-space-2xs))}@media (hover: hover) and (prefers-reduced-motion: no-preference){.dashboard-alert:hover:not(:has(.dashboard-alert__dismiss:hover)) .dashboard-alert__arrow{translate:var(--nudge) 0}}@media (max-width: 767.98px){.dashboard-alert{padding-block:var(--wa-space-s)}.dashboard-alert::part(icon){align-items:flex-start}.dashboard-alert__row{align-items:flex-start;gap:var(--wa-space-s)}}:host{--ease-out:cubic-bezier(0.23, 1, 0.32, 1);display:block;min-inline-size:0}:host(.is-hidden){position:absolute}.rate-parity-banner__alarm{transform-origin:50% 85%}.rate-parity-banner{--sheen-from:100%;--sheen-to:0%}.rate-parity-banner:dir(rtl){--sheen-from:0%;--sheen-to:100%}@media (prefers-reduced-motion: no-preference){.rate-parity-banner{background-image:linear-gradient(105deg, transparent 38%, color-mix(in oklab, var(--wa-color-danger-fill-loud) 22%, transparent) 50%, transparent 62%);background-repeat:no-repeat;background-size:300% 100%;background-position:var(--sheen-from) 0;animation:rate-parity-enter 320ms var(--ease-out) both,       rate-parity-sheen 2.5s 400ms infinite}.rate-parity-banner__alarm{animation:rate-parity-alarm 2.5s ease-in-out 400ms infinite}.rate-parity-banner:is(:hover,:focus-within){animation:rate-parity-enter 320ms var(--ease-out) both}.rate-parity-banner:is(:hover,:focus-within) .rate-parity-banner__alarm{animation:none}}@keyframes rate-parity-sheen{0%{background-position:var(--sheen-from) 0;animation-timing-function:cubic-bezier(0.77, 0, 0.175, 1)}25%,100%{background-position:var(--sheen-to) 0}}@keyframes rate-parity-enter{from{opacity:0;translate:0 -0.375rem}}@keyframes rate-parity-alarm{0%,18%,100%{rotate:0deg}3%{rotate:-14deg}6%{rotate:12deg}9%{rotate:-10deg}12%{rotate:7deg}15%{rotate:-3deg}}.rate-parity-dismiss__text{margin:0}.rate-parity-dismiss__actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--wa-space-s)}.ir-flip-rtl:dir(rtl){scale:-1 1}`;
+const irRateParityBannerCss = () => `.dashboard-alert{flex:0 1 auto;min-inline-size:0;max-inline-size:100%;padding-block:var(--wa-space-xs);cursor:pointer}.dashboard-alert::part(message){overflow:visible;overflow-wrap:anywhere}.dashboard-alert__row{display:flex;align-items:center;gap:var(--wa-space-m)}.dashboard-alert__content{display:flex;flex:1 1 auto;flex-wrap:wrap;align-items:baseline;gap:var(--wa-space-3xs) var(--wa-space-m);min-inline-size:0}.dashboard-alert__title{font-weight:var(--wa-font-weight-bold)}.dashboard-alert__label{color:var(--wa-color-danger-on-quiet);letter-spacing:0.02em}.dashboard-alert__figure{color:var(--wa-color-danger-on-quiet);font-variant-numeric:tabular-nums}.dashboard-alert__actions{display:flex;flex:none;align-items:center;gap:var(--wa-space-2xs)}.dashboard-alert__arrow{--nudge:var(--wa-space-2xs);transition:translate 200ms var(--ease-out)}.dashboard-alert__arrow:dir(rtl){--nudge:calc(-1 * var(--wa-space-2xs))}@media (hover: hover) and (prefers-reduced-motion: no-preference){.dashboard-alert:hover:not(:has(.dashboard-alert__dismiss:hover)) .dashboard-alert__arrow{translate:var(--nudge) 0}}@media (max-width: 767.98px){.dashboard-alert{padding-block:var(--wa-space-s)}.dashboard-alert::part(icon){align-items:flex-start}.dashboard-alert__row{align-items:flex-start;gap:var(--wa-space-s)}}:host{--ease-out:cubic-bezier(0.23, 1, 0.32, 1);display:block;min-inline-size:0}:host(.is-hidden){position:absolute}.rate-parity-banner__alarm{transform-origin:50% 85%}.rate-parity-banner{--sheen-from:100%;--sheen-to:0%}.rate-parity-banner:dir(rtl){--sheen-from:0%;--sheen-to:100%}@media (prefers-reduced-motion: no-preference){.rate-parity-banner{background-image:linear-gradient(105deg, transparent 38%, color-mix(in oklab, var(--wa-color-danger-fill-loud) 22%, transparent) 50%, transparent 62%);background-repeat:no-repeat;background-size:300% 100%;background-position:var(--sheen-from) 0;animation:rate-parity-enter 320ms var(--ease-out) both,       rate-parity-sheen 2.5s 400ms infinite}.rate-parity-banner__alarm{animation:rate-parity-alarm 2.5s ease-in-out 400ms infinite}.rate-parity-banner:is(:hover,:focus-within){animation:rate-parity-enter 320ms var(--ease-out) both}.rate-parity-banner:is(:hover,:focus-within) .rate-parity-banner__alarm{animation:none}}@keyframes rate-parity-sheen{0%{background-position:var(--sheen-from) 0;animation-timing-function:cubic-bezier(0.77, 0, 0.175, 1)}25%,100%{background-position:var(--sheen-to) 0}}@keyframes rate-parity-enter{from{opacity:0;translate:0 -0.375rem}}@keyframes rate-parity-alarm{0%,18%,100%{rotate:0deg}3%{rotate:-14deg}6%{rotate:12deg}9%{rotate:-10deg}12%{rotate:7deg}15%{rotate:-3deg}}.rate-parity-banner__open{--ir-c-btn-font-size:inherit;display:inline-block}.rate-parity-banner__open .ir__custom-button{font-size:inherit}.rate-parity-dismiss__text{margin:0}.rate-parity-dismiss__actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--wa-space-s)}.ir-flip-rtl:dir(rtl){scale:-1 1}`;
 
 /** Requests on their way, so banners that need the same rates at the same time share one. */
 const pendingRates = new Map();
@@ -77,6 +77,8 @@ const IrRateParityBanner = class {
     baseurl;
     /** How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner. */
     cacheDays = 5;
+    /** The alert's size: its text, padding, icons and buttons. */
+    size = 's';
     /** The property's row in the latest rate parity run, when an OTA undercuts its direct rate; null otherwise. */
     item = null;
     /** When that run checked the rates (`run_datetime_utc`); the drawer shows it with the next check. */
@@ -214,7 +216,7 @@ const IrRateParityBanner = class {
     };
     renderBanner() {
         const gap = number.formatPercent(this.item.pct_higher, { maximumFractionDigits: 1 });
-        return (index.h("wa-callout", { part: "banner", exportparts: "icon, message", class: "dashboard-alert rate-parity-banner", variant: "danger", appearance: "filled-outlined", size: "s", "data-testid": "rate-parity-banner", onClick: this.handleBannerClick }, index.h("wa-icon", { class: "rate-parity-banner__alarm", slot: "icon", name: "triangle-exclamation" }), index.h("div", { class: "dashboard-alert__row" }, index.h("div", { class: "dashboard-alert__content" }, index.h("span", { part: "title", class: "dashboard-alert__title" }, this.emphasize(t.t('Lcz_YourDirectRateIsHigherThan', { fallback: 'Your direct rate is %1 higher than %2!', params: [gap, this.item.lowest_ota_name] }), gap))), index.h("div", { part: "actions", class: "dashboard-alert__actions" }, index.h("ir-custom-button", { class: "dashboard-alert__open", iconBtn: true, variant: "danger", appearance: "plain", size: "s", "data-testid": "rate-parity-banner-open", onClickHandler: () => (this.isDrawerOpen = true) }, index.h("wa-icon", { class: "dashboard-alert__arrow ir-flip-rtl", name: "arrow-right", label: t.t('Lcz_ViewDetails', { fallback: 'View details' }) })), index.h("ir-custom-button", { class: "dashboard-alert__dismiss", iconBtn: true, variant: "neutral", appearance: "plain", size: "s", "data-testid": "rate-parity-banner-dismiss", onClickHandler: () => (this.isDismissOpen = true) }, index.h("wa-icon", { name: "xmark", label: t.t('Lcz_HideAlert', { fallback: 'Hide alert' }) }))))));
+        return (index.h("wa-callout", { part: "banner", exportparts: "icon, message", class: "dashboard-alert rate-parity-banner", variant: "danger", appearance: "filled-outlined", size: this.size, "data-testid": "rate-parity-banner", onClick: this.handleBannerClick }, index.h("wa-icon", { class: "rate-parity-banner__alarm", slot: "icon", name: "triangle-exclamation" }), index.h("div", { class: "dashboard-alert__row" }, index.h("div", { class: "dashboard-alert__content" }, index.h("span", { part: "title", class: "dashboard-alert__title" }, this.emphasize(t.t('Lcz_YourDirectRateIsHigherThan', { fallback: 'Your direct rate is %1 higher than %2!', params: [gap, this.item.lowest_ota_name] }), gap), '\u00a0', index.h("ir-custom-button", { class: "dashboard-alert__open rate-parity-banner__open", iconBtn: true, variant: "danger", appearance: "plain", size: this.size, "data-testid": "rate-parity-banner-open", onClickHandler: () => (this.isDrawerOpen = true) }, index.h("wa-icon", { part: "arrow", class: "dashboard-alert__arrow ir-flip-rtl", name: "arrow-right", label: t.t('Lcz_ViewDetails', { fallback: 'View details' }) })))), index.h("div", { part: "actions", class: "dashboard-alert__actions" }, index.h("ir-custom-button", { class: "dashboard-alert__dismiss", iconBtn: true, variant: "neutral", appearance: "plain", size: this.size, "data-testid": "rate-parity-banner-dismiss", onClickHandler: () => (this.isDismissOpen = true) }, index.h("wa-icon", { part: "dismiss-icon", name: "xmark", label: t.t('Lcz_HideAlert', { fallback: 'Hide alert' }) }))))));
     }
     /** Asks whether to hide the alert until the page reloads or until the next Thursday run. */
     renderDismissDialog() {
@@ -228,7 +230,7 @@ const IrRateParityBanner = class {
         })), index.h("div", { slot: "footer", class: "rate-parity-dismiss__actions" }, index.h("ir-custom-button", { variant: "neutral", appearance: "filled", size: "m", "data-testid": "rate-parity-hide-now", onClickHandler: () => this.hide({ untilNextRun: false }) }, t.t('Lcz_JustForNow', { fallback: 'Just for now' })), index.h("ir-custom-button", { variant: "danger", appearance: "accent", size: "m", "data-testid": "rate-parity-hide-until-next-run", onClickHandler: () => this.hide({ untilNextRun: true }) }, t.t('Lcz_UntilNextCheck', { fallback: 'Until the next check' })))));
     }
     render() {
-        return (index.h(index.Host, { key: 'eb159ee4d790b8291599c0a6a8ab1aae3c54328f', class: { 'is-hidden': !this.isVisible } }, pageServices_store.needsStandIn('interceptor', this.el) && index.h("ir-interceptor", { key: "interceptor", ref: pageServices_store.markStandIn, handledEndpoints: [] }), pageServices_store.needsStandIn('toast', this.el) && index.h("ir-toast", { key: "toast", ref: pageServices_store.markStandIn }), this.isVisible && this.renderBanner(), this.item && (index.h("ir-rate-parity-drawer", { key: 'c4c5c1845178b3956bbf739bce45d28d2a8ce348', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
+        return (index.h(index.Host, { key: 'c114ef69a8d860e67bea03304a48f327c43cf857', class: { 'is-hidden': !this.isVisible } }, pageServices_store.needsStandIn('interceptor', this.el) && index.h("ir-interceptor", { key: "interceptor", ref: pageServices_store.markStandIn, handledEndpoints: [] }), pageServices_store.needsStandIn('toast', this.el) && index.h("ir-toast", { key: "toast", ref: pageServices_store.markStandIn }), this.isVisible && this.renderBanner(), this.item && (index.h("ir-rate-parity-drawer", { key: '0a2ab76ce98f0a88d82fb750a5d60e7bf008c4a3', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
     }
     static get watchers() { return {
         "ticket": [{

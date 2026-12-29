@@ -2,7 +2,7 @@ import { Host, h } from "@stencil/core";
 import { createColumnHelper } from "@tanstack/table-core";
 import { CountrySchema } from "../../../services/countries/index";
 import { t } from "../../../services/locale/t";
-import { GMT_OFFSETS, formatGmtOffset } from "../gmt-offset";
+import { formatGmtOffset, getOffsetOptions } from "../gmt-offset";
 import { inputEditor, selectEditor } from "../../ui/ir-editable-cell/editors";
 import { RowAction } from "../row-action";
 import { ACTIONS_COLUMN, INITIAL_TABLE_VIEW, SearchableTable, sortByNumber } from "../searchable-table";
@@ -10,7 +10,7 @@ import { ACTIONS_COLUMN, INITIAL_TABLE_VIEW, SearchableTable, sortByNumber } fro
 const NO_NAMING = 'none';
 export class IrCountriesTable {
     countries = [];
-    /** The lists the currency and naming columns pick from. */
+    /** The lists the offset, currency and naming columns pick from. */
     setup;
     view = INITIAL_TABLE_VIEW;
     editCountry;
@@ -27,12 +27,12 @@ export class IrCountriesTable {
     }
     /** Built on render so the headers follow a language switch. */
     get columns() {
-        const { currencies, levelTwoNamings } = this.setup;
+        const { currencies, levelTwoNamings, gmtOffsets } = this.setup;
         const offsetLabel = t('Lcz_GmtOffset', { fallback: 'GMT offset' });
         const currencyLabel = t('Lcz_BaseCurrency', { fallback: 'Base currency' });
         const namingLabel = t('Lcz_LevelTwoNaming', { fallback: 'Level 2 naming' });
         const noNamingLabel = t('Lcz_None', { fallback: 'None' });
-        const offsetOptions = GMT_OFFSETS.map(offset => ({ value: offset.toString(), label: formatGmtOffset(offset) }));
+        const offsetOptions = getOffsetOptions(gmtOffsets);
         const currencyOptions = currencies.map(currency => ({ value: currency.id.toString(), label: currency.code }));
         const namingOptions = [{ value: NO_NAMING, label: noNamingLabel }, ...levelTwoNamings.map(naming => ({ value: naming.code, label: naming.description }))];
         return [
@@ -68,7 +68,7 @@ export class IrCountriesTable {
         ];
     }
     render() {
-        return (h(Host, { key: '80190535702c35462b2b1645d3a83c0e9c887f42' }, h(SearchableTable, { key: 'a7144b5bab4aba3d5a6bb690d04a68399f3b559b', fill: true, rows: this.countries, columns: this.columns, view: this.view, onViewChange: view => (this.view = view), searchLabel: t('Lcz_SearchCountries', { fallback: 'Search countries' }), recordLabel: t('Lcz_CountriesRecordLabel', { fallback: 'countries' }) })));
+        return (h(Host, { key: '783da825f87fabf3d4a42f1f5eb9bf1a070456c6' }, h(SearchableTable, { key: '25235ddf6aa04d0efc7d0b878227605dd9fd8868', fill: true, rows: this.countries, columns: this.columns, view: this.view, onViewChange: view => (this.view = view), searchLabel: t('Lcz_SearchCountries', { fallback: 'Search countries' }), recordLabel: t('Lcz_CountriesRecordLabel', { fallback: 'countries' }) })));
     }
     static get is() { return "ir-countries-table"; }
     static get encapsulation() { return "scoped"; }
@@ -128,7 +128,7 @@ export class IrCountriesTable {
                 "optional": false,
                 "docs": {
                     "tags": [],
-                    "text": "The lists the currency and naming columns pick from."
+                    "text": "The lists the offset, currency and naming columns pick from."
                 },
                 "getter": false,
                 "setter": false

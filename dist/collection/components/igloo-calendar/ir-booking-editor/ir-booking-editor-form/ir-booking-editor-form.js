@@ -76,11 +76,11 @@ export class IrBookingEditorForm {
     render() {
         const { dates, dayUse } = booking_store.bookingDraft;
         let hasBookedByGuestController = false;
-        return (h("form", { key: 'c0aff2b99a5202213c00f7eecac92e1f78c39c9d', class: "booking-editor__guest-form", id: "new_booking_form", autoComplete: "off", onSubmit: e => {
+        return (h("form", { key: '43976ffbcd968a96ce7641455597e5ac555b6630', class: "booking-editor__guest-form", id: "new_booking_form", autoComplete: "off", onSubmit: e => {
                 e.preventDefault();
                 const submitter = e.submitter;
                 this.doReservation.emit(submitter?.value);
-            } }, !dayUse && (h("div", { key: 'c8200b694b0cd983b204ef38859f1498dd9e61b3', class: "booking-editor__header" }, h("ir-date-view", { key: '52276322933995c7d1377e0332694db9d7875ee4', class: "booking-editor__dates", from_date: dates.checkIn, to_date: dates.checkOut }), this.totalRooms > 1 && (h("div", { key: '5aebb13e95e7d3d846fd66323037a53d03bf36f9', class: "booking-editor__total" }, h("span", { key: 'daaf79054baddbad9f3f3777fc97663a853b3fb0', class: "booking-editor__total-label" }, t('Lcz_TotalPrice', { fallback: 'Total price' })), ' ', h("span", { key: 'ac9de2ff247c1e12a2172a897249d13630f097ce', class: "booking-editor__total-amount" }, formatAmount(calendar_data.property.currency.symbol, this.totalCost)))))), dayUse && h("ir-booking-editor-day-use", { key: '773d384a4e6ef526b431807aae81407862cf8904' }), !dayUse &&
+            } }, !dayUse && (h("div", { key: '66de5ca98d2a2ced5e3ef362b1823165230c9978', class: "booking-editor__header" }, h("ir-date-view", { key: '851315ae7cb7f2718536955ff17a7145d5731a09', class: "booking-editor__dates", from_date: dates.checkIn, to_date: dates.checkOut }), this.totalRooms > 1 && (h("div", { key: 'c84ba078af95c742e08ad15bd0666102e3a8d392', class: "booking-editor__total" }, h("span", { key: '46a996e30eb5c21063dc6b07d7c5a84e4ccc218a', class: "booking-editor__total-label" }, t('Lcz_TotalPrice', { fallback: 'Total price' })), ' ', h("span", { key: '4ac84a8a5285fb02ae981e69ec988c4981ddde5b', class: "booking-editor__total-amount" }, formatAmount(calendar_data.property.currency.symbol, this.totalCost)))))), dayUse && h("ir-booking-editor-day-use", { key: '01f0d7c3dbb9d70ea8e63486724f0b5e10d40587' }), !dayUse &&
             Object.values(booking_store.ratePlanSelections).map(val => Object.values(val).map(ratePlan => {
                 const rp = ratePlan;
                 if (rp.reserved === 0) {
@@ -101,7 +101,7 @@ export class IrBookingEditorForm {
                             }
                             : undefined }));
                 });
-            })), this.bookingEditorService.isEventType(['BAR_BOOKING', 'PLUS_BOOKING']) && (h("section", { key: 'a006e8c735f92ebb8882d69d36ecb5ed6ac75a1b', class: "booking-editor__booked-by-section" }, h("div", { key: 'ac3bfcf3345a67149d6b3915595bd1d75e06680a', class: "booking-editor__booked-by booking-editor__booked-by-header" }, h("h4", { key: '7be7d7ac4a437121be9edf0281d4d9001f87db59', class: "booking-editor__heading booking-editor__booked-by-title" }, t('Lcz_BookedBy', { fallback: 'Booked by' })), booking_store.bookingDraft?.agent ? (h("span", null, booking_store.bookingDraft?.agent.name)) : (h(Fragment, null, h("ir-picker", { class: "booking-editor__booked-by-picker", appearance: "filled",
+            })), this.bookingEditorService.isEventType(['BAR_BOOKING', 'PLUS_BOOKING']) && (h("section", { key: '3008533cc59b869bbc754db4d8356b5e2f6dac14', class: "booking-editor__booked-by-section" }, h("div", { key: 'b1a439e052a7547b16a230f65e5d3005af05a1a1', class: "booking-editor__booked-by booking-editor__booked-by-header" }, h("h4", { key: '4fd3e2d738b4b811d181d13223e9ec5e38b9c5d3', class: "booking-editor__heading booking-editor__booked-by-title" }, t('Lcz_BookedBy', { fallback: 'Booked by' })), booking_store.bookingDraft?.agent ? (h("span", null, booking_store.bookingDraft?.agent.name)) : (h(Fragment, null, h("ir-picker", { class: "booking-editor__booked-by-picker", appearance: "filled",
             // placeholder={t('Lcz_SearchCustomerPlaceholder', { fallback: 'Search customer by email, name or company name' })}
             placeholder: t('Lcz_SearchCustomerByEmailOrName', { fallback: 'Search customer by email or name' }), withClear: true, "onText-change": event => this.fetchGuests(event.detail), debounce: 500, loading: isRequestPending('/Fetch_Exposed_Guests'), mode: "select-async", ref: el => (this.pickerEl = el), "onCombobox-select": this.handleComboboxSelect.bind(this) }, this.guests?.map(guest => {
             const label = `${guest.email} - ${guest.first_name} ${guest.last_name}`;
@@ -109,7 +109,7 @@ export class IrBookingEditorForm {
         })), booking_store.bookedByGuest.id !== -1 && (h("ir-custom-button", { onClickHandler: () => {
                 updateBookedByGuest(bookedByGuestBaseData);
                 this.pickerEl.clearInput();
-            }, variant: "brand" }, t('Lcz_ClearUser', { fallback: 'Clear user' })))))), h("ir-booking-editor-guest-form", { key: '8162b9f8b58425416f3a6bcc54c6b2f574b2aad5' }))), this.bookingEditorService.isEventType(['SPLIT_BOOKING', 'ADD_ROOM']) && isAgentMode(this.resolvedAgent) && (h("ir-service-assignee-select", { key: '0a4a6e1c17c9198760382a6c296acf1fdb500b8f', style: { maxWidth: '500px' }, agent: this.booking.agent, assigneeType: this.assignee, onAssignmentChange: e => {
+            }, variant: "brand" }, t('Lcz_ClearUser', { fallback: 'Clear user' })))))), h("ir-booking-editor-guest-form", { key: 'bb140bd3c85be56bd4acb1593e44b94a024d8d1c' }))), this.bookingEditorService.isEventType(['SPLIT_BOOKING', 'ADD_ROOM']) && isAgentMode(this.resolvedAgent) && (h("ir-service-assignee-select", { key: '4b479e517a584f50ed8297a3a42fdbc51d41470f', style: { maxWidth: '500px' }, agent: this.booking.agent, assigneeType: this.assignee, onAssignmentChange: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.assignee = e.detail;

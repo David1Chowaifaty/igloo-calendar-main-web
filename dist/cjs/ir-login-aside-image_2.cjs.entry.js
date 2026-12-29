@@ -1,9 +1,9 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
-var dynamicPricingStory = require('./dynamic-pricing-story-CbyYYiAA.js');
-require('./t-DoQbzPaU.js');
-require('./locales.store-CDGGdQYn.js');
+var index = require('./index-CHsnZg7P.js');
+var dynamicPricingStory = require('./dynamic-pricing-story-D1kXYE4J.js');
+require('./t-BjwWTtFs.js');
+require('./locales.store-B2fFyTsA.js');
 
 const irLoginAsideImageCss = () => `ir-login-aside-image{display:block;height:100%}.login-aside-image{position:relative;box-sizing:border-box;width:100%;height:100%;min-height:100%;overflow:hidden;background:#1e293b}.login-aside-image__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}`;
 
@@ -16,7 +16,7 @@ const IrLoginAsideImage = class {
     /** Alternative text. Leave empty when the image is purely decorative. */
     imageAlt = '';
     render() {
-        return (index.h("aside", { key: '31253c0c2bb26be55c8865b53d88ee285a29bd76', class: "login-aside-image" }, this.imageSrc && index.h("img", { key: 'b4f860d591535fa329bbc80a4f05aea29b2e6114', class: "login-aside-image__img", src: this.imageSrc, alt: this.imageAlt, "aria-hidden": this.imageAlt ? undefined : 'true', decoding: "async" })));
+        return (index.h("aside", { key: '2dedfb22ae0e83f51cfba541e4119c15d7626897', class: "login-aside-image" }, this.imageSrc && index.h("img", { key: '743c39ceaa930c0f2bd2910d8df6c85dde09ec32', class: "login-aside-image__img", src: this.imageSrc, alt: this.imageAlt, "aria-hidden": this.imageAlt ? undefined : 'true', decoding: "async" })));
     }
 };
 IrLoginAsideImage.style = irLoginAsideImageCss();
@@ -77,10 +77,10 @@ const IrLoginAsideShowcase = class {
     render() {
         const tr = this.tr;
         const nextLabel = tr('Lcz_LoginPromoShowNext', 'Show next');
-        return (index.h("section", { key: '9a9f2dc44358ac3ac1def97e1e7b1b0a4279a9c3', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, index.h("div", { key: '0d0b70dd3b60477fe388893b3acd60d3fb89884a', class: "aside-showcase__controls" }, SLIDES.map((slide, index$1) => {
+        return (index.h("section", { key: '90c1c545e2c1b56d57f0ac85852f7bbc0b9aab2f', class: "aside-showcase", "aria-roledescription": "carousel", "aria-label": tr('Lcz_LoginPromoShowcaseLabel', 'What igloorooms can do') }, index.h("div", { key: 'f2c9f3a00483d1754ebe7efe4a5ef9344810c66d', class: "aside-showcase__controls" }, SLIDES.map((slide, index$1) => {
             const label = tr(slide.labelKey, slide.label);
             return (index.h("button", { type: "button", class: "aside-showcase__segment", title: label, "aria-label": label, "aria-current": index$1 === this.active ? 'true' : undefined, onClick: () => this.show(index$1) }, index.h("span", { class: "aside-showcase__track" }, index$1 === this.active && index.h("span", { class: "aside-showcase__fill", style: { animationDuration: `${slide.durationMs}ms` }, onAnimationEnd: this.next }))));
-        }), index.h("button", { key: '5d1b10e9f59566eed0155469d3ca27e75ec55c95', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, index.h("wa-icon", { key: '9d3b5eb48041ab2ef9f393b43607d683a8964ce5', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), index.h("div", { key: 'a792930062594730020df110035fea7d1d6e6573', class: "aside-showcase__stage" }, SLIDES.map((slide, index$1) => {
+        }), index.h("button", { key: '14e6c5cecab6dc4ae8d8d7ef6e2fba3bcea202ac', type: "button", class: "aside-showcase__loop", title: nextLabel, "aria-label": nextLabel, onClick: this.handleLoopClick }, index.h("wa-icon", { key: 'a963caf39445372e4774ab64343dfa8ccb87e956', class: "aside-showcase__loop-icon", name: "arrows-rotate", style: { transform: `rotate(${this.turns * 180}deg)` } }))), index.h("div", { key: '93182ed19ff99d8712cba180b1e6ab9dad4ee346', class: "aside-showcase__stage" }, SLIDES.map((slide, index$1) => {
             const isActive = index$1 === this.active;
             if (!isActive && index$1 !== this.leaving) {
                 return null;

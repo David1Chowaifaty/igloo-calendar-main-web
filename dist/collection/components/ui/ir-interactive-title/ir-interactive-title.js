@@ -60,7 +60,7 @@ export class IrInteractiveTitle {
     titleId = `ir-title-${++titleIdCounter}`;
     render() {
         const title = this.popoverTitle || '';
-        return (h(Host, { key: '40e73144cfac21c8510d452f7db6110e560bba88', style: { '--ir-popover-left': this.irPopoverLeft } }, h("p", { key: 'ff6c7f0977c7b8395723a50e65e080cd990755c1', class: "popover-title" }, title.length > this.cropSize && (h("wa-tooltip", { key: 'baec9fc433fa6cc8682abecf83e4d33355cabdf1', for: this.titleId, placement: "top" }, title)), h("span", { key: '1778982e8e1f03a7161e1649ca5686612273e4d5', id: this.titleId, class: "cropped-title" }, title), this.hkStatus && (h("div", { key: 'fa059cf2d354fa07e80ace7ba9e9ffa997387846', class: "hk-dot" }, h("slot", { key: 'd87c59d6071ff65afc5b10f345a82a76806634ac', name: "end" }))))));
+        return (h(Host, { key: '2ec6118ea5968d719ce383322bcd824d57ea2da0', style: { '--ir-popover-left': this.irPopoverLeft } }, h("p", { key: 'e9eb5d6813f6b9447d1fc4ad80f74fdb002b355b', class: "popover-title" }, title.length > this.cropSize && (h("wa-tooltip", { key: 'b9d747c84e408f86e55739402a5969557cdfbdf1', for: this.titleId, placement: "top" }, title)), h("span", { key: 'a072ba2a6533259587dc5749e256b8a727a5c98c', id: this.titleId, class: "cropped-title" }, title), this.hkStatus && (h("div", { key: '0163c96bff6129e6fce230a56b409a21b2b860bf', class: "hk-dot" }, h("slot", { key: '1f1fbd995c210600f33057a31bfe40f143eb0d06', name: "end" }))))));
     }
     static get is() { return "ir-interactive-title"; }
     static get encapsulation() { return "scoped"; }

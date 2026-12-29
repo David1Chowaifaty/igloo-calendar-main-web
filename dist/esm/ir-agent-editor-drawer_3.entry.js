@@ -1,23 +1,23 @@
-import { r as registerInstance, c as createEvent, h, H as Host } from './index-CvsvRSZX.js';
-import { t } from './t-ubyOkpZ0.js';
+import { r as registerInstance, c as createEvent, h, H as Host } from './index-Bo8aZu4-.js';
+import { t } from './t-Dmc_XSjd.js';
 import { v as v4 } from './v4-CK3_k8jD.js';
 import { c as AgentSchema } from './type-B558UoTO.js';
 import { A as AgentsService } from './agents.service-DVHgCH3d.js';
-import { r as getFormSubmitter } from './utils-BiLUlVzO.js';
-import { c as calendar_data } from './calendar-data-C3JhmtqZ.js';
-import { e as getSetupEntryLabel } from './utils-ieyWzdYO.js';
-import './locales.store-DmT3qA3j.js';
+import { r as getFormSubmitter } from './utils-Bn4T9CUN.js';
+import { c as calendar_data } from './calendar-data-Dj5rodIb.js';
+import { e as getSetupEntryLabel } from './utils-BW8Q_Gza.js';
+import './locales.store-dGO-4cZS.js';
 import './index-DeW5X45W.js';
 import './axios-B50ozOIF.js';
 import './_commonjsHelpers-BFTU3MAI.js';
 import './moment-Mki5YqAR.js';
 import './booking.dto-Ck0tMxK6.js';
-import './ir-date-BOThxy6T.js';
+import './ir-date-_fYzvoYk.js';
 import './language-observer-CHgzsZkY.js';
 import './calendar-dates-D3hVfsrC.js';
 import './IBooking-CTtD1rpE.js';
-import './commonSchemas-dzGb6I0x.js';
-import './locale.controller-CsZuZJ31.js';
+import './commonSchemas-w7ahfEkC.js';
+import './locale.controller-BKrvgDmB.js';
 import './language-injector-CNdaG-6c.js';
 
 const irAgentEditorDrawerCss = () => `.sc-ir-agent-editor-drawer-h{display:block}.agent-form__tab-group.sc-ir-agent-editor-drawer::part(nav),.agent-form__tab-group.sc-ir-agent-editor-drawer [part~="nav"]{position:sticky;top:0;z-index:10;background-color:var(--wa-color-surface-default)}`;
@@ -49,7 +49,7 @@ const IrAgentEditorDrawer = class {
     // }
     render() {
         const isEditMode = this.agent?.id !== -1;
-        return (h(Host, { key: 'f0858265bbe0be57882e843fce2e08e9eec540ef', "data-testid": "agent-editor-drawer" }, h("ir-drawer", { key: 'a29f8256ff7851b34ede25649c5587e889d4a370', class: "agent__drawer", style: { '--ir-drawer-width': '60rem' }, label: isEditMode ? t('Lcz_EditAgent', { fallback: 'Edit Agent' }) : t('Lcz_NewAgent', { fallback: 'New Agent' }), open: this.open, "data-testid": "agent-editor-drawer-container", onDrawerHide: e => this.handleDrawerClose(e) }, this.open && (
+        return (h(Host, { key: 'b26efffad9ce31534435bb0961d157008904f95f', "data-testid": "agent-editor-drawer" }, h("ir-drawer", { key: '89681662d213d37b0ac06db74f39e3b502244c13', class: "agent__drawer", style: { '--ir-drawer-width': '60rem' }, label: isEditMode ? t('Lcz_EditAgent', { fallback: 'Edit Agent' }) : t('Lcz_NewAgent', { fallback: 'New Agent' }), open: this.open, "data-testid": "agent-editor-drawer-container", onDrawerHide: e => this.handleDrawerClose(e) }, this.open && (
         // <wa-tab-group class="agent-form__tab-group" activation='manual' active={this.currentTab.toString()} onwa-tab-show={e => this.handleTabChange(e)}>
         //   <wa-tab panel="profile" >Profile</wa-tab>
         //   <wa-tab disabled={!isEditMode} panel="contract">Contract</wa-tab>
@@ -60,7 +60,7 @@ const IrAgentEditorDrawer = class {
         //     {this.currentTab === 'contract' && <ir-agent-contract formId={formId} agent={this.agent}></ir-agent-contract>}
         //   </wa-tab-panel>
         // </wa-tab-group>
-        h("ir-agent-editor-form", { key: 'c6e10a41eb7d86487cccd23d19733a280de70421', onCloseDrawer: e => {
+        h("ir-agent-editor-form", { key: '5b0b5db94e1163eb1bfcd38609b592fa55e4892e', onCloseDrawer: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.agentEditorClose.emit();
@@ -68,7 +68,7 @@ const IrAgentEditorDrawer = class {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.loading = e.detail;
-            }, setupEntries: this.setupEntries, countries: this.countries, agent: this.agent, formId: this.baseId, "data-testid": "agent-editor-form" })), h("div", { key: '546b925b959744c770ec350d539f1b288a383adc', slot: "footer", class: "ir__drawer-footer", "data-testid": "agent-editor-drawer-footer" }, h("ir-custom-button", { key: '097b523763ed295b2f27d044b71bbb07836bdd0a', size: "m", "data-drawer": "close", appearance: "filled", variant: "neutral", "data-testid": "agent-editor-cancel-button" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '2a60a31fd1eec3a127c5dbf9efd509262eaab9de', loading: this.loading === (this.agent?.id === -1 ? 'save&close' : 'save'), type: "submit", form: this.baseId, size: "m", value: this.agent?.id === -1 ? 'save&close' : 'save', appearance: this.agent?.id === -1 ? 'accent' : 'outlined', variant: "brand", "data-testid": "agent-editor-save-button" }, t('Lcz_Save', { fallback: 'Save' })), this.agent?.id !== -1 && (h("ir-custom-button", { key: 'a9421abcf9937e5f6fba9efcd8292a694ab994a2', loading: this.loading === 'save&close', type: "submit", form: this.baseId, size: "m", value: "save&close", appearance: "accent", variant: "brand", "data-testid": "agent-editor-save-button" }, t('Lcz_SaveAndClose', { fallback: 'Save & Close' })))))));
+            }, setupEntries: this.setupEntries, countries: this.countries, agent: this.agent, formId: this.baseId, "data-testid": "agent-editor-form" })), h("div", { key: '62cd23d0cebfad9e7e800d28374bf020cd76cfd4', slot: "footer", class: "ir__drawer-footer", "data-testid": "agent-editor-drawer-footer" }, h("ir-custom-button", { key: '9c7ddbd5ea9d13b3e29ce4dfafaf4040145eca25', size: "m", "data-drawer": "close", appearance: "filled", variant: "neutral", "data-testid": "agent-editor-cancel-button" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'a9ac1ec4972cc534bf169dd8bb20c59a270694b9', loading: this.loading === (this.agent?.id === -1 ? 'save&close' : 'save'), type: "submit", form: this.baseId, size: "m", value: this.agent?.id === -1 ? 'save&close' : 'save', appearance: this.agent?.id === -1 ? 'accent' : 'outlined', variant: "brand", "data-testid": "agent-editor-save-button" }, t('Lcz_Save', { fallback: 'Save' })), this.agent?.id !== -1 && (h("ir-custom-button", { key: '3da68ea6beaab73917b71c775e4a8c6eeb4c0f2f', loading: this.loading === 'save&close', type: "submit", form: this.baseId, size: "m", value: "save&close", appearance: "accent", variant: "brand", "data-testid": "agent-editor-save-button" }, t('Lcz_SaveAndClose', { fallback: 'Save & Close' })))))));
     }
 };
 IrAgentEditorDrawer.style = irAgentEditorDrawerCss();
@@ -114,12 +114,12 @@ const IrAgentEditorForm = class {
         }
     }
     render() {
-        return (h("form", { key: '03fb27fe724b38305d0b1a0297f932090c49d059', autoComplete: this.formId,
+        return (h("form", { key: 'cc0104160132ebf26703f4b513132b2a79a9c0ba', autoComplete: this.formId,
             // autoComplete="off"
             id: this.formId, onSubmit: e => {
                 e.preventDefault();
                 this.saveOrEditAgent(getFormSubmitter(e));
-            }, class: "agent-editor__content" }, h("ir-agent-profile", { key: '835610b40f4a9044d4ae9f33a2df858055bb03aa', setupEntries: this.setupEntries, countries: this.countries, class: 'agent-editor__profile', agent: this.agent }), h("ir-agent-contract", { key: '4eaa2a83aee2261cf87d3f222085b7b11739d999', setupEntries: this.setupEntries, class: 'agent-editor__contract', agent: this.agent })));
+            }, class: "agent-editor__content" }, h("ir-agent-profile", { key: '05e20c27bd1196d4839922518e61cda49d1eeea6', setupEntries: this.setupEntries, countries: this.countries, class: 'agent-editor__profile', agent: this.agent }), h("ir-agent-contract", { key: '1bac07275db385cfb33601d7a127e11e4bbff76e', setupEntries: this.setupEntries, class: 'agent-editor__contract', agent: this.agent })));
     }
 };
 IrAgentEditorForm.style = irAgentEditorFormCss();
@@ -199,11 +199,11 @@ const IrAgentsTable = class {
         });
     };
     render() {
-        return (h(Host, { key: '2504c6b7c2ddbe6c0c70ee7ed98fef2a21b18ba8' }, h("div", { key: 'eca96b09811133a088bde990dde7b2b7ed494271', class: "table--container" }, h("table", { key: '69cb2df80e01c393a21f836f929d0b7d48e35719', class: "table" }, h("thead", { key: 'a363965e5267c19838c92e0580cd59e94758c8cc' }, h("tr", { key: '9a08c55d890b972789c4a2ea181387d35f6d3ce2' }, h("th", { key: 'e020242e381cba62a4b812d890e48c1cdce5d3f8', class: "agents-table__header" }, t('Lcz_Name', { fallback: 'Name' })), h("th", { key: 'b5dda1be55d537034c3dfc5f7fbfb362363f2387', class: "agents-table__header" }, t('Lcz_Type', { fallback: 'Type' })), h("th", { key: '532ce2dbc0c0ebfb61c627ac0e89108b0da88598', class: "agents-table__header" }, t('Lcz_Email', { fallback: 'Email' })), h("th", { key: '8d4d5523c27c496746ec47c04661a7fe61219a7b', class: "agents-table__header" }, t('Lcz_Phone', { fallback: 'Phone' })), h("th", { key: 'bb545b74cd593111b44eaed6006391da98b9b447', class: "agents-table__header" }, t('Lcz_Active', { fallback: 'Active' })), h("th", { key: '99739113224cdf3de07ffd86562819de9fc335ef', class: "agents-table__header " }, h("div", { key: '6cac749cb3d732212d1f9995b58f0ae08d0a8357', class: "agents-table__action" }, h("wa-tooltip", { key: 'c5b4946bb9a8be8dd9ae79030690d3bcf8ba47fb', for: "create-agent-button" }, t('Lcz_NewAgent', { fallback: 'New Agent' })), h("ir-custom-button", { key: '455ebb38b4124f3420ac2ec55a1ffe71e173b3d3', onClickHandler: this.createAgent, variant: "neutral", appearance: "plain", id: "create-agent-button", "data-testid": "create-agent-button" }, h("wa-icon", { key: '46a0ff1f1156953860d18890cf281f302845d064', name: "plus", style: { fontSize: '1.2rem' }, label: t('Lcz_NewAgent', { fallback: 'New Agent' }) })))))), h("tbody", { key: 'f6ed9c00edf0638c2532e51fd98f61f81dbb586a' }, this.agents.map(agent => {
+        return (h(Host, { key: '25c56bac6ff4a2c5d9157b069ee4530ed3585a06' }, h("div", { key: '8f824e0d42c2ff5f9a2538362aa67b8bfcaa6412', class: "table--container" }, h("table", { key: '5ca42afa649721600c653a2d9b34308a3ce5f50f', class: "table" }, h("thead", { key: 'df284df043882ec60b8290ae9d372274d5e05f67' }, h("tr", { key: 'b4d2d586640a245b4f2763e6587d8d83cdcb581c' }, h("th", { key: '8a7d5d02af569c5633dfd09c2de64120a54810ea', class: "agents-table__header" }, t('Lcz_Name', { fallback: 'Name' })), h("th", { key: '31b1c7ad8055e0d38eef68659789c64d621abe8f', class: "agents-table__header" }, t('Lcz_Type', { fallback: 'Type' })), h("th", { key: '85e2757ee922fdff385c29b84cf2317486a45d89', class: "agents-table__header" }, t('Lcz_Email', { fallback: 'Email' })), h("th", { key: 'a3e14e07b1bbe3334a71e1c5b8b806fddfec6b20', class: "agents-table__header" }, t('Lcz_Phone', { fallback: 'Phone' })), h("th", { key: 'aa2357f1fc792c30244be5006002467b763cf850', class: "agents-table__header" }, t('Lcz_Active', { fallback: 'Active' })), h("th", { key: '0f12e9dcfefcc8759e70d33e9c105c49985951cb', class: "agents-table__header " }, h("div", { key: 'b862f80214e692a26c55559b2a761b7a6dd54bf4', class: "agents-table__action" }, h("wa-tooltip", { key: '0aa87a5891f730b25d84ef0ac4a25aa8b4416450', for: "create-agent-button" }, t('Lcz_NewAgent', { fallback: 'New Agent' })), h("ir-custom-button", { key: 'f9fcbe76c0d8640e76f786c2348aca8bef7acdd0', onClickHandler: this.createAgent, variant: "neutral", appearance: "plain", id: "create-agent-button", "data-testid": "create-agent-button" }, h("wa-icon", { key: '20470b524d66551d826b1dbcd4516f33e2a24e06', name: "plus", style: { fontSize: '1.2rem' }, label: t('Lcz_NewAgent', { fallback: 'New Agent' }) })))))), h("tbody", { key: 'b41b3ce92fd5c9d57da20f464a3181cc8145d723' }, this.agents.map(agent => {
             // const status = this.getStatusLabel(agent);
             const typeLabel = this.getAgentTypeLabel(agent);
             return (h("tr", { class: "ir-table-row", key: agent.id }, h("td", { class: "agents-table__name" }, h("div", { class: "d-flex flex-column" }, h("p", null, agent.name), h("p", { class: "agents-table__muted" }, agent.reference))), h("td", null, h("div", { class: "d-flex flex-column" }, h("p", null, typeLabel), h("p", { class: "agents-table__muted" }, agent.code))), h("td", null, agent.email || t('Lcz_NotAvailable', { fallback: 'N/A' })), h("td", null, this.getAgentPhoneNumber(agent) || t('Lcz_NotAvailable', { fallback: 'N/A' })), h("td", null, h("wa-switch", { onchange: e => this.toggleAgentActive.emit({ ...agent, is_active: e.target.checked }), defaultChecked: agent.is_active, checked: agent.is_active })), h("td", null, h("div", { class: "agents-table__action" }, h("ir-custom-button", { appearance: "plain", variant: "neutral", onClickHandler: () => this.upsertAgent.emit(agent) }, h("wa-icon", { name: "edit", "aria-hidden": "true", style: { fontSize: '1.2rem' } }))))));
-        }), this.agents?.length === 0 && (h("tr", { key: 'ea742fb545692f3acc79582dc9d355a72b70b85d', class: "empty-row" }, h("td", { key: '43ec4a6ab0ab91bc68845066c9742e5f5ad77e32', colSpan: 6 }, h("ir-empty-state", { key: '293cebb2f8360e6525576e2cc28daf34a035da5a' })))))))));
+        }), this.agents?.length === 0 && (h("tr", { key: '7bfbf7d64fb7b80de649cb8979078c10d4ec628a', class: "empty-row" }, h("td", { key: '704ceaf8138bc46ce782a607034b0fa661ccb639', colSpan: 6 }, h("ir-empty-state", { key: 'fc9920265c64981315b4fcf94e37dd23a1bc5957' })))))))));
     }
 };
 IrAgentsTable.style = irAgentsTableCss() + tableCss();

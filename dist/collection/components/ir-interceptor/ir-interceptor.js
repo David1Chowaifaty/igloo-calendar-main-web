@@ -290,7 +290,7 @@ export class IrInterceptor {
         this.baseOTPUrl = null;
     }
     render() {
-        return (h(Host, { key: '2657d2fa1fcb7847df8dc1c812dfb34d2f26b93c' }, this.isLoading && !this.isPageLoadingStopped && (h("div", { key: '49fa07a9423787e36bc30f7fff28105608e6be29', class: "loadingScreenContainer" }, h("div", { key: '85d63e0617f74c05ce3fbdc3546deaa917ba0e62', class: "loaderContainer" }, h("wa-spinner", { key: '367d256f6ac79049a08eacc35917404bfc53ed1c', style: { 'fontSize': '2.5rem', '--track-width': '3.5px' } })))), this.showModal && (h("ir-otp-modal", { key: '29106cc8f3b23afac7897a8f7a08f811cd486dbe', email: this.email, baseOTPUrl: this.baseOTPUrl, requestUrl: this.requestUrl, ref: el => (this.otpModal = el), onOtpFinished: this.handleOtpFinished.bind(this) }))));
+        return (h(Host, { key: '14632ee2684d7c4d43bcd3e22dfa9e76f5fd33f8' }, this.isLoading && !this.isPageLoadingStopped && (h("div", { key: 'b43f0fccb486cd879fae740413300720b3a71b8f', class: "loadingScreenContainer" }, h("div", { key: 'cd6d1048cc798b116679fd24418aa553e9e516f0', class: "loaderContainer" }, h("wa-spinner", { key: '8acedacb3058372c4f7fbf7370a80fdd27f94b47', style: { 'fontSize': '2.5rem', '--track-width': '3.5px' } })))), this.showModal && (h("ir-otp-modal", { key: '1fea71ccfb9b4b26f5a6e81bb68380bd5c49fc3a', email: this.email, baseOTPUrl: this.baseOTPUrl, requestUrl: this.requestUrl, ref: el => (this.otpModal = el), onOtpFinished: this.handleOtpFinished.bind(this) }))));
     }
     static get is() { return "ir-interceptor"; }
     static get encapsulation() { return "scoped"; }

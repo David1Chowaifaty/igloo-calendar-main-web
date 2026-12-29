@@ -300,7 +300,7 @@ export class IrValidator {
         }
     }
     render() {
-        return (h(Host, { key: '8302c8bebcad84f776a05256ed85bfcb168b8a8e' }, h("slot", { key: '8ef157933ec085cca62b103b4c217b9c60b3b38c' }), !this.isValid && this.showErrorMessage && (h("span", { key: 'a2f605c320b013be2c63e4d9fa79e9d5319b421a', part: "error-message", class: "error-message" }, this.errorMessage))));
+        return (h(Host, { key: '886ba2e64acbac0eb638f4a19ed0b4200247973c' }, h("slot", { key: 'fa31b4de04239242eacddb11de5fb43c1fcf3c3b' }), !this.isValid && this.showErrorMessage && (h("span", { key: '51689a53a4cd09ef7ae622ed632742aa4cd450ed', part: "error-message", class: "error-message" }, this.errorMessage))));
     }
     static get is() { return "ir-validator"; }
     static get encapsulation() { return "shadow"; }

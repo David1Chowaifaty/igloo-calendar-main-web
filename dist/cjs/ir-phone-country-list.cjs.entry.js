@@ -1,10 +1,10 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
-var t = require('./t-DoQbzPaU.js');
-var number = require('./number-CWfTdHj1.js');
-require('./locales.store-CDGGdQYn.js');
-require('./ir-date-DcgU6GRB.js');
+var index = require('./index-CHsnZg7P.js');
+var t = require('./t-BjwWTtFs.js');
+var number = require('./number-BMeGhS9u.js');
+require('./locales.store-B2fFyTsA.js');
+require('./ir-date-C4wcNX1u.js');
 require('./language-observer-DKp37LIu.js');
 require('./moment-CdViwxPQ.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
@@ -150,11 +150,11 @@ const IrPhoneCountryList = class {
     }
     render() {
         const title = t.t('Lcz_SelectACountry', { fallback: 'Select a country' });
-        return (index.h(index.Host, { key: '3d1157b6c9574b30c907b1f4283fca2eae63f1b6', onKeyDown: this.handleKeyDown }, index.h("wa-input", { key: 'e6e4157b617b690dc165da1abf1b3a93afdff2c0', class: "search", part: "search", size: "s", type: "text", autocomplete: "off", placeholder: this.searchLabel(), ref: el => (this.searchField = el), oninput: this.handleSearch, onchange: event => event.stopPropagation() }, index.h("wa-icon", { key: '99f690564485af1112b95497a1159a8f6773a81c', slot: "start", name: "magnifying-glass", "aria-hidden": "true" })), index.h("div", { key: '0b0a26da4797111a2bcf0b6110c76f656ca1b781', class: "listbox", part: "listbox", role: "listbox",
+        return (index.h(index.Host, { key: 'fe594565b3b7739eef68b4e6048a61b0c1de7336', onKeyDown: this.handleKeyDown }, index.h("wa-input", { key: 'c209debb9ce6118ab08a38663d60aa5bb38ee146', class: "search", part: "search", size: "s", type: "text", autocomplete: "off", placeholder: this.searchLabel(), ref: el => (this.searchField = el), oninput: this.handleSearch, onchange: event => event.stopPropagation() }, index.h("wa-icon", { key: '120e75fd93980f266b669eb282b600b7777ab1e6', slot: "start", name: "magnifying-glass", "aria-hidden": "true" })), index.h("div", { key: 'cbcd1d704c9471a783dc0385eb899cf9891490fc', class: "listbox", part: "listbox", role: "listbox",
             // Browsers make scrollable areas a Tab stop. The options are reached from the search field.
             tabIndex: -1, "aria-label": title, ref: el => (this.listbox = el), onClick: this.handleClick,
             // Focus stays in the search field while the list is clicked or scrolled.
-            onMouseDown: event => event.preventDefault() }, this.results.map((country, index$1) => (index.h("div", { key: country.id, class: { 'option': true, 'option--active': index$1 === this.activeIndex }, part: "option", role: "option", "aria-selected": String(country === this.selected), "data-index": index$1 }, index.h("img", { class: "flag", src: country.flag, alt: "", loading: "lazy", decoding: "async" }), index.h("span", { class: "name" }, country.name), index.h("bdi", { class: "dial-code", dir: "ltr" }, country.phone_prefix))))), index.h("p", { key: 'd69be568044e66c3cd446243f9e238883c2ce3a7', class: { 'empty': true, 'empty--visible': !this.results.length }, part: "empty", role: "status" }, this.results.length ? '' : t.t('Lcz_NoResultsFound', { fallback: 'No results found' }))));
+            onMouseDown: event => event.preventDefault() }, this.results.map((country, index$1) => (index.h("div", { key: country.id, class: { 'option': true, 'option--active': index$1 === this.activeIndex }, part: "option", role: "option", "aria-selected": String(country === this.selected), "data-index": index$1 }, index.h("img", { class: "flag", src: country.flag, alt: "", loading: "lazy", decoding: "async" }), index.h("span", { class: "name" }, country.name), index.h("bdi", { class: "dial-code", dir: "ltr" }, country.phone_prefix))))), index.h("p", { key: '139601c64698bc033e0eeb6d5e6e98a6f6a05f75', class: { 'empty': true, 'empty--visible': !this.results.length }, part: "empty", role: "status" }, this.results.length ? '' : t.t('Lcz_NoResultsFound', { fallback: 'No results found' }))));
     }
     static get watchers() { return {
         "countries": [{

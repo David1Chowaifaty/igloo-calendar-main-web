@@ -112,6 +112,7 @@ import { IrComboboxSelectEventDetail } from "./components/ui/ir-picker/ir-picker
 import { GetACByACID } from "./components/pms-header/ir-property-switcher/legacy.types";
 import { RateParityAlertItem } from "./services/system/types";
 import { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
+import { NativeCallout } from "./components/ir-rate-parity-banner/ir-rate-parity-banner";
 import { Removal } from "./components/ir-countries/ir-removal-dialog/ir-removal-dialog";
 import { SidebarOpenEvent as SidebarOpenEvent1 } from "./components/ir-daily-revenue/types";
 import { IrRoomHeaderAction } from "./components/ir-booking-details/ir-room/ir-room-header/ir-room-header";
@@ -243,6 +244,7 @@ export { IrComboboxSelectEventDetail } from "./components/ui/ir-picker/ir-picker
 export { GetACByACID } from "./components/pms-header/ir-property-switcher/legacy.types";
 export { RateParityAlertItem } from "./services/system/types";
 export { RateParityFilters } from "./components/ir-rate-parity-alert/utils";
+export { NativeCallout } from "./components/ir-rate-parity-banner/ir-rate-parity-banner";
 export { Removal } from "./components/ir-countries/ir-removal-dialog/ir-removal-dialog";
 export { SidebarOpenEvent as SidebarOpenEvent1 } from "./components/ir-daily-revenue/types";
 export { IrRoomHeaderAction } from "./components/ir-booking-details/ir-room/ir-room-header/ir-room-header";
@@ -2204,6 +2206,11 @@ export namespace Components {
         "city": City | null;
         "countryGmtOffset": number | null;
         /**
+          * The offsets a city can have of its own.
+          * @default []
+         */
+        "gmtOffsets": number[];
+        /**
           * @default false
          */
         "isNew": boolean;
@@ -2916,7 +2923,7 @@ export namespace Components {
          */
         "countries": Country[];
         /**
-          * The lists the currency and naming columns pick from.
+          * The lists the offset, currency and naming columns pick from.
          */
         "setup": CountrySetup;
     }
@@ -2929,6 +2936,11 @@ export namespace Components {
           * Shown for the cities that follow their country's offset.
          */
         "countryGmtOffset": number | null;
+        /**
+          * The offsets a city can have of its own.
+          * @default []
+         */
+        "gmtOffsets": number[];
     }
     /**
      * The country editor. Owns the draft: nothing reaches the page until Save succeeds.
@@ -6664,6 +6676,11 @@ export namespace Components {
          */
         "propertyid": number;
         /**
+          * The alert's size: its text, padding, icons and buttons.
+          * @default 's'
+         */
+        "size": NativeCallout['size'];
+        /**
           * Authentication token issued by the PMS backend.
          */
         "ticket": string;
@@ -7157,10 +7174,16 @@ export namespace Components {
         "toggleSidebar": () => Promise<void>;
     }
     /**
-     * Smart discount settings of a property: whether its direct price follows the lowest OTA price, and by how many percent
-     * it stays under it. It has no button of its own: call `save()`, or submit the form it is in or that `form` names.
+     * Smart discount settings of a property, which hotels know as the Direct Rate Optimizer: whether its direct price follows
+     * the lowest OTA price, and whether it matches it or by how many percent it stays under it. Its
+     * Save button stores them, and so does calling `save()` or submitting the form it is in or that `form` names.
      */
     interface IrSmartDiscount {
+        /**
+          * The card's look, as on `wa-card`. The default has no visible border, background or shadow.
+          * @default 'plain'
+         */
+        "appearance": WaCard['appearance'];
         /**
           * API base URL override.
          */
@@ -7169,6 +7192,15 @@ export namespace Components {
           * Id of the form whose submission saves the settings. Without it, the form around the component does, if there is one.
          */
         "form": string;
+        /**
+          * Leaves the switch out: saving then always turns the discount on.
+          * @default false
+         */
+        "hideSwitch": boolean;
+        /**
+          * Title of the card. Without it, the card has none.
+         */
+        "label": string;
         /**
           * Two-letter language code used for translations and API locale.
           * @default ''
@@ -9389,10 +9421,6 @@ export interface IrServiceAssigneeSelectCustomEvent<T> extends CustomEvent<T> {
 export interface IrSidebarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLIrSidebarElement;
-}
-export interface IrSmartDiscountCustomEvent<T> extends CustomEvent<T> {
-    detail: T;
-    target: HTMLIrSmartDiscountElement;
 }
 export interface IrSuccessLoaderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11946,7 +11974,7 @@ declare global {
         new (): HTMLIrCountryCitiesTableElement;
     };
     interface HTMLIrCountryEditorDrawerElementEventMap {
-        "countrySaved": Country;
+        "countrySaved": Country | null;
         "countryEditorClose": void;
     }
     /**
@@ -15016,22 +15044,12 @@ declare global {
         prototype: HTMLIrSidebarElement;
         new (): HTMLIrSidebarElement;
     };
-    interface HTMLIrSmartDiscountElementEventMap {
-        "smartDiscountReadyChange": boolean;
-    }
     /**
-     * Smart discount settings of a property: whether its direct price follows the lowest OTA price, and by how many percent
-     * it stays under it. It has no button of its own: call `save()`, or submit the form it is in or that `form` names.
+     * Smart discount settings of a property, which hotels know as the Direct Rate Optimizer: whether its direct price follows
+     * the lowest OTA price, and whether it matches it or by how many percent it stays under it. Its
+     * Save button stores them, and so does calling `save()` or submitting the form it is in or that `form` names.
      */
     interface HTMLIrSmartDiscountElement extends Components.IrSmartDiscount, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLIrSmartDiscountElementEventMap>(type: K, listener: (this: HTMLIrSmartDiscountElement, ev: IrSmartDiscountCustomEvent<HTMLIrSmartDiscountElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
-        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLIrSmartDiscountElementEventMap>(type: K, listener: (this: HTMLIrSmartDiscountElement, ev: IrSmartDiscountCustomEvent<HTMLIrSmartDiscountElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
-        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLIrSmartDiscountElement: {
         prototype: HTMLIrSmartDiscountElement;
@@ -18437,6 +18455,11 @@ declare namespace LocalJSX {
         "city"?: City | null;
         "countryGmtOffset"?: number | null;
         /**
+          * The offsets a city can have of its own.
+          * @default []
+         */
+        "gmtOffsets"?: number[];
+        /**
           * @default false
          */
         "isNew"?: boolean;
@@ -19232,7 +19255,7 @@ declare namespace LocalJSX {
         "onCountryChange"?: (event: IrCountriesTableCustomEvent<CountryChange>) => void;
         "onEditCountry"?: (event: IrCountriesTableCustomEvent<Country>) => void;
         /**
-          * The lists the currency and naming columns pick from.
+          * The lists the offset, currency and naming columns pick from.
          */
         "setup"?: CountrySetup;
     }
@@ -19245,6 +19268,11 @@ declare namespace LocalJSX {
           * Shown for the cities that follow their country's offset.
          */
         "countryGmtOffset"?: number | null;
+        /**
+          * The offsets a city can have of its own.
+          * @default []
+         */
+        "gmtOffsets"?: number[];
         /**
           * A city edited in the table itself, with the change applied.
          */
@@ -19268,7 +19296,10 @@ declare namespace LocalJSX {
          */
         "country"?: Country | null;
         "onCountryEditorClose"?: (event: IrCountryEditorDrawerCustomEvent<void>) => void;
-        "onCountrySaved"?: (event: IrCountryEditorDrawerCustomEvent<Country>) => void;
+        /**
+          * The country as saved, or null when it has to be read again: see `CountriesService.saveCountry`.
+         */
+        "onCountrySaved"?: (event: IrCountryEditorDrawerCustomEvent<Country | null>) => void;
         /**
           * @default false
          */
@@ -23363,6 +23394,11 @@ declare namespace LocalJSX {
          */
         "propertyid"?: number;
         /**
+          * The alert's size: its text, padding, icons and buttons.
+          * @default 's'
+         */
+        "size"?: NativeCallout['size'];
+        /**
           * Authentication token issued by the PMS backend.
          */
         "ticket"?: string;
@@ -23903,10 +23939,16 @@ declare namespace LocalJSX {
         "sidebarStyles"?: Partial<CSSStyleDeclaration>;
     }
     /**
-     * Smart discount settings of a property: whether its direct price follows the lowest OTA price, and by how many percent
-     * it stays under it. It has no button of its own: call `save()`, or submit the form it is in or that `form` names.
+     * Smart discount settings of a property, which hotels know as the Direct Rate Optimizer: whether its direct price follows
+     * the lowest OTA price, and whether it matches it or by how many percent it stays under it. Its
+     * Save button stores them, and so does calling `save()` or submitting the form it is in or that `form` names.
      */
     interface IrSmartDiscount {
+        /**
+          * The card's look, as on `wa-card`. The default has no visible border, background or shadow.
+          * @default 'plain'
+         */
+        "appearance"?: WaCard['appearance'];
         /**
           * API base URL override.
          */
@@ -23916,14 +23958,19 @@ declare namespace LocalJSX {
          */
         "form"?: string;
         /**
+          * Leaves the switch out: saving then always turns the discount on.
+          * @default false
+         */
+        "hideSwitch"?: boolean;
+        /**
+          * Title of the card. Without it, the card has none.
+         */
+        "label"?: string;
+        /**
           * Two-letter language code used for translations and API locale.
           * @default ''
          */
         "language"?: string;
-        /**
-          * Emitted with `true` once the settings have loaded and can be saved, and with `false` when others start loading.
-         */
-        "onSmartDiscountReadyChange"?: (event: IrSmartDiscountCustomEvent<boolean>) => void;
         /**
           * ID of the property (hotel) the settings belong to.
          */
@@ -27088,6 +27135,7 @@ declare namespace LocalJSX {
         "language": string;
         "baseurl": string;
         "cacheDays": number;
+        "size": NativeCallout['size'];
     }
     interface IrRateParityDrawerAttributes {
         "open": boolean;
@@ -27256,6 +27304,9 @@ declare namespace LocalJSX {
         "language": string;
         "baseurl": string;
         "form": string;
+        "label": string;
+        "appearance": WaCard['appearance'];
+        "hideSwitch": boolean;
     }
     interface IrSpanAttributes {
         "text": string;
@@ -28683,8 +28734,9 @@ declare module "@stencil/core" {
             "ir-service-assignee-select": LocalJSX.IntrinsicElements["ir-service-assignee-select"] & JSXBase.HTMLAttributes<HTMLIrServiceAssigneeSelectElement>;
             "ir-sidebar": LocalJSX.IntrinsicElements["ir-sidebar"] & JSXBase.HTMLAttributes<HTMLIrSidebarElement>;
             /**
-             * Smart discount settings of a property: whether its direct price follows the lowest OTA price, and by how many percent
-             * it stays under it. It has no button of its own: call `save()`, or submit the form it is in or that `form` names.
+             * Smart discount settings of a property, which hotels know as the Direct Rate Optimizer: whether its direct price follows
+             * the lowest OTA price, and whether it matches it or by how many percent it stays under it. Its
+             * Save button stores them, and so does calling `save()` or submitting the form it is in or that `form` names.
              */
             "ir-smart-discount": LocalJSX.IntrinsicElements["ir-smart-discount"] & JSXBase.HTMLAttributes<HTMLIrSmartDiscountElement>;
             "ir-span": LocalJSX.IntrinsicElements["ir-span"] & JSXBase.HTMLAttributes<HTMLIrSpanElement>;

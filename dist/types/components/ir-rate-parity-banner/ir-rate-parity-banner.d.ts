@@ -1,5 +1,7 @@
+import type WaCallout from '@awesome.me/webawesome/dist/components/callout/callout';
 import { EventEmitter } from '../../stencil-public-runtime';
 import type { RateParityAlertItem } from "../../services/system/types";
+export type NativeCallout = WaCallout;
 /**
  * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
  * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
@@ -15,8 +17,10 @@ import type { RateParityAlertItem } from "../../services/system/types";
  * @part banner - The alert's box. Set `border-radius: 0` on it for square corners. Not `base`, which its buttons already export.
  * @part icon - The wrapper around the warning icon.
  * @part message - The wrapper around the title and the buttons.
- * @part title - The alert's sentence.
- * @part actions - The wrapper around the arrow and the X.
+ * @part title - The alert's sentence, with the arrow at its end.
+ * @part arrow - The arrow icon that ends the sentence. Set `font-size` on it to resize it; it follows the sentence's size otherwise.
+ * @part actions - The wrapper around the X.
+ * @part dismiss-icon - The X icon. Set `font-size` on it to resize it.
  */
 export declare class IrRateParityBanner {
     el: HTMLIrRateParityBannerElement;
@@ -30,6 +34,8 @@ export declare class IrRateParityBanner {
     baseurl: string;
     /** How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner. */
     cacheDays: number;
+    /** The alert's size: its text, padding, icons and buttons. */
+    size: NativeCallout['size'];
     /** The property's row in the latest rate parity run, when an OTA undercuts its direct rate; null otherwise. */
     item: RateParityAlertItem | null;
     /** When that run checked the rates (`run_datetime_utc`); the drawer shows it with the next check. */

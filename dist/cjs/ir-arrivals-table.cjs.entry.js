@@ -1,17 +1,17 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
-var arrivals_store = require('./arrivals.store-2hvSUFQy.js');
-var calendarData = require('./calendar-data-CSznH-WR.js');
-var t = require('./t-DoQbzPaU.js');
+var index = require('./index-CHsnZg7P.js');
+var arrivals_store = require('./arrivals.store-gCPL2h2X.js');
+var calendarData = require('./calendar-data-Dp6t9VwM.js');
+var t = require('./t-BjwWTtFs.js');
 require('./room-movement-time-CCE_KSaI.js');
 require('./moment-CdViwxPQ.js');
-require('./utils-3PF0V9Qb.js');
+require('./utils-DmcKA6hy.js');
 require('./index-CLqkDPTC.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./ir-date-DcgU6GRB.js');
-require('./locales.store-CDGGdQYn.js');
+require('./ir-date-C4wcNX1u.js');
+require('./locales.store-B2fFyTsA.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./calendar-dates-BxDGM1ix.js');
@@ -126,7 +126,7 @@ const IrArrivalsTable = class {
     }
     render() {
         const { pagination } = arrivals_store.arrivalsStore;
-        return (index.h(index.Host, { key: '6ec1c2c085d4f5237c48d47cfec56a1a0ba31f34' }, index.h("div", { key: '66c18b7830ad434a2876a65c12a432b75ebf0c7b', class: "table--container" }, index.h("table", { key: 'ff6a53b24d481b783221ded3748c4308c202ccad', class: "table data-table" }, index.h("thead", { key: '3272b078d037b865fcd3f7a15df82419052feefd' }, index.h("tr", { key: 'a7cf0f5b6e8c5653f18fad7e3f4020fc434a53fc' }, index.h("th", { key: 'adc5e785c50dbb50c786fca70527526b355550c8' }, index.h("span", { key: 'bab2a765f2625776f95ad8a25346f0e0f2f13b94', class: 'arrivals-table__departure__cell' }, t.t('Lcz_BookingHash', { fallback: 'Booking#' }))), index.h("th", { key: '528a0b3a149259a7e6c27c36ea0ead371be42194' }, index.h("div", { key: 'b45d691a8592c219dc5d7f62c6bbc8cca8da3091' }, index.h("p", { key: '537b439d0aaadc9e02bdfe0a6c34ae67ab7017bf' }, t.t('Lcz_BookedBySlash', { fallback: 'Booked by /' })), index.h("p", { key: 'c3b207b1dc943f27f1d5e276905b462159cbed3f' }, t.t('Lcz_GuestName', { fallback: 'Guest name' })))), index.h("th", { key: 'd16b86f87c632ee27a5581e7b9881e28d4f1edb7' }, t.t('Lcz_Unit', { fallback: 'Unit' })), index.h("th", { key: '9085ec2862db0c4ec4387e2763cc9dcd6050f1de' }, t.t('Lcz_Dates', { fallback: 'Dates' })), index.h("th", { key: '6e24a6d1588c4c03acd6ae5c37be9c831a09aa3c', class: "text-center" }, t.t('Lcz_Balance', { fallback: 'Balance' }), index.h("div", { key: '04c912d7c23e7b74ed5f5dfd9b1e622b2a368842', style: { width: 'fit-content', marginInline: 'auto' } }, index.h("ir-custom-button", { key: '306b6a5d67bd68f343804f086469aaf742dae386', id: "balance-info", style: { '--ir-c-btn-height': 'fit-content', '--ir-c-btn-padding': '0.25rem', '--ir-c-btn-font-size': '0.725rem' }, size: "s", variant: "danger", appearance: "outlined" }, t.t('Lcz_ClickToCollect', { fallback: 'Click to collect' })))), !this.pmsDisabled && index.h("th", { key: 'c65ce451c18e2b1fd4b73148481bc8a9ffbcebe3' }))), index.h("tbody", { key: '5240c6be7950bae8193b619dd9697cf41423df85' }, this.renderBody()))), !this.hidePagination && (index.h("ir-pagination", { key: 'd39eabd830c6036079257a635e4e171ec2605b0d', class: "data-table--pagination", showing: pagination.showing, total: pagination.total, pages: pagination.totalPages, pageSize: pagination.pageSize, currentPage: pagination.currentPage, allowPageSizeChange: false, pageSizes: [pagination.pageSize], recordLabel: t.t('Lcz_Bookings', { fallback: 'Bookings' }), onPageChange: event => this.handlePageChange(event), onPageSizeChange: event => this.handlePageSizeChange(event) }))));
+        return (index.h(index.Host, { key: 'b393cd2d9cc767cb230c9bfec5e55e636dafb67a' }, index.h("div", { key: '5257a2e8234169f79c6106e5dd4872bc26f2e17a', class: "table--container" }, index.h("table", { key: '5abc4814f2d2201f2d1510bf6a5c1ba701a00b31', class: "table data-table" }, index.h("thead", { key: '460392f15c319cb126940d684351d8c06435abfe' }, index.h("tr", { key: '26200028441b09ff57b1b670085f50ade7e1345c' }, index.h("th", { key: '56ec0bac5f6f289dda63348b9bc6b30e32d35d0d' }, index.h("span", { key: '3d7e9cbc07e3f2e8e9eeb2cc884d289abf1f3722', class: 'arrivals-table__departure__cell' }, t.t('Lcz_BookingHash', { fallback: 'Booking#' }))), index.h("th", { key: '69ed415bf9b24cf10a4f42da2ef5dd44df6f4b25' }, index.h("div", { key: '962ced996da5f4e75647629951b26891b062df7f' }, index.h("p", { key: 'a48fec46c2eac2b391d99cac1c3dcc0f91fef32c' }, t.t('Lcz_BookedBySlash', { fallback: 'Booked by /' })), index.h("p", { key: '2a6735469b5270e4b3e7bdd161ce77fbae36f044' }, t.t('Lcz_GuestName', { fallback: 'Guest name' })))), index.h("th", { key: '1b6302e937fe8182d991f83646f02855831ce158' }, t.t('Lcz_Unit', { fallback: 'Unit' })), index.h("th", { key: '491a892cf3b48a7841ac01ce24dd5f0175bb77cd' }, t.t('Lcz_Dates', { fallback: 'Dates' })), index.h("th", { key: 'd415799c7ed14e6d8a79e9e0b3d4444475da52c5', class: "text-center" }, t.t('Lcz_Balance', { fallback: 'Balance' }), index.h("div", { key: '4eed0a775e8a72dae955e8161a4b8fee7e30ac9b', style: { width: 'fit-content', marginInline: 'auto' } }, index.h("ir-custom-button", { key: '355b296042a834b7632ad8c96db56e6d67be2fc3', id: "balance-info", style: { '--ir-c-btn-height': 'fit-content', '--ir-c-btn-padding': '0.25rem', '--ir-c-btn-font-size': '0.725rem' }, size: "s", variant: "danger", appearance: "outlined" }, t.t('Lcz_ClickToCollect', { fallback: 'Click to collect' })))), !this.pmsDisabled && index.h("th", { key: 'aa7bb031fef14d7ee7bab2589bdd7bb7ad8d05ea' }))), index.h("tbody", { key: '18dbe6c11ba4e5996b6ebdc0cd1a1ed041944f3b' }, this.renderBody()))), !this.hidePagination && (index.h("ir-pagination", { key: 'a6e34e93fc4b68896a0108557dfe0a24eb583cca', class: "data-table--pagination", showing: pagination.showing, total: pagination.total, pages: pagination.totalPages, pageSize: pagination.pageSize, currentPage: pagination.currentPage, allowPageSizeChange: false, pageSizes: [pagination.pageSize], recordLabel: t.t('Lcz_Bookings', { fallback: 'Bookings' }), onPageChange: event => this.handlePageChange(event), onPageSizeChange: event => this.handlePageSizeChange(event) }))));
     }
 };
 IrArrivalsTable.style = irArrivalsTableCss() + tableCss();

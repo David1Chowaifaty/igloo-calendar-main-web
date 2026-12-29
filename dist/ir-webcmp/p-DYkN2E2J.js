@@ -1,1 +1,0 @@
-import{h as o}from"./p-CvsvRSZX.js";const s=/\/other\.png$/i,r=({logoId:r,name:t,icon:n})=>{const l=n&&!s.test(n);return[l&&o("wa-tooltip",{for:r},t),l?o("img",{id:r,class:"booked-by-source__logo",src:n,alt:t}):o("span",null,t)]};export{r as C}

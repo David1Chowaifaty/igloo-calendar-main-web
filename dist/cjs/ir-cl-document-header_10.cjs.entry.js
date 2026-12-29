@@ -1,13 +1,13 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 var moment = require('./moment-CdViwxPQ.js');
-var t = require('./t-DoQbzPaU.js');
-var irDate = require('./ir-date-DcgU6GRB.js');
-var calendarData = require('./calendar-data-CSznH-WR.js');
+var t = require('./t-BjwWTtFs.js');
+var irDate = require('./ir-date-C4wcNX1u.js');
+var calendarData = require('./calendar-data-Dp6t9VwM.js');
 require('./booking.dto-CoE7ybFw.js');
-var number = require('./number-CWfTdHj1.js');
-require('./locales.store-CDGGdQYn.js');
+var number = require('./number-BMeGhS9u.js');
+require('./locales.store-B2fFyTsA.js');
 require('./language-observer-DKp37LIu.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./index-CLqkDPTC.js');
@@ -50,7 +50,7 @@ const IrClDocumentHeader = class {
         const p = this.property;
         const logo = p?.space_theme?.logo;
         const propertyLocation = [p?.city?.['name'] ?? null, p?.country?.name ?? null].filter(f => f !== null).join(', ');
-        return (index.h(index.Host, { key: '0fb8a152ffdadd6c0a1bb5451c0357773de2ef53' }, index.h("header", { key: '97eda241665d3d8a4a6b2d8f59da76af746633c5', class: "invoice__header" }, index.h("h3", { key: '70a9fc973e44866faa48a68ac1c5f9d8bfe7b2bb', class: "invoice__title" }, this.documentTitle), index.h("section", { key: '18169f1bb0c49217055180abf5725dba4dc6b13f', class: "invoice__layout" }, index.h("div", { key: 'cd7dd897f72acffaa18e8c3161a5e6f2672384a9', class: "invoice__column invoice__column--details" }, index.h("div", { key: '2cfc07b1adb4d9ca2016c9cfddae8967a7c8db85', class: "invoice__details" }, this.documentNumber && (index.h("div", { key: '7c2f3c0dafeaa70f85d4d8134b94399c3007aa95', class: "invoice__meta-row" }, index.h("span", { key: 'b58017107c6a2d9a18e3baa7f248fb8293f21789', class: "invoice__meta-label" }, t.t('Lcz_DocumentNumberLabel', { fallback: 'Document #' })), index.h("span", { key: '0484f4df8a54d5151914fe725bf5ee8d7a7fd058', class: "invoice__meta-value" }, this.documentNumber))), index.h("div", { key: '070beb1f8a62ac278d056158626dff61149803f0', class: "invoice__meta-row" }, index.h("span", { key: 'f5390d08280734239b53add177a272a6b839015e', class: "invoice__meta-label" }, t.t('Lcz_DateLabel', { fallback: 'Date' })), index.h("span", { key: '5df7099991ec182f896315da1b907b462d9d686b', class: "invoice__meta-value" }, irDate.formatDate(moment.hooks(), DATE_DISPLAY)))), this.agentName && (index.h("section", { key: '544873de50d4e0bbcdfe759c0c89b92b592310ab', class: "bill-to-section", "aria-label": t.t('Lcz_BillTo', { fallback: 'Bill to' }) }, index.h("h4", { key: '6f48b5c538b0b20cb8c704e4e20ebe5b961c406c', class: "section-heading" }, t.t('Lcz_BillTo', { fallback: 'Bill To' })), index.h("div", { key: 'a985398d54629b427fa091fd5203577da82f3fda', class: "bill-to" }, index.h("p", { key: '9a2d7cadc0d07e39335132643e2f625dbaf0461f', class: "bill-to__name" }, this.agentName))))), index.h("div", { key: '921ff12e7cea9471a9eced2720279c265dbc8388', class: "invoice__column invoice__column--property" }, index.h("div", { key: 'c6be73cce538592c694c20f67dce03287d6b52aa', class: "property-overview", "aria-label": t.t('Lcz_PropertyOverviewAria', { fallback: 'Property overview' }) }, logo && index.h("img", { key: 'e45e5b768ac3eeeb66af665b9a451506509e646d', src: logo, alt: p?.name, class: "property-logo" }), index.h("div", { key: '6b7809a24211e15a461b8da9bb83da5606e17d78', class: "property-overview__text" }, index.h("p", { key: '07b7f7c4067af28fca25500dac7cf64f1ca2745d', class: "property-overview__name" }, p?.name), propertyLocation && index.h("p", { key: 'be54e607c17155320998d80b18e5f96a0c6b452b', class: "property-overview__location" }, propertyLocation), p?.address && index.h("p", { key: 'a16a1eaabc287ed92b7f8d04f4948579b077c122', class: "property-overview__location" }, p.address), p?.phone && index.h("p", { key: '3cd1d000a250ffc8d1ae1f9bdfa94a0f805df96b', class: "property-overview__location" }, p.phone), this.primaryContact?.email && index.h("p", { key: '9fd6d560d41070a16dfe674e0217ae389fb68280', class: "property-overview__location" }, this.primaryContact.email), p?.tax_nbr && (index.h("p", { key: 'b918969e1399e91fd327e6a7d6aa7fe2e194ec50', class: "property-overview__location" }, t.t('Lcz_TaxRegPrefix', { fallback: 'Tax Reg:' }), " ", p.tax_nbr)))))))));
+        return (index.h(index.Host, { key: '5851eedd19023be3f98c7e67f55eaa40a31b19f4' }, index.h("header", { key: '880b2da0bc4d4446f5978bb6ecc30157626dc56d', class: "invoice__header" }, index.h("h3", { key: '3822cc436e89a8afd42654b9e147690b6157edec', class: "invoice__title" }, this.documentTitle), index.h("section", { key: '1442bdc2f35e43182f16616aa04ec0edbe0bc290', class: "invoice__layout" }, index.h("div", { key: 'e74a60c0c7ab286f9fc4f97033a95ab861b5d339', class: "invoice__column invoice__column--details" }, index.h("div", { key: '120461d4a1693f19f291b3423604fd8d05af0c14', class: "invoice__details" }, this.documentNumber && (index.h("div", { key: '53c40484803fbcb2ab158c78cc6e0132021bcea7', class: "invoice__meta-row" }, index.h("span", { key: 'e70bbcd0e19cd0b45130b37a68cdd92cb5f02e4e', class: "invoice__meta-label" }, t.t('Lcz_DocumentNumberLabel', { fallback: 'Document #' })), index.h("span", { key: '529b2ea86c131cdbd4f2fdb2b369486b1258151e', class: "invoice__meta-value" }, this.documentNumber))), index.h("div", { key: '12f9740350def32e5ef5d711a4bf3f58ea246a4e', class: "invoice__meta-row" }, index.h("span", { key: '4830468f39136e7f109c65ebbb83b4d92c0254c2', class: "invoice__meta-label" }, t.t('Lcz_DateLabel', { fallback: 'Date' })), index.h("span", { key: '9af05aac8e4607e63504703de3e9ee0347395ec7', class: "invoice__meta-value" }, irDate.formatDate(moment.hooks(), DATE_DISPLAY)))), this.agentName && (index.h("section", { key: 'e8d8cfca0f1dbca02d6355138f5dfb3e32e5e14e', class: "bill-to-section", "aria-label": t.t('Lcz_BillTo', { fallback: 'Bill to' }) }, index.h("h4", { key: '3a1638563ad69177c9e586d98975b403bafacff2', class: "section-heading" }, t.t('Lcz_BillTo', { fallback: 'Bill To' })), index.h("div", { key: '4891fe1fe0bcc3d730a42bd6ea75fd00a3ac1de1', class: "bill-to" }, index.h("p", { key: '2a43bd0c094e2c209c020bd034fd594b54e2af19', class: "bill-to__name" }, this.agentName))))), index.h("div", { key: '9fdadcd2d45bbcd7a1ceb4295a4a9c2e1fb4c3bb', class: "invoice__column invoice__column--property" }, index.h("div", { key: '221f14386dacf0449e1afef41bbc64b34c183911', class: "property-overview", "aria-label": t.t('Lcz_PropertyOverviewAria', { fallback: 'Property overview' }) }, logo && index.h("img", { key: '5839096073d7e5f334ececb6957db6033b21476b', src: logo, alt: p?.name, class: "property-logo" }), index.h("div", { key: '8d4f6430f27d50a0184f27364bc3c27ae92b0031', class: "property-overview__text" }, index.h("p", { key: 'de25f1a53f043bed56970a136c5ad26a12404c1d', class: "property-overview__name" }, p?.name), propertyLocation && index.h("p", { key: '2d8baaa63905d7f9a530d54011c2da8a90f9b469', class: "property-overview__location" }, propertyLocation), p?.address && index.h("p", { key: 'd641234f76024c0ad2fbb77b50f50b5bee6e5db9', class: "property-overview__location" }, p.address), p?.phone && index.h("p", { key: '40b62d19c067e5e1b60bc34f2abfae0a54901dff', class: "property-overview__location" }, p.phone), this.primaryContact?.email && index.h("p", { key: 'cb118ec5d0d38a4133c657e94cf2c003c9009434', class: "property-overview__location" }, this.primaryContact.email), p?.tax_nbr && (index.h("p", { key: '1c94f00539299cad5586cd624f446ea6fb3cafb3', class: "property-overview__location" }, t.t('Lcz_TaxRegPrefix', { fallback: 'Tax Reg:' }), " ", p.tax_nbr)))))))));
     }
 };
 IrClDocumentHeader.style = irClDocumentHeaderCss();
@@ -243,7 +243,7 @@ const IrClFiscalDocumentTable = class {
         return (index.h("tr", { class: "cl-balance-row" }, index.h("td", { class: "cl-td" }), index.h("td", { class: "cl-td cl-td--num" }), index.h("td", { class: "cl-td cl-td--num" }, index.h("span", { style: { fontSize: '1rem' } }, this.renderMoney(totals.net)), " ", index.h("br", null), t.t('Lcz_NetPriceLabel', { fallback: 'Net Price' })), index.h("td", { class: "cl-td cl-td--num" }), index.h("td", { class: "cl-td cl-td--num" }, index.h("span", { style: { fontSize: '1rem' } }, this.renderMoney(totals.tax)), index.h("br", null), t.t('Lcz_Taxes', { fallback: 'Taxes' })), this.showCityTax && index.h("td", { class: "cl-td cl-td--num" }), this.showCityTax && index.h("td", { class: "cl-td cl-td--num" }), index.h("td", { class: "cl-td cl-td--num" }, index.h("span", { style: { fontSize: '1rem' } }, this.renderMoney(totals.total)), index.h("br", null), t.t('Lcz_Total', { fallback: 'Total' }))));
     }
     render() {
-        return (index.h(index.Host, { key: '0a47944fe6a22935bbd9f7be2a7d8d363cca6048' }, index.h("section", { key: '40b74ccaf8045e721ff0dbba458fe7aa79d47484', class: "invoice-items" }, index.h("table", { key: 'f682abe299a796fe68eda725da03e2536f4d6cba', class: "cl-table" }, index.h("thead", { key: '00d2674d29d2229e38f66dd4a0672f10f38a025c' }, index.h("tr", { key: '8135b1288c90bc42388deb16599115ccc5c236d1' }, index.h("th", { key: 'a707c9ddbb7f1288f12eba64869b515168341f06', class: "cl-th" }, t.t('Lcz_DateLabel', { fallback: 'Date' })), index.h("th", { key: 'f3cf6336903ce6b45b8c98c63ec2a70a4e3c4f73', class: "cl-th", style: { width: '100%' } }, t.t('Lcz_Description', { fallback: 'Description' })), index.h("th", { key: '1daac40603a39c8a18edf1e58305fa1d88345e44', class: "cl-th cl-th--num" }, t.t('Lcz_NetPriceLabel', { fallback: 'Net Price' })), index.h("th", { key: 'f249bb6420e74b0387069a72163cf56df497146e', class: "cl-th" }, t.t('Lcz_Vat', { fallback: 'VAT' })), index.h("th", { key: '1cf0b1b6e6e85ade150650728111f749f73e14f7', class: "cl-th cl-th--num" }, t.t('Lcz_VatAmountColumn', { fallback: 'VAT Amount' })), this.showCityTax && index.h("th", { key: '662eef3da2f69765825f5ef5003be54a26e00b98', class: "cl-th" }, t.t('Lcz_CityTaxColumn', { fallback: 'City Tax' })), this.showCityTax && (index.h("th", { key: '5c2fa7a8e39ca17d966bc076e4f6ecf1635ad482', class: "cl-th cl-th--num" }, t.t('Lcz_CityTaxColumn', { fallback: 'City Tax' }), index.h("br", { key: '6831880aeb73377654de616121459d81590ca162' }), t.t('Lcz_Amount', { fallback: 'Amount' }))), index.h("th", { key: '26697e037ab812ee094fce3c60b8a5fc6a1193a0', class: "cl-th cl-th--num" }, t.t('Lcz_Total', { fallback: 'Total' })))), index.h("tbody", { key: '40c84529564a45cb445bcd9c18c04ffb951f4f48' }, this.transactions.length === 0 ? (index.h("tr", null, index.h("td", { class: "cl-td cl-td--empty", colSpan: this.showCityTax ? 8 : 6 }, t.t('Lcz_NoTransactionsForDocument', { fallback: 'No transactions found for this document.' })))) : (index.h(index.Fragment, null, groupData(this.transactions).map(item => this.renderTopLevelItem(item)), this.renderTotals())))))));
+        return (index.h(index.Host, { key: '147efbc5bc12dffb7d10cccce457110b73a2c40b' }, index.h("section", { key: '43d263d41aa50d826a29f75680fad75d23360bca', class: "invoice-items" }, index.h("table", { key: '5e0c8d16c53e8c86446f6024b19ae884287c5b1b', class: "cl-table" }, index.h("thead", { key: '641be13b785a532f9b25b76e857f3a3dfad49cb8' }, index.h("tr", { key: '127b5c6da69e1ba87880c6b2e2ad9cacbc95fc23' }, index.h("th", { key: '2be9c3e1dd029d592cf9849d1035b9a9cf405906', class: "cl-th" }, t.t('Lcz_DateLabel', { fallback: 'Date' })), index.h("th", { key: 'b9ffb88782e86b31333b88785ca13ad3ce5a650c', class: "cl-th", style: { width: '100%' } }, t.t('Lcz_Description', { fallback: 'Description' })), index.h("th", { key: 'e98bdc8251d0bb379a670e90d1ad68d7b364b7a1', class: "cl-th cl-th--num" }, t.t('Lcz_NetPriceLabel', { fallback: 'Net Price' })), index.h("th", { key: '1ca5f8cc809561d144696ea1cf217235bfc72ef8', class: "cl-th" }, t.t('Lcz_Vat', { fallback: 'VAT' })), index.h("th", { key: '5af2eb1e86e696f3ab30324e6cda7d637ad3f334', class: "cl-th cl-th--num" }, t.t('Lcz_VatAmountColumn', { fallback: 'VAT Amount' })), this.showCityTax && index.h("th", { key: 'ea1bff5b014488e43b7ba654b41fc978429d9f49', class: "cl-th" }, t.t('Lcz_CityTaxColumn', { fallback: 'City Tax' })), this.showCityTax && (index.h("th", { key: 'c70181a4e77a0411f8a64ae3f72b55d6d0119a74', class: "cl-th cl-th--num" }, t.t('Lcz_CityTaxColumn', { fallback: 'City Tax' }), index.h("br", { key: 'a907a4ec89b54e987d220ab578ef9737a280f6ed' }), t.t('Lcz_Amount', { fallback: 'Amount' }))), index.h("th", { key: '6e6faa22f007533ba2fdd10a3e0d92c2c0dd7c9c', class: "cl-th cl-th--num" }, t.t('Lcz_Total', { fallback: 'Total' })))), index.h("tbody", { key: '90816b0a8ab3e8c49b93358deef77c8e1e0ff24c' }, this.transactions.length === 0 ? (index.h("tr", null, index.h("td", { class: "cl-td cl-td--empty", colSpan: this.showCityTax ? 8 : 6 }, t.t('Lcz_NoTransactionsForDocument', { fallback: 'No transactions found for this document.' })))) : (index.h(index.Fragment, null, groupData(this.transactions).map(item => this.renderTopLevelItem(item)), this.renderTotals())))))));
     }
 };
 IrClFiscalDocumentTable.style = irClFiscalDocumentTableCss();
@@ -258,7 +258,7 @@ const IrClInvoiceCityTaxAmountCell = class {
     amount;
     cityTaxPercent;
     render() {
-        return index.h(index.Host, { key: 'e248ff805b2b45830cf6056a8e61377800b1a58a' }, this.cityTaxPercent > 0 ? number.formatAmount(this.currencySymbol, this.amount) : '');
+        return index.h(index.Host, { key: 'ccd4faca9204f96e2aedd16b963a9720c0565b8c' }, this.cityTaxPercent > 0 ? number.formatAmount(this.currencySymbol, this.amount) : '');
     }
 };
 IrClInvoiceCityTaxAmountCell.style = irClInvoiceCityTaxAmountCellCss();
@@ -271,7 +271,7 @@ const IrClInvoiceCityTaxPctCell = class {
     }
     cityTaxPercent;
     render() {
-        return index.h(index.Host, { key: 'cc7e804468be09d0dcdf6585843e45b88d366ffd' }, this.cityTaxPercent > 0 ? `${this.cityTaxPercent}%` : '');
+        return index.h(index.Host, { key: '2c1c58ae98248e2b56bcbfd9c6aaa8832a172a84' }, this.cityTaxPercent > 0 ? `${this.cityTaxPercent}%` : '');
     }
 };
 IrClInvoiceCityTaxPctCell.style = irClInvoiceCityTaxPctCellCss();
@@ -284,7 +284,7 @@ const IrClInvoiceDateCell = class {
     }
     date;
     render() {
-        return index.h(index.Host, { key: '27bac2854b97d9f2af64e109e6d2bd3d7549f6b9' }, irDate.formatDate(this.date, { style: 'medium' }));
+        return index.h(index.Host, { key: '89f9cca81a1b1abb0dd91dc106ab52c79ab5b3c5' }, irDate.formatDate(this.date, { style: 'medium' }));
     }
 };
 IrClInvoiceDateCell.style = irClInvoiceDateCellCss();
@@ -297,7 +297,7 @@ const IrClInvoiceDescriptionCell = class {
     }
     description;
     render() {
-        return (index.h(index.Host, { key: '25e2dafb30eab0ac1b44884525a0438b84750901' }, index.h("span", { key: 'ef96df25df29c2b1c584423956e9cbee3d984404', class: "desc" }, this.description)));
+        return (index.h(index.Host, { key: '5a74dd5613263ea532b11d05211e5b0d8eb8eb55' }, index.h("span", { key: '1192c5348cf08a325c585b6d766375ffedc37d57', class: "desc" }, this.description)));
     }
 };
 IrClInvoiceDescriptionCell.style = irClInvoiceDescriptionCellCss();
@@ -311,7 +311,7 @@ const IrClInvoiceNetPriceCell = class {
     currencySymbol;
     amount;
     render() {
-        return index.h(index.Host, { key: '768652a99255cc66a42bd0f5453dcf8aa31bc963' }, number.formatAmount(this.currencySymbol, this.amount));
+        return index.h(index.Host, { key: 'aff21b0dee418d6b854477145b681597a964a304' }, number.formatAmount(this.currencySymbol, this.amount));
     }
 };
 IrClInvoiceNetPriceCell.style = irClInvoiceNetPriceCellCss();
@@ -325,7 +325,7 @@ const IrClInvoiceTotalCell = class {
     currencySymbol;
     amount;
     render() {
-        return index.h(index.Host, { key: 'f79fd8db5b7d0c6f81c9792097c45261b8e22f7c' }, number.formatAmount(this.currencySymbol, this.amount));
+        return index.h(index.Host, { key: 'ab0618f537427786562aa5da62ffed9812334d6b' }, number.formatAmount(this.currencySymbol, this.amount));
     }
 };
 IrClInvoiceTotalCell.style = irClInvoiceTotalCellCss();
@@ -339,7 +339,7 @@ const IrClInvoiceVatAmountCell = class {
     currencySymbol;
     amount;
     render() {
-        return index.h(index.Host, { key: '0bd84abf86e57466bb868d845a2f29e01d0b154b' }, number.formatAmount(this.currencySymbol, this.amount));
+        return index.h(index.Host, { key: 'c99319ad0dcccd92f0b221fc81fee0ec98175199' }, number.formatAmount(this.currencySymbol, this.amount));
     }
 };
 IrClInvoiceVatAmountCell.style = irClInvoiceVatAmountCellCss();
@@ -352,7 +352,7 @@ const IrClInvoiceVatPctCell = class {
     }
     vatPercent;
     render() {
-        return index.h(index.Host, { key: '3b34407c2441ba069faa0f391ff712ee91e1f07c' }, this.vatPercent, "%");
+        return index.h(index.Host, { key: 'c5fb3b7be19bd7027a2d7773c115ec1fb9d42e44' }, this.vatPercent, "%");
     }
 };
 IrClInvoiceVatPctCell.style = irClInvoiceVatPctCellCss();

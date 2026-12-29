@@ -1,30 +1,30 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
-var t = require('./t-DoQbzPaU.js');
-var irInterceptor_store = require('./ir-interceptor.store-DuPh9ip8.js');
+var index = require('./index-CHsnZg7P.js');
+var t = require('./t-BjwWTtFs.js');
+var irInterceptor_store = require('./ir-interceptor.store-BSKJsViZ.js');
 var v4 = require('./v4-_2BfiRUa.js');
-var booking_service = require('./booking.service-DxkNWEHS.js');
+var booking_service = require('./booking.service-CB5MRYlw.js');
 var enums = require('./enums-DY210yp9.js');
-var index$1 = require('./index-Fo82x4RW.js');
-var locale_controller = require('./locale.controller-B7WCt55F.js');
-var calendarData = require('./calendar-data-CSznH-WR.js');
-var index$2 = require('./index-ECqLsVsu.js');
-var index$3 = require('./index-EICL8z2Q.js');
-var booking = require('./booking-GyRbvhaA.js');
+var index$1 = require('./index-BUWi96CX.js');
+var locale_controller = require('./locale.controller-Cohk9iE0.js');
+var calendarData = require('./calendar-data-Dp6t9VwM.js');
+var index$2 = require('./index-CoaQ0UGn.js');
+var index$3 = require('./index-CmrQX7Ui.js');
+var booking = require('./booking-Mqd7uYXN.js');
 var moment = require('./moment-CdViwxPQ.js');
 require('./booking.dto-CoE7ybFw.js');
-var irDate = require('./ir-date-DcgU6GRB.js');
-var number = require('./number-CWfTdHj1.js');
+var irDate = require('./ir-date-C4wcNX1u.js');
+var number = require('./number-BMeGhS9u.js');
 var axios = require('./axios-EresIryl.js');
-var functions = require('./functions-Ee24GcSd.js');
-var utils = require('./utils-BpTijQYH.js');
-require('./locales.store-CDGGdQYn.js');
+var functions = require('./functions-Bgqzo1KK.js');
+var utils = require('./utils-A1zGkNz4.js');
+require('./locales.store-B2fFyTsA.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./index-CLqkDPTC.js');
-require('./utils-3PF0V9Qb.js');
+require('./utils-DmcKA6hy.js');
 require('./calendar-dates-BxDGM1ix.js');
-require('./commonSchemas-DZjzbV_j.js');
+require('./commonSchemas-BgpGBqQN.js');
 require('./language-injector-BAyhgjk2.js');
 require('./language-observer-DKp37LIu.js');
 require('./type-CGs9vIqN.js');
@@ -91,7 +91,7 @@ const IrBookingBillingRecipient = class {
         this.rooms = rooms;
     }
     render() {
-        return (index.h(index.Host, { key: '1bdacffc1a0dfe5928559d7188edf2a627d35882' }, index.h("wa-radio-group", { key: '490d037bd8df32522c2fdb7cd6d0586ed3af5310', defaultValue: this.initialValue, onchange: e => this.handleRecipientChange(e.target.value), label: t.t('Lcz_BillTo', { fallback: 'Bill to' }), orientation: "vertical", name: `${this.booking?.booking_nbr}-bill-to`, value: this.selectedRecipient, size: "s" }, index.h("wa-radio", { key: '1dcf3a2266f4cda2136799c2f8fa785c841d9538', appearance: "button", value: 'guest' }, this.booking?.guest.first_name, " ", this.booking.guest.last_name), this.rooms.map((r, idx) => (index.h("wa-radio", { appearance: "button", class: "billing-recipient__room", value: `room__${r.guest.first_name} ${r.guest.last_name}`, key: r.guest?.id ?? `guest_${idx}` }, index.h("span", { class: "billing-recipient__guest-name" }, r.guest.first_name, " ", r.guest.last_name)))), !this.booking.agent && (index.h("wa-radio", { key: '8bee20aa35177eedc649ac73ac03487b69700223', appearance: "button", value: "company" }, this.booking.company_name ? this.booking.company_name : t.t('Lcz_UseCompanyName', { fallback: 'Use company name' })))), index.h("ir-booking-company-dialog", { key: 'f295fec2bef148c8f92072e95258f05afe61b356', onCompanyFormClosed: () => {
+        return (index.h(index.Host, { key: '18a8396d97527ede915ff09b65312ed52751f4be' }, index.h("wa-radio-group", { key: '3c2b952ba8c9c076d6aeaced48cd6fa8a2e55749', defaultValue: this.initialValue, onchange: e => this.handleRecipientChange(e.target.value), label: t.t('Lcz_BillTo', { fallback: 'Bill to' }), orientation: "vertical", name: `${this.booking?.booking_nbr}-bill-to`, value: this.selectedRecipient, size: "s" }, index.h("wa-radio", { key: 'b8c62fd7d03f61a23203f713b7b607071de5ddb1', appearance: "button", value: 'guest' }, this.booking?.guest.first_name, " ", this.booking.guest.last_name), this.rooms.map((r, idx) => (index.h("wa-radio", { appearance: "button", class: "billing-recipient__room", value: `room__${r.guest.first_name} ${r.guest.last_name}`, key: r.guest?.id ?? `guest_${idx}` }, index.h("span", { class: "billing-recipient__guest-name" }, r.guest.first_name, " ", r.guest.last_name)))), !this.booking.agent && (index.h("wa-radio", { key: 'f7b55d83dcffa09b80afb28442c0eb61ca90ccba', appearance: "button", value: "company" }, this.booking.company_name ? this.booking.company_name : t.t('Lcz_UseCompanyName', { fallback: 'Use company name' })))), index.h("ir-booking-company-dialog", { key: '34eff5ddb9806806325f0bdda2435418df032349', onCompanyFormClosed: () => {
                 if (this.selectedRecipient === 'company' && !this.booking.company_name) {
                     this.handleRecipientChange(this.initialValue);
                 }
@@ -137,17 +137,17 @@ const IrBookingCompanyDialog = class {
     }
     render() {
         const formId = `${this.booking.booking_nbr}-${v4.v4()}`;
-        return (index.h("ir-dialog", { key: 'f6430de1d67810403288fc7b816ddd556f013ffd', open: this.open, onIrDialogHide: e => {
+        return (index.h("ir-dialog", { key: 'c8dfd12b58b78868e49d142b7180358f1ae602b5', open: this.open, onIrDialogHide: e => {
                 e.stopPropagation();
                 e.stopImmediatePropagation();
                 this.closeCompanyForm();
-            }, label: t.t('Lcz_Company', { fallback: 'Company' }), id: "dialog-overview" }, this.open && (index.h("ir-booking-company-form", { key: 'f48d70ad647a7664366240cf6109f3ba969606c6', onResetBookingEvt: e => {
+            }, label: t.t('Lcz_Company', { fallback: 'Company' }), id: "dialog-overview" }, this.open && (index.h("ir-booking-company-form", { key: '8b7034b41caf0e9cc5649e8e48273c07eaafee9d', onResetBookingEvt: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.resetBookingEvt.emit(e.detail);
                 this.open = false;
                 // this.closeCompanyForm();
-            }, formId: formId, booking: this.booking })), index.h("div", { key: 'c23d35b973046da17e5ecb3e8ed94912cd4187d4', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: '659185ce6bfeb7f523cf530e20042e9cd18fd470', size: "m", appearance: "filled", variant: "neutral", "data-dialog": "close" }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: 'dd410edde3e07e576bee7399224eda21c970d19d', type: "submit", form: formId, loading: irInterceptor_store.isRequestPending('/DoReservation'), size: "m", variant: "brand" }, t.t('Lcz_Save', { fallback: 'Save' })))));
+            }, formId: formId, booking: this.booking })), index.h("div", { key: '0bd1a028a0a7a52ea65b5a95daad00f42cca17ec', slot: "footer", class: "ir-dialog__footer" }, index.h("ir-custom-button", { key: '3c234dd36c5135652368a1200d1bbd9257c41eb5', size: "m", appearance: "filled", variant: "neutral", "data-dialog": "close" }, t.t('Lcz_Cancel', { fallback: 'Cancel' })), index.h("ir-custom-button", { key: '3272c498e12502044df4034160fc95a537fef153', type: "submit", form: formId, loading: irInterceptor_store.isRequestPending('/DoReservation'), size: "m", variant: "brand" }, t.t('Lcz_Save', { fallback: 'Save' })))));
     }
 };
 IrBookingCompanyDialog.style = irBookingCompanyDialogCss();
@@ -206,10 +206,10 @@ const IrBookingCompanyForm = class {
         }
     }
     render() {
-        return (index.h("form", { key: '4c1426ef75ce50d5314357bfc0e64bae9688e8c7', id: this.formId, onSubmit: e => {
+        return (index.h("form", { key: '6f7139d11a49e1b5406183329bae99088ffc8edc', id: this.formId, onSubmit: e => {
                 e.preventDefault();
                 this.saveCompany();
-            }, class: "booking-company__form" }, index.h("ir-input", { key: 'cf6da304a8db249bc2618063b71afcd0aaee04de', value: this.formData.company_name, "onText-change": e => this.updateGuest({ company_name: e.detail }), label: t.t('Lcz_Name', { fallback: 'Name' }), autofocus: true, placeholder: t.t('Lcz_CompanyNamePlaceholder', { fallback: 'XYZ LTD' }) }), index.h("ir-input", { key: 'dd0a84fd4ba31a0e3d3c931c16efd3bbe7a415fe', value: this.formData.company_tax_nbr, "onText-change": e => this.updateGuest({ company_tax_nbr: e.detail }), label: t.t('Lcz_TaxId', { fallback: 'Tax ID' }), placeholder: t.t('Lcz_TaxIdPlaceholder', { fallback: 'VAT 123456' }) })));
+            }, class: "booking-company__form" }, index.h("ir-input", { key: 'a65f4fc0e5a63240fbec470829836f0b8593b96f', value: this.formData.company_name, "onText-change": e => this.updateGuest({ company_name: e.detail }), label: t.t('Lcz_Name', { fallback: 'Name' }), autofocus: true, placeholder: t.t('Lcz_CompanyNamePlaceholder', { fallback: 'XYZ LTD' }) }), index.h("ir-input", { key: 'e65f6bccbeee438688e5cbeda6d7fd85c40c8019', value: this.formData.company_tax_nbr, "onText-change": e => this.updateGuest({ company_tax_nbr: e.detail }), label: t.t('Lcz_TaxId', { fallback: 'Tax ID' }), placeholder: t.t('Lcz_TaxIdPlaceholder', { fallback: 'VAT 123456' }) })));
     }
 };
 IrBookingCompanyForm.style = irBookingCompanyFormCss();
@@ -347,10 +347,10 @@ const IrClFiscalDocumentPreview = class {
         return (index.h("div", { class: "preview-body" }, index.h("ir-pdf-viewer", { src: this.request?.url })));
     }
     render() {
-        return (index.h(index.Host, { key: 'dc2d19c617bab85561675ea994cc6470942bcbcf' }, index.h("ir-preview-screen-dialog", { key: 'a3d60fd4714ed29f972bb707697f2554bf76bff3', hideDefaultAction: true, open: this.request !== null, label: this.getDialogLabel(), action: "print", onOpenChanged: e => {
+        return (index.h(index.Host, { key: '12056ea9ed4b85d38081c1a2600d1eff88313bbf' }, index.h("ir-preview-screen-dialog", { key: 'da9c6547a00219f0f5b8dea53a2d939c18653c24', hideDefaultAction: true, open: this.request !== null, label: this.getDialogLabel(), action: "print", onOpenChanged: e => {
                 if (!e.detail)
                     this.request = null;
-            } }, index.h("div", { key: 'b9a11be5c55f8e5ea6bf13ff64788ec61e2402c6', slot: "header-actions", class: "header-actions" }, this.request?.fdTypeCode === enums.FdTypes.Draft && (index.h("ir-custom-button", { key: '31ad2d77ab2c421ea6aa18c623ae478a3e927bd8', onClickHandler: () => (this.showConvertDialog = true), variant: "brand", appearance: "accent" }, t.t('Lcz_ConvertToInvoice', { fallback: 'Convert to Invoice' }))), this.request?.url && (index.h("ir-custom-button", { key: '7c261a3875c30de6ffd976dd4871f4f6edec6d4a', size: "m", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleDownload() }, index.h("wa-icon", { key: '138a1df3bad3650a29d23413badfffc01b16021b', name: "download", style: { fontSize: '1.2rem' }, label: t.t('Lcz_DownloadPdfTooltip', { fallback: 'Download PDF' }) })))), this.renderPreview()), index.h("ir-fd-confirm-dialog", { key: '5edf2289382f58802d38aea10c72f61d2df1db38', open: this.showConvertDialog, action: "convert-to-invoice", docNumber: this.request?.documentNumber ?? t.t('Lcz_ThisDocumentFallback', { fallback: 'this document' }), isConfirming: this.isConverting, onConfirmed: () => this.handleConvertConfirm(), onCancelled: () => (this.showConvertDialog = false) })));
+            } }, index.h("div", { key: 'b39764820bb0e8634d52df33c63128d5beb8374e', slot: "header-actions", class: "header-actions" }, this.request?.fdTypeCode === enums.FdTypes.Draft && (index.h("ir-custom-button", { key: 'b77f2397a4caa83a99414ab6f7725e0f0c4b6e8e', onClickHandler: () => (this.showConvertDialog = true), variant: "brand", appearance: "accent" }, t.t('Lcz_ConvertToInvoice', { fallback: 'Convert to Invoice' }))), this.request?.url && (index.h("ir-custom-button", { key: '502839a5ee97d8a8250075a69fd2d091fde1de7e', size: "m", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleDownload() }, index.h("wa-icon", { key: 'aadc21a96cd71fc5325da5a553b81191a13fd5ae', name: "download", style: { fontSize: '1.2rem' }, label: t.t('Lcz_DownloadPdfTooltip', { fallback: 'Download PDF' }) })))), this.renderPreview()), index.h("ir-fd-confirm-dialog", { key: '368c253f5ce778fc0c7733acc926edcc97817cc1', open: this.showConvertDialog, action: "convert-to-invoice", docNumber: this.request?.documentNumber ?? t.t('Lcz_ThisDocumentFallback', { fallback: 'this document' }), isConfirming: this.isConverting, onConfirmed: () => this.handleConvertConfirm(), onCancelled: () => (this.showConvertDialog = false) })));
     }
 };
 IrClFiscalDocumentPreview.style = irClFiscalDocumentPreviewCss();
@@ -585,13 +585,13 @@ const IrGuestDocumentPreview = class {
     }
     render() {
         const isOpen = this.pdfUrl !== null || this.isLoading;
-        return (index.h(index.Host, { key: '6b221b8e406fa24571b78ed4ab934e1e05f52e04' }, index.h("ir-preview-screen-dialog", { key: '3233b5b83160b094afee0adf10e722f44ea19581', open: isOpen, label: this.getDialogLabel(), action: "print", hideDefaultAction: true, onOpenChanged: e => {
+        return (index.h(index.Host, { key: '6caa360775c4a7651005df4dc9b6964655379aea' }, index.h("ir-preview-screen-dialog", { key: '76d6fa3ce429481252ec1358e4e5c371394e6d9c', open: isOpen, label: this.getDialogLabel(), action: "print", hideDefaultAction: true, onOpenChanged: e => {
                 if (!e.detail) {
                     e.stopImmediatePropagation();
                     e.stopPropagation();
                     this.resetPreview();
                 }
-            } }, this.pdfUrl && (index.h("ir-custom-button", { key: '98324eedb64dd5e929be68c89599365f13e4829a', slot: "header-actions", size: "m", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleDownload() }, index.h("wa-icon", { key: '61aaaf913b41f7a38ab2b4e3dfa7ad2c63b257e7', name: "download", style: { fontSize: '1.2rem' }, label: t.t('Lcz_DownloadPdfTooltip', { fallback: 'Download PDF' }) }))), this.renderBody())));
+            } }, this.pdfUrl && (index.h("ir-custom-button", { key: '8980db264686972a755ca73d41cc17965beb2774', slot: "header-actions", size: "m", variant: "neutral", appearance: "plain", onClickHandler: () => this.handleDownload() }, index.h("wa-icon", { key: '7e0713e0e575389ef51ff2bec6007b94d876a528', name: "download", style: { fontSize: '1.2rem' }, label: t.t('Lcz_DownloadPdfTooltip', { fallback: 'Download PDF' }) }))), this.renderBody())));
     }
 };
 IrGuestDocumentPreview.style = irGuestDocumentPreviewCss();
@@ -28998,7 +28998,7 @@ const IrPdfViewer = class {
         const { isLoading, error, totalPages, currentPage } = this;
         const atFirstPage = currentPage <= 1 || isLoading;
         const atLastPage = currentPage >= totalPages || isLoading;
-        return (index.h(index.Host, { key: 'afbd22abeeb65556c96564791d8c2f5ec3f805a0' }, index.h("canvas", { key: '3d0f00b27abb094b64565c06f176f6011bab0849', dir: "ltr", ref: this.setCanvasRef, class: { hidden: !!error } }), isLoading && (index.h("div", { key: '539bb2e2c8c2482a923002a3157fcb527052d485', class: "overlay" }, index.h("wa-spinner", { key: '24efe41a59f89119631b783030f9d5a119d3cb14' }))), error && !isLoading && (index.h("div", { key: '436151a61bcd1ea4d4923d29ebed65dee81c17dc', class: "error-state", role: "alert" }, index.h("wa-icon", { key: 'b26f8a46f122b506ff1fd5e98b9433cfccea4d16', name: "triangle-exclamation" }), index.h("span", { key: '28fc32799f0474a377a2f69c014a34480bd58927' }, error))), totalPages > 1 && (index.h("div", { key: '0b51615eabd2f2ecc979598548f14f83fa5a052e', class: "pagination" }, index.h("button", { key: '229d22da160026be9f50e21f0e3dcb6469612b2e', type: "button", class: "page-btn", "aria-label": t.t('Lcz_PreviousPage', { fallback: 'Previous page' }), disabled: atFirstPage, onClick: this.goToPrev }, index.h("wa-icon", { key: '13630b5e75e5d4d82164b2471e3daa924ba816fb', class: "ir-flip-rtl", name: "chevron-left" })), index.h("span", { key: 'cbe6b2c1f453ef5aa175087df7039a61d6ea7621', class: "page-label", "aria-live": "polite" }, currentPage, " / ", totalPages), index.h("button", { key: '51cf192fd5465acf6ab6b6dafd50abdd268e2f22', type: "button", class: "page-btn", "aria-label": t.t('Lcz_NextPage', { fallback: 'Next page' }), disabled: atLastPage, onClick: this.goToNext }, index.h("wa-icon", { key: 'b2624ade528a12d06d9d5466bac273741b47ca1d', class: "ir-flip-rtl", name: "chevron-right" }))))));
+        return (index.h(index.Host, { key: 'acc555f3c3aeedd754392df54d00b317f1022df1' }, index.h("canvas", { key: '994b1d803e7a31ab5ae72b28c6c6d176859b7eea', dir: "ltr", ref: this.setCanvasRef, class: { hidden: !!error } }), isLoading && (index.h("div", { key: '6b0e376498cdd847ff70a651d260095361a14e35', class: "overlay" }, index.h("wa-spinner", { key: '4dbefb9684fcf44555cb77d92651318c4a21ea5d' }))), error && !isLoading && (index.h("div", { key: '46f1654cce1e8873a53250343cfb98de3ea39454', class: "error-state", role: "alert" }, index.h("wa-icon", { key: '8d084acfd306e309ba8db60417cee307f3b3163f', name: "triangle-exclamation" }), index.h("span", { key: 'f2b02f23ce5979ef4e389af471b16ccac8900437' }, error))), totalPages > 1 && (index.h("div", { key: 'c68f5bcda029025a43ca5be224bff8e206ebe3dd', class: "pagination" }, index.h("button", { key: 'f7e31b0e09f382484b1e85ee9e379edcb3ff3dc9', type: "button", class: "page-btn", "aria-label": t.t('Lcz_PreviousPage', { fallback: 'Previous page' }), disabled: atFirstPage, onClick: this.goToPrev }, index.h("wa-icon", { key: '522120fc4ccc6559665a4f747560d420563ccd6e', class: "ir-flip-rtl", name: "chevron-left" })), index.h("span", { key: '7088495068ee9743ee0e0558b705981de9fb4d8a', class: "page-label", "aria-live": "polite" }, currentPage, " / ", totalPages), index.h("button", { key: '107ddcc9da7d5f4a94de657d852849b8d9264b38', type: "button", class: "page-btn", "aria-label": t.t('Lcz_NextPage', { fallback: 'Next page' }), disabled: atLastPage, onClick: this.goToNext }, index.h("wa-icon", { key: 'b2e6dc5fa77088c598b03e8832fe81d03901b7da', class: "ir-flip-rtl", name: "chevron-right" }))))));
     }
     static get watchers() { return {
         "src": [{
@@ -29210,11 +29210,11 @@ const IrPreviewScreenDialog = class {
         this.restorePrintLayout();
     }
     render() {
-        return (index.h("ir-dialog", { key: '31ecead8dd83998f1707edea528fc0ad36795c5f', onIrDialogHide: e => {
+        return (index.h("ir-dialog", { key: '192c4ace0dd849d94860ba33b62c7c9721d2773c', onIrDialogHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.openChanged.emit(false);
-            }, label: this.label || t.t('Lcz_Preview', { fallback: 'Preview' }), open: this.open, class: "ir-fullscreen-dialog" }, index.h("div", { key: '95b058c1dc59fabf434adf1f3a2a916b59eefd4b', slot: "header-actions", class: "ir-fullscreen-dialog__header-actions" }, index.h("slot", { key: '2030b6ec5ee3334d44fb71f242e2998b59750121', name: "header-actions" }), !this.hideDefaultAction && (index.h(index.Fragment, { key: '789ada9614ba990e472fc26414590c2b7634fb8b' }, index.h("wa-tooltip", { key: 'c7674dde4a7bd30da93b27f2232629798090bfed', for: this._id }, t.t('Lcz_PrintPdf', { fallback: 'Print PDF' })), index.h("ir-custom-button", { key: '5c1a727e9d3575c5cb7ca261d131b85d65d3420f', id: this._id, size: "m", variant: "neutral", appearance: "plain", onClickHandler: this.handleActionButtonClick.bind(this), disabled: this.shouldDisableActionButton() }, index.h("wa-icon", { key: '286b2680b049293343d6e2cbe6d5e73125bafbe2', name: this.actionIconByType[this.action], label: this.getActionLabel(), "aria-label": this.getActionLabel() }))))), index.h("slot", { key: '1c070e34191eadc1ef45935b7f4cb2a601b8b5b5' })));
+            }, label: this.label || t.t('Lcz_Preview', { fallback: 'Preview' }), open: this.open, class: "ir-fullscreen-dialog" }, index.h("div", { key: '2f9830165e825dc570d84216adda16d7a8014ea1', slot: "header-actions", class: "ir-fullscreen-dialog__header-actions" }, index.h("slot", { key: '557e519b2a353d75416e42020ef7391e9badb531', name: "header-actions" }), !this.hideDefaultAction && (index.h(index.Fragment, { key: '0d89968e5810ff68185debe600e58da58f425153' }, index.h("wa-tooltip", { key: '2178a41bf980df7ebac3b1985e863798655fbe94', for: this._id }, t.t('Lcz_PrintPdf', { fallback: 'Print PDF' })), index.h("ir-custom-button", { key: 'fd83393ac8aa61b6c0935d9ffc6c513d41a3ac02', id: this._id, size: "m", variant: "neutral", appearance: "plain", onClickHandler: this.handleActionButtonClick.bind(this), disabled: this.shouldDisableActionButton() }, index.h("wa-icon", { key: 'f98064c4bd5bbe82662eafd4caa8191214f80b4b', name: this.actionIconByType[this.action], label: this.getActionLabel(), "aria-label": this.getActionLabel() }))))), index.h("slot", { key: '1cb2a4678c2b47c3ec805339b03435f42e5e37c2' })));
     }
 };
 IrPreviewScreenDialog.style = irPreviewScreenDialogCss();

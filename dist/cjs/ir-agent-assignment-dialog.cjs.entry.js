@@ -1,6 +1,6 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 
 const irAgentAssignmentDialogCss = () => `.sc-ir-agent-assignment-dialog-h{display:block}`;
 
@@ -9,7 +9,7 @@ const IrAgentAssignmentDialog = class {
         index.registerInstance(this, hostRef);
     }
     render() {
-        return (index.h(index.Host, { key: 'ff95000d397982f44a2bd6009985737079a6d516' }, index.h("slot", { key: '5eae20b8adf695a7d65518cf18f2a04c111fab75' })));
+        return (index.h(index.Host, { key: '241c226c592ae5649548ec7367a6d83630436311' }, index.h("slot", { key: '32c33dcbf7f67d401e74905d002eb792dca32663' })));
     }
 };
 IrAgentAssignmentDialog.style = irAgentAssignmentDialogCss();

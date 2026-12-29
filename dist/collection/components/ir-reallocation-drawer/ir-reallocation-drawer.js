@@ -10,11 +10,11 @@ export class IrReallocationDrawer {
     closeModal;
     _id = `reallocation-form_${v4()}`;
     render() {
-        return (h("ir-drawer", { key: 'e84add1fa483d4c9f5a78aefca664a8122a7a0fa', label: t('Lcz_ReassignUnit', { fallback: 'Reassign Unit' }), open: this.open, onDrawerHide: e => {
+        return (h("ir-drawer", { key: 'd6a557922b58f7055f730e0d8263f8d92defc9d8', label: t('Lcz_ReassignUnit', { fallback: 'Reassign Unit' }), open: this.open, onDrawerHide: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.closeModal.emit();
-            } }, this.open && h("ir-reallocation-form", { key: '52def0b36a08147d0efe32c70f0145a912b4fbc2', pool: this.pool, formId: this._id, booking: this.booking, identifier: this.roomIdentifier }), h("div", { key: 'f4966c0cba78aaf7a765cfc945197e6f59cd0d1c', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'd011272a837532e9803e1dc86213f3b04c236d78', size: "m", "data-drawer": "close", variant: "neutral", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '25f4e25c0d1b903f86c5f6a81afea7a350b5d7e3', form: this._id, size: "m", loading: isRequestPending('/ReAllocate_Exposed_Room'), type: "submit", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
+            } }, this.open && h("ir-reallocation-form", { key: '4921ad89e3436ab6f4ccea445d762ed064817661', pool: this.pool, formId: this._id, booking: this.booking, identifier: this.roomIdentifier }), h("div", { key: '002aedb0d6b08f20b18e0068a31ba9a83f6f1679', slot: "footer", class: "ir__drawer-footer" }, h("ir-custom-button", { key: 'f3b8a56b6fb14999c07421c30e4346105ffc5c83', size: "m", "data-drawer": "close", variant: "neutral", appearance: "filled" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'c7fe35fc8afa8bae176b66c39ca5ac6eecbbf77e', form: this._id, size: "m", loading: isRequestPending('/ReAllocate_Exposed_Room'), type: "submit", variant: "brand" }, t('Lcz_Confirm', { fallback: 'Confirm' })))));
     }
     static get is() { return "ir-reallocation-drawer"; }
     static get encapsulation() { return "scoped"; }

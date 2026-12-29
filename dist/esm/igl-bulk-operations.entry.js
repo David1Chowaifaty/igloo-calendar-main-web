@@ -1,6 +1,6 @@
-import { r as registerInstance, c as createEvent, h } from './index-CvsvRSZX.js';
-import { t } from './t-ubyOkpZ0.js';
-import './locales.store-DmT3qA3j.js';
+import { r as registerInstance, c as createEvent, h } from './index-Bo8aZu4-.js';
+import { t } from './t-Dmc_XSjd.js';
+import './locales.store-dGO-4cZS.js';
 
 const iglBulkOperationsCss = () => `.bulk-operations-sheet-container.sc-igl-bulk-operations{display:flex;flex-direction:column;height:auto !important;min-height:100vh;background:white !important}.animated-container.sc-igl-bulk-operations{transition:all 0.5s ease}.tabs.sc-igl-bulk-operations{position:sticky;top:var(--ir-tabs-top, 54px);background-color:white;z-index:9999999;padding-top:1rem;margin-bottom:1rem}`;
 
@@ -33,7 +33,7 @@ const IglBulkOperations = class {
         this.tabsEl.style.setProperty('--ir-tabs-top', this.titleEl?.getBoundingClientRect()?.height?.toString() + 'px');
     }
     render() {
-        return (h("div", { key: '8bec5df96bba497c8089a73b86fa78f19a0fe076', class: 'bulk-operations-sheet-container' }, h("div", { key: '7027195ba5b1fb1626bfdfb9fd0cdb00b0aecd9f', class: "sheet-header d-flex align-items-center" }, h("ir-title", { key: 'd4547c67e7c8c0e37b57b7d60bd0b24ba39b6cde', ref: el => (this.titleEl = el), onCloseSideBar: e => {
+        return (h("div", { key: '95b69ee297bfa748fa2c38b90a7edff1d4ff2c06', class: 'bulk-operations-sheet-container' }, h("div", { key: '7f44b6e4469af190ae4694bfb5b85fde8619dd9b', class: "sheet-header d-flex align-items-center" }, h("ir-title", { key: '43675aaffe480ad0effa5b4b0ccda7ea6b5ae26a', ref: el => (this.titleEl = el), onCloseSideBar: e => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 // if (this.isLoading) {
@@ -42,7 +42,7 @@ const IglBulkOperations = class {
                 this.closeModal.emit(null);
             }, class: "px-1 mb-0",
             // label={t('Lcz_BulkStopOpenSale')}
-            label: t('Lcz_BulkOperations', { fallback: 'Bulk Operations' }), displayContext: "sidebar" })), h("ir-tabs", { key: '50e6b2d4fa9a3475b340ef53d117432d56bf40e4', ref: el => (this.tabsEl = el), class: "tabs", tabs: this.tabs, onTabChanged: e => (this.selectedTab = e.detail) }), this.selectedTab?.id === 'stop-sale' ? (h("igl-bulk-stop-sale", { maxDatesLength: this.maxDatesLength, property_id: this.property_id })) : (h("igl-bulk-block", { maxDatesLength: this.maxDatesLength, property_id: this.property_id }))));
+            label: t('Lcz_BulkOperations', { fallback: 'Bulk Operations' }), displayContext: "sidebar" })), h("ir-tabs", { key: '2391c64f9a229de51a3e57b4cebd1896316d2580', ref: el => (this.tabsEl = el), class: "tabs", tabs: this.tabs, onTabChanged: e => (this.selectedTab = e.detail) }), this.selectedTab?.id === 'stop-sale' ? (h("igl-bulk-stop-sale", { maxDatesLength: this.maxDatesLength, property_id: this.property_id })) : (h("igl-bulk-block", { maxDatesLength: this.maxDatesLength, property_id: this.property_id }))));
     }
 };
 IglBulkOperations.style = iglBulkOperationsCss() + sheetCss();

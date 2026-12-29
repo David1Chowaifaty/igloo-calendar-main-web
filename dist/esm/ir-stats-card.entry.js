@@ -1,4 +1,4 @@
-import { r as registerInstance, h, H as Host } from './index-CvsvRSZX.js';
+import { r as registerInstance, h, H as Host } from './index-Bo8aZu4-.js';
 
 const irStatsCardCss = () => `.sc-ir-stats-card-h{display:block}`;
 

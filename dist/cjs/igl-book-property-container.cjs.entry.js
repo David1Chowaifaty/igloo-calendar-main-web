@@ -1,29 +1,29 @@
 'use strict';
 
-var index = require('./index-DHtMR1k2.js');
+var index = require('./index-CHsnZg7P.js');
 var ApiClient = require('./ApiClient-C1DB9gUb.js');
-var booking_service = require('./booking.service-DxkNWEHS.js');
-var room_service = require('./room.service-C9eqYGtW.js');
-var locale_controller = require('./locale.controller-B7WCt55F.js');
-var languageSync = require('./language-sync-Bfd2bxdE.js');
-var t = require('./t-DoQbzPaU.js');
+var booking_service = require('./booking.service-CB5MRYlw.js');
+var room_service = require('./room.service-FhIsKLH9.js');
+var locale_controller = require('./locale.controller-Cohk9iE0.js');
+var languageSync = require('./language-sync-DDCaTeOs.js');
+var t = require('./t-BjwWTtFs.js');
 var calendarDates = require('./calendar-dates-BxDGM1ix.js');
 require('./axios-EresIryl.js');
 require('./_commonjsHelpers-BJu3ubxk.js');
 require('./language-injector-BAyhgjk2.js');
 require('./IBooking-BT0vyd3Z.js');
 require('./index-CLqkDPTC.js');
-require('./utils-3PF0V9Qb.js');
+require('./utils-DmcKA6hy.js');
 require('./moment-CdViwxPQ.js');
-require('./calendar-data-CSznH-WR.js');
-require('./locales.store-CDGGdQYn.js');
+require('./calendar-data-Dp6t9VwM.js');
+require('./locales.store-B2fFyTsA.js');
 require('./booking.dto-CoE7ybFw.js');
 require('./type-CGs9vIqN.js');
-require('./ir-date-DcgU6GRB.js');
+require('./ir-date-C4wcNX1u.js');
 require('./language-observer-DKp37LIu.js');
-require('./booking-GyRbvhaA.js');
-require('./functions-Ee24GcSd.js');
-require('./commonSchemas-DZjzbV_j.js');
+require('./booking-Mqd7uYXN.js');
+require('./functions-Bgqzo1KK.js');
+require('./commonSchemas-BgpGBqQN.js');
 
 const iglBookPropertyContainerCss = () => `.sc-igl-book-property-container-h{display:block;margin:0;padding:0;letter-spacing:0px !important;font-family:'Open Sans',     -apple-system,     BlinkMacSystemFont,     'Segoe UI',     Roboto,     'Helvetica Neue',     Arial,     sans-serif !important;font-size:1rem !important;font-weight:400 !important;line-height:1.45 !important;color:#6b6f82 !important;text-align:start !important}.book-container.sc-igl-book-property-container{width:min-content;margin:0;padding:0}h3.sc-igl-book-property-container{font-size:1rem}`;
 
@@ -129,7 +129,7 @@ const IglBookPropertyContainer = class {
         };
     }
     render() {
-        return (index.h(index.Host, { key: '4c081703fc9b531dd93216de687fdb54e9b5bd43' }, this.withIrToastAndInterceptor && (index.h(index.Fragment, { key: 'bfa338b61332dc6e441b83e327f03742e0c3d2d9' }, index.h("ir-toast", { key: '2d60753b8f0abfc1987955a3f46347dd01893317' }), index.h("ir-interceptor", { key: '21cabee5cb204d226ecaceb0c8eac4a1db39db1e' }))), index.h("div", { key: 'c12bf97bd78ff997980117542409214ae6f95ad0', class: "book-container", onClick: this.handleTriggerClicked.bind(this) }, index.h("slot", { key: '44138b1e36116e953c25d7d0a6b4bc5b40c95291', name: "trigger" })), this.bookingItem && (index.h("igl-book-property", { key: '4af98c7938c184e1e5cfca089b2f9797e5b74407', allowedBookingSources: this.calendarData.allowed_booking_sources, adultChildConstraints: this.calendarData.adult_child_constraints, showPaymentDetails: this.showPaymentDetails, countries: this.countries, currency: this.calendarData.currency, language: this.language, propertyid: this.propertyid, bookingData: this.bookingItem, onResetBookingEvt: (e) => {
+        return (index.h(index.Host, { key: '1fc1a7729c2b327b259065ce4556ecf4e90693bd' }, this.withIrToastAndInterceptor && (index.h(index.Fragment, { key: '2708656491485e09b473bd36f37633a6757306c2' }, index.h("ir-toast", { key: 'a888c1435717a045e03ef7074258141abe2bef3c' }), index.h("ir-interceptor", { key: '5a87bcc011950ea3c2a31b5c11806e3287fea611' }))), index.h("div", { key: '13b2884ee078852d6cd304bad1a0a0d3821bf2f7', class: "book-container", onClick: this.handleTriggerClicked.bind(this) }, index.h("slot", { key: '697b4de1217b404e47d1324ebe7dc0c2f8818865', name: "trigger" })), this.bookingItem && (index.h("igl-book-property", { key: 'a3ef77ef8f9b0fcc35e08194b51b540fc7ae08d4', allowedBookingSources: this.calendarData.allowed_booking_sources, adultChildConstraints: this.calendarData.adult_child_constraints, showPaymentDetails: this.showPaymentDetails, countries: this.countries, currency: this.calendarData.currency, language: this.language, propertyid: this.propertyid, bookingData: this.bookingItem, onResetBookingEvt: (e) => {
                 e.stopImmediatePropagation();
                 e.stopPropagation();
                 this.resetBookingData.emit(null);

@@ -52,7 +52,7 @@ export class IrToastAlert {
         }
     }
     render() {
-        return (h("div", { key: '42d54299c3fa0516d089fc83866739fe7225597a', class: "toast", "data-position": this.position, "data-leaving": this.leaving, onMouseEnter: () => this.setInteracting(true), onMouseLeave: () => this.setInteracting(false), onFocusin: () => this.setInteracting(true), onFocusout: () => this.setInteracting(false) }, h("wa-callout", { key: '556013e4f92371eeb50349421b9610cc3a6f09c7', variant: this.calloutVariant }, this.getIcon(), h("div", { key: '118cb242e63eeff5545b5c8746600944288ab5f0', class: "toast__body" }, this.label && h("h3", { key: '6a34423e44c05e6eaf1a4711c01e2c675f15eb1c', class: "toast__title" }, this.label), this.description && h("p", { key: '752a6f0638adcfcc020d72f24110617d6c03c421', class: "toast__description" }, this.description)))));
+        return (h("div", { key: '6ed369861c59a481b613308cc3d3da48de06f06d', class: "toast", "data-position": this.position, "data-leaving": this.leaving, onMouseEnter: () => this.setInteracting(true), onMouseLeave: () => this.setInteracting(false), onFocusin: () => this.setInteracting(true), onFocusout: () => this.setInteracting(false) }, h("wa-callout", { key: 'bb838e4334b17fdb6b2be5036ce962357d16b7c5', variant: this.calloutVariant }, this.getIcon(), h("div", { key: 'ce0506ce2e281b25006c2502b6b9a9aaf3260108', class: "toast__body" }, this.label && h("h3", { key: 'b53cb8c34ca2684d2ae82bff92f808e320ff2100', class: "toast__title" }, this.label), this.description && h("p", { key: '51560d9a985e6db6ba8f7f842c411d5fa1bd608f', class: "toast__description" }, this.description)))));
     }
     static get is() { return "ir-toast-alert"; }
     static get encapsulation() { return "shadow"; }

@@ -1439,6 +1439,11 @@ wa-time-input[aria-invalid='true']:not(:focus-within)::part(base) {
   outline-color: transparent;
 }
 
+/* Every switch is green while on. */
+wa-switch {
+  --wa-form-control-activated-color: var(--wa-color-success-fill-loud);
+}
+
 /*
  * RTL corrections for globally-loaded third-party CSS.
  *

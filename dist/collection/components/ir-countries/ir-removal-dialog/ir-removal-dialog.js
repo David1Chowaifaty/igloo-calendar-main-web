@@ -17,10 +17,10 @@ export class IrRemovalDialog {
         this.removalDialogClose.emit();
     }
     render() {
-        return (h(Host, { key: '1c68cddce6b34b8818d45a05177023e3bce39c87', "data-testid": "removal-dialog" }, h("ir-dialog", { key: '3f6afe18174f41acd30b4fd1ba2934bcc424e5bb', label: t('Lcz_Alert', { fallback: 'Alert' }), open: !!this.removal, lightDismiss: false, onIrDialogHide: e => {
+        return (h(Host, { key: '4e3b2e7e04d0e1b4c1064d4c467c185b8ebfef1d', "data-testid": "removal-dialog" }, h("ir-dialog", { key: '8265216027703e0775948f5b04148c9a752d94d0', label: t('Lcz_Alert', { fallback: 'Alert' }), open: !!this.removal, lightDismiss: false, onIrDialogHide: e => {
                 e.stopPropagation();
                 this.removalDialogClose.emit();
-            } }, h("span", { key: '72c72c00dec7d740ff684d361aca7feba69a61bf' }, this.shown?.message), h("div", { key: 'b1a86759843228e8fa2982564a03c9e2aab3e7da', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: 'cabc58266148e13ed69989326bd4fe45cb356c89', size: "m", "data-dialog": "close", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: '6314e8a5279e622c8b2b1d80f5f638c594e1cc97', size: "m", appearance: "accent", variant: "danger", onClickHandler: () => this.confirm() }, this.shown?.confirmLabel)))));
+            } }, h("span", { key: '9667557f8638d10ec2a50e3e5b8de80a621519e6' }, this.shown?.message), h("div", { key: '624533df87d59ae35aa298f454b6a75ccfa6d4b2', slot: "footer", class: "ir-dialog__footer" }, h("ir-custom-button", { key: '3f5158dccf2608b34f6c5e6bce98466e60b23d40', size: "m", "data-dialog": "close", appearance: "filled", variant: "neutral" }, t('Lcz_Cancel', { fallback: 'Cancel' })), h("ir-custom-button", { key: 'b73c64a86b861466600fd97f11c293b6d6e3b063', size: "m", appearance: "accent", variant: "danger", onClickHandler: () => this.confirm() }, this.shown?.confirmLabel)))));
     }
     static get is() { return "ir-removal-dialog"; }
     static get encapsulation() { return "scoped"; }

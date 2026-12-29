@@ -1,7 +1,7 @@
 import { Host, h } from "@stencil/core";
 export class IrAgentAssignmentDialog {
     render() {
-        return (h(Host, { key: 'ff95000d397982f44a2bd6009985737079a6d516' }, h("slot", { key: '5eae20b8adf695a7d65518cf18f2a04c111fab75' })));
+        return (h(Host, { key: '241c226c592ae5649548ec7367a6d83630436311' }, h("slot", { key: '32c33dcbf7f67d401e74905d002eb792dca32663' })));
     }
     static get is() { return "ir-agent-assignment-dialog"; }
     static get encapsulation() { return "scoped"; }
