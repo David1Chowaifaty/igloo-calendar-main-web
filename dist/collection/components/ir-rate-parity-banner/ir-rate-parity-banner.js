@@ -16,7 +16,8 @@ const pendingRates = new Map();
 /**
  * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
  * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
- * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
+ * It keeps the property's rates in session storage for `cacheDays` days, or until the next Thursday run if that comes
+ * first (see rate-parity-storage.ts).
  *
  * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
  * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
@@ -40,6 +41,8 @@ export class IrRateParityBanner {
     language = '';
     /** API base URL override. */
     baseurl;
+    /** How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner. */
+    cacheDays = 5;
     /** The property's row in the latest rate parity run, when an OTA undercuts its direct rate; null otherwise. */
     item = null;
     /** When that run checked the rates (`run_datetime_utc`); the drawer shows it with the next check. */
@@ -105,7 +108,7 @@ export class IrRateParityBanner {
         if (!this.isReady || !ticket || !propertyid || isRateParityAlertDismissed(propertyid)) {
             return;
         }
-        const stored = readStoredRateParity(propertyid);
+        const stored = readStoredRateParity(propertyid, this.cacheDays);
         if (stored && !stored.item) {
             this.item = null;
             return;
@@ -191,7 +194,7 @@ export class IrRateParityBanner {
         })), h("div", { slot: "footer", class: "rate-parity-dismiss__actions" }, h("ir-custom-button", { variant: "neutral", appearance: "filled", size: "m", "data-testid": "rate-parity-hide-now", onClickHandler: () => this.hide({ untilNextRun: false }) }, t('Lcz_JustForNow', { fallback: 'Just for now' })), h("ir-custom-button", { variant: "danger", appearance: "accent", size: "m", "data-testid": "rate-parity-hide-until-next-run", onClickHandler: () => this.hide({ untilNextRun: true }) }, t('Lcz_UntilNextCheck', { fallback: 'Until the next check' })))));
     }
     render() {
-        return (h(Host, { key: 'bbd018474dcd420f3273ae8af4c7181fc8309b2d', class: { 'is-hidden': !this.isVisible } }, needsStandIn('interceptor', this.el) && h("ir-interceptor", { key: "interceptor", ref: markStandIn, handledEndpoints: [] }), needsStandIn('toast', this.el) && h("ir-toast", { key: "toast", ref: markStandIn }), this.isVisible && this.renderBanner(), this.item && (h("ir-rate-parity-drawer", { key: '1998d6faff8bb75c0c59d53cbbe28ce0acebdd81', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
+        return (h(Host, { key: 'd9c2937988790f44e157c313ed7f6f20ce645f2a', class: { 'is-hidden': !this.isVisible } }, needsStandIn('interceptor', this.el) && h("ir-interceptor", { key: "interceptor", ref: markStandIn, handledEndpoints: [] }), needsStandIn('toast', this.el) && h("ir-toast", { key: "toast", ref: markStandIn }), this.isVisible && this.renderBanner(), this.item && (h("ir-rate-parity-drawer", { key: '5c102726e5570c54c3f9f90e6a4c12259a0d246b', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
     }
     static get is() { return "ir-rate-parity-banner"; }
     static get encapsulation() { return "shadow"; }
@@ -283,6 +286,26 @@ export class IrRateParityBanner {
                 "setter": false,
                 "reflect": false,
                 "attribute": "baseurl"
+            },
+            "cacheDays": {
+                "type": "number",
+                "mutable": false,
+                "complexType": {
+                    "original": "number",
+                    "resolved": "number",
+                    "references": {}
+                },
+                "required": false,
+                "optional": false,
+                "docs": {
+                    "tags": [],
+                    "text": "How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner."
+                },
+                "getter": false,
+                "setter": false,
+                "reflect": false,
+                "attribute": "cache-days",
+                "defaultValue": "5"
             }
         };
     }

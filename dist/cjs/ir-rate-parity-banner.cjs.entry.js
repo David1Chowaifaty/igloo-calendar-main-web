@@ -31,15 +31,17 @@ function dismissRateParityAlertUntilNextRun(propertyId, now = new Date()) {
 }
 
 const STORAGE_PREFIX = 'ir_rate_parity_';
+const DAY_MS = 24 * 60 * 60 * 1000;
 /**
- * The property's rates kept in this tab, or null when there are none, they can't be read or a newer run is due. That
- * counts from the run they came from, not from when they were stored: last week's rates, read on a Thursday before the
- * new run lands, are already out of date.
+ * The property's rates kept in this tab, or null when there are none, they can't be read, they were stored `maxAgeDays`
+ * ago or more, or a newer run is due. The newer run counts from the run they came from, not from when they were stored:
+ * last week's rates, read on a Thursday before the new run lands, are already out of date.
  */
-function readStoredRateParity(propertyId, now = new Date()) {
+function readStoredRateParity(propertyId, maxAgeDays, now = new Date()) {
     try {
         const rates = JSON.parse(sessionStorage.getItem(`${STORAGE_PREFIX}${propertyId}`));
-        return rates?.runDate && now < utils.nextRateParityRun(moment.hooks(rates.runDate, 'YYYY-MM-DD').toDate()) ? rates : null;
+        const isLatestRun = !!rates?.runDate && now < utils.nextRateParityRun(moment.hooks(rates.runDate, 'YYYY-MM-DD').toDate());
+        return isLatestRun && now.getTime() < rates.storedAt + maxAgeDays * DAY_MS ? rates : null;
     }
     catch {
         return null;
@@ -48,7 +50,7 @@ function readStoredRateParity(propertyId, now = new Date()) {
 /** Keeps the property's rates in this tab. When session storage is full or blocked, the next visit asks the server again. */
 function storeRateParity(propertyId, rates) {
     try {
-        sessionStorage.setItem(`${STORAGE_PREFIX}${propertyId}`, JSON.stringify(rates));
+        sessionStorage.setItem(`${STORAGE_PREFIX}${propertyId}`, JSON.stringify({ ...rates, storedAt: Date.now() }));
     }
     catch (error) {
         console.error('Failed to store the rate parity', error);
@@ -73,6 +75,8 @@ const IrRateParityBanner = class {
     language = '';
     /** API base URL override. */
     baseurl;
+    /** How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner. */
+    cacheDays = 5;
     /** The property's row in the latest rate parity run, when an OTA undercuts its direct rate; null otherwise. */
     item = null;
     /** When that run checked the rates (`run_datetime_utc`); the drawer shows it with the next check. */
@@ -138,7 +142,7 @@ const IrRateParityBanner = class {
         if (!this.isReady || !ticket || !propertyid || isRateParityAlertDismissed(propertyid)) {
             return;
         }
-        const stored = readStoredRateParity(propertyid);
+        const stored = readStoredRateParity(propertyid, this.cacheDays);
         if (stored && !stored.item) {
             this.item = null;
             return;
@@ -224,7 +228,7 @@ const IrRateParityBanner = class {
         })), index.h("div", { slot: "footer", class: "rate-parity-dismiss__actions" }, index.h("ir-custom-button", { variant: "neutral", appearance: "filled", size: "m", "data-testid": "rate-parity-hide-now", onClickHandler: () => this.hide({ untilNextRun: false }) }, t.t('Lcz_JustForNow', { fallback: 'Just for now' })), index.h("ir-custom-button", { variant: "danger", appearance: "accent", size: "m", "data-testid": "rate-parity-hide-until-next-run", onClickHandler: () => this.hide({ untilNextRun: true }) }, t.t('Lcz_UntilNextCheck', { fallback: 'Until the next check' })))));
     }
     render() {
-        return (index.h(index.Host, { key: 'bbd018474dcd420f3273ae8af4c7181fc8309b2d', class: { 'is-hidden': !this.isVisible } }, pageServices_store.needsStandIn('interceptor', this.el) && index.h("ir-interceptor", { key: "interceptor", ref: pageServices_store.markStandIn, handledEndpoints: [] }), pageServices_store.needsStandIn('toast', this.el) && index.h("ir-toast", { key: "toast", ref: pageServices_store.markStandIn }), this.isVisible && this.renderBanner(), this.item && (index.h("ir-rate-parity-drawer", { key: '1998d6faff8bb75c0c59d53cbbe28ce0acebdd81', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
+        return (index.h(index.Host, { key: 'd9c2937988790f44e157c313ed7f6f20ce645f2a', class: { 'is-hidden': !this.isVisible } }, pageServices_store.needsStandIn('interceptor', this.el) && index.h("ir-interceptor", { key: "interceptor", ref: pageServices_store.markStandIn, handledEndpoints: [] }), pageServices_store.needsStandIn('toast', this.el) && index.h("ir-toast", { key: "toast", ref: pageServices_store.markStandIn }), this.isVisible && this.renderBanner(), this.item && (index.h("ir-rate-parity-drawer", { key: '5c102726e5570c54c3f9f90e6a4c12259a0d246b', open: this.isDrawerOpen, item: this.item, checkedAt: this.checkedAt, onRateParityDrawerClosed: () => (this.isDrawerOpen = false) })), this.item && this.renderDismissDialog()));
     }
     static get watchers() { return {
         "ticket": [{

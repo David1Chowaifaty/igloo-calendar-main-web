@@ -3,7 +3,8 @@ import type { RateParityAlertItem } from "../../services/system/types";
 /**
  * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
  * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
- * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
+ * It keeps the property's rates in session storage for `cacheDays` days, or until the next Thursday run if that comes
+ * first (see rate-parity-storage.ts).
  *
  * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
  * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
@@ -27,6 +28,8 @@ export declare class IrRateParityBanner {
     language: string;
     /** API base URL override. */
     baseurl: string;
+    /** How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner. */
+    cacheDays: number;
     /** The property's row in the latest rate parity run, when an OTA undercuts its direct rate; null otherwise. */
     item: RateParityAlertItem | null;
     /** When that run checked the rates (`run_datetime_utc`); the drawer shows it with the next check. */

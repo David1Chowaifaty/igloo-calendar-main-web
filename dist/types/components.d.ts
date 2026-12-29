@@ -6637,7 +6637,8 @@ export namespace Components {
     /**
      * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
      * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
-     * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
+     * It keeps the property's rates in session storage for `cacheDays` days, or until the next Thursday run if that comes
+     * first (see rate-parity-storage.ts).
      * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
      * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
      * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
@@ -6648,6 +6649,11 @@ export namespace Components {
           * API base URL override.
          */
         "baseurl": string;
+        /**
+          * How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner.
+          * @default 5
+         */
+        "cacheDays": number;
         /**
           * Two-letter language code used for translations and API locale.
           * @default ''
@@ -14504,7 +14510,8 @@ declare global {
     /**
      * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
      * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
-     * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
+     * It keeps the property's rates in session storage for `cacheDays` days, or until the next Thursday run if that comes
+     * first (see rate-parity-storage.ts).
      * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
      * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
      * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
@@ -23266,7 +23273,8 @@ declare namespace LocalJSX {
     /**
      * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
      * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
-     * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
+     * It keeps the property's rates in session storage for `cacheDays` days, or until the next Thursday run if that comes
+     * first (see rate-parity-storage.ts).
      * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
      * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
      * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
@@ -23277,6 +23285,11 @@ declare namespace LocalJSX {
           * API base URL override.
          */
         "baseurl"?: string;
+        /**
+          * How many days the property's rates stay in session storage once stored. The next Thursday run ends them sooner.
+          * @default 5
+         */
+        "cacheDays"?: number;
         /**
           * Two-letter language code used for translations and API locale.
           * @default ''
@@ -26983,6 +26996,7 @@ declare namespace LocalJSX {
         "propertyid": number;
         "language": string;
         "baseurl": string;
+        "cacheDays": number;
     }
     interface IrRateParityDrawerAttributes {
         "open": boolean;
@@ -28521,7 +28535,8 @@ declare module "@stencil/core" {
             /**
              * Warns a hotel that an OTA undercuts its direct rate, according to the latest Google Hotels rate parity run. It loads
              * the run itself and shows nothing at all until then, when the run fails to load, or when it doesn't list the property.
-             * It keeps the property's rates in session storage until the next Thursday run (see rate-parity-storage.ts).
+             * It keeps the property's rates in session storage for `cacheDays` days, or until the next Thursday run if that comes
+             * first (see rate-parity-storage.ts).
              * Clicking the alert opens ir-rate-parity-drawer. Its X asks whether to hide it until the page reloads or, through a
              * cookie, until the next Thursday run (see rate-parity-dismissal.ts).
              * It can sit alone on a page or inside another component: it brings an ir-toast and an ir-interceptor only while nothing
